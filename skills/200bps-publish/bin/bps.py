@@ -544,12 +544,12 @@ def allow_publish(yes: bool) -> dict:
     awaiting approval (publish) or a gift was approved (dm)."""
     ws = store.workspace()
     try:
-        rel = str(store.SKILL_DIR.relative_to(ws))
+        rel = store.SKILL_DIR.relative_to(ws).as_posix()
     except ValueError:
         rel = None
     cmds = []
     pys = store.python_cmds()                       # Windows: python3, python and py -3
-    for base in filter(None, [rel and Path(rel).as_posix(), store.SKILL_DIR.as_posix()]):
+    for base in filter(None, [rel, store.SKILL_DIR.as_posix()]):
         for py in pys:
             for sub_ in ("publish --confirm", "dm --confirm"):
                 cmds.append(f"Bash({py} {base}/bin/bps.py {sub_})")

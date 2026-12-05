@@ -198,7 +198,7 @@ def ref_path(ref: str) -> Path:
 
 def rel(p: Path) -> str:
     p, root = p.resolve(), workspace()
-    return str(p.relative_to(root)) if p == root or root in p.parents else str(p)     # outside the project: the full path
+    return p.relative_to(root).as_posix() if p == root or root in p.parents else str(p)     # outside the project: the full path
 
 
 def save_upload(name: str, data_b64: str) -> dict:

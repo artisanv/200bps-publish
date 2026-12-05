@@ -132,7 +132,7 @@ def copy_local(plan_id: str, at_local: str, text: str | None, platforms: list[st
     plans.recheck(p)
     plans.save(p, via="dashboard", make_current=False)
     append_log({"ts": int(time.time()), "event": "draft_copied", "from": plan_id, "plan": p["id"], "at": when.isoformat(), "via": "dashboard"})
-    return {"plan": p["id"], "folder": str(dest.relative_to(workspace())), "at": when.isoformat(), "status": p["status"], "local": True}
+    return {"plan": p["id"], "folder": dest.relative_to(workspace()).as_posix(), "at": when.isoformat(), "status": p["status"], "local": True}
 
 
 def copy(data: dict) -> dict:

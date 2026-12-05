@@ -1,4 +1,6 @@
 """One test per bug fixed on 2026-11-07, so none of them comes back."""
+from __future__ import annotations
+
 import json
 import os
 import unittest
@@ -268,7 +270,7 @@ class ProjectFolderToPost(Workspace):
         picked = Path(tempfile.mkdtemp(prefix="bps-pick-"))
         images._native = lambda *a, **k: {"ok": True, "folders": [str(picked)]}
         r = images.save_project(["qid0", "qid1"], "carousel-2026-11-08", "pick")
-        self.assertEqual(Path(r["folder"]), picked)                       # straight into it, no subfolder
+        self.assertEqual(Path(r["folder"]).resolve(), picked.resolve())   # straight into it, no subfolder (Mac /private/var, Windows 8.3 names)
         self.assertEqual(sorted(x.name for x in picked.glob("*.png")), r["files"])
         (picked / "notes.txt").write_text("x")
         r2 = images.save_project(["qid0"], "second", "pick")              # a folder with files gets a project inside

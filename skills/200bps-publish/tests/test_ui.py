@@ -1,5 +1,7 @@
 """Dashboard in a real browser (optional: needs Node, puppeteer-core and Chrome/Chromium).
 Set BPS_PUPPETEER to the puppeteer-core folder if it isn't found automatically."""
+from __future__ import annotations
+
 import json
 import os
 import shutil

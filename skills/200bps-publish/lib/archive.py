@@ -241,8 +241,8 @@ def extract(path: str | Path, into: Path | None = None) -> list[Path]:
         tmp.rename(dest)
     posts = _post_folders(dest)
     if not posts:
-        raise ValueError(f"Unpacked into {dest.relative_to(workspace())}, but it has no photos, video or PDF.")
-    idx[sha] = str(dest.relative_to(workspace()))
+        raise ValueError(f"Unpacked into {dest.relative_to(workspace()).as_posix()}, but it has no photos, video or PDF.")
+    idx[sha] = dest.relative_to(workspace()).as_posix()
     write_json(state_dir() / "archives.json", idx)
     append_log({"ts": int(time.time()), "event": "archive_unpacked", "from": src.name, "to": idx[sha], "posts": len(posts)})
     return posts

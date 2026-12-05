@@ -36,7 +36,7 @@ def _tz() -> ZoneInfo:
 
 def _rel(p: Path) -> str:
     try:
-        return str(p.resolve().relative_to(workspace()))
+        return p.resolve().relative_to(workspace()).as_posix()        # my-posts/x on every OS
     except ValueError:
         return str(p)
 

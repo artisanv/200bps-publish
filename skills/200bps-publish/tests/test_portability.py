@@ -48,6 +48,18 @@ class NoUnixOnlyCode(unittest.TestCase):
             for m in re.finditer(r"\.write_text\(([^()\n]|\([^()\n]*\))*\)", s):
                 self.assertIn("encoding=", m.group(0), f"{p.name}: {m.group(0)[:60]} needs encoding='utf-8'")
 
+    def test_paths_shown_with_forward_slashes(self):
+        """Windows: str(Path) of my-projects/x was my-projects\\x; the dashboard and the checks use /."""
+        bad = [p.name for p in CODE if re.search(r"str\([^()]*\.relative_to\([^()]*\)\)", src(p))]
+        self.assertEqual(bad, [], "use .relative_to(...).as_posix()")
+
+    def test_runs_on_python_39(self):
+        """`X | None` in a signature fails on Python 3.9 unless annotations are postponed."""
+        files = CODE + sorted((SKILL / "tests").glob("*.py")) + sorted((SKILL / "tools").glob("*.py"))
+        bad = [p.name for p in files if re.search(r"(def |^\s+\w+: ).*\w \| (None|\w)", src(p), re.M)
+               and "from __future__ import annotations" not in src(p)]
+        self.assertEqual(bad, [], "add 'from __future__ import annotations'")
+
     def test_zoneinfo_only_through_store_zone(self):
         """Windows' Python has no time-zone database (no tzdata): ZoneInfo("Asia/Kuwait") raised."""
         bad = [p.name for p in CODE if p.name != "store.py" and re.search(r"from zoneinfo import ZoneInfo\b(?! *#)", src(p))
