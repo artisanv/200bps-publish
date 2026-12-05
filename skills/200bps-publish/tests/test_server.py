@@ -158,6 +158,36 @@ class Dashboard(DashboardBase):
             self.assertNotIn(secret, body, f"{p} leaked the key")
             self.assertNotIn(b"ZERNIO_API_KEY", body, f"{p} leaked .env")
 
+    def _notes(self):
+        import importlib
+        import os
+        os.environ["BPS_WORKSPACE"] = str(self.ws)
+        import hitl
+        importlib.reload(hitl)
+        return hitl.notes(unread_only=False)
+
+    def test_first_comment_fix_is_a_setting(self):
+        """2026-12-05: Fix on "No first comment set" asked PIX for new captions for every network. A first comment is a
+        setting: the request now asks for one comment to set on the user's yes; caption checks still get one per network."""
+        d = self.post_folder("fc", CAPTION)
+        pid = self.bps("analyze", str(d), "--platforms", "instagram,linkedin")["id"]
+        code, r = self.post("/api/fixrequest", {"check": "engage.first_comment", "platform": "instagram",
+                                                "msg": "No first comment set. A pinned question invites replies."})
+        self.assertEqual(code, 200, r)
+        a = [n for n in self._notes() if n["id"] == r["queued"]][0]["action"]
+        self.assertEqual(a.get("setting"), "instagram.firstComment")
+        self.assertEqual(a.get("plan"), pid)
+        self.assertFalse(a.get("perNetwork"))
+        code, r = self.post("/api/fixrequest", {"check": "hook.length", "platform": "instagram", "msg": "Hook too long."})
+        a = [n for n in self._notes() if n["id"] == r["queued"]][0]["action"]
+        self.assertTrue(a.get("perNetwork"), a)
+        self.assertEqual(sorted(a["platforms"]), ["instagram", "linkedin"])
+
+    def test_assign_without_a_folder_says_what_to_do(self):
+        code, r = self.post("/api/slot", {"day": 3, "hour": 19, "action": "assign", "folder": "  "})
+        self.assertEqual(code, 400, r)
+        self.assertIn("Use this slot", json.dumps(r))
+
     def test_publish_needs_typed_go(self):
         d = self.post_folder("srv", CAPTION)
         subprocess.run([sys.executable, str(BPS), "analyze", str(d), "--platforms", "instagram"], cwd=self.ws, env=self.env,

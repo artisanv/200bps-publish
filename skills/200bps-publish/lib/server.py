@@ -306,7 +306,13 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                         return self._json({"ok": True, "duplicate": True, "status": open_.get("status"), "questionId": open_.get("questionId")})
                 import rewrite
                 plats = rewrite.eligible(p) if p else []
-                if p and len(plats) >= 2 and plans.editable(p):     # one version per network, each fitted to it
+                if cid == "engage.first_comment":                # a setting, not the caption: suggest one comment, set it on the user's yes
+                    net = plat or "instagram"
+                    n = hitl.add_note(f"Suggest a first comment for {net}: one short question, not the caption's closing question. "
+                                      f"Ask me before setting it. {str(data.get('note', ''))[:1000]}".strip(),
+                                      {"type": "fix_request", "check": cid, "platform": net, "msg": msg, "setting": f"{net}.firstComment",
+                                       "plan": (p or {}).get("id"), "caption": (p or {}).get("captions", {}).get(net, "")[:5000]})
+                elif p and len(plats) >= 2 and plans.editable(p) and rewrite.caption_check(cid):   # one version per network, each fitted to it
                     n = hitl.add_note(f"Fix '{cid}' ({msg}) with one caption per network ({', '.join(plats)}), each fitted to that network. "
                                       f"{str(data.get('note', ''))[:1000]}".strip(),
                                       {"type": "fix_request", "check": cid, "platform": plat, "msg": msg, "perNetwork": True, "platforms": plats,
@@ -862,7 +868,7 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
         if act == "assign":
             folder = str(data.get("folder", "")).strip()
             if not folder:
-                raise ValueError("Type a post folder.")
+                raise ValueError("Type a post folder first. To schedule the open post, press Use this slot.")
             n = hitl.add_note(f"Prepare the post in '{folder}' for {at}. {note}".strip(),
                               {"type": "assign", "folder": folder, "at": at})
             return {"ok": True, "at": at, "queued": n["id"]}

@@ -1123,6 +1123,51 @@ class InboxThreads(Workspace):
         self.assertEqual([t for t, _o, _l in seen["messages"][9:]], ["t1"])                       # only that one is read again
 
 
+class CoverAndSlotFixes(Workspace):
+    """Fixed on 2026-12-05 (v1.22.2) while scheduling a comic."""
+
+    def test_53_cover_png_is_the_first_slide_without_video(self):
+        """2026-12-05: a comic folder (cover.png + page-01…05.png) lost its cover page: cover.* was taken as a Reel cover
+        even with no video, so the carousel started at page 1. With no video it is now the first slide."""
+        d = self.post_folder("re53", CAPTION)
+        (d / "cover.jpg").write_bytes(JPEG)
+        r = self.bps("analyze", str(d), "--platforms", "instagram")
+        self.assertEqual([m["file"] for m in r["media"]], ["cover.jpg", "photo.jpg"], r)
+        self.assertIsNone(self.plan().get("cover"))
+        import media
+        scan = fresh("media").scan_folder(d)
+        self.assertEqual(scan["media"][0]["file"], "cover.jpg")
+        self.assertNotIn("source", scan["media"][0])
+
+    def test_54_reload_drops_a_cover_that_no_longer_applies(self):
+        """2026-12-05: after a post folder was re-exported, Reload kept pointing at the old cover.png, a file that was gone.
+        A cover chosen earlier is kept only for a video post and only while its file exists."""
+        import plan as plans
+        d = self.post_folder("re54", CAPTION)
+        self.bps("analyze", str(d), "--platforms", "instagram")
+        pl = self.plan()
+        pl["cover"] = {"file": "cover.png", "path": str(d / "cover.png"), "kind": "image", "source": "folder"}   # gone
+        plans.save(pl)
+        self.bps("analyze", str(d), "--platforms", "instagram")
+        self.assertIsNone(self.plan().get("cover"))
+        plans = fresh("plan")
+        real = d / "kept.jpg"
+        real.write_bytes(JPEG)
+        vid = [{"kind": "video", "file": "clip.mp4"}]
+        self.assertEqual(plans._kept_cover({"path": str(real)}, vid), {"path": str(real)})      # a video post keeps it
+        self.assertIsNone(plans._kept_cover({"path": str(d / "nope.jpg")}, vid))                # file gone
+        self.assertIsNone(plans._kept_cover({"path": str(real)}, [{"kind": "image"}]))          # no video: nothing to cover
+
+    def test_55_send_to_pix_without_a_folder_says_what_to_do(self):
+        """2026-12-05: in "Plan this day" the user typed go and pressed Send to PIX; the only answer was "Type a post folder."
+        Now it says to type a folder, or press Use this slot to schedule the open post (English and Arabic)."""
+        js = (Path(__file__).resolve().parents[1] / "ui" / "app.js").read_text(encoding="utf-8")
+        self.assertEqual(js.count("slotNeedFolder:"), 2)                                         # English + Arabic
+        self.assertEqual(js.count("slotUseHint:"), 2)
+        self.assertEqual(js.count("onclick: () => assignFolder(folder, err, act, p)"), 2)        # heatmap slot + calendar day
+        self.assertNotIn('act({ action: "assign", folder: folder.value }', js)
+
+
 class ImageViewerInApp(unittest.TestCase):
     def test_18_images_open_inside_publish(self):
         """2026-11-08: clicking an image opened it in a new browser tab; it opens in the in-app viewer now."""

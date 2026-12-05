@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.22.1
+version: 1.22.2
 ---
 
 # 200BPS Publish
@@ -182,7 +182,7 @@ Folder conventions (tell the user if something is missing):
 - `caption.txt` or `caption.md`: the main caption (required)
 - `caption.<platform>.txt`: optional override, e.g. `caption.linkedin.txt`
 - media files (jpg, png, webp, mp4, mov, pdf): posted in filename order
-- `cover.jpg`: Reel cover, 1080x1920 (optional)
+- `cover.jpg` / `cover.png`: Reel cover, 1080x1920 (optional). In a folder with no video it is the **first slide** (a comic's or carousel's cover page), never dropped
 
 Sequence:
 
@@ -536,7 +536,7 @@ returns the unread requests. For each one:
 |---|---|
 | none (plain note) | Follow the instruction; reply in one line in chat **and** in the dashboard with its live status: `bps.py say --to <note id> --status done --text "..."` (see "Live status of every note") |
 | `reply` | The user answered one of your `say` messages (`claudeSaid` = what you asked). Act on it, then confirm with `say --to <id>` |
-| `fix_request` | With `action.perNetwork` (the post goes to 2+ networks): write **one caption per network** that fixes that check, each fitted to its network (`action.rules[p]`: length, hashtags, hook, tip, which includes the gift rule) and keeping the user's voice; save `{network: caption}` as JSON and run `bps.py rewrite --file v.json --note "…" --check <check id>`. The Fix button then opens the per-network versions (use all, some, edit, or no). Without `perNetwork` (one network): `suggest` (step 2.4) |
+| `fix_request` | With `action.perNetwork` (the post goes to 2+ networks): write **one caption per network** that fixes that check, each fitted to its network (`action.rules[p]`: length, hashtags, hook, tip, which includes the gift rule) and keeping the user's voice; save `{network: caption}` as JSON and run `bps.py rewrite --file v.json --note "…" --check <check id>`. The Fix button then opens the per-network versions (use all, some, edit, or no). With `action.setting` (the first comment, `engage.first_comment`): it is a setting, not the caption. Write one short question in the user's voice, different from the caption's closing question (`action.caption`), ask with `bps.py ask --plan <action.plan> --kind choice --context "<comment>" --option "Use it" --option "No first comment"`, and only on yes run `bps.py set --plan <action.plan> <action.setting> "<comment>"` (or the user's own text). Otherwise, without `perNetwork` (one network): `suggest` (step 2.4) |
 | `plan_scheduled` | Already applied; just acknowledge and re-run `recheck` |
 | `account_connected` | Say which account is now connected; it is already saved and enabled |
 | `post_cancelled` | The user cancelled a post from the dashboard. Run `bps.py sync` and confirm in one line (for a published Instagram post, remind them to delete it in the app) |

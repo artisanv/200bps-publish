@@ -24,7 +24,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### Publish one post
 
-- Make one folder per post: `caption.txt` plus images, one video (Reel) or a PDF. Optional: `caption.linkedin.txt`, `cover.jpg`.
+- Make one folder per post: `caption.txt` plus images, one video (Reel) or a PDF. Optional: `caption.linkedin.txt`, `cover.jpg` (the Reel cover; with no video it is the first slide).
 - Type `/200bps-publish posts/my-post` in Claude Code, or use the **New post** card: photos or video from your computer, your images, a post folder, or **Create an image**.
 - **Archive (.zip, .7z, .rar…):** add it like a photo, or pick a folder that holds it. It's unpacked and opened as the post.
 - **PDF + photos:** LinkedIn gets the PDF; the other networks get the photos.
@@ -209,7 +209,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### انشر بوست واحد
 
-- سوّ مجلد لكل بوست: `caption.txt` مع الصور، أو فيديو واحد (ريل)، أو PDF. اختياري: `caption.linkedin.txt` و`cover.jpg`.
+- سوّ مجلد لكل بوست: `caption.txt` مع الصور، أو فيديو واحد (ريل)، أو PDF. اختياري: `caption.linkedin.txt` و`cover.jpg` (كفر الريل؛ وإذا ما في فيديو يصير أول شريحة).
 - اكتب `/200bps-publish posts/my-post` في Claude Code، أو استخدم بطاقة **بوست جديد**: صور أو فيديو من جهازك، صورك، مجلد بوست، أو **سوّ صورة**.
 - **ملف مضغوط (.zip, .7z, .rar…):** ضيفه مثل الصورة، أو اختار المجلد اللي فيه. ينفك وينفتح كبوست.
 - **PDF وصور:** LinkedIn ياخذ الـPDF؛ والمنصات الثانية ياخذون الصور.

@@ -484,6 +484,14 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40] or "post"
 
 
+def _kept_cover(cover: dict | None, items: list[dict]) -> dict | None:
+    """The cover chosen before a reload, only while it still applies: the post has a video and the file is still there."""
+    if not cover or not any(m.get("kind") == "video" for m in items):
+        return None
+    path = cover.get("path")
+    return cover if path and Path(path).is_file() else None
+
+
 def analyze(folder: str, platforms: list[str] | None = None, connected: list[str] | None = None,
             make_current: bool = True) -> dict:
     cfg = config()
@@ -511,7 +519,7 @@ def analyze(folder: str, platforms: list[str] | None = None, connected: list[str
         "captions": captions,
         "original_captions": dict(captions),
         "media": scan["media"],
-        "cover": scan["cover"] or old.get("cover"),
+        "cover": scan["cover"] or _kept_cover(old.get("cover"), scan["media"]),
         "coverCandidates": old.get("coverCandidates", []),
         "ignored": scan["ignored"],
         "schedule": old.get("schedule", {"mode": "ask"}),

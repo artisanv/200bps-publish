@@ -176,7 +176,7 @@
       keySched: "scheduled post", keyPlan: "this post", keyClick: "Click any slot to schedule", slotKicker: "Time slot", ofBest: "of your best slot",
       noHistory: "no history yet", nextOn: "Next:", slotPlan: "Schedule this post here", slotPlanBtn: "Use this slot", slotPlanned: "Scheduled. Type go to publish.",
       slotNoPlan: "No unpublished post is loaded.", slotMove: "Move a scheduled post here", slotMoveBtn: "Ask PIX to move it", slotNoSched: "No scheduled posts.",
-      slotAssign: "Assign a post folder to this slot", slotAssignBtn: "Send to PIX", slotQueued: "Sent to PIX", toDark: "Dark mode", toLight: "Light mode",
+      slotAssign: "Assign a post folder to this slot", slotAssignBtn: "Send to PIX", slotQueued: "Sent to PIX", slotNeedFolder: "Type a post folder first.", slotUseHint: "To schedule the post that's open now, press “{b}”.", toDark: "Dark mode", toLight: "Light mode",
       low: "Low", high: "High", bestSlot: "best time", best: "Best", second: "2nd best", third: "3rd best",
       cover: "Cover", gridView: "Grid view", noCover: "No cover yet", candidates: "Options", noCands: "Ask PIX for frames or a design.",
       needsYou: "PIX needs your decision", later: "Later", send: "Send", anythingElse: "Anything else?", notePh: "Optional: extra instructions for PIX",
@@ -394,7 +394,7 @@
       keySched: "بوست مجدول", keyPlan: "هذا البوست", keyClick: "اضغط على أي خانة للجدولة", slotKicker: "خانة وقت", ofBest: "من أفضل خانة",
       noHistory: "ما في بيانات", nextOn: "القادم:", slotPlan: "جدول هذا البوست هني", slotPlanBtn: "استخدم هالوقت", slotPlanned: "تمت الجدولة. اكتب go للنشر.",
       slotNoPlan: "ما في بوست غير منشور.", slotMove: "انقل بوست مجدول لهني", slotMoveBtn: "اطلب من PIX ينقله", slotNoSched: "ما في بوستات مجدولة.",
-      slotAssign: "خصص مجلد بوست لهالوقت", slotAssignBtn: "أرسل لـPIX", slotQueued: "وصلت لـPIX", toDark: "الوضع الداكن", toLight: "الوضع الفاتح",
+      slotAssign: "خصص مجلد بوست لهالوقت", slotAssignBtn: "أرسل لـPIX", slotQueued: "وصلت لـPIX", slotNeedFolder: "اكتب مجلد البوست أول.", slotUseHint: "ولو تبي تجدول البوست المفتوح الحين، اضغط «{b}».", toDark: "الوضع الداكن", toLight: "الوضع الفاتح",
       low: "قليل", high: "عالي", bestSlot: "أفضل وقت", best: "الأفضل", second: "الثاني", third: "الثالث",
       cover: "الغلاف", gridView: "عرض الشبكة", noCover: "ما في غلاف للحين", candidates: "الخيارات", noCands: "اطلب من PIX لقطات أو تصميم.",
       needsYou: "PIX يحتاج قرارك", later: "بعدين", send: "إرسال", anythingElse: "أي شي ثاني؟", notePh: "اختياري: تعليمات إضافية لـPIX",
@@ -3059,6 +3059,14 @@
   }
   function countryName(c) { try { return new Intl.DisplayNames([state.lang === "ar" ? "ar" : "en"], { type: "region" }).of(c) || c; } catch (e) { return c; } }
 
+  /* "Send to PIX" with no folder: say what to type, and point to "Use this slot" when a post is open */
+  function assignFolder(folder, err, act, p) {
+    if (folder.value.trim()) return act({ action: "assign", folder: folder.value.trim() }, t("slotQueued"));
+    const canPlan = p && !["published", "scheduled"].includes(p.status);
+    err.textContent = t("slotNeedFolder") + (canPlan ? " " + t("slotUseHint").replace("{b}", t("slotPlanBtn")) : "");
+    folder.focus();
+  }
+
   /* ---------- heatmap slot panel ---------- */
   function openSlot(d, h, v, r, mx, n) {
     const z = state.z || {}, p = state.data && state.data.plan;
@@ -3109,7 +3117,7 @@
       // 3. assign a folder
       const folder = el("input", { type: "text", placeholder: "posts/my-next-reel" });
       const s3 = el("div", { class: "slot-sec" }, el("h3", {}, t("slotAssign")), folder,
-        el("div", { style: "margin-top:8px" }, el("button", { class: "btn", type: "button", onclick: () => act({ action: "assign", folder: folder.value }, t("slotQueued")) }, t("slotAssignBtn"))));
+        el("div", { style: "margin-top:8px" }, el("button", { class: "btn slot-assign", type: "button", onclick: () => assignFolder(folder, err, act, p) }, t("slotAssignBtn"))));
       body.append(s1, s2, s3, el("div", { class: "field" }, el("label", { class: "label" }, t("anythingElse")), note), err,
         el("div", { class: "actions" }, el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("cancel"))));
     };
@@ -6587,7 +6595,7 @@
         "<b>Facebook</b> (a Page): Feed post (text, a photo, up to 10 photos, or a video; no mixing), Reel (one vertical video, 3-90 s, optional title) or Story (one item, 24 hours, no caption). Add a first comment, save it as a draft in Facebook's Publishing Tools, and pick the Page if you have several.",
         "<b>Snapchat</b>: choose Story (24 hours, no caption), Saved story (stays on your Public Profile, title up to 45 characters) or Spotlight (video only, caption up to 160). Snapchat needs a Public Profile."]],
       ["Publish one post", [
-        "Make one folder per post: <code>caption.txt</code> plus images, one video (Reel) or a PDF. Optional: <code>caption.linkedin.txt</code>, <code>cover.jpg</code>.",
+        "Make one folder per post: <code>caption.txt</code> plus images, one video (Reel) or a PDF. Optional: <code>caption.linkedin.txt</code>, <code>cover.jpg</code> (the Reel cover; with no video it is the first slide).",
         "Type <code>/200bps-publish posts/my-post</code> in Claude Code, or use the <b>New post</b> card: photos or video from your computer, your images, a post folder, or <b>Create an image</b>.",
         "<b>Archive (.zip, .7z, .rar…):</b> add it like a photo, or pick a folder that holds it. It's unpacked and opened as the post.",
         "<b>PDF + photos:</b> LinkedIn gets the PDF; the other networks get the photos.",
@@ -6744,7 +6752,7 @@
         "<b>Facebook</b> (صفحة): بوست عادي (نص، صورة، لين 10 صور، أو فيديو؛ بدون خلط)، ريل (فيديو عمودي واحد، 3-90 ثانية، وعنوان اختياري) أو ستوري (عنصر واحد، 24 ساعة، بدون كابشن). أضف أول تعليق، احفظه كمسودة في أدوات النشر بفيسبوك، واختار الصفحة إذا عندك أكثر من وحدة.",
         "<b>Snapchat</b>: اختار ستوري (24 ساعة، بدون كابشن)، ستوري محفوظة (تظل في بروفايلك العام، العنوان لين 45 حرف) أو سبوتلايت (فيديو بس، الكابشن لين 160). Snapchat يحتاج بروفايل عام."]],
       ["انشر بوست واحد", [
-        "سوّ مجلد لكل بوست: <code>caption.txt</code> مع الصور، أو فيديو واحد (ريل)، أو PDF. اختياري: <code>caption.linkedin.txt</code> و<code>cover.jpg</code>.",
+        "سوّ مجلد لكل بوست: <code>caption.txt</code> مع الصور، أو فيديو واحد (ريل)، أو PDF. اختياري: <code>caption.linkedin.txt</code> و<code>cover.jpg</code> (كفر الريل؛ وإذا ما في فيديو يصير أول شريحة).",
         "اكتب <code>/200bps-publish posts/my-post</code> في Claude Code، أو استخدم بطاقة <b>بوست جديد</b>: صور أو فيديو من جهازك، صورك، مجلد بوست، أو <b>سوّ صورة</b>.",
         "<b>ملف مضغوط (.zip, .7z, .rar…):</b> ضيفه مثل الصورة، أو اختار المجلد اللي فيه. ينفك وينفتح كبوست.",
         "<b>PDF وصور:</b> LinkedIn ياخذ الـPDF؛ والمنصات الثانية ياخذون الصور.",
@@ -7133,7 +7141,7 @@
       // assign folder
       const folder = el("input", { type: "text", placeholder: "posts/my-next-reel" });
       acts.append(el("div", {}, el("h3", {}, t("slotAssign")), el("div", { class: "row2" }, folder,
-        el("button", { class: "btn", type: "button", onclick: () => act({ action: "assign", folder: folder.value }, t("slotQueued")) }, t("slotAssignBtn")))));
+        el("button", { class: "btn slot-assign", type: "button", onclick: () => assignFolder(folder, err, act, p) }, t("slotAssignBtn")))));
       body.append(acts, el("div", { class: "field" }, el("label", { class: "label" }, t("anythingElse")), note), err,
         el("div", { class: "actions" }, el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("cancel"))));
     };

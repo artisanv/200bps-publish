@@ -128,7 +128,7 @@ def scan_folder(folder: Path) -> dict:
     Conventions (documented in README):
       caption.txt | caption.md             main caption (required)
       caption.<platform>.txt               per-platform override, e.g. caption.linkedin.txt
-      cover.jpg|png                        Reel cover (optional)
+      cover.jpg|png                        Reel cover (optional); with no video it is the first slide
       everything else that is media        posted in filename order
     """
     folder = folder.resolve()
@@ -151,4 +151,8 @@ def scan_folder(folder: Path) -> dict:
             media.append(inspect(p))
         else:
             ignored.append(p.name)
+    if cover and not any(m["kind"] == "video" for m in media):
+        # no video, so nothing to cover: a comic's or carousel's cover.png is its first slide, never dropped
+        media.insert(0, {k: v for k, v in cover.items() if k != "source"})
+        cover = None
     return {"folder": str(folder), "captions": captions, "media": media, "cover": cover, "ignored": ignored}

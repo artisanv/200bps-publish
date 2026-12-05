@@ -64,6 +64,12 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
 
+## New in v1.22.2 (5 Dec 2026)
+
+- **A cover in a photo post is the first slide.** In a folder with no video (a comic, a carousel), `cover.png` / `cover.jpg` is now slide 1; before, it was taken as a Reel cover and left out. Reloading a post also forgets an old cover whose file is gone.
+- **Fix on "No first comment" suggests a first comment.** PIX writes one short question and sets it after your yes; it no longer rewrites your captions.
+- **Plan this day:** pressing **Send to PIX** with no folder now says what to do: type a post folder, or press **Use this slot** to schedule the open post.
+
 ## New in v1.22.1 (5 Dec 2026)
 
 - **Works on Windows, Mac and Linux.** Fixed a crash when publishing on Windows, plus Arabic text, the dashboard's self-restart and time zones on Windows. The self-test now runs on real Windows, Mac and Linux machines at every change.
@@ -302,7 +308,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.22.1.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.22.2.zip -d .claude/skills/
 claude
 ```
 
@@ -338,7 +344,7 @@ posts/agent-anatomy/
   caption.txt              main caption (required)
   caption.linkedin.txt     optional per-platform version
   01.jpg 02.jpg …          media, posted in name order (or one .mp4 for a Reel, or a .pdf for LinkedIn)
-  cover.jpg                optional Reel cover, 1080x1920
+  cover.jpg                optional Reel cover, 1080x1920 (no video in the folder: it is the first slide)
 ```
 
 ```

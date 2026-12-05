@@ -53,6 +53,15 @@ def _rules(p: str, plan: dict | None = None) -> dict:
             "tip": TIPS.get(p, "") + (_gift_tip(plan, p) if plan else "")}
 
 
+# checks a better caption fixes; the rest (first comment, media, time, network settings) are fixed elsewhere
+CAPTION_CHECKS = ("caption.", "hook.", "hashtags.", "links.", "safety.", "seo.", "engage.ending",
+                  "gift.cta_missing", "gift.follow_hint", "gift.link_missing")
+
+
+def caption_check(cid: str) -> bool:
+    return str(cid).startswith(CAPTION_CHECKS)
+
+
 def eligible(plan: dict) -> list[str]:
     return [p for p in plan["platforms"] if not (p == "snapchat" and (plan["settings"].get("snapchat") or {}).get("contentType", "story") == "story")]
 

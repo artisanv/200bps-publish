@@ -1,8 +1,8 @@
 {
- "version": "1.22.1",
- "build": "2026-12-05T10:50Z",
+ "version": "1.22.2",
+ "build": "2026-12-05T17:39Z",
  "date": "2026-12-05",
- "notes": "Works on Windows, Mac and Linux: publishing fixed on Windows; PIX checks for Python 3 and offers to install it and any missing helper.",
- "notes_ar": "يشتغل على ويندوز وماك ولينكس: صلّحنا النشر على ويندوز، وPIX يتأكد من بايثون 3 ويعرض ينصّبه مع أي أداة ناقصة.",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.22.1"
+ "notes": "Comic and carousel covers: cover.png is now the first slide; Fix on 'No first comment' suggests a comment; a clear Send to PIX message.",
+ "notes_ar": "كفر الكوميك والكاروسيل: cover.png صار أول شريحة؛ تصحيح «أول تعليق» يقترح تعليق؛ ورسالة أوضح لـ«أرسل لـPIX».",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.22.2"
 }
