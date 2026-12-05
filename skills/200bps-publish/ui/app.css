@@ -1096,6 +1096,8 @@ pre.code { background: var(--bps-void); border: 1px solid var(--bps-line); borde
 /* Posts: grid (thumbnail) view */
 .zfilter { align-items: center; }
 .zfilter .zview { margin-inline-start: auto; display: inline-flex; gap: 4px; }
+.zfilter .zsort { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.zfilter .zsort .label { margin-inline-end: 2px; }
 .zlist.zgrid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
 @media (max-width: 700px) { .zlist.zgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .zfilter .zview { margin-inline-start: 0; } }
 .ztile { position: relative; display: grid; text-align: start; padding: 0; border: 1px solid var(--bps-line); background: var(--bps-panel); color: var(--bps-text);

@@ -106,6 +106,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 ### Posts: everything in Zernio
 
 - Every post (scheduled, published, failed) plus local drafts. Filter at the top; switch Grid or List.
+- **Sort by**: 📅 **Post date** (when it goes out or went out) or 🆕 **Date created** (when the post was made); **↓ Newest first / ↑ Oldest first**. Each card then shows that date. Works with every filter and is remembered.
 - Hover a video to see a muted preview. Click any post to see all of it: swipe every carousel slide (arrows, dots or ← →), play the full video with sound, or read the PDF; full screen too. Links, per-platform status and errors are there as well.
 - **Networks:** each post shows its first network's icon and **+N**. Click it for every network's account, status and time.
 - **⇆ Networks…** (in a post's window, or right-click it in Plan): switch any network on or off. Type edit to save; at least one stays on.
@@ -289,6 +290,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 ### المنشورات: كل شي في Zernio
 
 - كل البوستات (مجدولة، منشورة، فاشلة) والمسودات المحلية. فلتر من فوق؛ وبدّل بين شبكة وقائمة.
+- **رتّب حسب**: 📅 **تاريخ النشر** (متى ينزل أو نزل) أو 🆕 **تاريخ الإنشاء** (متى انسوى البوست)؛ و**↓ الأحدث أول / ↑ الأقدم أول**. وكل بوست يبين هالتاريخ. يشتغل مع كل فلتر وينحفظ.
 - حط الماوس على أي فيديو عشان تشوف معاينة بدون صوت. اضغط أي بوست عشان تشوفه كامل: قلّب كل شرائح الكاروسيل (الأسهم أو النقاط أو ← →)، شغّل الفيديو كامل بالصوت، أو اقرا الـPDF، وبملء الشاشة بعد. والروابط والحالة والأخطاء موجودة هناك.
 - **المنصات:** كل بوست يبين أيقونة أول منصة و**+N**. اضغطها عشان تشوف حساب كل منصة وحالتها ووقتها.
 - **⇆ المنصات…** (من نافذة البوست، أو كلك يمين في الخطة): شغّل أو طفّ أي منصة. اكتب edit عشان تحفظ؛ ومنصة وحدة لازم تظل.

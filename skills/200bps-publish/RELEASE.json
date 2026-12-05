@@ -1,8 +1,8 @@
 {
- "version": "1.21.1",
- "build": "2026-11-26T08:20Z",
- "date": "2026-11-26",
- "notes": "Connecting a 3rd account now explains Zernio's 2-account limit (payment method), with Open Zernio and Try again.",
- "notes_ar": "ربط حساب ثالث صار يشرح حد Zernio (حسابين لين تضيف طريقة دفع)، مع افتح Zernio وجرّب مرة ثانية.",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.21.1"
+ "version": "1.22.0",
+ "build": "2026-12-05T09:15Z",
+ "date": "2026-12-05",
+ "notes": "Sort the Posts tab by post date or date created, newest or oldest first.",
+ "notes_ar": "رتّب تبويب المنشورات بتاريخ النشر أو تاريخ الإنشاء، الأحدث أو الأقدم أول.",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.22.0"
 }

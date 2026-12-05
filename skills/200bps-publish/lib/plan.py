@@ -246,7 +246,7 @@ def list_plans() -> list[dict]:
             continue
         cap = next(iter((p.get("captions") or {}).values()), "")
         out.append({"id": p["id"], "folder": p.get("folder"), "type": p.get("type"), "platforms": p.get("platforms"),
-                    "status": p.get("status"), "at": (p.get("schedule") or {}).get("at"), "caption": cap,
+                    "status": p.get("status"), "at": (p.get("schedule") or {}).get("at"), "caption": cap, "created": p.get("created"),
                     "postId": (p.get("result") or {}).get("postId"), "remote": p.get("remote"),
                     "score": {k: v.get("value") for k, v in (p.get("score") or {}).items()}, "updated": p.get("updated"),
                     "firstMedia": ({"file": p["media"][0]["file"], "kind": p["media"][0]["kind"]} if p.get("media") else None),

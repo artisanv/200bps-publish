@@ -52,7 +52,7 @@
       accLimWhy: "Zernio connects up to {n} accounts until a payment method is added to your Zernio account. The block is in Zernio, not in this dashboard: your posts and connected accounts keep working.",
       accLimHow: "To connect more: open Zernio → Billing → add a payment method. Then come back and press Try again.", accLimOpen: "Open Zernio ↗", accLimRetry: "I added it · Try again", accLimInfo: "Why?",
       accDone: "Connected: {a}. It's ready to post.",
-      zGrid: "Grid", zList: "List", zViewLabel: "View", ideaGet: "Get ideas", ideaMore: "More ideas", ideaTopicPh: "Optional topic, e.g. AI Agents for beginners",
+      zGrid: "Grid", zList: "List", zViewLabel: "View", zSortLabel: "Sort by", zSortPost: "Post date", zSortCreated: "Date created", zNewest: "Newest first", zOldest: "Oldest first", zCreatedOn: "Created", zSortTip: "Post date = when it goes out (or went out). Date created = when the post was made.", ideaGet: "Get ideas", ideaMore: "More ideas", ideaTopicPh: "Optional topic, e.g. AI Agents for beginners",
       ideaEmptyTitle: "No ideas yet", ideaEmptyHint: "PIX studies your best posts in Zernio (follows, saves, shares) and suggests 5 posts with a hook, outline and best time. It refills after every publish.",
       ideaComing: "PIX is on it. Ideas will appear here shortly.", ideaQueued: "Sent. Ideas will appear when Claude Code is open.",
       ideaSt_drafted: "Drafted", ibAll: "Select all", ibSel: "{n} selected", ibDel: "Delete", ibSaveMd: "Save as document (.md)", ibSaveJson: "Save backup (.json)", ibSaveHint: "Saves the selected ideas, or all of them if none are selected", ibAdd: "Add an idea", ibLoad: "Load ideas from a file", ibLoadHint: "Load a backup saved with Save backup (.json)", ibClear: "Clear all", ibClearAsk: "Delete all {n} ideas? You can undo right after.", ibDeleted: "{n} idea(s) deleted.", ibUndo: "Undo", ibRestored: "{n} idea(s) back.", ibSaved: "Saved: {f}", ibLoaded: "{a} idea(s) added, {s} already in the bank.", ibEdit: "Edit", ibEditTitle: "Edit idea", ibNewTitle: "New idea", ibSave: "Save idea", ibTitle: "Title", ibFormat: "Format", ibOutlineHint: "one step per line", ibTagsHint: "separated by spaces", ibSelectHint: "Select this idea", ideaSt_posted: "Posted", ideaTopicsBasis: "Not based on results yet",
@@ -270,7 +270,7 @@
       accLimWhy: "Zernio يربط لين {n} حسابات بس، لين ما تضيف طريقة دفع بحسابك في Zernio. المنع من Zernio مو من هاللوحة: بوستاتك وحساباتك المربوطة تشتغل عادي.",
       accLimHow: "عشان تربط أكثر: افتح Zernio ← Billing ← أضف طريقة دفع. بعدين ارجع هني واضغط جرّب مرة ثانية.", accLimOpen: "افتح Zernio ↗", accLimRetry: "أضفتها · جرّب مرة ثانية", accLimInfo: "ليش؟",
       accDone: "انربط: {a}. جاهز للنشر.",
-      zGrid: "شبكة", zList: "قائمة", zViewLabel: "العرض", ideaGet: "اطلب أفكار", ideaMore: "أفكار أكثر", ideaTopicPh: "موضوع اختياري، مثلاً: AI Agents للمبتدئين",
+      zGrid: "شبكة", zList: "قائمة", zViewLabel: "العرض", zSortLabel: "رتّب حسب", zSortPost: "تاريخ النشر", zSortCreated: "تاريخ الإنشاء", zNewest: "الأحدث أول", zOldest: "الأقدم أول", zCreatedOn: "انسوى", zSortTip: "تاريخ النشر = متى ينزل (أو نزل). تاريخ الإنشاء = متى انسوى البوست.", ideaGet: "اطلب أفكار", ideaMore: "أفكار أكثر", ideaTopicPh: "موضوع اختياري، مثلاً: AI Agents للمبتدئين",
       ideaEmptyTitle: "ما في أفكار للحين", ideaEmptyHint: "PIX يدرس أفضل بوستاتك في Zernio (المتابعات، الحفظ، المشاركة) ويقترح 5 بوستات مع افتتاحية ومخطط وأفضل وقت. وتتجدد بعد كل نشر.",
       ideaComing: "PIX قاعد يشتغل عليها. بتطلع الأفكار هني بعد شوي.", ideaQueued: "انرسلت. بتطلع الأفكار أول ما تفتح Claude Code.",
       ideaSt_drafted: "انكتبت", ibAll: "اختار الكل", ibSel: "{n} مختارة", ibDel: "احذف", ibSaveMd: "احفظ كمستند (.md)", ibSaveJson: "احفظ نسخة احتياطية (.json)", ibSaveHint: "يحفظ الأفكار المختارة، أو كلها إذا ما اخترت شي", ibAdd: "أضف فكرة", ibLoad: "حمّل أفكار من ملف", ibLoadHint: "حمّل نسخة انحفظت من احفظ نسخة احتياطية (.json)", ibClear: "امسح الكل", ibClearAsk: "تحذف كل الأفكار ({n})؟ تقدر تتراجع على طول.", ibDeleted: "انحذفت {n} فكرة.", ibUndo: "تراجع", ibRestored: "رجعت {n} فكرة.", ibSaved: "انحفظت: {f}", ibLoaded: "انضافت {a} فكرة، و{s} موجودة أصلاً.", ibEdit: "عدّل", ibEditTitle: "عدّل الفكرة", ibNewTitle: "فكرة جديدة", ibSave: "احفظ الفكرة", ibTitle: "العنوان", ibFormat: "النوع", ibOutlineHint: "كل خطوة بسطر", ibTagsHint: "بينها مسافة", ibSelectHint: "اختار هالفكرة", ideaSt_posted: "انتشرت", ideaTopicsBasis: "مو مبنية على نتائج للحين",
@@ -4373,15 +4373,33 @@
       id: "local:" + p.id, planId: p.id, status: p.status === "awaiting_approval" ? "awaiting_approval" : "local", caption: p.caption,
       thumbLocal: p.hasCover ? "cover" : (p.firstMedia && p.firstMedia.kind === "image" ? p.firstMedia.file : null),
       videoLocal: p.firstMedia && p.firstMedia.kind === "video" && !p.hasCover ? p.firstMedia.file : null, mediaCount: p.mediaCount,
-      kind: p.kind, count: p.mediaCount,
+      kind: p.kind, count: p.mediaCount, created: p.created,
       scheduledFor: p.at, platforms: (p.platforms || []).map((pl) => ({ platform: pl, status: "local", fmt: (p.fmts || {})[pl],
         account: (((state.data.config || {}).accounts || {})[pl] || {}).username })), local: true, folder: p.folder, score: p.score, mediaList: p.mediaList }));
     const planByPost = Object.fromEntries(((state.data && state.data.plans) || []).filter((p) => p.postId).map((p) => [p.postId, p.id]));
-    const remote = zp.map((p) => ({ ...p, planId: planByPost[p.id] }));
+    const planCreated = Object.fromEntries(((state.data && state.data.plans) || []).filter((p) => p.postId).map((p) => [p.postId, p.created]));
+    const remote = zp.map((p) => ({ ...p, planId: planByPost[p.id], created: planCreated[p.id] }));
     const ts = (r) => Date.parse(r.scheduledFor || (r.platforms || []).map((p) => p.publishedAt).filter(Boolean)[0] || r.createdAt || 0) || 0;
     return [...local, ...remote.sort((a, b) => ts(b) - ts(a))];
   }
   state.zview = (() => { try { return localStorage.getItem("bps.zview") || "grid"; } catch (e) { return "grid"; } })();
+  // Posts tab order: by post date (when it goes out / went out) or by date created; newest or oldest first. Remembered.
+  state.zsort = (() => { try { return localStorage.getItem("bps.zsort") === "created" ? "created" : "post"; } catch (e) { return "post"; } })();
+  state.zdir = (() => { try { return localStorage.getItem("bps.zdir") === "asc" ? "asc" : "desc"; } catch (e) { return "desc"; } })();
+  // when it goes out (scheduled) or went out (published); 0 = no time yet
+  const postWhen = (r) => Date.parse(r.scheduledFor || (r.platforms || []).map((p) => p.publishedAt).filter(Boolean).sort()[0] || "") || 0;
+  // when the post was made: the earliest we know (the local plan, or Zernio's createdAt); 0 = unknown
+  const postCreated = (r) => {
+    const a = r.created ? Number(r.created) * 1000 : 0, b = Date.parse(r.createdAt || "") || 0;
+    return a && b ? Math.min(a, b) : a || b;
+  };
+  function sortPosts(rows, by, dir) {
+    const key = by === "created" ? postCreated : postWhen, other = by === "created" ? postWhen : postCreated;
+    // no time yet: a draft still to come, so it sits with the newest (top when newest first)
+    const k = (r) => key(r) || (by === "post" ? Infinity : 0);
+    const cmp = (x, y) => { const d = dir === "asc" ? x - y : y - x; return Number.isNaN(d) ? 0 : d; };
+    return rows.slice().sort((a, b) => cmp(k(a), k(b)) || cmp(other(a), other(b)));      // a tie: the other date decides
+  }
   const planMedia = (planId, key) => "/media?f=" + encodeURIComponent(key) + "&plan=" + encodeURIComponent(planId);
   function thumbEl(r, big) {
     const box = el("div", { class: "zthumb" + (big ? " big" : "") });
@@ -4836,6 +4854,13 @@
     seg.append(el("span", { class: "seg zview", role: "group", "aria-label": t("zViewLabel") },
       el("button", { class: "btn" + (state.zview === "grid" ? " on" : ""), type: "button", title: t("zGrid"), "aria-pressed": String(state.zview === "grid"), onclick: () => setView_("grid") }, "▦ " + t("zGrid")),
       el("button", { class: "btn" + (state.zview === "list" ? " on" : ""), type: "button", title: t("zList"), "aria-pressed": String(state.zview === "list"), onclick: () => setView_("list") }, "☰ " + t("zList"))));
+    const setSort_ = (k, v) => { state[k] = v; try { localStorage.setItem("bps." + k, v); } catch (e) {} renderPosts(); };
+    seg.append(el("span", { class: "seg zsort", role: "group", "aria-label": t("zSortLabel"), title: t("zSortTip") },
+      el("span", { class: "label" }, t("zSortLabel")),
+      el("button", { class: "btn zsort-post" + (state.zsort === "post" ? " on" : ""), type: "button", "aria-pressed": String(state.zsort === "post"), onclick: () => setSort_("zsort", "post") }, "📅 " + t("zSortPost")),
+      el("button", { class: "btn zsort-created" + (state.zsort === "created" ? " on" : ""), type: "button", "aria-pressed": String(state.zsort === "created"), onclick: () => setSort_("zsort", "created") }, "🆕 " + t("zSortCreated")),
+      el("button", { class: "btn zdir", type: "button", title: state.zdir === "desc" ? t("zNewest") : t("zOldest"), onclick: () => setSort_("zdir", state.zdir === "desc" ? "asc" : "desc") },
+        state.zdir === "desc" ? "↓ " + t("zNewest") : "↑ " + t("zOldest"))));
     // list
     // account / network filter (for many connected accounts)
     const accKey = (p) => p.platform + ":" + (p.account || "");
@@ -4854,12 +4879,18 @@
     const list = $("#zList"); list.innerHTML = "";
     const f0 = (groups.find((g) => g[0] === state.zfilter) || groups[0])[2];
     const f = (r) => f0(r) && (state.zacc === "all" || (r.platforms || []).some((p) => accKey(p) === state.zacc));
-    const shown = rows.filter(f);
+    const shown = sortPosts(rows.filter(f), state.zsort, state.zdir);
+    // the date each card shows follows the sort: when it goes out, or when it was made
+    const shownWhen = (r) => {
+      if (state.zsort === "created") { const c = postCreated(r); return c ? { text: t("zCreatedOn") + " · " + dtFull(c), full: dtFull(c) } : null; }
+      const w = r.status === "published" ? (r.platforms || []).map((p) => p.publishedAt).filter(Boolean).sort()[0] : r.scheduledFor;
+      return w ? { text: dtFull(w), full: dtFull(w) } : null;
+    };
     list.classList.toggle("zgrid", state.zview === "grid");
     if (!shown.length) list.append(el("p", { class: "empty" }, t("zNone")));
     if (state.zview === "grid") {
       shown.forEach((r) => {
-        const when = r.status === "published" ? (r.platforms || []).map((p) => p.publishedAt).filter(Boolean).sort()[0] : r.scheduledFor;
+        const when = shownWhen(r);
         const vid = viewerItems(r).some((m) => m.type === "video");
         const card = el("button", { class: "ztile" + (vid ? " has-vid" : ""), type: "button", title: (r.caption || "").split("\n")[0], "data-rid": r.id },
           thumbEl(r),
@@ -4868,7 +4899,7 @@
           el("span", { class: "ztile-body" },
             el("span", { class: "zcap2", style: "unicode-bidi:plaintext" }, (r.caption || "").split("\n")[0] || "—"),
             el("span", { class: "ztile-meta" }, netStack(r),
-              when ? el("span", { class: "ztile-when", title: dtFull(when) }, dtFull(when)) : null)));
+              when ? el("span", { class: "ztile-when", title: when.full }, when.text) : null)));
         if (r.outside) card.classList.add("outside");
         if ((r.platforms || []).some((p) => p.status === "failed")) card.classList.add("has-err");
         card.addEventListener("click", () => openPostDetail(r, { play: vid }));
@@ -4877,9 +4908,7 @@
       return;
     }
     shown.forEach((r) => {
-      const when = r.status === "published"
-        ? (r.platforms || []).map((p) => p.publishedAt).filter(Boolean).sort()[0]
-        : r.scheduledFor;
+      const when = shownWhen(r);
       const plats = el("div", { class: "zplats" });
       (r.platforms || []).forEach((p) => plats.append(el("div", { class: "zplat" },
         el("b", {}, p.platform), badge(p.status),
@@ -4895,7 +4924,7 @@
       list.append(el("div", { class: "zrow card", "data-rid": r.id },
         el("div", { class: "zrow-head" }, el("div", { class: "zrow-thumb" }, thumbEl(r)), badge(r.status), kindChip(r), isTrial(r) ? el("span", { class: "zbadge trial-chip" }, "🧪 " + t("trialShort")) : null,
           el("span", { class: "label" }, r.local ? t("zLocalHint") : r.outside ? t("zOutside") : (r.fromSkill ? t("zFromSkill") : t("zFromZernio"))),
-          netStack(r), when ? el("span", { class: "zwhen" }, dtFull(when)) : null),
+          netStack(r), when ? el("span", { class: "zwhen", title: when.full }, when.text) : null),
         el("div", { class: "zcap", style: "unicode-bidi:plaintext" }, (r.caption || "").split("\n")[0] || "—"),
         plats, actions));
     });
@@ -6628,6 +6657,7 @@
         "<b>Peak times by day:</b> each weekday's best hours with lift, number of posts (n) and confidence."]],
       ["Posts: everything in Zernio", [
         "Every post (scheduled, published, failed) plus local drafts. Filter at the top; switch Grid or List.",
+        "<b>Sort by</b>: 📅 <b>Post date</b> (when it goes out or went out) or 🆕 <b>Date created</b> (when the post was made); <b>↓ Newest first / ↑ Oldest first</b>. Each card then shows that date. Works with every filter and is remembered.",
         "Hover a video to see a muted preview. Click any post to see all of it: swipe every carousel slide (arrows, dots or ← →), play the full video with sound, or read the PDF; full screen too. Links, per-platform status and errors are there as well.",
         "<b>Networks:</b> each post shows its first network's icon and <b>+N</b>. Click it for every network's account, status and time.",
         "<b>⇆ Networks…</b> (in a post's window, or right-click it in Plan): switch any network on or off. Type edit to save; at least one stays on.",
@@ -6783,6 +6813,7 @@
         "<b>أفضل الأوقات لكل يوم:</b> أفضل ساعات كل يوم مع الزيادة وعدد البوستات (n) ودرجة الثقة."]],
       ["المنشورات: كل شي في Zernio", [
         "كل البوستات (مجدولة، منشورة، فاشلة) والمسودات المحلية. فلتر من فوق؛ وبدّل بين شبكة وقائمة.",
+        "<b>رتّب حسب</b>: 📅 <b>تاريخ النشر</b> (متى ينزل أو نزل) أو 🆕 <b>تاريخ الإنشاء</b> (متى انسوى البوست)؛ و<b>↓ الأحدث أول / ↑ الأقدم أول</b>. وكل بوست يبين هالتاريخ. يشتغل مع كل فلتر وينحفظ.",
         "حط الماوس على أي فيديو عشان تشوف معاينة بدون صوت. اضغط أي بوست عشان تشوفه كامل: قلّب كل شرائح الكاروسيل (الأسهم أو النقاط أو ← →)، شغّل الفيديو كامل بالصوت، أو اقرا الـPDF، وبملء الشاشة بعد. والروابط والحالة والأخطاء موجودة هناك.",
         "<b>المنصات:</b> كل بوست يبين أيقونة أول منصة و<b>+N</b>. اضغطها عشان تشوف حساب كل منصة وحالتها ووقتها.",
         "<b>⇆ المنصات…</b> (من نافذة البوست، أو كلك يمين في الخطة): شغّل أو طفّ أي منصة. اكتب edit عشان تحفظ؛ ومنصة وحدة لازم تظل.",
@@ -7420,6 +7451,7 @@
       batch: ["Batch schedule", "Schedule many posts at once: pick folders → set times → type go once. Each is created in Zernio as scheduled."],
       zfilter: ["Filter", "Show all posts, or only scheduled, published, needing attention, or not uploaded."],
       zview: ["Grid or list", "Thumbnails or a compact list. Your choice is remembered."],
+      zsort: ["Sort by date", "📅 Post date: when each post goes out (or went out). 🆕 Date created: when the post was made. ↓/↑ switches newest or oldest first. Each card then shows that date. Your choice is remembered."],
       ztile: ["Post", "Click for details, links and errors. Hover a video to preview it."],
       connectAcc: ["Connect account", "Add Instagram or LinkedIn. You approve on the network's own site; your password never comes here."],
       account: ["Connected account", "Followers and connection status from Zernio."],
@@ -7625,6 +7657,7 @@
       batch: ["جدولة مجموعة", "جدول بوستات كثيرة مرة وحدة: اختار المجلدات ← حدد الأوقات ← اكتب go مرة وحدة. كل واحد ينسوى في Zernio كمجدول."],
       zfilter: ["الفلتر", "اعرض الكل، أو المجدول بس، أو المنشور، أو اللي يحتاج انتباه، أو اللي ما انرفع."],
       zview: ["شبكة أو قائمة", "صور مصغرة أو قائمة مختصرة. اختيارك ينحفظ."],
+      zsort: ["رتّب حسب التاريخ", "📅 تاريخ النشر: متى ينزل كل بوست (أو متى نزل). 🆕 تاريخ الإنشاء: متى انسوى البوست. ↓/↑ يبدّل بين الأحدث أول والأقدم أول. وكل بوست يبين هالتاريخ. اختيارك ينحفظ."],
       ztile: ["بوست", "اضغط للتفاصيل والروابط والأخطاء. حط الماوس على الفيديو عشان تشوف معاينة."],
       connectAcc: ["اربط حساب", "أضف Instagram أو LinkedIn. توافق في موقع الشبكة نفسها؛ كلمة السر ما توصل هني."],
       account: ["حساب مربوط", "عدد المتابعين وحالة الربط من Zernio."],
@@ -7806,7 +7839,7 @@
     [".bsteps", "bsteps"], [".bbrowse", "bbrowse"], [".bexpbtn, .bexp", "bexp"], [".bcard", "bcard"], [".bctl input[type=date]", "bstart"],
     [".brhythm, .bdays", "brhythm"], [".bmode, .bctl input[type=time]", "bmode"], [".bskip", "bskip"], [".bwhen", "bwhen"], [".bgrip, .bmove", "brow"],
     [".bgo, .bconfirm", "bgo"], [".bblocked", "bblocked"],
-    [".cancel-btn", "cancelBtn"], [".ztile, .zrow", "ztile"], [".zview", "zview"], ["#zFilter", "zfilter"], [".add-acc", "connectAcc"], ["#zAccounts .aud-z", "account"],
+    [".cancel-btn", "cancelBtn"], [".ztile, .zrow", "ztile"], [".zview", "zview"], [".zsort", "zsort"], ["#zFilter", "zfilter"], [".add-acc", "connectAcc"], ["#zAccounts .aud-z", "account"],
     ["#zRefresh", "refresh"], ["#zBatch, #batchBtn", "batch"], ["#imgTop, #imgPreview", "image"], [".img-engine", "imgEngine"], [".img-newmodel", "imgNewModel"], [".img-modelcheck", "imgModelCheck"], [".img-cledit-btn", "clChange"], ["#ticker", "ticker"], [".post-to", "postTo"], [".ztile-play, .ztile.has-vid", "zplay"], [".ibx-ignore, .ibx-ignoreall", "ibxIgnore"], [".job-stop, .chat-stop", "jobStop"], [".chat-attach", "chatAttach"], [".heat-read", "heatRead"], [".pass-sum", "passSum"], ["#jobsPill, .jobs-panel", "jobs"], [".img-drop", "imgDrop"], [".img-model", "imgModel"],
     ["#listenPill", "listen"], ["#decisionPill", "decision"], ["#streakPill", "streak"], ["#noteTop, #noteTab", "note"], ["#cmdBtn", "search"],
     ["#drawerBtn", "menu"], [".topbar .brand", "brand"],

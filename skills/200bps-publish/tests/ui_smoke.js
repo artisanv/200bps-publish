@@ -78,7 +78,44 @@ async function replies() {
   console.log(JSON.stringify(report));
 }
 
+// mode "sort": the Posts tab in English and Arabic: the order of the posts for 📅 Post date and 🆕 Date created,
+// newest and oldest first, the date each card shows, and that the choice is remembered after a reload.
+async function sortCheck() {
+  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const report = { errors: [], views: [] };
+  for (const [w, h, lang] of [[1400, 900, 'en'], [390, 820, 'ar']]) {
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    const tag = `${w}px ${lang}`;
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+    await p.evaluateOnNewDocument((l) => { try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', 1);
+      localStorage.setItem('bps.lang', l); localStorage.removeItem('bps.zsort'); localStorage.removeItem('bps.zdir'); localStorage.setItem('bps.zview', 'list'); } } catch (e) {} }, lang);
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+    const open = async () => { await p.evaluate(() => document.querySelector('.tab[data-view=posts]').click()); await wait(600); };
+    await open();
+    const order = () => p.evaluate(() => [...document.querySelectorAll('#zList [data-rid]')].map((x) => x.dataset.rid));
+    const dates = () => p.evaluate(() => [...document.querySelectorAll('#zList [data-rid] .zwhen')].map((x) => x.textContent));
+    const click = async (sel) => { await p.evaluate((s) => document.querySelector(s).click(), sel); await wait(400); };
+    const v = { tag, lang, label: await p.evaluate(() => (document.querySelector('.zsort .label') || {}).textContent || null) };
+    v.postDesc = await order();
+    await click('.zsort .zdir'); v.postAsc = await order();
+    await click('.zsort .zsort-created'); v.createdAsc = await order(); v.createdDates = await dates();
+    await click('.zsort .zdir'); v.createdDesc = await order();
+    v.dirText = await p.evaluate(() => document.querySelector('.zsort .zdir').textContent);
+    await p.reload({ waitUntil: 'domcontentloaded' }); await wait(2500); await open();
+    v.afterReload = await order();
+    v.createdOn = await p.evaluate(() => document.querySelector('.zsort .zsort-created').classList.contains('on'));
+    v.spill = await p.evaluate(() => { const vw = document.documentElement.clientWidth;
+      return [...document.querySelectorAll('.zsort, .zsort *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > vw + 2 || r.left < -2); }).length; });
+    report.views.push(v);
+    await p.close();
+  }
+  await b.close();
+  console.log(JSON.stringify(report));
+}
+
 if (mode === 'replies') replies().catch(fail);
+else if (mode === 'sort') sortCheck().catch(fail);
 else (async () => {
   const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
   const report = { errors: [], tabs: [], overflow: [], chat: null };

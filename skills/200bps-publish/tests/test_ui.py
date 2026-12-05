@@ -150,6 +150,49 @@ class Browser(DashboardBase):
         self.assertEqual(sent["c_noname"]["replyTo"]["text"], long_parent)
         self.assertNotIn("replyTo", sent["c_top"], "a top-level comment sends no thread context")
 
+    def test_posts_sort(self):
+        """Posts tab: 📅 Post date or 🆕 Date created, newest or oldest first (English and Arabic, desktop and
+        phone). A local draft with no time yet counts as the newest post date; its created date is its plan's.
+        Each card shows the date it is sorted by, and the choice is remembered after a reload."""
+        d = self.post_folder("sortme", CAPTION)
+        self.bps("analyze", str(d), "--platforms", "instagram")
+        self.assertEqual(self.get("/api/zernio")[0], 200)
+        cp = self.ws / ".bps" / "cache.json"
+        cache = json.loads(cp.read_text(encoding="utf-8"))
+
+        def z(pid, created, when, status="scheduled"):
+            return {"id": pid, "status": status, "caption": f"Post {pid}", "thumbs": [], "items": [], "kind": "post", "count": 1,
+                    "scheduledFor": when, "createdAt": created, "updatedAt": created, "fromSkill": False,
+                    "platforms": [{"platform": "instagram", "status": status, "publishedAt": when if status == "published" else None}]}
+        cache["zposts"] = [z("zA", "2026-01-01T09:00:00.000Z", "2026-03-01T09:00:00.000Z"),
+                           z("zB", "2026-02-01T09:00:00.000Z", "2026-01-15T09:00:00.000Z", "published"),
+                           z("zC", "2026-01-15T09:00:00.000Z", "2026-02-01T09:00:00.000Z")]
+        cache["_ts"] = time.time() + 3600
+        cp.write_text(json.dumps(cache), encoding="utf-8")
+        st = json.loads(self.get("/api/state")[1])
+        local = [p for p in st["plans"] if not p.get("postId")]
+        self.assertTrue(local and all(isinstance(p.get("created"), int) for p in local), "plans carry the date they were made")
+        lids = ["local:" + p["id"] for p in sorted(local, key=lambda p: p["created"])]
+        out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
+        r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "sort"],
+                           capture_output=True, text=True, timeout=300)
+        rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
+        self.assertNotIn("fatal", rep, rep.get("fatal"))
+        self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))
+        self.assertEqual(len(rep["views"]), 2, rep)
+        for v in rep["views"]:
+            tag, ar = v["tag"], v["lang"] == "ar"
+            self.assertEqual(v["label"], "رتّب حسب" if ar else "Sort by", tag)
+            self.assertEqual(v["postDesc"], lids[::-1] + ["zA", "zC", "zB"], f"{tag}: post date, newest first (a draft with no time on top)")
+            self.assertEqual(v["postAsc"], ["zB", "zC", "zA"] + lids, f"{tag}: post date, oldest first")
+            self.assertEqual(v["createdAsc"], ["zA", "zC", "zB"] + lids, f"{tag}: date created, oldest first")
+            self.assertEqual(v["createdDesc"], lids[::-1] + ["zB", "zC", "zA"], f"{tag}: date created, newest first")
+            self.assertTrue(v["createdDates"] and all(x.startswith("انسوى" if ar else "Created") for x in v["createdDates"]), f"{tag}: {v['createdDates']}")
+            self.assertIn("الأحدث أول" if ar else "Newest first", v["dirText"], tag)
+            self.assertEqual(v["afterReload"], v["createdDesc"], f"{tag}: the choice is remembered")
+            self.assertTrue(v["createdOn"], tag)
+            self.assertEqual(v["spill"], 0, f"{tag}: the sort buttons fit the screen")
+
 
 if __name__ == "__main__":
     unittest.main()

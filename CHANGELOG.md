@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.22.0 (2026-12-05)
+- **Sort the Posts tab by date.** Posts were always listed by post date, newest first, with drafts on top. Now a **Sort by** row under the filters has 📅 **Post date** (when a post goes out, or went out) and 🆕 **Date created** (when the post was made), plus **↓ Newest first / ↑ Oldest first**. Each card shows the date it's sorted by ("Created · …" when sorting by date created), in Grid and List, with every filter and account. Your choice is remembered. A draft with no time yet counts as the newest post date (it is still to come). A post made here was created when its draft was made, even if it reached Zernio later. Explained in hover tips and the Guide (English and Arabic).
+- Self-test: 87 checks, with a browser test for both dates and both orders (English and Arabic, desktop and phone) and that the choice is remembered.
+
 ## 1.21.1 (2026-11-26)
 - **Connecting a 3rd account now tells you why it can't.** Zernio connects 2 social accounts until a payment method is added to your Zernio account. When you pressed Connect for a 3rd one (Facebook, TikTok…), a blank tab flashed and a short English message disappeared in seconds, so it looked like the dashboard was broken. Now a window says it plainly: **Zernio's limit: 2 accounts**, how many you use, that the block is in Zernio (not in the dashboard; your posts and accounts keep working), and how to lift it, with **Open Zernio ↗** and **I added it · Try again**. Settings → Accounts shows **2 of 2 accounts used · Zernio's limit** with a **Why?** button, and the next Connect press explains first instead of flashing a tab. Once you add a payment method and connect a 3rd account, the notice goes away by itself. Chat: `bps.py connect PLATFORM` says the same. Explained in hover tips and the Guide (English and Arabic).
 - Self-test: 86 checks, with a test for the limit window, the remembered limit, the CLI message and that other errors aren't called a limit.

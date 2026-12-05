@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.21.1
+version: 1.22.0
 ---
 
 # 200BPS Publish
@@ -439,7 +439,9 @@ The dashboard binds to 127.0.0.1, is read-only, and never receives the API key.
 It shows (bilingual, with 12h/24h and light/dark toggles):
 - **Posts tab:** every post in the user's Zernio account (draft, scheduled,
   publishing, published, partial, failed), plus local drafts not uploaded yet.
-  Each has per-platform status, links and error messages, with filters and a
+  Each has per-platform status, links and error messages, with filters, a
+  **Sort by** row (📅 post date = when it goes out or went out, or 🆕 date created = the earliest of the local
+  plan's `created` and Zernio's `createdAt`; ↓ newest / ↑ oldest first; remembered) and a
   "Refresh from Zernio" button. `sync` also updates each local plan's status
   from Zernio. When the user asks "did it post?", run `bps.py sync` and answer
   from `.bps/cache.json → zposts`.
