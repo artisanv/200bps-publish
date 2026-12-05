@@ -22,7 +22,7 @@ def lday(stamp) -> str:
     if len(s) <= 10 or "T" not in s:
         return s[:10]
     try:
-        from zoneinfo import ZoneInfo
+        from store import zone as ZoneInfo
         d = datetime.fromisoformat(s.replace("Z", "+00:00"))
         if d.tzinfo is None:
             return s[:10]
@@ -696,7 +696,7 @@ def _build() -> dict:
     accts = cfg.get("accounts", {})
     ig = (accts.get("instagram") or {}).get("id")
     try:
-        from zoneinfo import ZoneInfo
+        from store import zone as ZoneInfo
         today = datetime.now(ZoneInfo(config().get("timezone") or "UTC")).date()   # the user's today, not the computer's
     except Exception:
         today = date.today()

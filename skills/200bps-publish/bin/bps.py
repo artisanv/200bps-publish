@@ -73,6 +73,12 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL / "lib"))
+os.environ.setdefault("PYTHONUTF8", "1")            # child processes read and write UTF-8 on Windows too
+for _s in (sys.stdout, sys.stderr):                 # Arabic in the output never crashes a Windows console
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 import accounts as acct  # noqa: E402
 import cover as covers  # noqa: E402
@@ -211,10 +217,10 @@ def run(args) -> None:
         if not cfg_p.exists():
             shutil.copy(store.SKILL_DIR / "config.example.json", cfg_p); made.append(".bps/config.json")
         gi = ws / ".gitignore"
-        lines = gi.read_text().splitlines() if gi.exists() else []
+        lines = gi.read_text(encoding="utf-8").splitlines() if gi.exists() else []
         add = [x for x in (".env", ".bps/") if x not in lines]
         if add:
-            gi.write_text("\n".join(lines + add) + "\n"); made.append(".gitignore (+" + ", ".join(add) + ")")
+            gi.write_text("\n".join(lines + add) + "\n", encoding="utf-8"); made.append(".gitignore (+" + ", ".join(add) + ")")
         emit({"ok": True, "created": made, "next": "Open the dashboard and paste the Zernio API key in the 'Connect Zernio' card (Settings → Keys). Never paste it into the chat. Then ask the user whether Claude may run the publish command itself (bps.py allow-publish)."})
     elif c == "accounts":
         emit([{"id": x.get("_id"), "platform": x.get("platform"), "username": x.get("username"),
@@ -542,9 +548,11 @@ def allow_publish(yes: bool) -> dict:
     except ValueError:
         rel = None
     cmds = []
-    for base in filter(None, [rel, str(store.SKILL_DIR)]):
-        for sub_ in ("publish --confirm", "dm --confirm"):
-            cmds.append(f"Bash(python3 {base}/bin/bps.py {sub_})")
+    pys = store.python_cmds()                       # Windows: python3, python and py -3
+    for base in filter(None, [rel and Path(rel).as_posix(), store.SKILL_DIR.as_posix()]):
+        for py in pys:
+            for sub_ in ("publish --confirm", "dm --confirm"):
+                cmds.append(f"Bash({py} {base}/bin/bps.py {sub_})")
     path = ws / ".claude" / "settings.json"
     if not yes:
         return {"ok": False, "needs_user_ok": True, "file": str(path), "would_add": cmds,

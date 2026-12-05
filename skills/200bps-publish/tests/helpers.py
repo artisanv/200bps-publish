@@ -62,7 +62,7 @@ class Workspace(unittest.TestCase):
     def bps(self, *args, ok: bool | None = True, timeout: int = 120) -> dict:
         """Run the real CLI. ok=True: must succeed; ok=False: must fail; None: either."""
         r = subprocess.run([sys.executable, str(BPS), *args], cwd=self.ws, env=self.env,
-                           capture_output=True, text=True, timeout=timeout)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         try:
             out = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {"raw": r.stdout}
         except json.JSONDecodeError:

@@ -20,7 +20,38 @@ import time
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
-VERSION = (SKILL_DIR / "VERSION").read_text().strip() if (SKILL_DIR / "VERSION").exists() else "0.0.0"
+VERSION = (SKILL_DIR / "VERSION").read_text(encoding="utf-8").strip() if (SKILL_DIR / "VERSION").exists() else "0.0.0"
+
+
+def zone(name: str | None = None):
+    """A time zone by name ("Asia/Kuwait"). Windows' Python has no time-zone database unless the small
+    `tzdata` package is installed; then UTC stays UTC and any other name falls back to this computer's
+    own clock, so nothing crashes (doctor says so and how to add it)."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    try:
+        return ZoneInfo(name or "UTC")
+    except (ZoneInfoNotFoundError, ValueError, OSError):
+        if (name or "UTC").upper() in ("UTC", "ETC/UTC", "GMT", "Z"):
+            return timezone.utc
+        return datetime.now().astimezone().tzinfo
+
+
+def python_cmds(windows: bool | None = None) -> list[str]:
+    """How Python 3 is called on this computer: python3 on Linux and Mac; on Windows python3 is often
+    missing (or opens the Microsoft Store), so python and the py launcher count too."""
+    if windows is None:
+        windows = os.name == "nt"
+    return ["python3", "python", "py -3"] if windows else ["python3"]
+
+
+def zones_ok(name: str | None = None) -> bool:
+    from zoneinfo import ZoneInfo
+    try:
+        ZoneInfo(name or "Asia/Kuwait")
+        return True
+    except Exception:
+        return False
 _BUILD = [0.0, ""]
 
 
@@ -103,7 +134,14 @@ def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f"{path.suffix}.{os.getpid()}.{threading.get_ident()}.tmp")   # one per writer: no clashes
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(path)
+    for i in range(40):                 # Windows: a reader holding the file blocks the swap for a moment
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if os.name != "nt" or i == 39:
+                raise
+            time.sleep(0.025)
 
 
 def drop_cache() -> None:

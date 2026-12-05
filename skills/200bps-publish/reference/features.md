@@ -167,6 +167,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### Look and settings
 
+- **Windows, Mac and Linux**: the plugin runs on all three with Python 3.9 or newer. **Settings → Readiness** checks Python, time zones, ffmpeg and Chrome on your computer, and each missing one shows the exact install command for your system (Windows: winget, Mac: brew, Linux: apt). PIX offers to install it and runs it only after your yes. No Python 3? PIX tells you and offers to install it first.
 - **Version and build** (top bar, footer, Settings): "v1.18.0 · build YYYYMMDD.HHMM", updated by itself with every change. Tell PIX this number when reporting a problem.
 - English and Arabic look and read the same; switch in Settings → Language.
 - 12h/24h time, light/dark theme, and **Hover tips** (these explanations) on or off.
@@ -351,6 +352,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### الشكل والإعدادات
 
+- **ويندوز وماك ولينكس**: الإضافة تشتغل على الثلاثة مع بايثون 3.9 أو أحدث. **الإعدادات ← الجاهزية** تفحص بايثون والتوقيت وffmpeg وكروم على جهازك، وأي شي ناقص يطلع معاه أمر التنصيب لنظامك بالضبط (ويندوز: winget، ماك: brew، لينكس: apt). PIX يعرض عليك ينصّبه، وما يسويه إلا بعد موافقتك. ما عندك بايثون 3؟ PIX يقول لك ويعرض ينصّبه أول.
 - **الإصدار والبِلد** (الشريط العلوي، أسفل الصفحة، الإعدادات): "v1.18.0 · build YYYYMMDD.HHMM"، يتحدّث بروحه مع كل تعديل. عطه PIX إذا بلّغت عن مشكلة.
 - العربي والإنجليزي نفس الشكل والمحتوى؛ بدّل من الإعدادات ← اللغة.
 - 12/24 ساعة، فاتح/داكن، و**الشروحات** (هالتوضيحات) تشغيل أو إطفاء.

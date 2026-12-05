@@ -10,6 +10,24 @@ from zernio import Zernio, ZernioError
 
 KEY_RE = re.compile(r"^sk_[0-9a-fA-F]{64}$")
 
+# How to install each helper on this computer. Claude asks the user before running any of these.
+INSTALL = {
+    "python": {"windows": "winget install -e --id Python.Python.3.12 (or python.org, tick \"Add python.exe to PATH\")",
+               "mac": "brew install python (or python.org)", "linux": "sudo apt install python3 (or your system's package manager)"},
+    "tzdata": {"windows": "python -m pip install tzdata", "mac": "python3 -m pip install tzdata", "linux": "python3 -m pip install tzdata"},
+    "ffmpeg": {"windows": "winget install -e --id Gyan.FFmpeg", "mac": "brew install ffmpeg", "linux": "sudo apt install ffmpeg"},
+    "chrome": {"windows": "winget install -e --id Google.Chrome", "mac": "brew install --cask google-chrome",
+               "linux": "https://www.google.com/chrome/ (or sudo apt install chromium)"},
+}
+
+
+def _os_key() -> str:
+    return "windows" if sys.platform.startswith("win") else "mac" if sys.platform == "darwin" else "linux"
+
+
+def _os_name() -> str:
+    return {"windows": "Windows", "mac": "macOS", "linux": "Linux"}[_os_key()]
+
 
 def run(online: bool = True) -> dict:
     out = []
@@ -18,18 +36,25 @@ def run(online: bool = True) -> dict:
         out.append({"id": id_, "status": status, "msg": msg, "fix": fix})
 
     v = sys.version_info
-    add("python", "pass" if v >= (3, 9) else "fail", f"Python {v.major}.{v.minor}",
-        None if v >= (3, 9) else "Install Python 3.9 or newer.")
+    add("python", "pass" if v >= (3, 9) else "fail", f"Python {v.major}.{v.minor} ({_os_name()})",
+        None if v >= (3, 9) else "Install Python 3.9 or newer: " + INSTALL["python"][_os_key()])
+
+    import store
+    tz = config().get("timezone") or "Asia/Kuwait"
+    tz_ok = store.zones_ok(tz)
+    add("timezones", "pass" if tz_ok else "warn",
+        f"Time zone data found ({tz})." if tz_ok else "No time zone data in this Python (usual on Windows): times follow this computer's clock.",
+        None if tz_ok else "Ask the user, then install it: " + INSTALL["tzdata"][_os_key()])
 
     add("ffprobe", "pass" if shutil.which("ffprobe") else "warn",
         "ffprobe found (video specs can be verified)." if shutil.which("ffprobe") else "ffprobe not found; video specs can't be verified.",
-        None if shutil.which("ffprobe") else "Install ffmpeg (includes ffprobe): https://ffmpeg.org/download.html")
+        None if shutil.which("ffprobe") else "Ask the user, then install ffmpeg (includes ffprobe): " + INSTALL["ffmpeg"][_os_key()])
 
     import cover
     b = cover.browser()
     add("browser", "pass" if b else "warn",
         "Chrome/Chromium found (designed covers available)." if b else "No Chrome/Chromium/Edge found; designed covers are off (frame and photo covers still work).",
-        None if b else "Install Google Chrome or Chromium, or set BPS_BROWSER to its path.")
+        None if b else "Ask the user, then install Google Chrome: " + INSTALL["chrome"][_os_key()] + " (or set BPS_BROWSER to a browser's path).")
 
     ws = workspace()
     env_p = ws / ".env"
@@ -46,7 +71,7 @@ def run(online: bool = True) -> dict:
         add("env", "pass", "Zernio API key present (not shown).")
 
     if (ws / ".git").exists():
-        gi = (ws / ".gitignore").read_text() if (ws / ".gitignore").exists() else ""
+        gi = (ws / ".gitignore").read_text(encoding="utf-8") if (ws / ".gitignore").exists() else ""
         ok = any(l.strip() in (".env", "/.env", "*.env") for l in gi.splitlines())
         add("gitignore", "pass" if ok else "fail",
             ".env is git-ignored." if ok else "This folder is a git repo and .env is NOT ignored.",

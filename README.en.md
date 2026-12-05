@@ -31,6 +31,7 @@ Then **turn on auto-update** once, so you always get every new feature and fix (
 ```
 
 The dashboard opens by itself. Paste your Zernio API key in the **Connect Zernio** card. That's it.
+Works on **Windows, Mac and Linux**: PIX checks for Python 3 first and offers to install it (and any missing helper) for your system, only after your yes.
 
 **Update by hand:** `/plugin marketplace update 200bps`. **Remove:** `/plugin uninstall 200bps-publish@200bps`.
 
@@ -62,6 +63,11 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | **Chat with PIX**: ask how anything works, or ask it to do things. Public actions still wait for your go. | **Heatmap verdict**: point at any hour: good, OK or weak, and for which format and network. |
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
+
+## New in v1.22.1 (5 Dec 2026)
+
+- **Works on Windows, Mac and Linux.** Fixed a crash when publishing on Windows, plus Arabic text, the dashboard's self-restart and time zones on Windows. The self-test now runs on real Windows, Mac and Linux machines at every change.
+- **Python 3 is checked first.** No Python 3? PIX tells you and offers to install it (Windows: winget, Mac: brew, Linux: apt). **Settings → Readiness** gives every missing helper (ffmpeg, Chrome, time-zone data) with the install command for your system. PIX installs only after your yes.
 
 ## New in v1.22.0 (5 Dec 2026)
 
@@ -253,7 +259,8 @@ Nothing is published, scheduled or automated until you approve it.
 ## Requirements
 
 - [Claude Code](https://claude.com/claude-code)
-- Python 3.9 or newer. No pip installs needed.
+- Windows, Mac or Linux, with Python 3.9 or newer (PIX checks it and offers to install it). No pip installs needed;
+  on Windows, `python -m pip install tzdata` adds time zones (Readiness offers it).
 - A [Zernio](https://zernio.com) account and API key, with your accounts connected
   (Instagram needs a Business or Creator account).
   - The Analytics add-on powers best time, insights and the dashboard numbers.
@@ -295,7 +302,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.22.0.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.22.1.zip -d .claude/skills/
 claude
 ```
 

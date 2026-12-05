@@ -16,7 +16,7 @@ import shutil
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from store import zone as ZoneInfo     # never crashes on Windows without tzdata
 
 import hitl
 import plan as plans

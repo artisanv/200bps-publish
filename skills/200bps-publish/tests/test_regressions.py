@@ -235,7 +235,7 @@ class ImageCountAndCarousel(Workspace):
         self.assertNotEqual(again["folder"], r["folder"])
         more = images.save_project(["pid1"], "", "existing", r["folder"])      # numbering continues
         self.assertTrue(more["files"][0].startswith("03-"))
-        meta = json.loads((folder / "project.json").read_text())
+        meta = json.loads((folder / "project.json").read_text(encoding="utf-8"))
         self.assertEqual([m["id"] for m in meta["images"]], ["pid2", "pid0", "pid1"])
         self.assertEqual(len(images.projects()), 2)
         with self.assertRaises(ValueError):
@@ -351,7 +351,7 @@ class FollowersPerPeriod(unittest.TestCase):
             v += -5 if d == dt.date(2026, 10, 19) else 2
             d += dt.timedelta(days=1)
         code = js[a:b] + "\nconst s = " + json.dumps(series) + ";\nprocess.stdout.write(JSON.stringify({day: folGains(s, 'day'), week: folGains(s, 'week'), month: folGains(s, 'month')}));"
-        out = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        out = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout)
         self.assertEqual(len(out["day"]), 30)                               # last 30 days
         self.assertEqual(out["day"][-1]["gain"], 2)
         self.assertIn(-5, [x["gain"] for x in out["day"]])                  # a loss shows as a loss
@@ -661,7 +661,7 @@ class JobsNeverLoop(Workspace):
         inside = self.ws / "my-posts" / "a-post"
         inside.mkdir(parents=True, exist_ok=True)
         env = {k: v for k, v in self.env.items() if k != "BPS_WORKSPACE"}
-        r = subprocess.run([sys.executable, str(BPS), "watch", "--timeout", "5"], cwd=inside, env=env, capture_output=True, text=True, timeout=60)
+        r = subprocess.run([sys.executable, str(BPS), "watch", "--timeout", "5"], cwd=inside, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertIn(n["id"], r.stdout, "watch run from inside the project didn't see the project's notes")
         self.assertFalse((inside / ".bps").exists(), "a second state folder was made inside the project")
 
@@ -1031,13 +1031,13 @@ class InboxThreads(Workspace):
         a = self.bps("analyze", str(self.post_folder("re50a", CAPTION)), "--platforms", "instagram")["id"]
         b = self.bps("analyze", str(self.post_folder("re50b", CAPTION)), "--platforms", "instagram")["id"]
         cur = self.ws / ".bps" / "current.txt"
-        self.assertEqual(cur.read_text().strip(), b)
+        self.assertEqual(cur.read_text(encoding="utf-8").strip(), b)
         self.bps("schedule", "2030-04-01T19:00:00+03:00", "--plan", a)
         self.bps("set", "instagram.firstComment", "سؤال؟", "--plan", a)
         self.bps("ready", "--plan", a)
-        self.assertEqual(cur.read_text().strip(), b)                               # the open post never moved
-        pa = json.loads((self.ws / ".bps" / "plans" / f"{a}.json").read_text())
-        pb = json.loads((self.ws / ".bps" / "plans" / f"{b}.json").read_text())
+        self.assertEqual(cur.read_text(encoding="utf-8").strip(), b)                               # the open post never moved
+        pa = json.loads((self.ws / ".bps" / "plans" / f"{a}.json").read_text(encoding="utf-8"))
+        pb = json.loads((self.ws / ".bps" / "plans" / f"{b}.json").read_text(encoding="utf-8"))
         self.assertEqual(pa["schedule"]["at"], "2030-04-01T19:00:00+03:00")
         self.assertEqual(pa["settings"]["instagram"]["firstComment"], "سؤال؟")
         self.assertEqual(pa["status"], "awaiting_approval")
@@ -1053,7 +1053,7 @@ class InboxThreads(Workspace):
         self.assertTrue(out["applied"])
         self.assertIn("سطر جديد", plans.load(a)["captions"]["instagram"])
         self.assertNotIn("سطر جديد", plans.load(b)["captions"]["instagram"])
-        self.assertEqual(cur.read_text().strip(), b)
+        self.assertEqual(cur.read_text(encoding="utf-8").strip(), b)
 
     def test_48_post_folder_outside_the_project_is_copied_in(self):
         """2026-11-20: `analyze` on a folder outside the project kept the outside path in the plan, so the image

@@ -60,14 +60,14 @@ def cover_dir(plan_id: str) -> Path:
 def _ff(*args: str) -> None:
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg is not installed; it's needed for frames and fitting images.")
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], capture_output=True, text=True, timeout=180)
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
     if r.returncode != 0:
         raise RuntimeError("ffmpeg failed: " + r.stderr.strip()[-400:])
 
 
 def _duration(video: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(video)],
-                         capture_output=True, text=True, timeout=60).stdout
+                         capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60).stdout
     return float(json.loads(out or "{}").get("format", {}).get("duration") or 0)
 
 
@@ -148,7 +148,7 @@ def render_png(html_path: Path, png: Path, w: int = W, h: int = H) -> Path:
            f"--user-data-dir={profile}",
            "--force-device-scale-factor=1", f"--window-size={int(w)},{int(h)}", "--virtual-time-budget=6000",
            "--allow-file-access-from-files", f"--screenshot={png}", html_path.resolve().as_uri()]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
     if not png.exists():
         raise RuntimeError("Browser render failed: " + (r.stderr or r.stdout).strip()[-400:])
     return png

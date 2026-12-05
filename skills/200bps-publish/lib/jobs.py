@@ -46,6 +46,8 @@ def _save(rows: dict) -> None:
 
 
 def _alive(pid: int) -> bool:
+    if os.name == "nt":                 # os.kill(pid, 0) on Windows sends Ctrl+C or ends the process: ask Windows instead
+        return _alive_windows(pid)
     try:
         os.kill(pid, 0)
         return True
@@ -53,6 +55,19 @@ def _alive(pid: int) -> bool:
         return False
     except (PermissionError, OSError):
         return True
+
+
+def _alive_windows(pid: int) -> bool:
+    import ctypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    h = k32.OpenProcess(0x1000, False, int(pid))          # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return ctypes.get_last_error() == 5                # access denied: it exists, it isn't ours
+    try:
+        code = ctypes.c_ulong()
+        return bool(k32.GetExitCodeProcess(h, ctypes.byref(code))) and code.value == 259   # STILL_ACTIVE
+    finally:
+        k32.CloseHandle(h)
 
 
 def _pstart(pid: int) -> str | None:

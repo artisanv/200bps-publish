@@ -19,7 +19,7 @@ class DashboardBase(Workspace):
     def setUpClass(cls):
         super().setUpClass()
         cls.proc = subprocess.Popen([sys.executable, str(BPS), "dashboard", "--no-open", "--port", "47310"], cwd=cls.ws,
-                                    env=cls.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                                    env=cls.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         cls.url = None
         t0 = time.time()
         while time.time() - t0 < 20 and not cls.url:

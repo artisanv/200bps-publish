@@ -11,7 +11,7 @@ measure of when they are online (Instagram no longer exposes that).
 from __future__ import annotations
 
 from datetime import datetime
-from zoneinfo import ZoneInfo
+from store import zone as ZoneInfo     # never crashes on Windows without tzdata
 
 COUNTRY_TZ = {
     "KW": "Asia/Kuwait", "SA": "Asia/Riyadh", "AE": "Asia/Dubai", "QA": "Asia/Qatar", "BH": "Asia/Bahrain",

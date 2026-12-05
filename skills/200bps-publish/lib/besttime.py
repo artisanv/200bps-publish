@@ -20,7 +20,7 @@ Rules (no guessing):
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+from store import zone as ZoneInfo     # never crashes on Windows without tzdata
 
 MIN_POSTS = 12
 MIN_SLOT_POSTS = 2

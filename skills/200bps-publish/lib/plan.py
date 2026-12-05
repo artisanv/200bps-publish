@@ -13,7 +13,7 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from store import zone as ZoneInfo     # never crashes on Windows without tzdata
 
 import checks
 import media
@@ -36,7 +36,7 @@ def plan_path(plan_id: str) -> Path:
 
 def current_id() -> str | None:
     p = state_dir() / "current.txt"
-    return p.read_text().strip() if p.exists() else None
+    return p.read_text(encoding="utf-8").strip() if p.exists() else None
 
 
 _PIN: str | None = None     # `bps.py … --plan ID`: work on that post and never switch the one open in the dashboard
@@ -98,7 +98,7 @@ def save(plan: dict, via: str = "", record: bool = True, make_current: bool = Tr
     plan["updated"] = int(time.time())
     write_json(plan_path(plan["id"]), plan)
     if make_current and not _PIN:
-        (state_dir() / "current.txt").write_text(plan["id"])
+        (state_dir() / "current.txt").write_text(plan["id"], encoding="utf-8")
 
 
 def clear_current() -> str | None:
@@ -881,29 +881,30 @@ def build_body(plan: dict, z: Zernio, dry: bool = False, make_current: bool = Tr
 def publish(plan: dict, confirm: bool, make_current: bool = True) -> dict:
     """One publish per post, even when the dashboard's Publish button and the chat run at the same moment:
     a lock file per plan (across processes), and the plan is re-read inside it, so the second one stops."""
-    import fcntl
+    import oslock
     from store import state_dir
     if not confirm:
         raise PermissionError("Publishing needs confirm=True, given only after the user approves in chat.")
     lk_dir = state_dir() / "locks"; lk_dir.mkdir(parents=True, exist_ok=True)
-    with open(lk_dir / f"publish-{plan['id']}.lock", "w") as lk:
+    with open(lk_dir / f"publish-{plan['id']}.lock", "a+") as lk:
+        if not oslock.lock(lk, block=False):        # Linux, Mac and Windows alike
+            raise PermissionError("This post is being published right now (from the dashboard or the chat). Wait a moment and check the Posts tab.")
         try:
-            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise PermissionError("This post is being published right now (from the dashboard or the chat). Wait a moment and check the Posts tab.") from None
-        fresh = load(plan["id"]) or plan
-        gone = fresh.get("status") in ("failed", "cancelled") or (fresh.get("remote") or {}).get("status") in ("failed", "cancelled")
-        if (fresh.get("result") or {}).get("postId") and gone:
-            old = fresh.pop("result")                 # it never went out: keep it in history, allow a new try
-            fresh.pop("remote", None)
-            fresh.setdefault("previous", []).append({**old, "was": fresh.get("status"), "ts": int(time.time())})
-            save(fresh, record=False, make_current=make_current)
-            plan.pop("result", None)
-            plan.pop("remote", None)
-            plan["previous"] = fresh["previous"]
-        if (fresh.get("result") or {}).get("postId"):
-            raise PermissionError(f"Already sent to Zernio as post {fresh['result']['postId']} ({fresh.get('status')}). Not publishing it twice.")
-        return _publish_locked(plan, make_current)
+            fresh = load(plan["id"]) or plan
+            gone = fresh.get("status") in ("failed", "cancelled") or (fresh.get("remote") or {}).get("status") in ("failed", "cancelled")
+            if (fresh.get("result") or {}).get("postId") and gone:
+                old = fresh.pop("result")                 # it never went out: keep it in history, allow a new try
+                fresh.pop("remote", None)
+                fresh.setdefault("previous", []).append({**old, "was": fresh.get("status"), "ts": int(time.time())})
+                save(fresh, record=False, make_current=make_current)
+                plan.pop("result", None)
+                plan.pop("remote", None)
+                plan["previous"] = fresh["previous"]
+            if (fresh.get("result") or {}).get("postId"):
+                raise PermissionError(f"Already sent to Zernio as post {fresh['result']['postId']} ({fresh.get('status')}). Not publishing it twice.")
+            return _publish_locked(plan, make_current)
+        finally:
+            oslock.unlock(lk)
 
 
 def _publish_locked(plan: dict, make_current: bool) -> dict:

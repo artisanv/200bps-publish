@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.22.0
+version: 1.22.1
 ---
 
 # 200BPS Publish
@@ -77,6 +77,20 @@ actions still need the user's own yes / typed go).
   Preferences (or `bps.py update --off`) turns the check off; `bps.py update` checks now. **Before every push** of this
   plugin run `python3 tools/stamp.py "<what's new, one line>" "<نفس السطر بالعربي>"` so installs see the update.
 
+## Python 3 on Windows, Mac and Linux (before the first command)
+
+Everything runs on **Python 3.9 or newer** (no pip packages needed). Find the Python 3 command once per session:
+- Try `python3 --version`, then `python --version`, then `py -3 --version` (Windows). Use the first one that prints
+  Python 3.9+ wherever this file says `python3` (on Windows usually `python` or `py -3`; a `python3` that opens the
+  Microsoft Store doesn't count).
+- **None found:** tell the user Python 3 is required and offer to install it. Run the install only on their yes:
+  Windows `winget install -e --id Python.Python.3.12` (or python.org, ticking "Add python.exe to PATH"), Mac
+  `brew install python` (or python.org), Linux `sudo apt install python3` (or the system's package manager). On
+  Windows a new terminal may be needed afterwards (restart Claude Code), then check `python --version` again.
+- Optional helpers are listed by `doctor` (next step) with the exact install command for this computer: ffmpeg (video
+  checks, frame covers), Chrome (designed covers), tzdata (time zones on Windows). Offer each `warn` fix and run it
+  only on the user's yes.
+
 ## Step 0: open the dashboard + readiness (every run)
 
 Every time the skill runs, first start the dashboard and the listening loop,
@@ -103,8 +117,8 @@ resolved:
 - No Zernio account: send them to https://zernio.com to sign up, connect their
   Instagram (Business or Creator) and LinkedIn, then
   create an API key.
-- `warn` items (ffprobe, the Analytics or Inbox add-on) do not block. Say which
-  features they hide.
+- `warn` items (ffprobe, browser, timezones, the Analytics or Inbox add-on) do not block. Say which
+  features they hide, and offer to install the missing helper with the `fix` command (only on the user's yes).
 
 ## Step 1: setup wizard (first run, or when the user asks)
 

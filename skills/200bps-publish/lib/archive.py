@@ -15,6 +15,7 @@ need bsdtar (libarchive) or 7z on the computer.
 from __future__ import annotations
 
 import hashlib
+import os
 import shutil
 import subprocess
 import tarfile
@@ -110,19 +111,23 @@ def _untar(src: Path, dest: Path) -> None:
 
 def _other(src: Path, dest: Path) -> None:
     """7z, rar … through bsdtar (refuses absolute and ../ paths) or 7z."""
-    if shutil.which("bsdtar"):
-        ls = subprocess.run(["bsdtar", "-tvf", str(src)], capture_output=True, text=True, timeout=120)
+    bsdtar = shutil.which("bsdtar") or (shutil.which("tar") if os.name == "nt" else None)   # Windows 10+: tar.exe is bsdtar
+    sevenz = shutil.which("7z") or shutil.which("7za") or next((str(p) for p in (
+        Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "7-Zip" / "7z.exe",
+        Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "7-Zip" / "7z.exe") if os.name == "nt" and p.exists()), None)
+    if bsdtar:
+        ls = subprocess.run([bsdtar, "-tvf", str(src)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
         if ls.returncode != 0:
             raise ValueError(f"Couldn't read that archive: {ls.stderr.strip()[:200]}")
         rows = [r.split() for r in ls.stdout.splitlines() if r and not r.startswith("d")]
         size = sum(int(r[4]) for r in rows if len(r) > 4 and r[4].isdigit())
         _check_totals(size, len(rows), src.stat().st_size)
-        cmd = ["bsdtar", "-xf", str(src), "-C", str(dest), "--no-same-owner", "--no-same-permissions"]
-    elif shutil.which("7z") or shutil.which("7za"):
-        cmd = [shutil.which("7z") or shutil.which("7za"), "x", "-y", f"-o{dest}", str(src)]
+        cmd = [bsdtar, "-xf", str(src), "-C", str(dest), "--no-same-owner", "--no-same-permissions"]
+    elif sevenz:
+        cmd = [sevenz, "x", "-y", f"-o{dest}", str(src)]
     else:
         raise ValueError(f"To open {src.suffix} archives, install bsdtar (libarchive) or 7-Zip; .zip and .tar.gz always work.")
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
     if r.returncode != 0:
         raise ValueError(f"Couldn't unpack that archive: {r.stderr.strip()[:200]}")
     # belt and braces: drop links and anything that escaped or is junk

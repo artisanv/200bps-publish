@@ -19,7 +19,7 @@ def _pptr() -> str | None:
         if p and Path(p, "package.json").exists():
             return p
     try:
-        r = subprocess.run(["node", "-e", "console.log(require.resolve('puppeteer-core'))"], capture_output=True, text=True, timeout=10)
+        r = subprocess.run(["node", "-e", "console.log(require.resolve('puppeteer-core'))"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
         if r.returncode == 0:
             return str(Path(r.stdout.strip()).parents[1])
     except Exception:
@@ -46,7 +46,7 @@ class Browser(DashboardBase):
             self.bps("say", "--text", f"message {i} " + "طويلة " * 20)
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
         r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome()],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertGreaterEqual(len(rep["tabs"]), 4, rep)
@@ -100,7 +100,7 @@ class Browser(DashboardBase):
         long_parent = self.seed_replies()
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
         r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "replies"],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))
@@ -175,7 +175,7 @@ class Browser(DashboardBase):
         lids = ["local:" + p["id"] for p in sorted(local, key=lambda p: p["created"])]
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
         r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "sort"],
-                           capture_output=True, text=True, timeout=300)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))

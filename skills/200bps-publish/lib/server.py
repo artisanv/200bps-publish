@@ -709,7 +709,7 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
             if not plans.load(pid):
                 raise ValueError("Unknown post.")
             prev = plans.current_id()
-            (state_dir() / "current.txt").write_text(pid)
+            (state_dir() / "current.txt").write_text(pid, encoding="utf-8")
             plans.incoming_opened(pid)
             if prev and prev != pid:
                 plans.incoming_opened(prev)        # it was on screen: on the 📥 tray it now shows as Seen, not New
@@ -772,7 +772,7 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
             return {"ok": True, "score": {k: v["value"] for k, v in p["score"].items()}}
         if op == "time":                      # New post steps: any day and minute, or now
             from datetime import datetime, timedelta
-            from zoneinfo import ZoneInfo
+            from store import zone as ZoneInfo
             if data.get("now"):
                 p["schedule"] = {"mode": "now", "via": "dashboard"}
             else:
@@ -808,7 +808,7 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
             pid = str(data.get("id", ""))
             if not plans.load(pid):
                 raise ValueError("Unknown post.")
-            (state_dir() / "current.txt").write_text(pid)
+            (state_dir() / "current.txt").write_text(pid, encoding="utf-8")
             return {"ok": True}
         if op == "undo":
             plans.undo_step(p, str(data.get("step", "")))
@@ -824,7 +824,7 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
         Moving a live scheduled post or assigning a folder becomes a
         structured request for the agent, which carries it out and reports."""
         from datetime import datetime, timedelta
-        from zoneinfo import ZoneInfo
+        from store import zone as ZoneInfo
         day, hour = int(data.get("day", 0) if data.get("date") else data.get("day", -1)), int(data.get("hour", -1))
         if not (0 <= day <= 6 and 0 <= hour <= 23):
             raise ValueError("Bad slot.")
@@ -1036,6 +1036,10 @@ def _watch_code(httpd: "_Server", argv: list[str], every: float = 3.0, settle: f
         except Exception:
             pass
         args = [a for a in argv if a != "--no-open"] + ["--no-open"]   # the page is already open; it reloads itself
+        if os.name == "nt":            # Windows: os.execv breaks paths with spaces; start the new one, then leave
+            import subprocess
+            subprocess.Popen([sys.executable] + args)
+            os._exit(0)
         os.execv(sys.executable, [sys.executable] + args)
 
 

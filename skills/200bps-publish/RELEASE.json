@@ -1,8 +1,8 @@
 {
- "version": "1.22.0",
- "build": "2026-12-05T09:15Z",
+ "version": "1.22.1",
+ "build": "2026-12-05T10:50Z",
  "date": "2026-12-05",
- "notes": "Sort the Posts tab by post date or date created, newest or oldest first.",
- "notes_ar": "رتّب تبويب المنشورات بتاريخ النشر أو تاريخ الإنشاء، الأحدث أو الأقدم أول.",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.22.0"
+ "notes": "Works on Windows, Mac and Linux: publishing fixed on Windows; PIX checks for Python 3 and offers to install it and any missing helper.",
+ "notes_ar": "يشتغل على ويندوز وماك ولينكس: صلّحنا النشر على ويندوز، وPIX يتأكد من بايثون 3 ويعرض ينصّبه مع أي أداة ناقصة.",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.22.1"
 }

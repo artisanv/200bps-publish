@@ -120,9 +120,9 @@ def _write(env_updates: dict, remove: set = frozenset()) -> None:
 
 def _ensure_gitignored() -> None:
     gi = workspace() / ".gitignore"
-    lines = gi.read_text().splitlines() if gi.exists() else []
+    lines = gi.read_text(encoding="utf-8").splitlines() if gi.exists() else []
     if ".env" not in lines:
-        gi.write_text("\n".join(lines + [".env"]) + "\n")
+        gi.write_text("\n".join(lines + [".env"]) + "\n", encoding="utf-8")
 
 
 def set_key(name: str, value: str) -> dict:

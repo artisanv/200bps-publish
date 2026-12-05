@@ -21,11 +21,7 @@ import uuid
 
 from store import read_json, state_dir, write_json
 
-try:                                    # POSIX
-    import fcntl
-except ImportError:                     # Windows
-    fcntl = None
-    import msvcrt
+import oslock                           # fcntl on Linux/Mac, msvcrt on Windows
 
 KINDS = ("choice", "text", "frames", "publish", "fix")
 
@@ -129,25 +125,11 @@ def _locked(name: str):
     lock = state_dir() / f".{name}.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with open(lock, "a+") as f:
-        if fcntl:
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
-        else:
-            f.seek(0)
-            for _ in range(500):        # ~10 s
-                try:
-                    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
-                    break
-                except OSError:
-                    time.sleep(0.02)
+        oslock.lock(f, block=True, wait=10.0)
         try:
             yield
         finally:
-            if fcntl:
-                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
-            else:
-                with contextlib.suppress(OSError):
-                    f.seek(0)
-                    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            oslock.unlock(f)
 
 
 def _read_rows(p) -> tuple[list, list]:

@@ -18,7 +18,7 @@ import threading
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from store import zone as ZoneInfo     # never crashes on Windows without tzdata
 
 import media
 import plan as plans
@@ -175,7 +175,7 @@ def pick(add: bool = True) -> dict:
     import json as _json
     helper = Path(__file__).with_name("picker.py")
     try:
-        r = subprocess.run([sys.executable, str(helper), str(workspace())], capture_output=True, text=True, timeout=900)
+        r = subprocess.run([sys.executable, str(helper), str(workspace())], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
         out = _json.loads((r.stdout or "").strip().splitlines()[-1])
     except Exception as e:
         return {"ok": False, "error": str(e)[:200]}

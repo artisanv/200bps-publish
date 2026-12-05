@@ -6710,6 +6710,7 @@
         "When PIX needs you, a pop-up asks. Answer there or in the chat; the first answer wins.",
         "<b>Ctrl+K</b> (⌘K): the command bar. Type cover, fix, time, batch, dark, guide…"]],
       ["Look and settings", [
+        "<b>Windows, Mac and Linux</b>: the plugin runs on all three with Python 3.9 or newer. <b>Settings → Readiness</b> checks Python, time zones, ffmpeg and Chrome on your computer, and each missing one shows the exact install command for your system (Windows: winget, Mac: brew, Linux: apt). PIX offers to install it and runs it only after your yes. No Python 3? PIX tells you and offers to install it first.",
         "<b>Version and build</b> (top bar, footer, Settings): \"v1.18.0 · build YYYYMMDD.HHMM\", updated by itself with every change. Tell PIX this number when reporting a problem.",
         "English and Arabic look and read the same; switch in Settings → Language.",
         "12h/24h time, light/dark theme, and <b>Hover tips</b> (these explanations) on or off.",
@@ -6866,6 +6867,7 @@
         "لما PIX يحتاجك، تطلع نافذة تسألك. جاوب فيها أو بالمحادثة؛ أول جواب يعتمد.",
         "<b>Ctrl+K</b> (⌘K): شريط الأوامر. اكتب غلاف، تصحيح، وقت، جدولة، دليل…"]],
       ["الشكل والإعدادات", [
+        "<b>ويندوز وماك ولينكس</b>: الإضافة تشتغل على الثلاثة مع بايثون 3.9 أو أحدث. <b>الإعدادات ← الجاهزية</b> تفحص بايثون والتوقيت وffmpeg وكروم على جهازك، وأي شي ناقص يطلع معاه أمر التنصيب لنظامك بالضبط (ويندوز: winget، ماك: brew، لينكس: apt). PIX يعرض عليك ينصّبه، وما يسويه إلا بعد موافقتك. ما عندك بايثون 3؟ PIX يقول لك ويعرض ينصّبه أول.",
         "<b>الإصدار والبِلد</b> (الشريط العلوي، أسفل الصفحة، الإعدادات): \"v1.18.0 · build YYYYMMDD.HHMM\"، يتحدّث بروحه مع كل تعديل. عطه PIX إذا بلّغت عن مشكلة.",
         "العربي والإنجليزي نفس الشكل والمحتوى؛ بدّل من الإعدادات ← اللغة.",
         "12/24 ساعة، فاتح/داكن، و<b>الشروحات</b> (هالتوضيحات) تشغيل أو إطفاء.",
@@ -7601,7 +7603,7 @@
       inAllBtn: ["Schedule all", "Opens the Go step of Batch schedule with every incoming post that has a time, at that time. You check the list and type go once. Posts with no time (or something to fix) wait: open them first."],
       inClearBtn: ["Take off the list", "Removes the post from this list only. The post itself stays in Posts (or in Zernio if it's scheduled)."],
       notice: ["PIX finished", "Shown when PIX completes one of your notes, with the result. The dashboard refreshes itself so you see the change. View opens the conversation."],
-      readiness: ["Readiness", "What's set up: Python, ffprobe, your key, Zernio and add-ons. Each problem shows its fix."],
+      readiness: ["Readiness", "What's set up: Python, time zones, ffprobe, Chrome, your key, Zernio and add-ons. Each problem shows its fix, with the install command for your system (Windows, Mac or Linux)."],
       accounts: ["Connected accounts", "The Instagram and LinkedIn accounts posts go to."],
       bsteps: ["Three steps", "Pick posts → Set times → Go. Nothing is sent before you type go."],
       bbrowse: ["Browse…", "Opens your computer's folder window. Pick one post folder, several, or a folder that holds many posts."],
@@ -7807,7 +7809,7 @@
       inAllBtn: ["جدول الكل", "يفتح خطوة النشر في «جدولة مجموعة» بكل بوست واصل عنده وقت، على وقته. تراجع القائمة وتكتب go مرة وحدة. اللي بدون وقت (أو فيه شي يبي تصليح) ينتظر: افتحه أول."],
       inClearBtn: ["شيله من القائمة", "يشيل البوست من هالقائمة بس. البوست نفسه يبقى في البوستات (أو في Zernio إذا كان مجدول)."],
       notice: ["PIX خلّص", "يطلع لما PIX يخلّص وحدة من ملاحظاتك، مع النتيجة. واللوحة تتحدث بروحها عشان تشوف التغيير. «شوف» يفتح المحادثة."],
-      readiness: ["الجاهزية", "شنو جاهز: Python وffprobe ومفتاحك وZernio والإضافات. كل مشكلة معاها حلها."],
+      readiness: ["الجاهزية", "شنو جاهز: Python والتوقيت وffprobe وكروم ومفتاحك وZernio والإضافات. كل مشكلة معاها حلها، مع أمر التنصيب لنظامك (ويندوز أو ماك أو لينكس)."],
       accounts: ["الحسابات المربوطة", "حسابات Instagram وLinkedIn اللي تنزل عليها البوستات."],
       bsteps: ["ثلاث خطوات", "اختار البوستات ← حدد الأوقات ← نشر. ما ينرسل شي قبل ما تكتب go."],
       bbrowse: ["تصفح…", "يفتح نافذة المجلدات بجهازك. اختار مجلد بوست، أو كم واحد، أو مجلد فيه بوستات كثيرة."],

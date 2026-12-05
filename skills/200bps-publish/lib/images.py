@@ -428,7 +428,7 @@ def _native(*args: str) -> dict:
     import sys
     try:
         r = subprocess.run([sys.executable, str(Path(__file__).with_name("picker.py")), *args],
-                           capture_output=True, text=True, timeout=900)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
         return json.loads((r.stdout or "").strip().splitlines()[-1])
     except Exception as e:
         return {"ok": False, "error": str(e)[:200]}

@@ -74,7 +74,7 @@ def _probe_video(path: Path) -> dict:
     try:
         out = subprocess.run(
             ["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(path)],
-            capture_output=True, text=True, timeout=60, check=True,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=True,
         ).stdout
         info = json.loads(out)
     except (subprocess.SubprocessError, json.JSONDecodeError) as e:
