@@ -267,10 +267,10 @@ class ProjectFolderToPost(Workspace):
     def test_19_empty_picked_folder_is_the_project(self):
         import tempfile
         images = fresh("images"); self._gallery(images)
-        picked = Path(tempfile.mkdtemp(prefix="bps-pick-"))
+        picked = Path(tempfile.mkdtemp(prefix="bps-pick-")).resolve()   # the real path (Mac /private/var, Windows 8.3 names)
         images._native = lambda *a, **k: {"ok": True, "folders": [str(picked)]}
         r = images.save_project(["qid0", "qid1"], "carousel-2026-11-08", "pick")
-        self.assertEqual(Path(r["folder"]).resolve(), picked.resolve())   # straight into it, no subfolder (Mac /private/var, Windows 8.3 names)
+        self.assertEqual(Path(r["folder"]), picked)                       # straight into it, no subfolder
         self.assertEqual(sorted(x.name for x in picked.glob("*.png")), r["files"])
         (picked / "notes.txt").write_text("x")
         r2 = images.save_project(["qid0"], "second", "pick")              # a folder with files gets a project inside
