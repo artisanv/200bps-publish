@@ -479,8 +479,8 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 if op == "list":
                     return self._json({"ok": True, **dms.threads(int(data.get("limit") or 30), str(data.get("cursor") or ""),
                                                                     bool(data.get("unread")), bool(data.get("fresh")))})
-                if op == "open":                 # reading marks nothing as read
-                    return self._json({"ok": True, **dms.read(tid, aid, int(data.get("limit") or 40))})
+                if op == "open":                 # clears the thread's number here; nothing is marked read at Zernio (no "Seen")
+                    return self._json({"ok": True, **dms.read(tid, aid, int(data.get("limit") or 40), opened=True)})
                 if op == "send":
                     return self._json({"ok": True, **dms.send(tid, aid, str(data.get("text") or ""))})
                 if op == "read":                 # the other person sees "Seen"
@@ -490,6 +490,30 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 if op == "drop_draft":
                     return self._json({"ok": True, **dms.drop_draft(tid)})
                 raise ValueError("Unknown messages action.")
+            if path == "/api/profile":          # Profile view: your live posts as a grid, one post's comments, your own comment, likes
+                import profile_view as prof
+                op, pid, aid = data.get("op"), str(data.get("postId") or ""), str(data.get("accountId") or "")
+                if op == "grid":
+                    return self._json({"ok": True, **prof.grid(aid, str(data.get("cursor") or ""), bool(data.get("fresh")))})
+                if op == "post":
+                    cnt = data.get("count")
+                    return self._json({"ok": True, **prof.thread(pid, aid, cnt if isinstance(cnt, int) else None, bool(data.get("fresh")))})
+                if op == "comment":              # the user typed it and pressed Comment
+                    return self._json({"ok": True, **prof.comment(pid, aid, str(data.get("text") or ""))})
+                if op == "like":
+                    return self._json({"ok": True, **prof.like(pid, aid, str(data.get("commentId") or ""), bool(data.get("on", True)))})
+                raise ValueError("Unknown profile action.")
+            if path == "/api/activity":         # Interactions: comments, messages and mentions in one list, read on demand
+                import activity
+                op = data.get("op")
+                if op == "check":
+                    return self._json({"ok": True, **activity.check(bool(data.get("fresh")))})
+                if op == "seen":
+                    return self._json({"ok": True, **activity.seen()})
+                if op == "reply_mention":        # the user typed it and pressed Send
+                    return self._json({"ok": True, **activity.reply_mention(str(data.get("accountId") or ""), str(data.get("mediaId") or ""),
+                                                                              str(data.get("commentId") or ""), str(data.get("text") or ""))})
+                raise ValueError("Unknown interactions action.")
             if path == "/api/story":            # a post's own photo or video as a Story (typed go)
                 import story
                 if data.get("op") == "options":

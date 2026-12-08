@@ -38,7 +38,7 @@ NOTE_STALL = 30 * 60    # a note Claude took and never finished, with Claude Cod
 # Publishing, batch scheduling and sends have no limit here: cutting one halfway would be worse than waiting,
 # and each of their network calls already gives up by itself.
 LIMITS = {"sync": 300, "keytest": 60, "unpack": 600, "upload": 1800, "newpost": 600, "image": 1800}
-BACKGROUND = {"sync"}   # nobody is waiting on these: they run behind the user's clicks, at low priority
+BACKGROUND = {"sync", "quiet"}   # nobody is waiting on these: they run behind the user's clicks, at low priority
 NOTE_QUIET = 5 * 60     # a note with no news from Claude for this long stops spinning: it shows as waiting
 BOOT = uuid.uuid4().hex[:10]     # one per run of this process: a dashboard that restarts itself keeps its pid
 _LOCK = threading.RLock()
@@ -261,6 +261,18 @@ def time_left() -> float | None:
     """Seconds the job on this thread may still run (None: no job here)."""
     until = getattr(_LOCAL, "until", None)
     return None if until is None else until - time.time()
+
+
+@contextmanager
+def behind():
+    """Small work nobody is waiting on and that isn't shown as a job (checking which message threads
+    really wait for you): its Zernio requests go behind the user's clicks, like a refresh's."""
+    prev = getattr(_LOCAL, "kind", None)
+    _LOCAL.kind = "quiet"
+    try:
+        yield
+    finally:
+        _LOCAL.kind = prev
 
 
 def background() -> bool:

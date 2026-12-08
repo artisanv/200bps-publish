@@ -40,6 +40,9 @@ class FakeZernio:
         self.dms: dict[str, list[dict]] = {}                 # thread id -> its messages (direction incoming / outgoing)
         self.slow: float = 0.0                               # seconds every answer waits (a slow Zernio)
         self.rate: dict | None = None                        # {"left": n, "reset": epoch}: sent as X-Ratelimit-* like the real API
+        self.stories: list[dict] = []                        # GET /accounts/{id}/instagram/stories
+        self.mentions: list[dict] = []                       # GET /inbox/mentions
+        self.no_likes: bool = False                          # True: an Instagram Login connection (likes answer 400)
         self.uploads: dict[str, int] = {}
         self.lock = threading.Lock()
         self.fail_next: dict[str, tuple[int, dict]] = {}     # "POST /posts" -> (status, body)
@@ -65,7 +68,7 @@ class FakeZernio:
                 if fz.rate:
                     self.send_header("X-Ratelimit-Limit", "60")
                     self.send_header("X-Ratelimit-Remaining", str(fz.rate["left"]))
-                    self.send_header("X-Ratelimit-Reset", str(int(fz.rate["reset"])))
+                    self.send_header("X-Ratelimit-Reset", str(int(fz.rate.get("reset") or time.time() + 30)))     # no "reset": always a live minute
                 self.end_headers()
                 self.wfile.write(raw)
 
@@ -193,9 +196,31 @@ class FakeZernio:
         # about half of `limit` rows (Zernio counts replies too, 100 at most); the cursor comes only with hasMore.
         if path == "/inbox/comments" and m == "GET" and self.comment_posts:
             since = (q.get("since") or [""])[0]
-            data = sorted((cp for cp in self.comment_posts if (cp.get("createdTime") or "") >= since),
+            acc = (q.get("accountId") or [""])[0]
+            data = sorted((cp for cp in self.comment_posts if (cp.get("createdTime") or "") >= since and (not acc or cp.get("accountId") == acc)),
                           key=lambda cp: cp.get("createdTime") or "", reverse=True)
-            return 200, {"status": "success", "data": data[:int((q.get("limit") or ["50"])[0])], "pagination": {"hasMore": False, "nextCursor": None}}
+            size, at = int((q.get("limit") or ["50"])[0]), int((q.get("cursor") or ["0"])[0])
+            more = at + size < len(data)
+            return 200, {"status": "success", "data": data[at:at + size], "pagination": {"hasMore": more, "nextCursor": str(at + size) if more else None}}
+        if parts[:2] == ["inbox", "comments"] and len(parts) == 3 and m == "POST" and parts[2] in self.comments and not (body or {}).get("commentId"):
+            # your own comment on a post (no commentId): it joins the post's comments, and the post's count goes up
+            row = {"id": "own" + _oid()[:10], "message": (body or {}).get("message"), "createdTime": time.strftime("%Y-%m-%dT%H:%M:%S+0000", time.gmtime()),
+                   "from": {"username": "me", "isOwner": True}, "replies": []}
+            self.comments[parts[2]].insert(0, row)
+            for cp in self.comment_posts:
+                if cp.get("id") == parts[2]:
+                    cp["commentCount"] = int(cp.get("commentCount") or 0) + 1
+            return 200, {"status": "success", "commentId": row["id"]}
+        if parts[-1:] == ["like"] and parts[:1] == ["inbox"] and m in ("POST", "DELETE"):
+            if self.no_likes:
+                return 400, {"code": "instagram_likes_require_facebook_login", "error": "Instagram likes require an account connected via Facebook Login."}
+            return 200, {"status": "success", "liked": m == "POST"}
+        if path == "/inbox/mentions" and m == "GET":
+            return 200, {"data": self.mentions, "pagination": {"hasMore": False, "cursor": None}, "meta": {"total": len(self.mentions)}}
+        if path == "/inbox/mentions/reply" and m == "POST":
+            return 200, {"status": "success", "commentId": "mr" + _oid()[:8]}
+        if parts[:1] == ["accounts"] and parts[2:] == ["instagram", "stories"] and m == "GET":
+            return 200, {"data": self.stories}
         if parts[:2] == ["inbox", "comments"] and len(parts) == 3 and m == "GET" and parts[2] in self.comments and q.get("commentId"):
             # one comment by its id, as the real API answers: it has its author even when the copy inside a thread
             # doesn't (self.authors: reply id -> from; a reply not listed there stays without one)

@@ -205,6 +205,20 @@
       tgGone: "This Reel isn't in your posts list any more. Refresh from Zernio and try again.", tlTitle: "Live now", tlHint: "Your Trial Reels from the last 30 days: how long each has been a trial, and its views.", tlNone: "No live Trial Reels in the last 30 days.",
       tlShared: "Shared with followers", tlKept: "Kept as a trial", tlAgain: "Posted again as a normal Reel", tlUndo: "Change", tdAgainOk: "Noted: posted again as a normal Reel", tdUndoOk: "Cleared: PIX will ask again",
       cpNormal: "This copy goes out as a normal Reel: Trial is off.",
+      pfTab: "Profile", pfAccount: "Account", pfUpdated: "Read {t}", pfRefresh: "Read again", pfLoading: "Reading your profile…", pfPosts: "posts shown", pfOpenOn: "Open on {net}",
+      pfStories: "Stories live now · {n}", pfNone: "No posts on this account yet.", pfMore: "Load more posts",
+      pfNote: "This is what's live on the network, newest first, posts made outside this app included. Read when you open it and kept 5 minutes; ↻ reads it again.",
+      pfComments: "Comments", pfLikes: "likes", pfViews: "views", pfReach: "reached", pfSaves: "saves", pfShares: "shares", pfLike: "Like", pfLiked: "Liked", pfReply: "Reply",
+      pfHide: "Hide", pfShow: "Show", pfHidden: "Comment hidden", pfShown: "Comment shown again", pfHiddenTag: "hidden", pfDelete: "Delete",
+      pfNoComments: "No comments yet. Yours can be the first.", pfMoreOlder: "Older comments aren't shown here. Open the post on the network to see them all.",
+      pfCommentPh: "Write a comment on your post…", pfReplyPh: "Reply to {name}…", pfReplyingTo: "Replying to {name}", pfSendComment: "Comment", pfSendReply: "Send reply",
+      pfPublic: "Public: everyone can see it. Sent only when you press the button.", pfCommentSent: "Comment posted", pfReplySent: "Reply sent", pfDetails: "Post details", pfWatch: "Watch on {net}",
+      ixTab: "Interactions", ixAll: "All", ixMentions: "Mentions", ixCheck: "Check now", ixChecking: "Checking…", ixChecked: "Checked {t}",
+      ixNote: "Everything people did, newest first: comments, replies, messages waiting for you, and mentions. Read when you open this list or press Check now, never in the background.",
+      ixNone: "Nothing here yet.", ixNoMentions: "No mentions in the last 7 days. Instagram mentions arrive only for accounts connected through Facebook Login; LinkedIn ones for company pages.",
+      ixNew: "New", ixMsg: "Message", ixMentioned: "Mentioned you", ixCommented: "Commented", ixReplied: "Replied in a thread", ixMore: "Show {n} more",
+      ixMentionNoText: "(the network didn't give the text)", ixMentionTitle: "{name} mentioned you", ixMentionPh: "Write a reply…", ixMentionOpenOnly: "This mention can be answered on the network itself.", ixOpenLink: "Open it",
+      dmUnsure: "Checking who wrote last…",
       dmTabC: "Comments", dmTabM: "Messages", dmUnreadN: "{n} unread", dmAll: "All", dmOnlyUnread: "Unread", dmRefresh: "Refresh", dmNone: "No messages here.", dmPick: "Pick a conversation to read it.",
       dmQuiet: "Reading here is private: nothing is marked as read, and they don't see “Seen” until you press Mark as read.", dmSeen: "Mark as read", dmSeenTip: "They will see “Seen” in Instagram.", dmSeenOk: "Marked as read",
       dmOpenIG: "Open in Instagram ↗", dmYou: "You", dmAuto: "automation", dmAttach: "Attachment", dmStory: "Story mention or reply", dmEmptyMsg: "A message Instagram doesn't show to apps (open it in Instagram).", dmDeleted: "Deleted message",
@@ -443,6 +457,20 @@
       tgGone: "هالريل مو موجود بقائمة بوستاتك. حدّث من Zernio وجرّب مرة ثانية.", tlTitle: "نازلة الحين", tlHint: "الـTrial Reels مالتك آخر 30 يوم: كل واحد صار له جم يوم تجريبي، ومشاهداته.", tlNone: "ما في Trial Reels نازلة آخر 30 يوم.",
       tlShared: "انتشر للمتابعين", tlKept: "ظل تجريبي", tlAgain: "انتشر مرة ثانية كريل عادي", tlUndo: "غيّر", tdAgainOk: "تمام: انتشر مرة ثانية كريل عادي", tdUndoOk: "انمسح: PIX بيسألك مرة ثانية",
       cpNormal: "هالنسخة تنزل ريل عادي: الـTrial مطفي.",
+      pfTab: "البروفايل", pfAccount: "الحساب", pfUpdated: "انقرا {t}", pfRefresh: "اقرا مرة ثانية", pfLoading: "قاعد يقرا بروفايلك…", pfPosts: "بوست معروض", pfOpenOn: "افتح في {net}",
+      pfStories: "ستوريات نازلة الحين · {n}", pfNone: "ما في بوستات على هالحساب للحين.", pfMore: "حمّل بوستات أكثر",
+      pfNote: "هذا اللي نازل على المنصة، الأحدث أول، ومعاه البوستات اللي نزلت من برّا هالتطبيق. ينقرا لما تفتحه وينحفظ 5 دقايق؛ و↻ يقراه مرة ثانية.",
+      pfComments: "التعليقات", pfLikes: "لايك", pfViews: "مشاهدة", pfReach: "وصول", pfSaves: "حفظ", pfShares: "مشاركة", pfLike: "لايك", pfLiked: "سويت لايك", pfReply: "رد",
+      pfHide: "اخفِ", pfShow: "اظهر", pfHidden: "انخفى التعليق", pfShown: "رجع التعليق يبين", pfHiddenTag: "مخفي", pfDelete: "احذف",
+      pfNoComments: "ما في تعليقات للحين. تعليقك يقدر يكون الأول.", pfMoreOlder: "التعليقات الأقدم ما تبين هني. افتح البوست بالمنصة عشان تشوفها كلها.",
+      pfCommentPh: "اكتب تعليق على بوستك…", pfReplyPh: "رد على {name}…", pfReplyingTo: "ترد على {name}", pfSendComment: "علّق", pfSendReply: "ارسل الرد",
+      pfPublic: "عام: الكل يشوفه. ما ينرسل إلا لما تضغط الزر.", pfCommentSent: "نزل التعليق", pfReplySent: "انرسل الرد", pfDetails: "تفاصيل البوست", pfWatch: "شوفه في {net}",
+      ixTab: "التفاعلات", ixAll: "الكل", ixMentions: "المنشن", ixCheck: "شيّك الحين", ixChecking: "قاعد يشيّك…", ixChecked: "تشيّك {t}",
+      ixNote: "كل اللي سووه الناس، الأحدث أول: تعليقات، ردود، رسايل تنتظرك، ومنشن. ينقرا لما تفتح هالقائمة أو تضغط «شيّك الحين»، ومو بالخلفية أبداً.",
+      ixNone: "ما في شي هني للحين.", ixNoMentions: "ما في منشن بآخر 7 أيام. منشن انستقرام يوصل بس للحسابات المربوطة عن طريق Facebook Login؛ ومنشن لينكدإن لصفحات الشركات.",
+      ixNew: "جديد", ixMsg: "رسالة", ixMentioned: "سوّى لك منشن", ixCommented: "علّق", ixReplied: "رد داخل محادثة", ixMore: "اعرض {n} بعد",
+      ixMentionNoText: "(المنصة ما عطت النص)", ixMentionTitle: "{name} سوّى لك منشن", ixMentionPh: "اكتب رد…", ixMentionOpenOnly: "هالمنشن ينرد عليه من المنصة نفسها.", ixOpenLink: "افتحه",
+      dmUnsure: "قاعد يشوف منو كتب آخر شي…",
       dmTabC: "التعليقات", dmTabM: "الرسايل", dmUnreadN: "{n} مو مقروءة", dmAll: "الكل", dmOnlyUnread: "مو مقروءة", dmRefresh: "حدّث", dmNone: "ما في رسايل هني.", dmPick: "اختار محادثة عشان تقراها.",
       dmQuiet: "القراية هني خاصة: ما ينحط شي كمقروء، وما يشوفون «Seen» إلا إذا ضغطت «علّمها مقروءة».", dmSeen: "علّمها مقروءة", dmSeenTip: "راح يشوفون «Seen» بانستقرام.", dmSeenOk: "انحطت مقروءة",
       dmOpenIG: "افتحها بانستقرام ↗", dmYou: "أنت", dmAuto: "رد تلقائي", dmAttach: "مرفق", dmStory: "منشن أو رد على ستوري", dmEmptyMsg: "رسالة انستقرام ما يعرضها للتطبيقات (افتحها بانستقرام).", dmDeleted: "رسالة محذوفة",
@@ -4989,11 +5017,15 @@
     const cnt = $("#zCounts"); cnt.innerHTML = "";
     groups.slice(1).forEach(([k, label, f]) => cnt.append(el("div", { class: "zcount " + k }, el("b", {}, count(f)), el("span", {}, label))));
     const seg = $("#zFilter"); seg.innerHTML = "";
-    groups.forEach(([k, label, f]) => seg.append(el("button", { class: "btn" + (state.zfilter === k ? " on" : ""), type: "button", onclick: () => { state.zfilter = k; renderPosts(); } }, `${label} · ${count(f)}`)));
+    const asProfile = state.zview === "profile";       // your live posts as people see them: no status filters, no sort
+    if (!asProfile) groups.forEach(([k, label, f]) => seg.append(el("button", { class: "btn" + (state.zfilter === k ? " on" : ""), type: "button", onclick: () => { state.zfilter = k; renderPosts(); } }, `${label} · ${count(f)}`)));
     const setView_ = (v) => { state.zview = v; try { localStorage.setItem("bps.zview", v); } catch (e) {} renderPosts(); };
     seg.append(el("span", { class: "seg zview", role: "group", "aria-label": t("zViewLabel") },
       el("button", { class: "btn" + (state.zview === "grid" ? " on" : ""), type: "button", title: t("zGrid"), "aria-pressed": String(state.zview === "grid"), onclick: () => setView_("grid") }, "▦ " + t("zGrid")),
-      el("button", { class: "btn" + (state.zview === "list" ? " on" : ""), type: "button", title: t("zList"), "aria-pressed": String(state.zview === "list"), onclick: () => setView_("list") }, "☰ " + t("zList"))));
+      el("button", { class: "btn" + (state.zview === "list" ? " on" : ""), type: "button", title: t("zList"), "aria-pressed": String(state.zview === "list"), onclick: () => setView_("list") }, "☰ " + t("zList")),
+      el("button", { class: "btn zview-profile" + (asProfile ? " on" : ""), type: "button", "aria-pressed": String(asProfile), onclick: () => setView_("profile") }, "👤 " + t("pfTab"))));
+    if (asProfile) { const ab = $("#zAccFilter"); if (ab) ab.innerHTML = ""; renderProfile(); return; }
+    { const old = $("#zList .pf"); if (old) old.remove(); }
     const setSort_ = (k, v) => { state[k] = v; try { localStorage.setItem("bps." + k, v); } catch (e) {} renderPosts(); };
     seg.append(el("span", { class: "seg zsort", role: "group", "aria-label": t("zSortLabel"), title: t("zSortTip") },
       el("span", { class: "label" }, t("zSortLabel")),
@@ -6806,6 +6838,7 @@
         "<b>Copy</b> in a post's window: paste it on another day in Plan.",
         "Failed post? \"Ask PIX to fix\". A draft? \"Continue this post\".",
         "\"Refresh from Zernio\" reloads everything now (it also refreshes every 5 minutes).",
+        "<b>👤 Profile</b> (the third view button, next to Grid and List): your account as people see it. Every post that is live on the network, newest first, with its likes, comments and views; posts made outside this app are there too. Pick the network at the top; your Stories that are live now sit above the grid; <b>Load more</b> goes further back. Click a post to open it: picture or video, caption, numbers, and its <b>comments as a conversation</b> (replies under their comment, yours marked). From there: <b>Reply</b> to a comment, write a <b>comment of your own</b>, <b>Hide</b> or <b>Delete</b> one (you type delete), and <b>♥ Like</b>. Everything you write is public and goes out only when you press the button. Likes: Instagram allows them only for accounts connected through Facebook Login; if yours isn't, a message says so once and the hearts hide. The page is read when you open it and kept 5 minutes; <b>↻ Read again</b> reads it now.",
         "<b>Fast refreshes (saved answers)</b>: the dashboard keeps what Zernio already told it and asks again only for what can have changed. Your posts, accounts and comment counts are always read fresh. A post's comments are read again when its comment count changes; your numbers (reach, best time, audience) every few minutes or hours, because they move slowly. So after you schedule, move or cancel a post, the page updates in a few seconds instead of a minute. <b>Refresh from Zernio</b> reads the numbers again right away. If Zernio fails to answer, the last good answer stays on screen. Everything kept is on this computer only.",
         "<b>Cancel</b> any post: open it and press Cancel post (or use the calendar, the Post tab, or Ctrl+K → Cancel a post), then type <b>cancel</b>. Scheduled posts never go out and the draft stays; Instagram posts that are already live are deleted in the Instagram app."]],
       ["Growth", [
@@ -6845,6 +6878,8 @@
         "Answered in the Instagram app (a reply, an @mention or a DM)? It moves to Handled too. <b>▶ View</b> opens the post a comment is on.",
         "<b>✉ Messages</b> (the switch at the top of the Inbox: Comments | Messages): your Instagram and Facebook direct messages. Pick a conversation to read it; <b>Unread</b> shows only new ones, ↻ refreshes. <b>Reading is private</b>: nothing is marked as read and the person doesn't see “Seen” until you press <b>✓ Mark as read</b>.",
         "<b>Reply to a message</b>: write in the box and press <b>Send</b> (Ctrl+Enter). <b>✨ Ask PIX to draft a reply</b> puts a draft in the box: edit it, then Send. Nothing is sent without your click. The line above the box says how long you can still reply: Instagram allows 24 hours after their last message, up to 7 days for a reply you type yourself, and nothing after that until they write again.",
+        "<b>Unread numbers are yours</b>: a conversation shows a number only when the other person wrote last, and the number is their messages since your last one. <b>Open the conversation and its number goes</b>, here only: the other person doesn't see “Seen” until you press <b>✓ Mark as read</b>. A new message from them brings a number back. A thread you already answered in the Instagram app shows none (the network's own count would still say 27). A small dot means the dashboard is still looking at who wrote last.",
+        "<b>⚡ Interactions</b> (the third switch at the top of the Inbox): everything people did in one list, newest first: comments, replies inside threads, messages waiting for you, and mentions. It is read <b>on demand</b>: when you open it, and when you press <b>↻ Check now</b>. Nothing there checks in the background. <b>New</b> marks what came since your last look. Click a row to act: a comment opens its post's conversation, a message opens the chat, a mention opens a small window where you can answer it (Instagram) or open it on the network. Mentions cover the last 7 days: LinkedIn company pages, Facebook Pages, and Instagram accounts connected through Facebook Login.",
         "Below: your keyword → DM automations and ice breakers."]],
       ["Working with PIX", [
         "<b>Enter</b> sends your note; <b>Shift+Enter</b> or <b>Ctrl+Enter</b> adds a new line.",
@@ -6969,6 +7004,7 @@
         "<b>انسخ</b> من نافذة البوست: والصقه على يوم ثاني في الخطة.",
         "بوست فشل؟ «اطلب من PIX يصلحه». مسودة؟ «كمّل هالبوست».",
         "«تحديث من Zernio» يجيب كل شي الحين (ويتحدث بروحه كل 5 دقايق).",
+        "<b>👤 البروفايل</b> (زر العرض الثالث، عدال شبكة وقائمة): حسابك مثل ما يشوفونه الناس. كل بوست نازل على المنصة، الأحدث أول، مع اللايكات والتعليقات والمشاهدات؛ ومعاهم البوستات اللي نزلت من برّا هالتطبيق. اختار المنصة من فوق؛ وستورياتك النازلة الحين فوق الشبكة؛ و<b>حمّل بوستات أكثر</b> يرجع لورا. اضغط بوست عشان تفتحه: الصورة أو الفيديو، الكابشن، الأرقام، و<b>تعليقاته كمحادثة</b> (الردود تحت تعليقها، وردودك معلّمة). ومن هناك: <b>رد</b> على تعليق، اكتب <b>تعليق منك</b>، <b>اخفِ</b> أو <b>احذف</b> تعليق (تكتب delete)، و<b>♥ لايك</b>. كل اللي تكتبه عام وما ينزل إلا لما تضغط الزر. اللايكات: انستقرام يسمح فيها بس للحسابات المربوطة عن طريق Facebook Login؛ وإذا حسابك مو جذي، رسالة تقول لك مرة وحدة والقلوب تختفي. الصفحة تنقرا لما تفتحها وتنحفظ 5 دقايق؛ و<b>↻ اقرا مرة ثانية</b> يقراها الحين.",
         "<b>تحديث سريع (إجابات محفوظة)</b>: اللوحة تحتفظ باللي قاله Zernio وتسأل مرة ثانية بس عن اللي ممكن يتغيّر. بوستاتك وحساباتك وعدد التعليقات تنقرا جديدة دايماً. تعليقات البوست تنقرا مرة ثانية إذا تغيّر عددها؛ وأرقامك (الوصول، أفضل وقت، الجمهور) كل كم دقيقة أو ساعة لأنها تتغيّر ببطء. فبعد ما تجدول أو تنقل أو تلغي بوست، الصفحة تتحدث بثواني بدل دقيقة. و<b>تحديث من Zernio</b> يقرا الأرقام مرة ثانية فوراً. وإذا Zernio ما رد، آخر إجابة زينة تظل على الشاشة. وكل المحفوظ على هالجهاز بس.",
         "<b>ألغِ</b> أي بوست: افتحه واضغط «ألغِ البوست» (أو من التقويم، أو تبويب البوست، أو Ctrl+K ← ألغِ بوست)، واكتب <b>cancel</b>. المجدول ما ينزل والمسودة تظل؛ وبوستات Instagram المنشورة تنحذف من تطبيق Instagram."]],
       ["النمو", [
@@ -7008,6 +7044,8 @@
         "رديت من تطبيق Instagram (رد، أو منشن، أو بالخاص)؟ ينتقل لـ«انتهت» بعد. <b>▶ شوفه</b> يفتح البوست اللي عليه التعليق.",
         "<b>✉ الرسايل</b> (المفتاح فوق بالرسائل: التعليقات | الرسايل): رسايلك الخاصة بانستقرام وفيسبوك. اختار محادثة عشان تقراها؛ <b>مو مقروءة</b> يعرض الجديدة بس، و↻ يحدّث. <b>القراية خاصة</b>: ما ينحط شي كمقروء والشخص ما يشوف «Seen» إلا إذا ضغطت <b>✓ علّمها مقروءة</b>.",
         "<b>رد على رسالة</b>: اكتب بالمربع واضغط <b>أرسل</b> (Ctrl+Enter). <b>✨ خل PIX يكتب رد</b> يحط مسودة بالمربع: عدّلها وبعدين أرسل. ما ينرسل شي بدون ضغطتك. والسطر فوق المربع يقول لك لمتى تقدر ترد: انستقرام يسمح 24 ساعة بعد آخر رسالة منهم، ولين 7 أيام لرد تكتبه بيدك، وبعدها لا لين يراسلونك مرة ثانية.",
+        "<b>أرقام «مو مقروءة» صارت لك</b>: المحادثة يطلع عليها رقم بس إذا الطرف الثاني كتب آخر شي، والرقم هو رسايله من بعد آخر رسالة منك. <b>افتح المحادثة ورقمها يروح</b>، هني بس: الطرف الثاني ما يشوف «شوهدت» إلا إذا ضغطت <b>✓ علّمها مقروءة</b>. ورسالة جديدة منه ترجّع رقم. والمحادثة اللي رديت عليها من تطبيق انستقرام ما يطلع عليها شي (عدّاد المنصة نفسه كان بيقول 27). والنقطة الصغيرة معناها إن اللوحة قاعدة تشوف منو كتب آخر شي.",
+        "<b>⚡ التفاعلات</b> (المفتاح الثالث فوق بالرسائل): كل اللي سووه الناس بقائمة وحدة، الأحدث أول: تعليقات، ردود داخل المحادثات، رسايل تنتظرك، ومنشن. تنقرا <b>عند الطلب</b>: لما تفتحها، ولما تضغط <b>↻ شيّك الحين</b>. وما في شي هناك يشيّك بالخلفية. <b>جديد</b> يعلّم اللي وصل من آخر مرة شفتها. اضغط سطر عشان تتصرف: التعليق يفتح محادثة بوسته، الرسالة تفتح الشات، والمنشن يفتح نافذة صغيرة ترد منها (انستقرام) أو تفتحه بالمنصة. المنشن يغطي آخر 7 أيام: صفحات شركات لينكدإن، صفحات فيسبوك، وحسابات انستقرام المربوطة عن طريق Facebook Login.",
         "تحت: الرسائل التلقائية بالكلمات وأسئلة البداية."]],
       ["الشغل مع PIX", [
         "<b>Enter</b> يرسل رسالتك؛ و<b>Shift+Enter</b> أو <b>Ctrl+Enter</b> لسطر جديد.",
@@ -7535,7 +7573,13 @@
   /* ---------- Inbox → Messages: read DM threads and reply ---------- */
   // Reading is quiet (nothing is marked read, no "Seen"); a reply goes out only when you press Send.
   const DM = { mode: "comments", threads: [], next: null, unread: null, only: false, cur: null, data: null, busy: false, listAt: 0, chatAt: 0, err: "" };
-  try { DM.mode = localStorage.getItem("bps.ibxMode") === "messages" ? "messages" : "comments"; } catch (e) {}
+  try { const m = localStorage.getItem("bps.ibxMode"); DM.mode = ["messages", "activity"].includes(m) ? m : "comments"; } catch (e) {}
+  const quietApi = async (path, body) => {      // an action of the user's own that sends nothing to PIX
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-BPS-Token": TOKEN }, body: JSON.stringify(body) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
+    return j;
+  };
   const dmApi = async (body) => {      // like post(), without the "sent to PIX" fly-away: reading a thread sends nothing to PIX
     const r = await fetch("/api/dms", { method: "POST", headers: { "Content-Type": "application/json", "X-BPS-Token": TOKEN }, body: JSON.stringify(body) });
     let j = {}; try { j = await r.json(); } catch (e) {}
@@ -7549,14 +7593,17 @@
   function renderIbxMode() {
     const host = $("#ibxMode"); if (!host) return;
     host.innerHTML = "";
-    const pick = (m) => { DM.mode = m; try { localStorage.setItem("bps.ibxMode", m); } catch (e) {} renderIbxMode(); if (m === "messages") dmLoad(true); };
+    const pick = (m) => { DM.mode = m; try { localStorage.setItem("bps.ibxMode", m); } catch (e) {} renderIbxMode(); if (m === "messages") dmLoad(true); if (m === "activity") { IX.base = null; ixLoad(false); } };
     host.append(el("div", { class: "seg ibx-mode-seg", role: "group" },
       el("button", { class: "btn" + (DM.mode === "comments" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "comments"), onclick: () => pick("comments") }, "💬 " + t("dmTabC")),
       el("button", { class: "btn dm-tab" + (DM.mode === "messages" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "messages"), onclick: () => pick("messages") },
-        "✉ " + t("dmTabM"), DM.unread ? el("span", { class: "dm-badge" }, String(DM.unread)) : null)));
+        "✉ " + t("dmTabM"), DM.unread ? el("span", { class: "dm-badge" }, String(DM.unread)) : null),
+      el("button", { class: "btn ix-tab" + (DM.mode === "activity" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "activity"), onclick: () => pick("activity") }, "⚡ " + t("ixTab"))));
     $("#dmView").hidden = DM.mode !== "messages";
-    $("#ibxComments").hidden = DM.mode === "messages";
+    $("#ixView").hidden = DM.mode !== "activity";
+    $("#ibxComments").hidden = DM.mode !== "comments";
     if (DM.mode === "messages") { renderDmList(); renderDmChat(); }
+    if (DM.mode === "activity") renderIx();
   }
   async function dmLoad(fresh, more) {
     if (DM.busy) return;
@@ -7568,7 +7615,11 @@
       // the open conversation is read again only when the list says it changed (one request watches them all)
       const cur = DM.cur && DM.threads.find((x) => x.id === DM.cur.id);
       if (cur && DM.data && cur.at !== DM.cur.at) { DM.cur = cur; DM.chatAt = Date.now(); dmOpen(cur, true); }
-      if (r.unread != null && r.unread !== DM.unread) { DM.unread = r.unread; if (!more) renderIbxMode(); }
+      // the number on the tab: conversations here where they wrote last (not Zernio's count, which includes ones you answered)
+      if (!more && r.waiting != null && r.waiting !== DM.unread) { DM.unread = r.waiting; renderIbxMode(); }
+      // some numbers are still being looked at: ask again in a moment (a few times), so they settle without a click
+      DM.checks = r.checking ? (DM.checks || 0) + 1 : 0;
+      if (r.checking && DM.checks < 6 && !more) setTimeout(() => { if (DM.mode === "messages" && state.view === "inbox") dmLoad(false); }, 3000);
     } catch (e) { DM.err = e.message; }
     DM.busy = false;
     renderDmList();
@@ -7589,11 +7640,12 @@
       const on = DM.cur && DM.cur.id === th.id;
       const av = dmSafe(th.picture) ? el("img", { class: "dm-av", src: th.picture, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.replaceWith(el("span", { class: "dm-av none" }, (th.name || "?").slice(0, 1).toUpperCase())) })
         : el("span", { class: "dm-av none" }, (th.name || "?").slice(0, 1).toUpperCase());
-      ul.append(el("button", { class: "dm-th" + (on ? " on" : "") + (th.unread ? " unread" : ""), type: "button", role: "listitem", onclick: () => dmOpen(th) },
+      ul.append(el("button", { class: "dm-th" + (on ? " on" : "") + (th.unread && !th.unsure ? " unread" : ""), type: "button", role: "listitem", onclick: () => dmOpen(th) },
         av, el("span", { class: "dm-th-main" },
           el("span", { class: "dm-th-top" }, el("b", { dir: "auto" }, th.name || "—"), el("small", {}, dmWhen(th.at))),
           el("span", { class: "dm-th-last", dir: "auto" }, th.last || "…")),
-        th.unread ? el("span", { class: "dm-badge" }, String(th.unread)) : th.draft ? el("small", { class: "conf medium" }, t("dmHasDraft")) : null));
+        th.unsure ? el("span", { class: "dm-dot", title: t("dmUnsure"), "aria-label": t("dmUnsure") }) : th.unread ? el("span", { class: "dm-badge" }, th.unread > 99 ? "99+" : String(th.unread))
+          : th.draft ? el("small", { class: "conf medium" }, t("dmHasDraft")) : null));
     });
     host.append(ul);
     if (DM.next) host.append(el("button", { class: "btn sm dm-more", type: "button", onclick: () => dmLoad(false, true) }, t("dmLoadMore")));
@@ -7606,6 +7658,12 @@
       const sig = JSON.stringify(r.messages) + "|" + (r.draft || "");
       if (quiet && sig === DM.sig) return;
       DM.sig = sig; DM.data = r; DM.chatAt = Date.now();
+      if (th.unread || th.unsure) {                                // you opened it: its number goes (here only; they don't see "Seen")
+        if (th.unread && !th.unsure && DM.unread) DM.unread -= 1;
+        th.unseen = !!(r.waiting && r.waiting.n); th.unread = 0; th.unsure = false;
+        const b = document.querySelector("#ibxMode .dm-badge");      // the switch's number, without redrawing the open chat
+        if (b) { if (DM.unread) b.textContent = String(DM.unread); else b.remove(); }
+        renderDmList(); }
       renderDmChat(quiet);
     } catch (e) { if (!quiet) { DM.data = { messages: [], window: { state: "closed" }, error: e.message }; renderDmChat(); } }
   }
@@ -7616,9 +7674,9 @@
     const typed = keepBox && old ? old.value : null, focused = keepBox && old && document.activeElement === old;
     host.innerHTML = "";
     if (!th) { host.append(el("div", { class: "dm-empty" }, el("p", {}, "✉ " + t("dmPick")), el("p", { class: "hint" }, t("dmQuiet")))); return; }
-    const seenBtn = th.unread ? el("button", { class: "btn sm dm-seen", type: "button", title: t("dmSeenTip"), onclick: async (e) => {
+    const seenBtn = th.unseen ? el("button", { class: "btn sm dm-seen", type: "button", title: t("dmSeenTip"), onclick: async (e) => {
       e.target.disabled = true;
-      try { await dmApi({ op: "read", thread: th.id, accountId: th.accountId }); th.unread = 0; toast(t("dmSeenOk")); renderDmList(); renderDmChat(true); dmLoad(true); }
+      try { await dmApi({ op: "read", thread: th.id, accountId: th.accountId }); th.unread = 0; th.unseen = false; toast(t("dmSeenOk")); renderDmList(); renderDmChat(true); dmLoad(true); }
       catch (x) { toast(x.message); e.target.disabled = false; } } }, "✓ " + t("dmSeen")) : null;
     host.append(el("header", { class: "dm-head" },
       el("button", { class: "btn sm dm-back", type: "button", "aria-label": t("back") || "Back", onclick: () => { DM.cur = null; DM.data = null; renderDmList(); renderDmChat(); } }, "←"),
@@ -7673,9 +7731,277 @@
     if (!keepBox) log.scrollTop = log.scrollHeight; else if (log.scrollHeight - log.clientHeight < 80) log.scrollTop = log.scrollHeight;
     requestAnimationFrame(() => { if (!keepBox) log.scrollTop = log.scrollHeight; });
   }
+
+  /* ---------- Posts → Profile: your live posts as people see them; one post's conversation ---------- */
+  // Read when you look (a page is kept 5 minutes); nothing here runs in the background.
+  const PF = { acc: "", data: null, busy: false, err: "", at: 0 };
+  try { PF.acc = localStorage.getItem("bps.pfAcc") || ""; } catch (e) {}
+  const pfApi = (body) => quietApi("/api/profile", body);
+  const pfCode = (u) => { const m = /\/(?:p|reel|reels|tv)\/([^/?#]+)/.exec(String(u || "")); return m ? m[1] : String(u || "").split("?")[0].replace(/\/+$/, ""); };
+  const pfImg = (u, cls) => dmSafe(u)
+    ? el("img", { class: cls || "", src: u, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.replaceWith(el("span", { class: "pf-noimg" }, "▦")) })
+    : el("span", { class: "pf-noimg" }, "▦");
+  async function pfLoad(fresh, more) {
+    if (PF.busy) return;
+    PF.busy = true; PF.err = ""; pfDraw();
+    try {
+      const r = await pfApi({ op: "grid", accountId: PF.acc, fresh: !!fresh, cursor: more && PF.data ? PF.data.next : "" });
+      if (more && PF.data) { PF.data.posts = PF.data.posts.concat(r.posts || []); PF.data.next = r.next || null; }
+      else { PF.data = r; PF.acc = (r.account || {}).id || PF.acc; }
+      PF.at = Date.now();
+    } catch (e) { PF.err = e.message; }
+    PF.busy = false; pfDraw();
+  }
+  function renderProfile() {                    // from renderPosts, each time the page is drawn: cheap unless the view just opened
+    const host = $("#zList");
+    if (!host.querySelector(".pf")) { host.innerHTML = ""; host.classList.remove("zgrid"); host.append(el("div", { class: "pf" })); pfDraw(); }
+    if (!PF.busy && !PF.err && (!PF.data || Date.now() - PF.at > 5 * 60000) && state.view === "posts") pfLoad(false);
+  }
+  function pfTile(p) {
+    return el("button", { class: "pf-tile", type: "button", title: (p.caption || "").split("\n")[0].slice(0, 120), "data-pid": p.id, onclick: () => openProfilePost(p) },
+      pfImg(p.thumb), p.kind === "reel" ? el("span", { class: "pf-kind", "aria-hidden": "true" }, "▶") : null,
+      el("span", { class: "pf-over" }, p.likes != null ? el("span", {}, "♥ " + fmt(p.likes)) : null, el("span", {}, "💬 " + fmt(p.comments || 0)),
+        p.views != null ? el("span", {}, "👁 " + fmt(p.views)) : null));
+  }
+  function pfDraw() {
+    const host = $("#zList .pf"); if (!host) return;
+    const d = PF.data, a = (d && d.account) || {};
+    host.innerHTML = "";
+    const accs = (d && d.accounts) || [];
+    const bar = el("div", { class: "pf-bar" });
+    if (accs.length > 1) bar.append(el("div", { class: "seg pf-accs", role: "group", "aria-label": t("pfAccount") }, accs.map((x) =>
+      el("button", { class: "btn sm" + (x.id === a.id ? " on" : ""), type: "button", "aria-pressed": String(x.id === a.id), title: x.username ? "@" + x.username : "",
+        onclick: () => { if (x.id === a.id || PF.busy) return; PF.acc = x.id; try { localStorage.setItem("bps.pfAcc", x.id); } catch (e) {} PF.data = null; pfLoad(false); } },
+        NET_NAME[x.platform] || x.platform))));
+    bar.append(el("span", { class: "label pf-when" }, PF.busy ? t("pfLoading") : PF.at ? t("pfUpdated").replace("{t}", ago(PF.at / 1000)) : ""),
+      el("button", { class: "btn sm pf-refresh", type: "button", disabled: PF.busy ? "" : null, onclick: () => pfLoad(true) }, "↻ " + t("pfRefresh")));
+    host.append(bar);
+    if (PF.err) host.append(el("p", { class: "err" }, PF.err));
+    if (!d) { if (!PF.err) host.append(el("p", { class: "empty pulse" }, t("pfLoading"))); return; }
+    const net = NET_NAME[a.platform] || a.platform, letter = String(a.name || a.username || "?").slice(0, 1).toUpperCase();
+    host.append(el("header", { class: "pf-head" },
+      dmSafe(a.picture) ? el("img", { class: "pf-av", src: a.picture, alt: "", referrerpolicy: "no-referrer", onerror: (e) => e.target.replaceWith(el("span", { class: "pf-av none" }, letter)) })
+        : el("span", { class: "pf-av none" }, letter),
+      el("div", { class: "pf-who" },
+        el("h2", { dir: "auto" }, a.name || a.username || "—"),
+        el("small", { dir: "ltr" }, (a.username && a.username !== a.name ? "@" + a.username + " · " : "") + net),
+        a.bio ? el("p", { class: "pf-bio", dir: "auto" }, a.bio) : null,
+        el("div", { class: "pf-nums" }, a.followers != null ? el("span", {}, el("b", {}, fmt(a.followers)), " " + t("followers")) : null,
+          el("span", {}, el("b", {}, d.posts.length + (d.next ? "+" : "")), " " + t("pfPosts")))),
+      dmSafe(a.url) ? el("a", { class: "btn sm pf-open", href: a.url, target: "_blank", rel: "noopener" }, t("pfOpenOn").replace("{net}", net) + " ↗") : null));
+    if ((d.stories || []).length) host.append(el("div", { class: "pf-stories" }, el("span", { class: "label" }, "⭕ " + t("pfStories").replace("{n}", d.stories.length)),
+      d.stories.map((s) => el("a", { class: "pf-story", href: dmSafe(s.url) || dmSafe(s.media) || "#", target: "_blank", rel: "noopener", title: s.at ? dt(s.at) : "" },
+        dmSafe(s.thumb) ? el("img", { src: s.thumb, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.replaceWith(document.createTextNode("⭕")) }) : (s.video ? "▶" : "⭕")))));
+    if (!d.posts.length) host.append(el("p", { class: "empty" }, t("pfNone")));
+    host.append(el("div", { class: "pf-grid" }, d.posts.map(pfTile)));
+    if (d.next) host.append(el("button", { class: "btn pf-more", type: "button", disabled: PF.busy ? "" : null, onclick: () => pfLoad(false, true) }, PF.busy ? t("pfLoading") : t("pfMore")));
+    host.append(el("p", { class: "hint pf-note" }, t("pfNote")));
+  }
+  // One post: picture or video, caption, numbers, and its comments as a conversation. Reply, comment, like, hide, delete.
+  function openProfilePost(p, focusId) {
+    const build = (body) => {
+      const zp = (state.z || {}).zposts || [];
+      const zrow = (p.zid && zp.find((r) => r.id === p.zid)) || (p.url && zp.find((r) => (r.platforms || []).some((pp) => pp.url && pfCode(pp.url) === pfCode(p.url)))) || null;
+      const S = { data: null, err: "", busy: true, replyTo: null, del: null, liked: false, focused: false };
+      const net = NET_NAME[p.platform] || p.platform;
+      const ids = (c) => ({ postId: p.id, accountId: p.accountId, commentId: c.id });
+      const thread = el("div", { class: "pp-thread", "aria-live": "polite" }), title = el("h3", { class: "pp-title" }), box = el("div", { class: "pp-box" }), nums = el("div", { class: "pp-nums" });
+      const canLike = () => !(S.data && S.data.can && S.data.can.like === false);
+      const changed = () => { lastZSig = ""; loadZernio(); if (PF.data) PF.at = 0; };       // the Inbox and the grid read again
+      const pull = async (fresh) => {
+        S.busy = true; draw();
+        try { S.data = await pfApi({ op: "post", postId: p.id, accountId: p.accountId, count: !fresh && Number.isInteger(p.comments) ? p.comments : null, fresh: !!fresh }); S.err = ""; }
+        catch (e) { S.err = e.message; }
+        S.busy = false; draw(); drawNums();
+      };
+      const act = async (fn, okMsg) => { try { await fn(); if (okMsg) toast(okMsg); await pull(true); changed(); } catch (e) { toast(e.message); } };
+      const like = async (c) => {
+        try {
+          const r = await pfApi({ op: "like", postId: p.id, accountId: p.accountId, commentId: c ? c.id : "", on: c ? !c.liked : !S.liked });
+          if (c) { c.liked = r.liked; c.likes = Math.max(0, (c.likes || 0) + (r.liked ? 1 : -1)); }
+          else { S.liked = r.liked; if (p.likes != null) p.likes = Math.max(0, p.likes + (r.liked ? 1 : -1)); }
+          draw(); drawNums();
+        } catch (e) { toast(e.message); await pull(false); }                          // the answer says whether likes are possible at all
+      };
+      const node = (c, top) => {
+        const row = el("div", { class: "pp-c" + (c.mine ? " mine" : "") + (c.hidden ? " is-hidden" : "") + (focusId && c.id === focusId ? " focus" : ""), "data-cid": c.id });
+        const acts = el("div", { class: "pp-acts" });
+        if (canLike()) acts.append(el("button", { class: "btn sm pp-like" + (c.liked ? " on" : ""), type: "button", "aria-pressed": String(!!c.liked), "aria-label": t("pfLike"), onclick: () => like(c) }, "♥" + (c.likes ? " " + fmt(c.likes) : "")));
+        else if (c.likes) acts.append(el("small", { class: "pp-likes" }, "♥ " + fmt(c.likes)));
+        if (!c.mine && c.can.reply) acts.append(el("button", { class: "btn sm pp-reply", type: "button", onclick: () => { S.replyTo = c; drawBox(); const ta = box.querySelector("textarea"); if (ta) ta.focus(); } }, "↩ " + t("pfReply")));
+        if (!c.mine && c.can.hide) acts.append(el("button", { class: "btn sm pp-hide", type: "button",
+          onclick: () => act(() => quietApi("/api/inbox", { op: c.hidden ? "show" : "hide", ...ids(c) }), t(c.hidden ? "pfShown" : "pfHidden")) }, t(c.hidden ? "pfShow" : "pfHide")));
+        if (c.can.delete) acts.append(el("button", { class: "btn sm danger-ghost pp-del-btn", type: "button", onclick: () => { S.del = S.del === c.id ? null : c.id; draw(); } }, t("pfDelete") + "…"));
+        row.append(el("div", { class: "pp-top" }, el("b", { dir: "auto" }, c.mine ? t("dmYou") : ibxName(c.author)), c.hidden ? el("small", { class: "conf low" }, t("pfHiddenTag")) : null,
+            el("small", {}, c.at ? ibxTime(c.at) : "")),
+          el("div", { class: "pp-text", dir: "auto" }, c.text || "…"), acts);
+        if (S.del === c.id) {
+          const inp = el("input", { type: "text", class: "go-input", placeholder: "delete", autocomplete: "off", spellcheck: "false", "aria-label": t("ibxDelType") });
+          const ok = el("button", { class: "btn sm on danger", type: "button", disabled: "" }, t("ibxDelBtn"));
+          inp.addEventListener("input", () => { ok.disabled = inp.value.trim().toLowerCase() !== "delete"; });
+          ok.addEventListener("click", () => { const typed = inp.value; S.del = null; act(() => quietApi("/api/inbox", { op: "delete", ...ids(c), confirm: typed }), t("ibxDeleted")); });
+          row.append(el("div", { class: "pp-del" }, el("small", {}, t("ibxDelType")), inp, ok));
+        }
+        if (top && (c.replies || []).length) row.append(el("div", { class: "pp-replies" }, c.replies.map((r) => node(r, false))));
+        return row;
+      };
+      const draw = () => {
+        title.textContent = "💬 " + t("pfComments") + (S.data ? " · " + S.data.count : "");
+        thread.innerHTML = "";
+        if (S.err) thread.append(el("p", { class: "err" }, S.err));
+        if (S.busy && !S.data) thread.append(el("p", { class: "empty pulse" }, t("pfLoading")));
+        else if (S.data && !S.data.comments.length) thread.append(el("p", { class: "empty" }, t("pfNoComments")));
+        else if (S.data) { S.data.comments.forEach((c) => thread.append(node(c, true))); if (S.data.more) thread.append(el("p", { class: "hint" }, t("pfMoreOlder"))); }
+        const f = focusId && !S.focused && thread.querySelector(".pp-c.focus");
+        if (f) { S.focused = true; setTimeout(() => f.scrollIntoView({ block: "center" }), 60); }
+      };
+      const drawNums = () => {
+        nums.innerHTML = "";
+        [["♥", p.likes, "pfLikes"], ["💬", S.data ? S.data.count : p.comments, "pfComments"], ["👁", p.views, "pfViews"], ["◎", p.reach, "pfReach"], ["🔖", p.saves, "pfSaves"], ["↗", p.shares, "pfShares"]]
+          .filter(([, v]) => v != null).forEach(([i, v, k]) => nums.append(el("span", { class: "chip" }, i + " " + fmt(v) + " " + t(k))));
+        if (canLike()) nums.append(el("button", { class: "btn sm pp-like-post" + (S.liked ? " on" : ""), type: "button", "aria-pressed": String(S.liked), onclick: () => like(null) }, "♥ " + t(S.liked ? "pfLiked" : "pfLike")));
+      };
+      const drawBox = () => {
+        const old = box.querySelector("textarea"), val = old ? old.value : "";
+        box.innerHTML = "";
+        const ta = el("textarea", { rows: 2, dir: "auto", maxlength: "2200", placeholder: S.replyTo ? t("pfReplyPh").replace("{name}", ibxName(S.replyTo.author)) : t("pfCommentPh") });
+        ta.value = val;
+        const err = el("div", { class: "err", role: "alert" });
+        const send = el("button", { class: "btn on pp-send", type: "button", disabled: val.trim() ? null : "" }, S.replyTo ? t("pfSendReply") : t("pfSendComment"));
+        ta.addEventListener("input", () => { send.disabled = !ta.value.trim(); });
+        ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send.click(); });
+        send.addEventListener("click", async () => {
+          const text = ta.value.trim(); if (!text) return;
+          send.disabled = true; err.textContent = "";
+          try {
+            const reply = S.replyTo;
+            if (reply) await quietApi("/api/inbox", { op: "reply", ...ids(reply), text });
+            else await pfApi({ op: "comment", postId: p.id, accountId: p.accountId, text });
+            ta.value = ""; S.replyTo = null; toast("✓ " + t(reply ? "pfReplySent" : "pfCommentSent")); drawBox();
+            if (Number.isInteger(p.comments)) p.comments += 1;
+            await pull(true); changed();
+          } catch (e) { err.textContent = e.message; send.disabled = false; }
+        });
+        box.append(...[S.replyTo ? el("div", { class: "pp-replyto" }, el("small", {}, "↩ " + t("pfReplyingTo").replace("{name}", ibxName(S.replyTo.author))),
+            el("button", { class: "btn sm", type: "button", "aria-label": t("cancel"), onclick: () => { S.replyTo = null; drawBox(); } }, "✕")) : null,
+          ta, err, el("div", { class: "pp-box-acts" }, el("small", { class: "hint" }, t("pfPublic")), send)].filter(Boolean));      // a bare null would print as text
+      };
+      body.append(el("div", { class: "zdetail pp" },
+        zrow ? postViewer(zrow) : el("div", { class: "pp-media" }, pfImg(p.thumb, "pp-big"),
+          p.kind === "reel" && dmSafe(p.url) ? el("a", { class: "btn sm", href: p.url, target: "_blank", rel: "noopener" }, "▶ " + t("pfWatch").replace("{net}", net) + " ↗") : null),
+        el("div", { class: "pp-side" },
+          el("div", { class: "zrow-head" }, el("span", { class: "net n-" + p.platform }, NET[p.platform] || p.platform), el("span", { class: "label" }, p.at ? dt(p.at) : ""),
+            dmSafe(p.url) ? el("a", { class: "pp-open", href: p.url, target: "_blank", rel: "noopener" }, t("pfOpenOn").replace("{net}", net) + " ↗") : null),
+          el("div", { class: "zfullcap pp-cap", style: "unicode-bidi:plaintext" }, p.caption || "—"),
+          nums,
+          el("div", { class: "pp-chead" }, title, el("button", { class: "btn sm pp-refresh", type: "button", title: t("pfRefresh"), "aria-label": t("pfRefresh"), onclick: () => pull(true) }, "↻")),
+          thread, box)));
+      const acts = el("div", { class: "actions" });
+      if (zrow) acts.append(el("button", { class: "btn pp-details", type: "button", onclick: () => openPostDetail(zrow) }, t("pfDetails")));
+      acts.append(el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("close")));
+      body.append(acts);
+      drawNums(); draw(); drawBox(); pull(false);
+    };
+    modal.open ? closeModal(() => showModal("zpost", build)) : showModal("zpost", build);
+  }
+
+  /* ---------- Inbox → Interactions: comments, messages and mentions in one list, on demand ---------- */
+  const IX = { data: null, busy: false, err: "", filter: "all", at: 0, shown: 60, base: null, tries: 0 };
+  async function ixLoad(fresh) {
+    if (IX.busy) return;
+    IX.busy = true; IX.err = ""; renderIx();
+    try {
+      const r = await quietApi("/api/activity", { op: "check", fresh: !!fresh });
+      IX.data = r; IX.at = Date.now();
+      if (IX.base == null) { IX.base = r.seen || 0; quietApi("/api/activity", { op: "seen" }).catch(() => {}); }      // "New" = since your last look
+      if (fresh) { lastZSig = ""; loadZernio(); }
+      IX.tries = r.checking ? IX.tries + 1 : 0;
+      if (r.checking && IX.tries < 5) setTimeout(() => { if (DM.mode === "activity" && state.view === "inbox") ixLoad(false); }, 3500);
+    } catch (e) { IX.err = e.message; }
+    IX.busy = false; renderIx();
+  }
+  function ixItems() {
+    const z = state.z || {}, d = IX.data || {}, base = (IX.base || 0) * 1000, out = [];
+    (z.comments || []).forEach((c) => { const po = (z.commentPosts || {})[c.postId] || {};
+      out.push({ kind: c.parentId ? "reply" : "comment", group: "comments", at: Date.parse(c.createdAt) || 0, who: ibxName(c.author), text: c.text, platform: c.platform,
+        sub: (po.caption || "").split("\n")[0].slice(0, 70), thumb: po.thumb, c, po }); });
+    (d.messages || []).filter((m) => m.unread || m.unsure).forEach((m) => out.push({ kind: "message", group: "messages", at: Date.parse(m.at) || 0, who: m.name || "—", text: m.last || "…",
+      platform: m.platform, thumb: m.picture, n: m.unsure ? 0 : m.unread, m }));
+    (d.mentions || []).forEach((x) => out.push({ kind: "mention", group: "mentions", at: Date.parse(x.at) || 0, who: x.who ? (x.platform === "instagram" ? "@" + x.who : x.who) : t("ibxSomeone"),
+      text: x.text || t("ixMentionNoText"), platform: x.platform, thumb: x.picture, x }));
+    out.forEach((i) => { i.fresh = base > 0 && i.at > base; });
+    return out.sort((a, b) => b.at - a.at);
+  }
+  function ixOpen(i) {
+    if (i.kind === "message") { DM.mode = "messages"; try { localStorage.setItem("bps.ibxMode", "messages"); } catch (e) {} renderIbxMode(); dmLoad(false); dmOpen(i.m); return; }
+    if (i.kind === "mention") return openMention(i.x);
+    const c = i.c, po = i.po;
+    openProfilePost({ id: c.postId, accountId: c.accountId, platform: c.platform, url: po.permalink, thumb: po.thumb, caption: po.caption, comments: null, at: null,
+      kind: /\/reels?\//.test(po.permalink || "") ? "reel" : "post", zid: null }, c.id);
+  }
+  function openMention(x) {
+    const build = (body) => {
+      const ta = el("textarea", { rows: 3, dir: "auto", maxlength: "2200", placeholder: t("ixMentionPh") });
+      const err = el("div", { class: "err", role: "alert" });
+      const send = el("button", { class: "btn on ix-send", type: "button", disabled: "" }, t("pfSendReply"));
+      ta.addEventListener("input", () => { send.disabled = !ta.value.trim(); });
+      send.addEventListener("click", async () => {
+        send.disabled = true; err.textContent = "";
+        try { await quietApi("/api/activity", { op: "reply_mention", accountId: x.accountId, mediaId: x.mediaId, commentId: x.commentId || "", text: ta.value });
+          closeModal(() => { toast("✓ " + t("pfReplySent")); renderQuestion(); }); }
+        catch (e) { err.textContent = e.message; send.disabled = false; }
+      });
+      const who = x.who ? (x.platform === "instagram" ? "@" + x.who : x.who) : t("ibxSomeone");
+      body.append(el("div", { class: "label kicker" }, t("ixMentions") + " · " + (NET_NAME[x.platform] || x.platform)), el("h2", { id: "mTitle", dir: "auto" }, t("ixMentionTitle").replace("{name}", who)),
+        el("div", { class: "daypost" }, el("div", { style: "unicode-bidi:plaintext" }, x.text || t("ixMentionNoText"))),
+        x.canReply ? el("div", { class: "field" }, ta, el("small", { class: "hint" }, t("pfPublic"))) : el("p", { class: "hint" }, t("ixMentionOpenOnly")), err,
+        el("div", { class: "actions" }, dmSafe(x.url) ? el("a", { class: "btn", href: x.url, target: "_blank", rel: "noopener" }, t("ixOpenLink") + " ↗") : null,
+          el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("close")), x.canReply ? send : null));
+    };
+    modal.open ? closeModal(() => showModal("mention", build)) : showModal("mention", build);
+  }
+  function renderIx() {
+    const host = $("#ixView"); if (!host || DM.mode !== "activity") return;
+    host.innerHTML = "";
+    const all = ixItems();
+    const n = (g) => all.filter((i) => i.group === g).length;
+    const tabs = [["all", t("ixAll"), all.length], ["comments", t("dmTabC"), n("comments")], ["messages", t("dmTabM"), n("messages")], ["mentions", t("ixMentions"), n("mentions")]];
+    host.append(el("header", { class: "ix-bar" },
+      el("div", { class: "seg", role: "group" }, tabs.map(([k, label, c]) => el("button", { class: "btn sm ix-f" + (IX.filter === k ? " on" : ""), type: "button", "data-f": k, "aria-pressed": String(IX.filter === k),
+        onclick: () => { IX.filter = k; IX.shown = 60; renderIx(); } }, label + " · " + c))),
+      el("span", { class: "label ix-when" }, IX.busy ? t("ixChecking") : IX.at ? t("ixChecked").replace("{t}", ago(IX.at / 1000)) : ""),
+      el("button", { class: "btn sm on ix-check", type: "button", disabled: IX.busy ? "" : null, onclick: () => { IX.base = null; IX.tries = 0; ixLoad(true); } }, "↻ " + t("ixCheck"))));
+    host.append(el("p", { class: "hint ix-note" }, t("ixNote")));
+    if (IX.err) host.append(el("p", { class: "err" }, IX.err));
+    ((IX.data || {}).notes || []).forEach((x) => host.append(el("p", { class: "hint" }, x)));
+    const rows = all.filter((i) => IX.filter === "all" || i.group === IX.filter);
+    if (!rows.length) { host.append(el("p", { class: "empty" + (IX.busy ? " pulse" : "") }, IX.busy ? t("ixChecking") : IX.filter === "mentions" ? t("ixNoMentions") : t("ixNone"))); return; }
+    const list = el("div", { class: "ix-list", role: "list" });
+    let day = "";
+    rows.slice(0, IX.shown).forEach((i) => {
+      const when = new Date(i.at), k = i.at ? localDay(when) : "";
+      if (k !== day) { day = k; if (k) list.append(el("div", { class: "dm-day" }, when.toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" }))); }
+      const icon = { comment: "💬", reply: "↩", message: "✉", mention: "@" }[i.kind];
+      const what = i.kind === "message" ? t("ixMsg") + (i.n ? " · " + i.n : "") : i.kind === "mention" ? t("ixMentioned")
+        : t(i.kind === "reply" ? "ixReplied" : "ixCommented") + (i.sub ? " · " + i.sub : "");
+      list.append(el("button", { class: "ix-row" + (i.fresh ? " fresh" : ""), type: "button", role: "listitem", "data-kind": i.kind, onclick: () => ixOpen(i) },
+        el("span", { class: "ix-ico", "aria-hidden": "true" }, icon),
+        el("span", { class: "ix-main" },
+          el("span", { class: "ix-top" }, el("b", { dir: "auto" }, i.who), el("span", { class: "net n-" + i.platform }, NET[i.platform] || i.platform),
+            i.fresh ? el("span", { class: "ix-new" }, t("ixNew")) : null, el("small", {}, i.at ? ibxTime(when.toISOString()) : "")),
+          el("span", { class: "ix-text", dir: "auto" }, i.text || "…"),
+          el("span", { class: "ix-sub", dir: "auto" }, what)),
+        dmSafe(i.thumb) ? el("img", { class: "ix-thumb" + (i.kind === "comment" || i.kind === "reply" ? "" : " round"), src: i.thumb, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.remove() }) : null));
+    });
+    host.append(list);
+    if (rows.length > IX.shown) host.append(el("button", { class: "btn sm ix-more", type: "button", onclick: () => { IX.shown += 60; renderIx(); } }, t("ixMore").replace("{n}", rows.length - IX.shown)));
+  }
   // While Messages is on screen: the list every 20 s; the open thread when the list shows it changed,
   // and every 2 minutes in any case (never in a background tab)
   setInterval(() => {
+    // Interactions is on demand: read once when it is first on screen, then only when you press Check now
+    if (!document.hidden && state.view === "inbox" && DM.mode === "activity" && !IX.data && !IX.busy && !IX.err) ixLoad(false);
+    if (!document.hidden && state.view === "posts" && state.zview === "profile" && !PF.data && !PF.busy && !PF.err) pfLoad(false);
     if (document.hidden || state.view !== "inbox" || DM.mode !== "messages") return;
     if (Date.now() - DM.listAt > 20000) dmLoad(false);
     if (DM.cur && DM.data && Date.now() - DM.chatAt > 120000) { DM.chatAt = Date.now(); dmOpen(DM.cur, true); }
@@ -7972,7 +8298,15 @@
       dmSend: ["Send", "Sends exactly this text as a private message. Nothing is sent without this click. Ctrl+Enter works too."],
       dmAsk: ["Ask PIX to draft a reply", "PIX reads the last messages of this conversation and puts a draft in the box. You edit it and send it yourself."],
       dmWin: ["Reply window", "Instagram allows a reply for 24 hours after their last message, up to 7 days when you type it yourself. After that they must write first."],
-      dmOnly: ["Unread", "Shows only conversations with messages you haven't marked as read."],
+      dmOnly: ["Unread", "Shows only conversations where the other person wrote last. The number is their messages since your last one, so a thread you already answered in Instagram isn't counted. Opening a conversation clears its number here; they don't see “Seen” from that."],
+      dmDot: ["Checking", "The dashboard is looking at who wrote last in this conversation. The number appears in a moment."],
+      pfTab: ["Profile", "Your account as people see it: every live post, newest first, with likes and comments. Click a post to read its comments and reply."],
+      pfRefresh: ["Read again", "Reads this page from the network again now. Otherwise a page is kept 5 minutes."],
+      pfTile: ["A post", "Click to open it: picture or video, caption, numbers, and its comments as a conversation."],
+      ppSend: ["Comment / Send reply", "Posts exactly this text publicly as your account. Nothing is sent without this click. Ctrl+Enter works too."],
+      ppLike: ["Like", "Likes it as your account. Instagram allows this only for accounts connected through Facebook Login; if yours isn't, the hearts hide and a message says why."],
+      ixTab: ["Interactions", "One list of what people did, newest first: comments, replies, messages waiting for you, and mentions. Read only when you open it or press Check now."],
+      ixCheck: ["Check now", "Reads your posts' comment counts, the newest messages and the mentions now (a few requests, a few seconds). Nothing here checks in the background."],
       cancelBtn: ["Cancel", "Scheduled: removed from Zernio so it never goes out (the draft stays). Published: removed where the network allows; Instagram posts are deleted in the Instagram app. You type cancel to confirm."],
     },
     ar: {
@@ -8192,14 +8526,23 @@
       dmSend: ["أرسل", "يرسل هالنص بالضبط كرسالة خاصة. ما ينرسل شي بدون هالضغطة. و Ctrl+Enter يشتغل بعد."],
       dmAsk: ["خل PIX يكتب رد", "PIX يقرا آخر رسايل هالمحادثة ويحط مسودة بالمربع. أنت تعدّلها وترسلها بنفسك."],
       dmWin: ["مدة الرد", "انستقرام يسمح بالرد 24 ساعة بعد آخر رسالة منهم، ولين 7 أيام إذا كتبته بيدك. بعدها لازم يراسلونك أول."],
-      dmOnly: ["مو مقروءة", "يعرض بس المحادثات اللي فيها رسايل ما علّمتها مقروءة."],
+      dmOnly: ["مو مقروءة", "يعرض بس المحادثات اللي الطرف الثاني كتب فيها آخر شي. والرقم هو رسايله من بعد آخر رسالة منك، فالمحادثة اللي رديت عليها بانستقرام ما تنحسب. وفتح المحادثة يشيل رقمها هني؛ والطرف الثاني ما يشوف «شوهدت» من هالشي."],
+      dmDot: ["قاعد يشيّك", "اللوحة قاعدة تشوف منو كتب آخر شي بهالمحادثة. الرقم يطلع بعد شوي."],
+      pfTab: ["البروفايل", "حسابك مثل ما يشوفونه الناس: كل بوست نازل، الأحدث أول، مع اللايكات والتعليقات. اضغط بوست عشان تقرا تعليقاته وترد."],
+      pfRefresh: ["اقرا مرة ثانية", "يقرا هالصفحة من المنصة مرة ثانية الحين. غير جذي الصفحة تنحفظ 5 دقايق."],
+      pfTile: ["بوست", "اضغط عشان تفتحه: الصورة أو الفيديو، الكابشن، الأرقام، وتعليقاته كمحادثة."],
+      ppSend: ["علّق / ارسل الرد", "ينزّل هالنص بالضبط بشكل عام باسم حسابك. ما ينرسل شي بدون هالضغطة. و Ctrl+Enter يشتغل بعد."],
+      ppLike: ["لايك", "يسوي لايك باسم حسابك. انستقرام يسمح بهالشي بس للحسابات المربوطة عن طريق Facebook Login؛ وإذا حسابك مو جذي، القلوب تختفي ورسالة تقول ليش."],
+      ixTab: ["التفاعلات", "قائمة وحدة بكل اللي سووه الناس، الأحدث أول: تعليقات، ردود، رسايل تنتظرك، ومنشن. تنقرا بس لما تفتحها أو تضغط «شيّك الحين»."],
+      ixCheck: ["شيّك الحين", "يقرا عدد تعليقات بوستاتك وأحدث الرسايل والمنشن الحين (كم طلب، كم ثانية). وما في شي هني يشيّك بالخلفية."],
       cancelBtn: ["إلغاء", "المجدول: ينشال من Zernio وما ينزل (والمسودة تظل). المنشور: ينشال إذا المنصة تسمح؛ بوستات Instagram تنحذف من تطبيق Instagram. تكتب cancel للتأكيد."],
     },
   };
   // where each tip applies (first match wins, most specific first)
   const HELP_MAP = [
     [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
-    [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"],
+    [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"], [".dm-dot", "dmDot"],
+    [".zview-profile", "pfTab"], [".pf-refresh", "pfRefresh"], [".pf-tile", "pfTile"], [".pp-send", "ppSend"], [".pp-like, .pp-like-post", "ppLike"], [".ix-tab", "ixTab"], [".ix-check", "ixCheck"],
     [".pv-wrap", "viewer"], [".img-edit-btn", "imgEditBtn"], [".img-editpc-btn", "imgEditPc"], [".img-saveas-btn", "imgSaveAs"], [".img-folder-btn", "imgFolder"],
     [".img-open", "imgView"], [".img-proj-btn, .img-proj", "imgProj"], [".img-select-btn, .img-seltile", "imgSelect"], [".img-loose-btn", "imgLoose"], [".img-kind", "imgKind"], [".img-count", "imgCountCtl"], [".img-car-post", "imgCarPost"], [".img-tonp-btn", "imgToNP"], [".np-createimg", "npCreateImg"], [".ann-tools", "annTools"], [".ann-stage", "annStage"], [".ann-list", "annList"],
     [".ann-mask", "annMask"], [".ann-fs", "annFs"], [".ann-result", "annResult"],

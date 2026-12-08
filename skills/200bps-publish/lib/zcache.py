@@ -36,9 +36,14 @@ TTL = {
     "comments": 30 * MIN,           # with proof: the post's comment count (replies included)
     "auto_log": 30 * MIN,           # with proof: the automation's counters
     "dm_threads": 6 * HOUR,         # a full re-read this often; in between, only threads that changed
+    "dm_tail": 7 * 24 * HOUR,       # with proof: the thread's last-change time (who wrote last, how many wait for you)
+    "profile": 5 * MIN,             # one page of your posts on a network, as the Profile view shows them
+    "profile_head": 15 * MIN,       # your name, picture and bio
+    "stories": 5 * MIN,             # your Stories that are live now
+    "mentions": 5 * MIN,            # who mentioned you (Interactions)
 }
 # what a refresh the user asked for may still reuse (seconds); everything else is read again
-FORCED = {"insights_prev": 24 * HOUR, "comments": 10 * MIN, "dm_threads": 6 * HOUR}
+FORCED = {"insights_prev": 24 * HOUR, "comments": 10 * MIN, "dm_threads": 6 * HOUR, "dm_tail": 7 * 24 * HOUR}
 STALE_OK = 24 * HOUR                # a failed read may fall back to an answer this old
 KEEP_DAYS = 14
 STATS = {"hit": 0, "miss": 0, "stale": 0}

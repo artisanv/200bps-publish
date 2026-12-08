@@ -11,7 +11,7 @@ import time
 import unittest
 from pathlib import Path
 
-from helpers import CAPTION, HERE, IG
+from helpers import CAPTION, HERE, IG, LI
 from test_server import DashboardBase
 
 
@@ -222,6 +222,88 @@ class Browser(DashboardBase):
             self.assertEqual(v["afterReload"], v["createdDesc"], f"{tag}: the choice is remembered")
             self.assertTrue(v["createdOn"], tag)
             self.assertEqual(v["spill"], 0, f"{tag}: the sort buttons fit the screen")
+
+
+    def test_profile_and_interactions(self):
+        """v1.24.0, in English and Arabic, desktop and phone. Posts → Profile: the grid of live posts with likes and
+        comments, Stories, "Load more", one post's comments as a conversation (replies under their comment, yours
+        marked), a reply, a comment of your own and a like reach Zernio as typed. Inbox → Interactions: messages that
+        wait, mentions and (after Check now) comments in one list; a mention can be answered. Messages: a number
+        only where the other person wrote last, and a long name never runs under the time or the number."""
+        import shutil as sh
+        from datetime import datetime, timedelta, timezone
+        from helpers import ig_comment
+        ago = lambda h: (datetime.now(timezone.utc) - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        msg = lambda tid, d, text, h: {"id": f"{tid}-{h}", "conversationId": tid, "direction": d, "message": text, "createdAt": ago(h), "attachments": []}
+        conv = lambda tid, name, unread, h, last: {"id": tid, "platform": "instagram", "accountId": IG, "participantId": tid, "participantName": name,
+                                                   "lastMessage": last, "updatedTime": ago(h), "unreadCount": unread}
+        sh.rmtree(self.ws / ".bps" / "zcache", ignore_errors=True)
+        (self.ws / ".bps" / "cache.json").unlink(missing_ok=True)
+        self.fz.rate = {"left": 50}                                    # like the real API: plenty of requests left this minute
+        img = self.url + "assets/200bps-mark.webp"
+        self.fz.comment_posts = [{"id": f"vp{i:02d}", "accountId": IG, "platform": "instagram", "commentCount": 5 if i == 0 else 0, "likeCount": 40 + i,
+                                  "createdTime": ago(20 * (i + 1)), "content": "هذا بوست تجربة" if i % 2 else "A test post\nsecond line", "picture": f"{img}?i={i}",
+                                  "permalink": f"https://www.instagram.com/{'reel' if i % 3 == 0 else 'p'}/VCODE{i:02d}/"} for i in range(34)]
+        rows = [ig_comment("vc3", "noor_x", "<img src=x onerror=window.__bpsInjected2=1> وين الرابط؟", 50),
+                ig_comment("vc2", "omar_dev", "Does it work with long documents too?", 30,
+                           replies=[ig_comment("vr1", "me", "Yes, a whole book.", 40, owner=True, parent="vc2"), ig_comment("vr2", "omar_dev", "Amazing", 45, parent="vc2")]),
+                ig_comment("vc1", "sara.k", "first!", 10)]
+        for c in rows:
+            c["createdTime"] = ago(3)
+        self.fz.comments = {"vp00": rows}
+        self.fz.stories = [{"id": "vs1", "mediaType": "IMAGE", "mediaUrl": img, "permalink": "https://www.instagram.com/stories/x/1/", "timestamp": ago(2)}]
+        self.fz.convs = [conv("v-ans", "Haydar AlMaateeq | حيدر المعاتيق صاحب الاسم الطويل جداً", 29, 0.5, "[Attachment]"),
+                         conv("v-9", "Sara Bashier | AI Automation with a very long name", 9, 1, "هذا رابط المحتوى اللي طلبته 👇 وشكراً جزيلاً"),
+                         conv("v-0", "mo3ad_jawad", 0, 2, "thanks"), conv("v-1", "Muhammad Ali", 1, 3, "Here are the prompts")]
+        self.fz.dms = {"v-ans": [msg("v-ans", "incoming", "hi", 30), msg("v-ans", "outgoing", "a share", 0.5)],
+                       "v-9": [msg("v-9", "outgoing", "hello", 40)] + [msg("v-9", "incoming", f"msg {i}", 10 - i) for i in range(9)],
+                       "v-0": [msg("v-0", "outgoing", "gift", 2)], "v-1": [msg("v-1", "incoming", "Here are the prompts", 3)]}
+        self.fz.mentions = [{"id": "vm1", "platform": "instagram", "type": "comment", "mediaId": "vmed1", "commentId": "vcm1", "accountId": IG,
+                             "content": "@test.account you have to see this", "publishedAt": ago(4)},
+                            {"id": "vm2", "platform": "linkedin", "type": None, "accountId": LI, "content": "Great session", "authorName": "Lina M",
+                             "permalink": "https://www.linkedin.com/feed/update/x", "publishedAt": ago(26)}]
+        out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
+        try:
+            r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "v124"],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=420)
+        finally:
+            self.fz.rate = None
+        rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
+        self.assertNotIn("fatal", rep, rep.get("fatal"))
+        self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))
+        self.assertEqual(len(rep["views"]), 2, rep)
+        for v in rep["views"]:
+            tag, pf, pp, ix, dm = v["tag"], v["pf"], v["pp"], v["ix"], v["dm"]
+            self.assertTrue(v["pfLoaded"] and v["ppLoaded"] and v["ixLoaded"] and v["dmSettled"], f"{tag}: {v}")
+            self.assertEqual((pf["tiles"], pf["all"], pf["stories"], pf["filters"]), (30, 34, 1, 0), f"{tag}: the grid, Load more, Stories, no status filters")
+            self.assertEqual(pf["name"], "Test", tag)
+            self.assertIn("40", pf["over"].translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")), f"{tag}: a tile shows its likes")
+            self.assertFalse(pf["junk"] or pp["junk"] or ix["junk"], f"{tag}: null/undefined on screen")
+            self.assertEqual((pf["spill"], pp["spill"], ix["spill"], dm["spill"]), (0, 0, 0, 0), f"{tag}: something spills past the screen")
+            self.assertEqual((pp["replies"], pp["mine"]), (2, 1), f"{tag}: replies sit under their comment, yours marked")
+            self.assertFalse(pp["html"] or ix["html"], f"{tag}: a comment ran as HTML")
+            self.assertTrue(pp["like"], tag)
+            self.assertIn("message", ix["kinds"], tag); self.assertIn("mention", ix["kinds"], tag)
+            self.assertTrue(ix["checked"] and ix["commentsHidden"] and ix["mentionBox"], f"{tag}: {ix}")
+            self.assertIn("comment", ix["kinds2"], f"{tag}: Check now brings the comments")
+            self.assertEqual(len(ix["tabs"]), 4, tag)
+            self.assertEqual(dm["badges"], ["", "9", "", "1"], f"{tag}: a number only where they wrote last")      # not 29 on the answered thread
+            self.assertEqual((dm["tab"].translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")), dm["overlap"]), ("2", 0), f"{tag}: the switch counts waiting threads; nothing overlaps")
+        num = lambda s: s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+        op = rep["views"][-1]["dm"]["opened"]                              # opening a conversation clears its number, here only
+        self.assertEqual(([num(b) for b in op["badges"]], num(op["tab"]), op["seen"]), (["", "", "", "1"], "1", True))
+        self.assertEqual([num(b) for b in rep["views"][-1]["dm"]["again"]], ["", "", "", "1"], "the number came back after a reload")
+        first = rep["views"][0]["pp"]
+        self.assertEqual(first["top"], 3)
+        self.assertIn("noor_x", first["replyTo"])
+        self.assertEqual(first["own"], [True, "Thank you all"])
+        self.assertTrue(first["liked"])
+        sent = [c["body"] for c in self.fz.sent("POST", "/inbox/comments/vp00")]
+        self.assertEqual([(b["message"], b.get("commentId")) for b in sent], [("The link is in my bio", "vc3"), ("Thank you all", None)])
+        self.assertEqual(len(self.fz.sent("POST", "/inbox/posts/vp00/like")), 1)
+        self.assertEqual([c["body"] for c in self.fz.sent("POST", "/inbox/mentions/reply")],
+                         [{"accountId": IG, "mediaId": "vmed1", "commentId": "vcm1", "message": "Thanks for the mention"}])
+        self.assertEqual(self.fz.sent("POST", "/inbox/conversations/v-9/read"), [], "looking at the list sent a Seen receipt")
 
 
 if __name__ == "__main__":

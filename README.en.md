@@ -64,6 +64,12 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
 
+## New in v1.24.0 (8 Dec 2026)
+
+- **👤 Profile.** Posts → **Profile**: your account as people see it. Every live post, newest first, with likes, comments and views, your live Stories on top, and posts made outside the app included. Click a post to read its comments as a conversation, **reply**, write **a comment of your own**, hide or delete one, and **like**.
+- **⚡ Interactions.** Inbox → **Interactions**: one list of everything people did, newest first: comments, replies, messages waiting for you, and mentions. Read **on demand** (when you open it, or **Check now**), never in the background. Click a row to act on it.
+- **Unread numbers that mean something.** A conversation shows a number only when the other person wrote last. Open a conversation and its number goes (on your dashboard only; they don't see "Seen" until you press Mark as read). Threads you already answered in Instagram no longer show 27 "unread". Long names no longer run under the time.
+
 ## New in v1.23.1 (8 Dec 2026)
 
 - **🚀 Fast refreshes.** The dashboard keeps what Zernio already told it and asks again only for what can have changed. After you schedule, move or cancel a post, it updates in about 5 seconds instead of a minute (7 requests instead of 57 on our account). Posts, accounts and comment counts are always read fresh; **Refresh from Zernio** reads your numbers again right away.
@@ -321,7 +327,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.23.1.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.24.0.zip -d .claude/skills/
 claude
 ```
 

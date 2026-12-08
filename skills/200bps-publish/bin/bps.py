@@ -55,6 +55,10 @@
     bps.py abtest start --confirm        create both Instagram Trial Reels (only after the user's go)
     bps.py abtest list | results --test ID   tests and their results (skip rate, watch time, reach)
     bps.py cache [--clear]                               what is kept of Zernio's answers between refreshes; --clear empties it
+    bps.py profile [--account ID] [--cursor C]           your live posts on a network, newest first (picture, likes, comments)
+    bps.py profile post --post ID [--account ID]         one post's comments as a conversation
+    bps.py profile comment --post ID --text "..." --confirm   your own comment on a post. Only after the user's yes for that exact text
+    bps.py activity [--fresh]                            interactions now: message threads that wait for you, and mentions
     bps.py dms list [--unread] | read --thread ID        direct messages: threads, and one thread's last messages (marks nothing read)
     bps.py dms draft --thread ID --text "..."            a reply draft the user sees and sends in the dashboard
     bps.py dms send --thread ID --text "..." --confirm   send a DM reply. Only after the user's yes for that exact text
@@ -170,6 +174,10 @@ def main() -> None:
     dmp = sub.add_parser("dms"); dmp.add_argument("action", choices=["list", "read", "send", "draft", "seen"]); dmp.add_argument("--thread", default="")
     dmp.add_argument("--account", default=""); dmp.add_argument("--text", default=""); dmp.add_argument("--limit", type=int, default=30)
     dmp.add_argument("--unread", action="store_true"); dmp.add_argument("--confirm", action="store_true")
+    pfp = sub.add_parser("profile"); pfp.add_argument("action", nargs="?", default="grid", choices=["grid", "post", "comment"])
+    pfp.add_argument("--account", default=""); pfp.add_argument("--cursor", default=""); pfp.add_argument("--post", default="")
+    pfp.add_argument("--text", default=""); pfp.add_argument("--confirm", action="store_true")
+    acp = sub.add_parser("activity"); acp.add_argument("--fresh", action="store_true")
     stp = sub.add_parser("story"); stp.add_argument("action", choices=["options", "post", "list"]); stp.add_argument("--post", default="")
     stp.add_argument("--slides", default="1"); stp.add_argument("--networks", default="instagram"); stp.add_argument("--at", default="with")
     stp.add_argument("--confirm", action="store_true")
@@ -336,7 +344,7 @@ def run(args) -> None:
     elif c == "dms":
         import dms
         if args.action == "list":              # threads, newest first (--unread: only unread ones)
-            emit({"ok": True, **dms.threads(args.limit, unread=args.unread, fresh=True)})
+            emit({"ok": True, **dms.threads(args.limit, unread=args.unread, fresh=True, wait=True)})
         elif args.action == "read":            # the last messages of one thread; marks nothing as read
             emit({"ok": True, **dms.read(args.thread, args.account, args.limit)})
         elif args.action == "draft":           # a reply draft the user sees in the dashboard and sends themselves
@@ -348,6 +356,22 @@ def run(args) -> None:
                 raise PermissionError("A DM reply goes to a real person: only after the user's yes for this exact text (--confirm).")
             acc = args.account or ((store.config().get("accounts") or {}).get("instagram") or {}).get("id") or ""
             emit({"ok": True, **dms.send(args.thread, acc, args.text, via="chat")})
+    elif c == "profile":                       # your live posts on a network, as the dashboard's Profile view shows them
+        import profile_view
+        acc = args.account
+        if args.action == "grid":
+            emit({"ok": True, **profile_view.grid(acc, args.cursor, fresh=True)})
+        else:
+            acc = acc or next((a["id"] for a in profile_view.accounts()), "")
+            if args.action == "post":          # one post's comments as a conversation
+                emit({"ok": True, **profile_view.thread(args.post, acc, fresh=True)})
+            else:                              # comment: public, only after the user's yes for this exact text
+                if not args.confirm:
+                    raise PermissionError("A comment is public: only after the user's yes for this exact text (--confirm).")
+                emit({"ok": True, **profile_view.comment(args.post, acc, args.text)})
+    elif c == "activity":                      # Interactions: message threads and mentions now; comments are in `bps.py inbox`
+        import activity
+        emit({"ok": True, **activity.check(fresh=args.fresh)})
     elif c == "story":
         import story
         if args.action == "options":           # the post's slides, its networks, Stories already made from it

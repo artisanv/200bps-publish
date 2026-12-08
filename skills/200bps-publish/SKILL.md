@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.23.1
+version: 1.24.0
 ---
 
 # 200BPS Publish
@@ -681,9 +681,18 @@ who have messaged the account) it stays waiting and `cache.giftLog[commentId] = 
 
 ## Direct messages (Inbox → Messages)
 
-The Inbox has a **Comments | Messages** switch. Messages lists the account's Instagram and Facebook DM threads (name,
-last message, unread count; **Unread** filter), and a thread opens as a chat (`lib/dms.py`, `/api/dms`; read live from
-Zernio, nothing stored but PIX's drafts in `.bps/inbox.json → dmDrafts`).
+The Inbox has a **Comments | Messages | Interactions** switch. Messages lists the account's Instagram and Facebook DM
+threads (name, last message, unread number; **Unread** filter), and a thread opens as a chat (`lib/dms.py`, `/api/dms`;
+read live from Zernio, nothing stored but PIX's drafts in `.bps/inbox.json → dmDrafts`).
+- **The unread number is the user's, not Zernio's.** Zernio's `unreadCount` counts every message a person sent since the
+  thread was last marked read, also ones the user already answered in the Instagram app. Here a thread waits only when
+  the other person wrote last; `unread` = their messages since the user's last one, `unsure: true` until the thread's
+  newest messages were looked at (a few threads per look, behind the user's clicks, kept until the thread changes).
+  `threads()` returns `waiting` (threads on the page that wait) and `checking`; `bps.py dms list` waits for the look.
+  Tell the user `waiting`, never Zernio's raw count.
+- **Opening a conversation in the dashboard clears its number, here only** (`.bps/inbox.json → dmOpened`: the newest
+  message the user saw). Nothing is marked read at Zernio, so no "Seen" goes out; **✓ Mark as read** stays offered
+  (`unseen`). A later message brings a number back for the new messages only. `bps.py dms read` from chat never clears it.
 - **Reading is quiet.** Listing and opening threads never marks anything read. **✓ Mark as read** (`bps.py dms seen
   --thread ID`) makes the person see "Seen" in Instagram, so do it only when the user asks.
 - **A reply is a private message to a real person.** In the dashboard the user types it (or edits a draft) and presses
@@ -700,6 +709,34 @@ Zernio, nothing stored but PIX's drafts in `.bps/inbox.json → dmDrafts`).
   `say --to <id> --status done` in one line. Never send it yourself.
 - DM content is private: quote it in chat only as far as the user's question needs, and never put it in a request to
   another service.
+
+## Profile view (Posts → 👤 Profile)
+
+The Posts tab has a third view next to Grid and List: the account as people see it (`lib/profile_view.py`, `/api/profile`).
+- **The grid:** every post live on the network, newest first (Zernio's list of the account's posts, 30 a page, **Load
+  more**), with picture, likes, comment count and the views the dashboard already has. Posts made outside the plugin are
+  included. Instagram also shows the Stories live now. One network at a time (the buttons on top). Read when the user
+  looks, kept 5 minutes; **↻ Read again** reads now. From chat: `bps.py profile [--account ID] [--cursor C]`.
+- **One post:** its comments as a conversation, replies under their comment, the user's own marked
+  (`bps.py profile post --post ID`). The user can reply, write a comment of their own, hide, delete (typed "delete") and
+  like. All of it is public: in the dashboard it goes out on the user's own button press; from chat
+  `bps.py profile comment --post ID --text "..." --confirm` **only after the user's yes for that exact text**.
+- **Likes** work only where the network allows the connection: Instagram needs the account connected through Facebook
+  Login (Zernio answers `instagram_likes_require_facebook_login` otherwise). The first refusal is remembered
+  (`.bps/caps.json`) and the hearts are hidden; tell the user the reason and that reconnecting in Zernio with the
+  Facebook option enables likes, mentions and tagged posts. Never try to work around it.
+
+## Interactions (Inbox → ⚡ Interactions)
+
+One list of what people did, newest first: comments and thread replies (from the dashboard's own data), DM threads that
+wait for the user, and mentions from the last 7 days (`lib/activity.py`, `/api/activity`, `bps.py activity [--fresh]`).
+- **On demand only:** read when the user opens the list and when they press **↻ Check now** (the light refresh, then the
+  top of the message list and the mentions). Nothing polls. **New** = since their last look (`.bps/inbox.json →
+  activitySeen`).
+- A row opens the right place: a comment → its post's conversation, a message → the chat, a mention → a small window.
+  An Instagram mention can be answered there (`POST /inbox/mentions/reply`); it is public, so only on the user's Send.
+- Mentions arrive only for LinkedIn company pages, Facebook Pages and Instagram accounts connected through Facebook
+  Login. An empty Mentions list on an Instagram Login account is expected: say so, don't call it a bug.
 
 ## Background jobs meter
 

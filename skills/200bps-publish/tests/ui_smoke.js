@@ -76,6 +76,8 @@ async function replies() {
     const dmSent = [];
     p.on('request', (r) => { if (r.method() === 'POST' && /\/api\/dms$/.test(r.url())) { try { dmSent.push(JSON.parse(r.postData())); } catch (e) {} } });
     await p.evaluate(() => document.querySelector('#ibxMode .dm-tab').click()); await wait(1500);
+    // a thread's number shows once the dashboard has looked at who wrote last (a dot until then)
+    for (let i = 0; i < 50 && await p.evaluate(() => !document.querySelector('#dmList .dm-th') || !!document.querySelector('#dmList .dm-dot')); i++) await wait(300);
     const dm = await p.evaluate(() => ({ threads: [...document.querySelectorAll('#dmList .dm-th')].map((x) => x.querySelector('b').textContent),
       badge: (document.querySelector('#ibxMode .dm-badge') || {}).textContent || null, commentsHidden: document.querySelector('#ibxComments').hidden }));
     await p.evaluate(() => document.querySelector('#dmList .dm-th').click()); await wait(1500);
@@ -138,7 +140,103 @@ async function sortCheck() {
   console.log(JSON.stringify(report));
 }
 
+// mode "v124": Posts → Profile (the grid, one post's conversation, a reply, a comment of your own, a like),
+// Inbox → Interactions (messages, mentions and comments in one list, Check now, answering a mention) and the
+// Messages list (a number only where the other person wrote last; long names never run under the time).
+async function v124() {
+  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const report = { errors: [], views: [] };
+  const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(300); } return false; };
+  for (const [w, h, lang] of [[1400, 900, 'en'], [390, 820, 'ar']]) {
+    const tag = `${w}px ${lang}`, first = !report.views.length, v = { tag };
+    const open = async (store) => { const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+      p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+      p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+      await p.evaluateOnNewDocument((l, st) => { try { localStorage.setItem('bps.lang', l); Object.entries(st).forEach(([k, x]) => localStorage.setItem(k, x)); } catch (e) {} }, lang, store);
+      await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+      return p; };
+    const junk = (p, sel) => p.evaluate((s) => /\b(null|undefined|NaN)\b/.test((document.querySelector(s) || {}).innerText || ''), sel);
+    const spill = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    // Profile
+    let p = await open({ 'bps.view': 'posts', 'bps.zview': 'profile' });
+    v.pfLoaded = await until(p, () => document.querySelectorAll('.pf-tile').length > 0, 15000);
+    v.pf = await p.evaluate(() => ({ tiles: document.querySelectorAll('.pf-tile').length, stories: document.querySelectorAll('.pf-story').length,
+      filters: document.querySelectorAll('#zFilter > .btn').length, name: (document.querySelector('.pf-who h2') || {}).textContent,
+      over: (document.querySelector('.pf-tile .pf-over') || {}).textContent, more: !!document.querySelector('.pf-more') }));
+    v.pf.junk = await junk(p, '.pf'); v.pf.spill = await spill(p);
+    await p.evaluate(() => document.querySelector('.pf').scrollIntoView()); await wait(200);
+    await p.screenshot({ path: `${out}/profile_${lang}_${w}.png` });
+    await p.evaluate(() => document.querySelector('.pf-more').click());
+    await until(p, () => !document.querySelector('.pf-more'), 8000);
+    v.pf.all = await p.evaluate(() => document.querySelectorAll('.pf-tile').length);
+    await p.evaluate(() => document.querySelector('.pf-tile[data-pid="vp00"]').click());
+    v.ppLoaded = await until(p, () => document.querySelectorAll('.pp-thread .pp-c').length > 0, 10000);
+    v.pp = await p.evaluate(() => ({ top: document.querySelectorAll('.pp-thread > .pp-c').length, replies: document.querySelectorAll('.pp-replies .pp-c').length,
+      mine: document.querySelectorAll('.pp-replies .pp-c.mine').length, title: document.querySelector('.pp-title').textContent,
+      html: !!document.querySelector('.pp-thread img') || !!window.__bpsInjected2, like: !!document.querySelector('.pp-like-post') }));
+    v.pp.junk = await junk(p, '#modalBody'); v.pp.spill = await spill(p);
+    await p.screenshot({ path: `${out}/profile_post_${lang}_${w}.png` });
+    if (first) {                                                   // once: a reply to a comment, a comment of your own, a like
+      await p.evaluate(() => document.querySelector('.pp-c[data-cid="vc3"] .pp-reply').click()); await wait(300);
+      v.pp.replyTo = await p.evaluate(() => (document.querySelector('.pp-replyto') || {}).textContent || '');
+      await p.type('.pp-box textarea', 'The link is in my bio'); await p.evaluate(() => document.querySelector('.pp-send').click());
+      await until(p, () => document.querySelector('.pp-box textarea').value === '' && !document.querySelector('.pp-replyto'), 8000); await wait(1500);
+      await p.type('.pp-box textarea', 'Thank you all'); await p.evaluate(() => document.querySelector('.pp-send').click());
+      await until(p, () => /Thank you all/.test(document.querySelector('.pp-thread').textContent), 8000);
+      v.pp.own = await p.evaluate(() => { const c = document.querySelector('.pp-thread > .pp-c'); return [c.classList.contains('mine'), c.querySelector('.pp-text').textContent]; });
+      await p.evaluate(() => document.querySelector('.pp-like-post').click()); await wait(1200);
+      v.pp.liked = await p.evaluate(() => document.querySelector('.pp-like-post').classList.contains('on'));
+    }
+    await p.close();
+    // Interactions
+    p = await open({ 'bps.view': 'inbox', 'bps.ibxMode': 'activity' });
+    // the list is there at once from the comments already on the page; messages and mentions arrive with the first read
+    v.ixLoaded = await until(p, () => !!document.querySelector('.ix-row[data-kind=message]') && !!document.querySelector('.ix-row[data-kind=mention]') && !document.querySelector('.ix-check').disabled, 20000);
+    v.ix = await p.evaluate(() => ({ kinds: [...document.querySelectorAll('.ix-row')].map((r) => r.dataset.kind), tabs: [...document.querySelectorAll('.ix-f')].map((r) => r.textContent),
+      commentsHidden: document.querySelector('#ibxComments').hidden && document.querySelector('#dmView').hidden }));
+    await p.evaluate(() => document.querySelector('.ix-check').click()); await wait(500);
+    v.ix.checked = await until(p, () => !document.querySelector('.ix-check').disabled, 40000);
+    await wait(500);
+    v.ix.kinds2 = await p.evaluate(() => [...document.querySelectorAll('.ix-row')].map((r) => r.dataset.kind));
+    v.ix.html = await p.evaluate(() => !!document.querySelector('.ix-list img:not(.ix-thumb)') || !!window.__bpsInjected2);
+    v.ix.junk = await junk(p, '#ixView'); v.ix.spill = await spill(p);
+    await p.screenshot({ path: `${out}/interactions_${lang}_${w}.png` });
+    await p.evaluate(() => document.querySelector('.ix-row[data-kind=mention]').click()); await wait(1200);
+    v.ix.mentionBox = await p.evaluate(() => !!document.querySelector('#modalBody textarea'));
+    if (first) {
+      await p.type('#modalBody textarea', 'Thanks for the mention'); await p.evaluate(() => document.querySelector('#modalBody .ix-send').click()); await wait(1800);
+    }
+    await p.close();
+    // Messages: the numbers
+    p = await open({ 'bps.view': 'inbox', 'bps.ibxMode': 'messages' });
+    await until(p, () => document.querySelectorAll('#dmList .dm-th').length > 0, 12000);
+    v.dmSettled = await until(p, () => document.querySelectorAll('#dmList .dm-th').length > 0 && !document.querySelector('#dmList .dm-dot'), 30000);
+    v.dm = await p.evaluate(() => ({ badges: [...document.querySelectorAll('#dmList .dm-th')].map((r) => (r.querySelector('.dm-badge') || {}).textContent || ''),
+      tab: (document.querySelector('#ibxMode .dm-badge') || {}).textContent || '',
+      overlap: [...document.querySelectorAll('#dmList .dm-th')].filter((r) => { const a = r.querySelector('.dm-th-top small'), bd = r.querySelector('.dm-badge'), nm = r.querySelector('.dm-th-top b');
+        const hit = (x, y) => x && y && !(x.right <= y.left + 0.5 || y.right <= x.left + 0.5 || x.bottom <= y.top || y.bottom <= x.top);
+        const A = a && a.getBoundingClientRect(), B = bd && bd.getBoundingClientRect(), N = nm && nm.getBoundingClientRect();
+        return hit(A, B) || hit(N, A) || hit(N, B); }).length }));
+    v.dm.spill = await spill(p);
+    await p.screenshot({ path: `${out}/messages_numbers_${lang}_${w}.png` });
+    if (!first) {                                                  // last: open the thread with 9: its number goes, here only
+      await p.evaluate(() => [...document.querySelectorAll('#dmList .dm-th')].find((r) => r.querySelector('.dm-badge')).click());
+      await until(p, () => document.querySelectorAll('#dmChat .dm-msg').length > 0, 10000); await wait(600);
+      v.dm.opened = await p.evaluate(() => ({ badges: [...document.querySelectorAll('#dmList .dm-th')].map((r) => (r.querySelector('.dm-badge') || {}).textContent || ''),
+        tab: (document.querySelector('#ibxMode .dm-badge') || {}).textContent || '', seen: !!document.querySelector('#dmChat .dm-seen') }));
+      await p.reload({ waitUntil: 'domcontentloaded' }); await wait(2500);
+      await until(p, () => document.querySelectorAll('#dmList .dm-th').length > 0 && !document.querySelector('#dmList .dm-dot'), 20000);
+      v.dm.again = await p.evaluate(() => [...document.querySelectorAll('#dmList .dm-th')].map((r) => (r.querySelector('.dm-badge') || {}).textContent || ''));
+    }
+    await p.close();
+    report.views.push(v);
+  }
+  await b.close();
+  console.log(JSON.stringify(report));
+}
+
 if (mode === 'replies') replies().catch(fail);
+else if (mode === 'v124') v124().catch(fail);
 else if (mode === 'sort') sortCheck().catch(fail);
 else (async () => {
   const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });

@@ -80,5 +80,19 @@ Base URL: `https://zernio.com/api/v1`. Auth header: `Authorization: Bearer sk_â€
 - **No cache validators:** answers come with `Cache-Control: public, max-age=0, must-revalidate` and no `ETag`, so nothing can
   be asked "only if changed". The plugin keeps answers itself (`lib/zcache.py`). `commentCount` in `GET /inbox/comments`
   counts comments and replies (1,305 on a post with 683 top-level comments), so it changes with any new comment or reply.
+- **Profile and interactions (verified 2026-12-08):**
+  - `GET /inbox/comments?accountId=` lists every post of the account, newest first (also posts with 0 comments and posts
+    made outside Zernio): `id` (the platform's post id), `permalink`, `picture`, `content`, `createdTime`, `likeCount`,
+    `commentCount`; pages by `pagination.nextCursor`.
+  - `POST /inbox/comments/{postId}` with `{accountId, message}` and no `commentId` is a comment of your own on the post.
+  - `POST|DELETE /inbox/posts/{postId}/like` and `/inbox/comments/{postId}/{commentId}/like`: Instagram needs a Facebook
+    Login connection (400 `instagram_likes_require_facebook_login` on Instagram Login); 50 calls per 5 s at most.
+  - `GET /inbox/mentions` (last 7 days; LinkedIn organizations, Facebook Pages, Instagram via Facebook Login),
+    `POST /inbox/mentions/reply {accountId, mediaId, commentId?, message}` (Instagram only).
+  - `GET /accounts/{id}/instagram/stories`: the Stories live now. `/accounts` rows carry `profilePicture`, `displayName`,
+    `profileUrl` and `metadata.profileData.bio`.
+  - Facebook Login only (400 on Instagram Login): `/instagram/business-discovery` (another public profile), `/instagram/tags`.
+  - A conversation's `unreadCount` counts every incoming message since the thread was last marked read, also ones already
+    answered outside Zernio (27 on a thread whose newest messages are all outgoing).
 - **DM thread list order:** `GET /inbox/conversations` is newest first by `updatedTime` (verified on 50 rows).
 
