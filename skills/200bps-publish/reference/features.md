@@ -115,6 +115,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **Copy** in a post's window: paste it on another day in Plan.
 - Failed post? "Ask PIX to fix". A draft? "Continue this post".
 - "Refresh from Zernio" reloads everything now (it also refreshes every 5 minutes).
+- **Fast refreshes (saved answers)**: the dashboard keeps what Zernio already told it and asks again only for what can have changed. Your posts, accounts and comment counts are always read fresh. A post's comments are read again when its comment count changes; your numbers (reach, best time, audience) every few minutes or hours, because they move slowly. So after you schedule, move or cancel a post, the page updates in a few seconds instead of a minute. **Refresh from Zernio** reads the numbers again right away. If Zernio fails to answer, the last good answer stays on screen. Everything kept is on this computer only.
 - **Cancel** any post: open it and press Cancel post (or use the calendar, the Post tab, or Ctrl+K → Cancel a post), then type **cancel**. Scheduled posts never go out and the draft stays; Instagram posts that are already live are deleted in the Instagram app.
 
 ### Growth
@@ -305,6 +306,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **انسخ** من نافذة البوست: والصقه على يوم ثاني في الخطة.
 - بوست فشل؟ «اطلب من PIX يصلحه». مسودة؟ «كمّل هالبوست».
 - «تحديث من Zernio» يجيب كل شي الحين (ويتحدث بروحه كل 5 دقايق).
+- **تحديث سريع (إجابات محفوظة)**: اللوحة تحتفظ باللي قاله Zernio وتسأل مرة ثانية بس عن اللي ممكن يتغيّر. بوستاتك وحساباتك وعدد التعليقات تنقرا جديدة دايماً. تعليقات البوست تنقرا مرة ثانية إذا تغيّر عددها؛ وأرقامك (الوصول، أفضل وقت، الجمهور) كل كم دقيقة أو ساعة لأنها تتغيّر ببطء. فبعد ما تجدول أو تنقل أو تلغي بوست، الصفحة تتحدث بثواني بدل دقيقة. و**تحديث من Zernio** يقرا الأرقام مرة ثانية فوراً. وإذا Zernio ما رد، آخر إجابة زينة تظل على الشاشة. وكل المحفوظ على هالجهاز بس.
 - **ألغِ** أي بوست: افتحه واضغط «ألغِ البوست» (أو من التقويم، أو تبويب البوست، أو Ctrl+K ← ألغِ بوست)، واكتب **cancel**. المجدول ما ينزل والمسودة تظل؛ وبوستات Instagram المنشورة تنحذف من تطبيق Instagram.
 
 ### النمو

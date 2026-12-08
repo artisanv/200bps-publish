@@ -54,6 +54,7 @@
     bps.py abtest hook --file B.txt [--note ".."]   save hook B (full caption) for the open Reel's A/B test
     bps.py abtest start --confirm        create both Instagram Trial Reels (only after the user's go)
     bps.py abtest list | results --test ID   tests and their results (skip rate, watch time, reach)
+    bps.py cache [--clear]                               what is kept of Zernio's answers between refreshes; --clear empties it
     bps.py dms list [--unread] | read --thread ID        direct messages: threads, and one thread's last messages (marks nothing read)
     bps.py dms draft --thread ID --text "..."            a reply draft the user sees and sends in the dashboard
     bps.py dms send --thread ID --text "..." --confirm   send a DM reply. Only after the user's yes for that exact text
@@ -165,6 +166,7 @@ def main() -> None:
     rw = sub.add_parser("rewrite"); rw.add_argument("--file", required=True); rw.add_argument("--note", default=""); rw.add_argument("--check", action="append", default=[])
     ab = sub.add_parser("abtest"); ab.add_argument("action", choices=["hook", "start", "list", "results"])
     ab.add_argument("--file", default=""); ab.add_argument("--note", default=""); ab.add_argument("--test", default=""); ab.add_argument("--confirm", action="store_true")
+    chp = sub.add_parser("cache"); chp.add_argument("--clear", action="store_true")
     dmp = sub.add_parser("dms"); dmp.add_argument("action", choices=["list", "read", "send", "draft", "seen"]); dmp.add_argument("--thread", default="")
     dmp.add_argument("--account", default=""); dmp.add_argument("--text", default=""); dmp.add_argument("--limit", type=int, default=30)
     dmp.add_argument("--unread", action="store_true"); dmp.add_argument("--confirm", action="store_true")
@@ -322,6 +324,15 @@ def run(args) -> None:
             emit(abtest.tests())
         elif a == "results":
             emit(abtest.results(args.test))
+    elif c == "cache":                         # what is kept of Zernio's answers between refreshes (lib/zcache.py)
+        import zcache
+        from zernio import traffic
+        if args.clear:                         # the next refresh reads everything again
+            n = zcache.drop()
+            store.drop_cache()
+            emit({"ok": True, "cleared": n})
+        else:
+            emit({"ok": True, **zcache.summary(), "goodFor": {k: f"{v // 60} min" for k, v in zcache.TTL.items()}, "traffic": traffic()})
     elif c == "dms":
         import dms
         if args.action == "list":              # threads, newest first (--unread: only unread ones)
@@ -474,7 +485,10 @@ def run(args) -> None:
             items = json.loads(Path(args.file).read_text(encoding="utf-8"))
             if not 1 <= len(items) <= 4 or any(len(x.get("question", "")) > 80 or not x.get("payload") for x in items):
                 raise ValueError("Ice breakers: 1-4 items, each {question <= 80 chars, payload}.")
-            emit(Zernio().set_ice_breakers(ig, items))
+            res = Zernio().set_ice_breakers(ig, items)
+            import zcache
+            zcache.drop("ice_breakers")
+            emit(res)
     elif c == "report":
         pl = plans.load(args.plan) if args.plan else need_plan()
         pid = (pl.get("result") or {}).get("postId")

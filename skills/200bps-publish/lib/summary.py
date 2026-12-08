@@ -6,6 +6,7 @@ failure is listed in `warnings`.
 """
 from __future__ import annotations
 
+import json
 import re
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -13,6 +14,7 @@ from datetime import date, datetime, timedelta, timezone
 import audience
 import besttime
 from store import VERSION, config, read_json, read_log, state_dir, write_json
+import zcache
 
 
 def lday(stamp) -> str:
@@ -123,7 +125,7 @@ def post_kind(platform, media_type, product, count, item_types, url="") -> str:
     return "post"
 
 
-def _auto_log(z, section, automations: list[dict], post_ids: set) -> dict:
+def _auto_log(z, section, automations: list[dict], post_ids: set, forced: bool = False) -> dict:
     """What Zernio's DM automations already did with each comment, so the Inbox
     doesn't list them as waiting: {commentId: {how, error, at, consumed}}.
     how: auto-sent (gift delivered), auto-gated (follow-first message sent;
@@ -133,7 +135,9 @@ def _auto_log(z, section, automations: list[dict], post_ids: set) -> dict:
     for a in automations:
         if not a.get("id") or a.get("postId") not in post_ids:
             continue
-        r = section("automation log", lambda aid=a["id"]: z.get(f"/comment-automations/{aid}/logs")) or {}
+        # kept while the automation's counters (triggered, sent, clicks…) are the same; read again when the user asks
+        r = zcache.keep("auto_log", a["id"], lambda aid=a["id"]: section("automation log", lambda: z.get(f"/comment-automations/{aid}/logs")),
+                        tag=json.dumps(a.get("stats") or {}, sort_keys=True), forced=forced) or {}
         for lg in r.get("logs") or []:
             cid, st = lg.get("commentId"), (lg.get("status") or "").lower()
             if not cid or cid in res:
@@ -214,6 +218,45 @@ def _gift_needles(automations: list[dict]) -> dict:
     return out
 
 
+_CONV_KEYS = ("id", "updatedTime", "participantId", "participantUsername", "participantName")
+
+
+def _dm_threads(z, section, aid: str, oldest: str) -> list[dict]:
+    """The account's DM threads touched since `oldest`, newest first. The list comes newest first, so after
+    one full read only the top of it is read again: paging stops at the first page with nothing newer than
+    what is already known (.bps/zcache). A full read happens again every few hours, when an older day is
+    needed, or when a page fails."""
+    hit = zcache.look("dm_threads", aid)
+    known = (hit or {}).get("v") or {}
+    use = bool(hit and known.get("floor") and known["floor"] <= oldest and time.time() - (known.get("fullTs") or 0) < zcache.TTL["dm_threads"])
+    newest = known.get("newest") or "" if use else ""
+    got, cursor, whole = [], None, False
+    for _page in range(20):
+        q = {"accountId": aid, "limit": 50, **({"cursor": cursor} if cursor else {})}
+        r = section("DM conversations", lambda q=q: z.get("/inbox/conversations", **q))
+        if r is None:                              # a page failed: use what is known, keep nothing new
+            return sorted(known.get("convs") or got, key=lambda cv: cv.get("updatedTime") or "", reverse=True) if use else got
+        page = r.get("data") or []
+        got += [{k: cv.get(k) for k in _CONV_KEYS} for cv in page]
+        pg = r.get("pagination") or {}
+        cursor = pg.get("nextCursor") or pg.get("cursor")
+        if use and page and min((cv.get("updatedTime") or "") for cv in page) <= newest:
+            break                                  # newest first: from this page's oldest thread down, all is already known
+        # a page with nothing touched since the oldest waiting comment ends the search
+        if not pg.get("hasMore") or not cursor or (page and all((cv.get("updatedTime") or "") < oldest for cv in page)):
+            whole = True
+            break
+    if use and not whole:
+        merged = {cv["id"]: cv for cv in known.get("convs") or []}
+        merged.update({cv["id"]: cv for cv in got})                # a thread that changed replaces its older copy
+        convs, floor, full_ts = list(merged.values()), known["floor"], known.get("fullTs")
+    else:
+        convs, floor, full_ts = got, oldest, time.time()
+    convs = [cv for cv in sorted(convs, key=lambda cv: cv.get("updatedTime") or "", reverse=True) if cv.get("id")]
+    zcache.put("dm_threads", aid, {"floor": floor, "fullTs": full_ts, "newest": max((cv.get("updatedTime") or "" for cv in convs), default=""), "convs": convs})
+    return convs
+
+
 def _dm_answers(z, section, comments: list[dict], log: dict, automations: list[dict] | None = None) -> dict:
     """What happened in DMs after each comment still waiting.
     - You wrote to them yourself (not an automation): the comment is answered (ig-dm).
@@ -232,17 +275,7 @@ def _dm_answers(z, section, comments: list[dict], log: dict, automations: list[d
     for aid in {c["accountId"] for c in left}:
         mine = [c for c in left if c["accountId"] == aid]
         oldest = min(_iso(c.get("createdAt")) for c in mine)
-        convs, cursor = [], None
-        for _page in range(20):
-            q = {"accountId": aid, "limit": 50, **({"cursor": cursor} if cursor else {})}
-            r = section("DM conversations", lambda q=q: z.get("/inbox/conversations", **q)) or {}
-            page = r.get("data") or []
-            convs += page
-            pg = r.get("pagination") or {}
-            cursor = pg.get("nextCursor") or pg.get("cursor")
-            # newest first: a page with nothing touched since the oldest waiting comment ends the search
-            if not pg.get("hasMore") or not cursor or (page and all((cv.get("updatedTime") or "") < oldest for cv in page)):
-                break
+        convs = _dm_threads(z, section, aid, oldest)
         by_id, by_user = _conv_index(convs)
         for c in mine:
             cv = _conv_for(c, by_id, by_user)
@@ -331,6 +364,25 @@ def _read_comments(z, section, pid: str, aid: str) -> tuple[list, dict, bool]:
         if len(rows) >= COMMENT_ROWS_MAX:
             break
     return rows, po, True
+
+
+def _post_comments(z, section, cp: dict, pid: str, aid: str, forced: bool = False) -> tuple[list, dict, bool]:
+    """A post's comments, read again only when its comment count changed (Zernio's count includes replies, so
+    a new comment or a reply anywhere under the post changes it) or the kept copy is past its shelf life.
+    A busy post is a dozen requests: with nothing new on it, it is none."""
+    tag = str(cp.get("commentCount"))
+    key = f"{pid}|{aid}"
+    hit = zcache.look("comments", key)
+    if zcache.good("comments", hit, tag, forced):
+        zcache.STATS["hit"] += 1
+        v = hit["v"]
+        return v["rows"], v["post"], v["more"]
+    rows, po, more = _read_comments(z, section, pid, aid)
+    if more and len(rows) < COMMENT_ROWS_MAX:      # a page failed: show what came, keep nothing (the next refresh reads again)
+        return rows, po, more
+    zcache.STATS["miss"] += 1
+    zcache.put("comments", key, {"rows": rows, "post": po, "more": more}, tag)
+    return rows, po, more
 
 
 AUTHOR_ASKS = 40            # authorless replies asked about in one refresh (under a second each); the rest wait for the next
@@ -546,7 +598,7 @@ def _account_audience(z, a: dict, tz: str) -> dict:
     return res
 
 
-def _networks(z, section, out: dict, tz: str, today, cfg: dict, bt_done: str) -> list[dict]:
+def _networks(z, section, out: dict, tz: str, today, cfg: dict, bt_done: str, kept=None) -> list[dict]:
     """One dashboard per connected account: followers (now, 7/30-day change,
     90-day series), its goal, the last 30 days vs the 30 before from its own
     posts, best times, top posts and the weekly posting rhythm."""
@@ -555,8 +607,9 @@ def _networks(z, section, out: dict, tz: str, today, cfg: dict, bt_done: str) ->
     if not accs:
         return []
     d90 = today - timedelta(days=89)
-    st = section("follower stats (all)", lambda: z.follower_stats([a["id"] for a in accs], fromDate=d90.isoformat(),
-                                                                    toDate=today.isoformat(), granularity="daily")) or {}
+    kept = kept or (lambda kind, key, name, fn, tag=None: section(name, fn))
+    st = kept("follower_stats", f"{sorted(a['id'] for a in accs)}|{d90}|{today}", "follower stats (all)",
+              lambda: z.follower_stats([a["id"] for a in accs], fromDate=d90.isoformat(), toDate=today.isoformat(), granularity="daily")) or {}
     stats = st.get("stats") or {}
     meta = {a.get("_id"): a for a in st.get("accounts") or []}
     res = []
@@ -600,7 +653,7 @@ def _networks(z, section, out: dict, tz: str, today, cfg: dict, bt_done: str) ->
         if pf == bt_done:
             bt = out.get("besttime") or {}
         else:
-            r = section(f"best time ({pf})", lambda pf=pf, aid=a["id"]: z.best_time(platform=pf, accountId=aid))
+            r = kept("best_time", f"{pf}|{a['id']}", f"best time ({pf})", lambda pf=pf, aid=a["id"]: z.best_time(platform=pf, accountId=aid))
             bt = besttime.compute(r or {}, tz) if r is not None else {"basis": "insufficient"}
         res.append({"platform": pf, "accountId": a["id"], "username": a.get("username"), "name": m.get("displayName"),
                     "picture": m.get("profilePicture"), "followers": now, "followersUpdated": a.get("followersUpdated"),
@@ -665,21 +718,56 @@ def build(force: bool = False) -> dict:
         _BUILD_LOCK.acquire()
     try:
         import jobs
-        try:
-            with jobs.job("sync", "Refreshing from Zernio", estimate=40, step="Posts, followers, best time…"):
-                for _ in range(3):
-                    out = _build()
-                    if not out.get("_stale"):      # nothing changed in Zernio while it was reading
-                        break
-                return out
-        except jobs.Aborted as e:                  # stopped by the user, or it took too long: keep the last good picture
-            old = read_json(cache_p)
-            if old:
-                _apply_goals(old.get("networks"), config())
-                return {**old, "_aborted": str(e)}
-            return {"ok": False, "error": str(e), "warnings": [], "_ts": time.time(), "_v": VERSION}
+        import oslock
+        # ...and one at a time on this computer: the dashboard and a command in the terminal (`bps.py sync`,
+        # PIX working) are separate programs. Two refreshes at once asked Zernio for everything twice and
+        # competed for its per-minute allowance. The second one now waits and uses the first one's result.
+        with open(state_dir() / "sync.lock", "a+") as lk:
+            waited = _wait_for_lock(lk, jobs.LIMITS["sync"])
+            try:
+                if waited is not None:
+                    fresh = read_json(cache_p)
+                    if fresh and fresh.get("_v") == VERSION and _mtime(cache_p) >= waited:     # written while we waited
+                        _apply_goals(fresh.get("networks"), config())
+                        return fresh
+                try:
+                    with jobs.job("sync", "Refreshing from Zernio", estimate=15, step="Posts, followers, best time…"):
+                        for n in range(3):
+                            out = _build(forced=force and n == 0)
+                            if not out.get("_stale"):      # nothing changed in Zernio while it was reading
+                                break
+                        return out
+                except jobs.Aborted as e:                  # stopped by the user, or it took too long: keep the last good picture
+                    old = read_json(cache_p)
+                    if old:
+                        _apply_goals(old.get("networks"), config())
+                        return {**old, "_aborted": str(e)}
+                    return {"ok": False, "error": str(e), "warnings": [], "_ts": time.time(), "_v": VERSION}
+            finally:
+                oslock.unlock(lk)
     finally:
         _BUILD_LOCK.release()
+
+
+def _mtime(p) -> float:
+    try:
+        return p.stat().st_mtime
+    except OSError:
+        return 0.0
+
+
+def _wait_for_lock(lk, limit: float):
+    """Take the refresh lock. Returns None when it was free, else the time the wait began (another
+    program was refreshing). After `limit` seconds it goes ahead anyway: a refresh is never blocked for good."""
+    import oslock
+    if oslock.lock(lk, block=False):
+        return None
+    t0 = time.time()
+    while time.time() - t0 < limit:
+        time.sleep(0.4)
+        if oslock.lock(lk, block=False):
+            break
+    return t0
 
 
 def _changed_since(ts: float) -> bool:
@@ -690,7 +778,10 @@ def _changed_since(ts: float) -> bool:
         return False
 
 
-def _build() -> dict:
+def _build(forced: bool = False) -> dict:
+    """One refresh. forced: the user asked for it (Refresh from Zernio, `bps.py sync`), so everything is read
+    again except what has proof it didn't change. Otherwise (the 5-minute refresh, or after a post was
+    scheduled, moved or cancelled) answers still inside their shelf life are reused: see lib/zcache.py."""
     cache_p = state_dir() / "cache.json"
     z = Zernio()
     cfg = config()
@@ -723,6 +814,11 @@ def _build() -> dict:
             out["warnings"].append(f"{name}: {type(e).__name__}: {e}")
         return None
 
+    def kept(kind, key, name, fn, tag=None):
+        """section(), with the answer kept between refreshes (zcache)."""
+        return zcache.keep(kind, key, lambda: section(name, fn), tag=tag, forced=forced)
+
+    zcache.prune()
     accounts = section("accounts", z.accounts)
     if accounts is None:
         out["error"] = out["warnings"][-1]
@@ -740,7 +836,7 @@ def _build() -> dict:
     # follower-history: {metrics: {follower_count: {total, values: [{date, value}]}}}
     fol = {"series": [], "current": None}
     if ig:
-        hist = section("follower history", lambda: z.ig_follower_history(ig, metrics="follower_count", fromDate=d89.isoformat(), toDate=today.isoformat(), metricType="time_series"))
+        hist = kept("follower_history", f"{ig}|{d89}|{today}", "follower history", lambda: z.ig_follower_history(ig, metrics="follower_count", fromDate=d89.isoformat(), toDate=today.isoformat(), metricType="time_series"))
         fc = ((hist or {}).get("metrics") or {}).get("follower_count") or {}
         for row in fc.get("values") or []:
             v, d = _num(row.get("value")), (row.get("date") or "")[:10]
@@ -749,7 +845,7 @@ def _build() -> dict:
     # follower-stats: {accounts: [{_id, currentFollowers}], stats: {<id>: [{date, followers}]}}
     if not fol["series"] and selected_ids:
         ids = [i for i in selected_ids if i]
-        st = section("follower stats", lambda: z.follower_stats(ids, fromDate=d89.isoformat(), toDate=today.isoformat(), granularity="daily")) or {}
+        st = kept("follower_stats", f"{sorted(ids)}|{d89}|{today}", "follower stats", lambda: z.follower_stats(ids, fromDate=d89.isoformat(), toDate=today.isoformat(), granularity="daily")) or {}
         key = ig if ig in (st.get("stats") or {}) else next(iter(st.get("stats") or {}), None)
         for pt in (st.get("stats") or {}).get(key, []) if key else []:
             v, d = _num(pt.get("followers")), (pt.get("date") or "")[:10]
@@ -769,8 +865,8 @@ def _build() -> dict:
     # KPIs: last 7 days vs the 7 before
     if ig:
         metrics = "reach,views,total_interactions,follows_and_unfollows"
-        cur = section("insights", lambda: z.ig_insights(ig, metrics=metrics, fromDate=d7.isoformat(), toDate=today.isoformat(), metricType="total_value"))
-        prev = section("insights (previous)", lambda: z.ig_insights(ig, metrics=metrics, fromDate=d14.isoformat(), toDate=d7.isoformat(), metricType="total_value"))
+        cur = kept("insights", f"{ig}|{metrics}|{d7}|{today}", "insights", lambda: z.ig_insights(ig, metrics=metrics, fromDate=d7.isoformat(), toDate=today.isoformat(), metricType="total_value"))
+        prev = kept("insights_prev", f"{ig}|{metrics}|{d14}|{d7}", "insights (previous)", lambda: z.ig_insights(ig, metrics=metrics, fromDate=d14.isoformat(), toDate=d7.isoformat(), metricType="total_value"))
         out["kpis"] = {
             "reach": _metric_total(cur, "reach"), "reach_prev": _metric_total(prev, "reach"),
             "views": _metric_total(cur, "views"), "views_prev": _metric_total(prev, "views"),
@@ -794,7 +890,7 @@ def _build() -> dict:
                 out["kpis"]["follows_basis"] = "follower_count"
 
     # posts + analytics
-    an = section("post analytics", lambda: z.analytics(fromDate=(today - timedelta(days=90)).isoformat(), toDate=today.isoformat(), limit=100, source="all"))
+    an = kept("analytics", f"{today}", "post analytics", lambda: z.analytics(fromDate=(today - timedelta(days=90)).isoformat(), toDate=today.isoformat(), limit=100, source="all"))
     out["posts"] = [_post_row(p) for p in _items(an)]
 
     # every post in the Zernio account, any status, with per-platform results
@@ -908,10 +1004,10 @@ def _build() -> dict:
     # best time
     bt_platform = cfg.get("primary_platform", "instagram")
     bt_acct = (accts.get(bt_platform) or {}).get("id")
-    bt = section("best time", lambda: z.best_time(platform=bt_platform, accountId=bt_acct))
+    bt = kept("best_time", f"{bt_platform}|{bt_acct}", "best time", lambda: z.best_time(platform=bt_platform, accountId=bt_acct))
     out["besttime"] = besttime.compute(bt or {}, tz) if bt is not None else {"basis": "insufficient", "note": "Best-time data unavailable (needs the Zernio Analytics add-on)."}
 
-    out["networks"] = _networks(z, section, out, tz, today, cfg, bt_platform)
+    out["networks"] = _networks(z, section, out, tz, today, cfg, bt_platform, kept)
 
     # demographics: the main Instagram account's, already read for its network dashboard
     main_aud = next((n.get("audience") for n in out["networks"] if n.get("accountId") == ig), None) if ig else None
@@ -923,7 +1019,7 @@ def _build() -> dict:
         out["audience"] = audience.zones(demo.get("countries") or [], tz)
     # fallback: one call -> {demographics: {age|gender|city|country: [{dimension, value}]}}
     elif ig:
-        r = section("demographics", lambda: z.ig_demographics(ig, metric="follower_demographics", breakdown="age,gender,city,country", timeframe="this_month")) or {}
+        r = kept("demographics", f"{ig}", "demographics", lambda: z.ig_demographics(ig, metric="follower_demographics", breakdown="age,gender,city,country", timeframe="this_month")) or {}
         raw = r.get("demographics") or {}
         demo = {}
         for b, key in (("city", "cities"), ("country", "countries"), ("age", "ages"), ("gender", "gender")):
@@ -955,7 +1051,7 @@ def _build() -> dict:
         pid, aid = cp.get("id"), cp.get("accountId") or ig
         if not (pid and aid):
             continue
-        rows, po, more = _read_comments(z, section, pid, aid)
+        rows, po, more = _post_comments(z, section, cp, pid, aid, forced)
         jobs.here(step="Reading who wrote the replies")
         _name_replies(z, pid, aid, rows)
         cposts[pid] = {"permalink": po.get("permalink") or cp.get("permalink"), "caption": (po.get("text") or cp.get("content") or "")[:600],
@@ -975,7 +1071,7 @@ def _build() -> dict:
          "message": a.get("dmMessage") or "", "buttons": a.get("buttons") or [], "stats": a.get("stats") or {}, "zPostId": a.get("postId") if a.get("platformPostId") else None}
         for a in _items(au)
     ]
-    out["autoLog"] = _auto_log(z, section, out["automations"], {c["postId"] for c in comments})
+    out["autoLog"] = _auto_log(z, section, out["automations"], {c["postId"] for c in comments}, forced)
     # What you did yourself in Instagram (or Facebook): replied under the comment,
     # @mentioned them in your own comment, or wrote to them in DMs afterwards.
     for cid, v in done_on.items():
@@ -987,7 +1083,7 @@ def _build() -> dict:
     done_here = (read_json(state_dir() / "inbox.json", {}) or {}).get("handled") or {}
     out["giftLog"] = _dm_answers(z, section, [c for c in comments if c["id"] not in done_here], out["autoLog"], out["automations"])
     if ig:
-        ib = section("ice breakers", lambda: z.ice_breakers(ig))
+        ib = kept("ice_breakers", f"{ig}", "ice breakers", lambda: z.ice_breakers(ig))
         out["iceBreakers"] = (ib or {}).get("ice_breakers", []) if isinstance(ib, dict) else []
 
     # A change made while this was reading (it may have listed the posts before it): never keep

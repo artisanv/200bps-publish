@@ -75,5 +75,10 @@ Base URL: `https://zernio.com/api/v1`. Auth header: `Authorization: Bearer sk_�
 - **Send:** `POST /inbox/conversations/{id}/messages` body `{accountId, message}` (+ `Idempotency-Key` header). Allowed for
   24 h after the person's last message; `messageTag: "HUMAN_AGENT"` extends it to 7 days for replies a person typed.
 - **Mark read:** `POST /inbox/conversations/{id}/read`. Also sends Instagram's "seen" receipt to the person.
-- **Rate limit:** 60 requests a minute (0–2 accounts). The plugin keeps background reads to 40 a minute.
+- **Rate limit:** 60 requests a minute (0–2 accounts). Every answer carries `X-Ratelimit-Limit`, `X-Ratelimit-Remaining` and
+  `X-Ratelimit-Reset` (epoch seconds, when the minute ends); the plugin's background reads pause when 12 or fewer are left.
+- **No cache validators:** answers come with `Cache-Control: public, max-age=0, must-revalidate` and no `ETag`, so nothing can
+  be asked "only if changed". The plugin keeps answers itself (`lib/zcache.py`). `commentCount` in `GET /inbox/comments`
+  counts comments and replies (1,305 on a post with 683 top-level comments), so it changes with any new comment or reply.
+- **DM thread list order:** `GET /inbox/conversations` is newest first by `updatedTime` (verified on 50 rows).
 

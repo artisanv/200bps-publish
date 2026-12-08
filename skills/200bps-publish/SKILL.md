@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.23.0
+version: 1.23.1
 ---
 
 # 200BPS Publish
@@ -718,9 +718,20 @@ read once handled. New long-running code reports through `lib/jobs.py`
   image 30) and is stopped for real when it passes it or when the user presses ■ Stop (`jobs.check()` raises
   `jobs.Aborted` inside the Zernio client; a stopped refresh keeps the last good numbers). Publishing and batch runs have
   no limit: they are never cut halfway.
-- The Zernio refresh is a **background** job: it yields to anything the user clicks (their request goes first) and uses at
-  most 40 of Zernio's 60 requests a minute. Helper programs (ffmpeg, ffprobe, the cover browser, unpacking) run at low
+- The Zernio refresh is a **background** job: it yields to anything the user clicks (their request goes first) and always
+  leaves 12 of Zernio's 60 requests a minute free. Helper programs (ffmpeg, ffprobe, the cover browser, unpacking) run at low
   priority with a time limit, and their whole process family is ended afterwards.
+- **Zernio's answers are kept between refreshes** (`lib/zcache.py`, `.bps/zcache/`; `bps.py cache` shows it, `bps.py cache --clear`
+  empties it). Always read fresh: posts, accounts, which posts have comments, the automations list. Kept with proof: a post's
+  comments while its comment count (replies included) is the same, an automation's log while its counters are the same, DM
+  threads (only the top of the list is read again). Kept for a shelf life: post analytics 10 min, insights 15 min, follower
+  history 1 h, best time and demographics 6 h. A refresh after a post change (`store.drop_cache()`) or the 5-minute one is
+  about 7 requests and 5 s; **Refresh from Zernio** / `bps.py sync` reads the numbers again (about 18 requests). A failed read
+  falls back to the last good answer (up to a day old). An Inbox action (reply, gift, hide, delete) drops that post's kept
+  comments. If the user says a number looks old: `bps.py sync`; if something looks wrong after that: `bps.py cache --clear`.
+- **One refresh at a time on the computer** (`.bps/sync.lock`): a second program (a terminal `bps.py sync` while the dashboard
+  refreshes) waits and uses the first one's result. The traffic limit follows Zernio's own counter (`X-Ratelimit-Remaining`):
+  background reads pause only when 12 or fewer requests are left in the minute, so clicks always have room.
 - The page asks `/api/state` with `If-None-Match` and gets a bare 304 when nothing changed; in a background tab it asks
   every 15 s instead of 2 s. New long work should use `jobs.job(...)`, call `jobs.check()` between steps, and run helper
   programs through `proc.run(cmd, timeout=...)`.

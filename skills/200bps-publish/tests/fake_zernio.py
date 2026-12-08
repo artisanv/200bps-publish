@@ -39,6 +39,7 @@ class FakeZernio:
         self.convs: list[dict] = []                          # GET /inbox/conversations: DM threads, newest first
         self.dms: dict[str, list[dict]] = {}                 # thread id -> its messages (direction incoming / outgoing)
         self.slow: float = 0.0                               # seconds every answer waits (a slow Zernio)
+        self.rate: dict | None = None                        # {"left": n, "reset": epoch}: sent as X-Ratelimit-* like the real API
         self.uploads: dict[str, int] = {}
         self.lock = threading.Lock()
         self.fail_next: dict[str, tuple[int, dict]] = {}     # "POST /posts" -> (status, body)
@@ -61,6 +62,10 @@ class FakeZernio:
                 self.send_response(code)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(raw)))
+                if fz.rate:
+                    self.send_header("X-Ratelimit-Limit", "60")
+                    self.send_header("X-Ratelimit-Remaining", str(fz.rate["left"]))
+                    self.send_header("X-Ratelimit-Reset", str(int(fz.rate["reset"])))
                 self.end_headers()
                 self.wfile.write(raw)
 

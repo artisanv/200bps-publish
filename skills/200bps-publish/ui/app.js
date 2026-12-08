@@ -6806,6 +6806,7 @@
         "<b>Copy</b> in a post's window: paste it on another day in Plan.",
         "Failed post? \"Ask PIX to fix\". A draft? \"Continue this post\".",
         "\"Refresh from Zernio\" reloads everything now (it also refreshes every 5 minutes).",
+        "<b>Fast refreshes (saved answers)</b>: the dashboard keeps what Zernio already told it and asks again only for what can have changed. Your posts, accounts and comment counts are always read fresh. A post's comments are read again when its comment count changes; your numbers (reach, best time, audience) every few minutes or hours, because they move slowly. So after you schedule, move or cancel a post, the page updates in a few seconds instead of a minute. <b>Refresh from Zernio</b> reads the numbers again right away. If Zernio fails to answer, the last good answer stays on screen. Everything kept is on this computer only.",
         "<b>Cancel</b> any post: open it and press Cancel post (or use the calendar, the Post tab, or Ctrl+K → Cancel a post), then type <b>cancel</b>. Scheduled posts never go out and the draft stays; Instagram posts that are already live are deleted in the Instagram app."]],
       ["Growth", [
         "<b>🅰🅱 Test two hooks</b> (an Instagram Reel, Post tab → Preview → Test two hooks, or Ctrl+K): B gets a different first line (write it, or <b>✨ Ask PIX for hook B</b>) and optionally a different cover. Type <b>go</b>: both go out as Trial Reels at the same time, seen only by non-followers. After 48 hours, Growth → <b>Hook tests</b> → Check results compares views, reach, skip rate and watch time; a winner only with 100+ views each and a clear gap. Share the winner to your followers in the Instagram app (··· → Share to followers).",
@@ -6968,6 +6969,7 @@
         "<b>انسخ</b> من نافذة البوست: والصقه على يوم ثاني في الخطة.",
         "بوست فشل؟ «اطلب من PIX يصلحه». مسودة؟ «كمّل هالبوست».",
         "«تحديث من Zernio» يجيب كل شي الحين (ويتحدث بروحه كل 5 دقايق).",
+        "<b>تحديث سريع (إجابات محفوظة)</b>: اللوحة تحتفظ باللي قاله Zernio وتسأل مرة ثانية بس عن اللي ممكن يتغيّر. بوستاتك وحساباتك وعدد التعليقات تنقرا جديدة دايماً. تعليقات البوست تنقرا مرة ثانية إذا تغيّر عددها؛ وأرقامك (الوصول، أفضل وقت، الجمهور) كل كم دقيقة أو ساعة لأنها تتغيّر ببطء. فبعد ما تجدول أو تنقل أو تلغي بوست، الصفحة تتحدث بثواني بدل دقيقة. و<b>تحديث من Zernio</b> يقرا الأرقام مرة ثانية فوراً. وإذا Zernio ما رد، آخر إجابة زينة تظل على الشاشة. وكل المحفوظ على هالجهاز بس.",
         "<b>ألغِ</b> أي بوست: افتحه واضغط «ألغِ البوست» (أو من التقويم، أو تبويب البوست، أو Ctrl+K ← ألغِ بوست)، واكتب <b>cancel</b>. المجدول ما ينزل والمسودة تظل؛ وبوستات Instagram المنشورة تنحذف من تطبيق Instagram."]],
       ["النمو", [
         "<b>🅰🅱 جرّب هوكين</b> (ريل انستقرام، تبويب البوست ← المعاينة ← جرّب هوكين، أو Ctrl+K): B ياخذ أول سطر مختلف (اكتبه، أو <b>✨ اطلب من PIX هوك B</b>) وكفر مختلف إذا تبي. اكتب <b>go</b>: النسختين ينزلون كـ Trial Reels بنفس الوقت ويشوفهم بس اللي ما يتابعونك. بعد 48 ساعة، النمو ← <b>تجارب الهوك</b> ← شوف النتايج يقارن المشاهدات والوصول ونسبة التخطي ووقت المشاهدة؛ وما في فايز إلا مع 100 مشاهدة لكل وحدة وفرق واضح. شارك الفايز مع متابعينك من تطبيق انستقرام (··· ← Share to followers).",
@@ -7563,6 +7565,9 @@
       const r = await dmApi({ op: "list", unread: DM.only, fresh: !!fresh, cursor: more ? DM.next : "" });
       DM.threads = more ? DM.threads.concat(r.threads || []) : (r.threads || []);
       DM.next = r.next || null; DM.listAt = Date.now();
+      // the open conversation is read again only when the list says it changed (one request watches them all)
+      const cur = DM.cur && DM.threads.find((x) => x.id === DM.cur.id);
+      if (cur && DM.data && cur.at !== DM.cur.at) { DM.cur = cur; DM.chatAt = Date.now(); dmOpen(cur, true); }
       if (r.unread != null && r.unread !== DM.unread) { DM.unread = r.unread; if (!more) renderIbxMode(); }
     } catch (e) { DM.err = e.message; }
     DM.busy = false;
@@ -7668,11 +7673,12 @@
     if (!keepBox) log.scrollTop = log.scrollHeight; else if (log.scrollHeight - log.clientHeight < 80) log.scrollTop = log.scrollHeight;
     requestAnimationFrame(() => { if (!keepBox) log.scrollTop = log.scrollHeight; });
   }
-  // While Messages is on screen: the list every 30 s, the open thread every 15 s (never in a background tab)
+  // While Messages is on screen: the list every 20 s; the open thread when the list shows it changed,
+  // and every 2 minutes in any case (never in a background tab)
   setInterval(() => {
     if (document.hidden || state.view !== "inbox" || DM.mode !== "messages") return;
-    if (Date.now() - DM.listAt > 30000) dmLoad(false);
-    if (DM.cur && DM.data && Date.now() - DM.chatAt > 15000) { DM.chatAt = Date.now(); dmOpen(DM.cur, true); }
+    if (Date.now() - DM.listAt > 20000) dmLoad(false);
+    if (DM.cur && DM.data && Date.now() - DM.chatAt > 120000) { DM.chatAt = Date.now(); dmOpen(DM.cur, true); }
   }, 5000);
 
   /* ---------- data ---------- */
@@ -7785,7 +7791,7 @@
       changes: ["Changes", "Every edit to this draft. Revert any single one before publishing."],
       connect: ["Connect Zernio", "Paste your Zernio API key and press Save. It stays on this computer."],
       newPost: ["New post", "Type a post folder name and send it to PIX, or use Batch schedule for many at once."],
-      refresh: ["Refresh from Zernio", "Reloads your posts, numbers and statuses from Zernio now."],
+      refresh: ["Refresh from Zernio", "Reads your posts, numbers and statuses from Zernio again now. Between refreshes the dashboard reuses answers that can't have changed, so it stays fast."],
       batch: ["Batch schedule", "Schedule many posts at once: pick folders → set times → type go once. Each is created in Zernio as scheduled."],
       zfilter: ["Filter", "Show all posts, or only scheduled, published, needing attention, or not uploaded."],
       zview: ["Grid or list", "Thumbnails or a compact list. Your choice is remembered."],
@@ -8005,7 +8011,7 @@
       changes: ["التغييرات", "كل تعديل على المسودة. تقدر ترجع أي واحد قبل النشر."],
       connect: ["اربط Zernio", "الصق مفتاح Zernio واضغط حفظ. يظل على هالجهاز بس."],
       newPost: ["بوست جديد", "اكتب اسم مجلد البوست وأرسله لـPIX، أو استخدم «جدولة مجموعة» لبوستات كثيرة مرة وحدة."],
-      refresh: ["تحديث من Zernio", "يجيب بوستاتك وأرقامك وحالاتها من Zernio الحين."],
+      refresh: ["تحديث من Zernio", "يقرا بوستاتك وأرقامك وحالاتها من Zernio مرة ثانية الحين. وبين التحديثات اللوحة تستخدم الإجابات اللي ما تتغيّر، عشان تظل سريعة."],
       batch: ["جدولة مجموعة", "جدول بوستات كثيرة مرة وحدة: اختار المجلدات ← حدد الأوقات ← اكتب go مرة وحدة. كل واحد ينسوى في Zernio كمجدول."],
       zfilter: ["الفلتر", "اعرض الكل، أو المجدول بس، أو المنشور، أو اللي يحتاج انتباه، أو اللي ما انرفع."],
       zview: ["شبكة أو قائمة", "صور مصغرة أو قائمة مختصرة. اختيارك ينحفظ."],

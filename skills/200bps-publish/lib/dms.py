@@ -56,6 +56,23 @@ def _name(c: dict) -> tuple[str, str]:
     return name, ("" if user == name else user)
 
 
+_UNREAD = {"ts": 0.0, "v": {}}
+UNREAD_KEEP = 60            # the unread number is asked for once a minute, not with every look at the list
+
+
+def _unread(z, fresh: bool = False) -> dict:
+    with _MEMO_LOCK:
+        if not fresh and time.time() - _UNREAD["ts"] < UNREAD_KEEP:
+            return _UNREAD["v"]
+    try:
+        u = (z.get("/inbox/unread-count") or {}).get("data") or {}
+    except Exception:
+        return _UNREAD["v"]
+    with _MEMO_LOCK:
+        _UNREAD.update(ts=time.time(), v=u)
+    return u
+
+
 def _row(c: dict, dr: dict) -> dict:
     name, user = _name(c)
     prof = c.get("instagramProfile") or {}
@@ -81,10 +98,7 @@ def threads(limit: int = 30, cursor: str = "", unread: bool = False, fresh: bool
     r = z.get("/inbox/conversations", **q) or {}
     dr = drafts()
     rows = [_row(c, dr) for c in (r.get("data") or []) if c.get("platform") in NETS]
-    try:
-        u = (z.get("/inbox/unread-count") or {}).get("data") or {}
-    except Exception:
-        u = {}
+    u = _unread(z, fresh)
     out = {"threads": rows, "next": (r.get("pagination") or {}).get("nextCursor") if (r.get("pagination") or {}).get("hasMore") else None,
            "unread": u.get("unreadConversations"), "failed": [f.get("error") for f in ((r.get("meta") or {}).get("failedAccounts") or [])][:3]}
     with _MEMO_LOCK:
@@ -170,6 +184,7 @@ def mark_read(thread_id: str, account_id: str = "") -> dict:
     Zernio()._req("POST", f"/inbox/conversations/{thread_id}/read", body={"accountId": account_id} if account_id else {})
     with _MEMO_LOCK:
         _MEMO.clear()
+        _UNREAD["ts"] = 0.0
     return {"read": thread_id}
 
 

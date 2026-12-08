@@ -1,8 +1,8 @@
 {
- "version": "1.23.0",
- "build": "2026-12-08T16:49Z",
+ "version": "1.23.1",
+ "build": "2026-12-08T17:59Z",
  "date": "2026-12-08",
- "notes": "Direct messages in the Inbox (read and reply), Stories for new and existing posts, a Trial Reel tracker with 'Make it a regular Reel', and background jobs that never loop or slow your clicks.",
- "notes_ar": "الرسايل الخاصة داخل الرسائل (اقرا ورد)، ستوري للبوستات الجديدة والموجودة، متابعة الـTrial Reels مع «خلّه ريل عادي»، ومهام خلفية ما تدور للأبد ولا تبطّئ ضغطاتك.",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.23.0"
+ "notes": "Fast refreshes: the dashboard keeps Zernio's answers and asks again only for what changed (about 5 seconds instead of a minute after a post change), and two programs never refresh at once.",
+ "notes_ar": "تحديث سريع: اللوحة تحتفظ بإجابات Zernio وتسأل بس عن اللي تغيّر (حوالي 5 ثواني بدل دقيقة بعد تغيير بوست)، وما يصير تحديثين بنفس الوقت.",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.23.1"
 }

@@ -64,6 +64,12 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
 
+## New in v1.23.1 (8 Dec 2026)
+
+- **🚀 Fast refreshes.** The dashboard keeps what Zernio already told it and asks again only for what can have changed. After you schedule, move or cancel a post, it updates in about 5 seconds instead of a minute (7 requests instead of 57 on our account). Posts, accounts and comment counts are always read fresh; **Refresh from Zernio** reads your numbers again right away.
+- **One refresh at a time.** The dashboard and a terminal command no longer refresh together and compete: the second waits and uses the first one's result.
+- **A smarter traffic limit.** Background reads follow Zernio's own "requests left this minute" counter and always leave room for your clicks.
+
 ## New in v1.23.0 (8 Dec 2026)
 
 - **✉ Direct messages.** Inbox → **Messages**: read your Instagram and Facebook DMs and reply. Reading is private (no "Seen" until you press **Mark as read**). PIX can draft a reply; only you send it.
@@ -315,7 +321,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.23.0.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.23.1.zip -d .claude/skills/
 claude
 ```
 

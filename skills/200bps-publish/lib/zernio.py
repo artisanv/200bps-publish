@@ -39,13 +39,30 @@ class ZernioError(Exception):
 # ---------------------------------------------------------------- traffic
 # Clicks first. A request made for something the user just did (a reply, a publish, opening a
 # chat) goes straight out. Background reads (the Zernio refresh) wait while such a request is
-# in flight, go one at a time, and keep to a share of Zernio's per-minute allowance, so a
+# in flight, go one at a time, and always leave part of Zernio's per-minute allowance free, so a
 # refresh can never use it up and leave the user's own action waiting on a 429.
-BG_PER_MIN = 40             # of Zernio's 60 requests a minute (0-2 accounts); the rest stays free for clicks
+# Zernio says how many requests are left this minute in every answer (X-Ratelimit-Remaining /
+# -Reset): that real number is used, so other programs using the same key are counted too, and a
+# background read waits only when the allowance is really low. Without those headers, a count
+# of this program's own background requests is used instead.
+RESERVE = 12                # requests of the minute always left free for clicks
+BG_PER_MIN = 48             # the fallback: background requests a minute when Zernio's counter is unknown (60 - RESERVE)
 BG_WAIT_MAX = 20.0          # a background read never waits longer than this for the road to clear
 _ROAD = threading.Condition()
-_road = {"user": 0, "bg": 0, "sent": []}     # requests in flight, and when the last background ones went out
+_road = {"user": 0, "bg": 0, "sent": [], "left": None, "reset": 0.0}    # in flight; own background sends; Zernio's counter
 STATS = {"user": 0, "bg": 0, "bgWaited": 0.0, "retries": 0}
+
+
+def _note(headers) -> None:
+    """Zernio's own counter from an answer: requests left in this minute, and when the minute ends."""
+    try:
+        left, reset = int(headers.get("X-Ratelimit-Remaining")), float(headers.get("X-Ratelimit-Reset"))
+    except (TypeError, ValueError, AttributeError):
+        return
+    if not 0 <= reset - time.time() <= 120:          # not a time we understand: use our own count
+        return
+    with _ROAD:
+        _road["left"], _road["reset"] = left, reset
 
 
 def _enter(bg: bool) -> None:
@@ -53,20 +70,31 @@ def _enter(bg: bool) -> None:
         if not bg:
             _road["user"] += 1
             STATS["user"] += 1
+            if _road["left"] is not None:
+                _road["left"] -= 1
             return
         t0 = time.time()
         while True:
             now = time.time()
             _road["sent"] = [t for t in _road["sent"] if now - t < 60]
+            if _road["left"] is not None and now >= _road["reset"]:
+                _road["left"] = None                                # a new minute began at Zernio
+            known = _road["left"] is not None
             busy = _road["user"] > 0 or _road["bg"] > 0
-            full = len(_road["sent"]) >= BG_PER_MIN
+            full = _road["left"] <= RESERVE if known else len(_road["sent"]) >= BG_PER_MIN
             if not busy and not full:
                 break
             if busy and now - t0 > BG_WAIT_MAX and not full:       # never starve: the road has been busy too long
                 break
-            _ROAD.wait(min(1.0, max(0.05, 60 - (now - _road["sent"][0]))) if full and not busy else 0.25)
+            if full and not busy:                                  # wait for the minute to turn (Zernio's, or our own count's)
+                until = (_road["reset"] - now) if known else (60 - (now - _road["sent"][0]))
+                _ROAD.wait(min(1.0, max(0.05, until)))
+            else:
+                _ROAD.wait(0.25)
         _road["bg"] += 1
         _road["sent"].append(time.time())
+        if _road["left"] is not None:
+            _road["left"] -= 1
         STATS["bg"] += 1
         STATS["bgWaited"] += time.time() - t0
 
@@ -81,7 +109,8 @@ def traffic() -> dict:
     """What went to Zernio from this process (for `bps.py jobs` and the jobs panel)."""
     with _ROAD:
         return {**STATS, "bgWaited": round(STATS["bgWaited"], 1), "bgLastMinute": len([t for t in _road["sent"] if time.time() - t < 60]),
-                "bgPerMinute": BG_PER_MIN}
+                "bgPerMinute": BG_PER_MIN, "keptFree": RESERVE,
+                "leftThisMinute": _road["left"] if _road["left"] is not None and time.time() < _road["reset"] else None}
 
 
 class Zernio:
@@ -122,11 +151,13 @@ class Zernio:
                 try:
                     with urllib.request.urlopen(req, timeout=60 if left is None else max(2.0, min(60.0, left))) as r:
                         raw = r.read()
+                        _note(r.headers)
                         return json.loads(raw) if raw else {}
                 finally:
                     _leave(bg)                        # the road is free again before any wait below
             except urllib.error.HTTPError as e:
                 raw = e.read()
+                _note(e.headers)
                 try:
                     payload = json.loads(raw)
                 except json.JSONDecodeError:

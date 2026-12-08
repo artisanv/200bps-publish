@@ -63,7 +63,11 @@ def _handled(comment_id: str, how: str) -> None:
     _save(s)
 
 
-def _drop_cache() -> None:
+def _drop_cache(post_id: str = "", account_id: str = "") -> None:
+    """You changed a comment (reply, gift, hide, delete): the kept copy of that post's comments is out of date."""
+    if post_id:
+        import zcache
+        zcache.drop("comments", f"{post_id}|{account_id}")
     drop_cache()
 
 
@@ -75,7 +79,7 @@ def reply(post_id: str, account_id: str, comment_id: str, text: str) -> dict:
     _handled(comment_id, "replied")
     drop_draft(comment_id)
     append_log({"ts": int(time.time()), "event": "comment_reply", "commentId": comment_id, "via": "dashboard"})
-    _drop_cache()
+    _drop_cache(post_id, account_id)
     return {"done": "replied"}
 
 
@@ -108,14 +112,14 @@ def gift(post_id: str, account_id: str, comment_id: str, text: str, link: str = 
         raise
     _handled(comment_id, "gift")
     append_log({"ts": int(time.time()), "event": "comment_gift", "commentId": comment_id, "button": bool(buttons), "via": "dashboard"})
-    _drop_cache()
+    _drop_cache(post_id, account_id)
     return {"done": "gift"}
 
 
 def hide(post_id: str, account_id: str, comment_id: str, on: bool = True) -> dict:
     Zernio().hide_comment(post_id, comment_id, account_id, on)
     append_log({"ts": int(time.time()), "event": "comment_hide" if on else "comment_unhide", "commentId": comment_id, "via": "dashboard"})
-    _drop_cache()
+    _drop_cache(post_id, account_id)
     return {"done": "hidden" if on else "shown"}
 
 
@@ -126,7 +130,7 @@ def delete(post_id: str, account_id: str, comment_id: str, typed: str) -> dict:
     _handled(comment_id, "deleted")
     append_log({"ts": int(time.time()), "event": "comment_delete", "commentId": comment_id, "via": "dashboard"})
     hitl.add_note(f"I deleted comment {comment_id} from the Inbox. It's already done.", {"type": "comment_deleted", "commentId": comment_id})
-    _drop_cache()
+    _drop_cache(post_id, account_id)
     return {"done": "deleted"}
 
 
