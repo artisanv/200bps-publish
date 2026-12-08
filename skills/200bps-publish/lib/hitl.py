@@ -132,11 +132,19 @@ def _locked(name: str):
             oslock.unlock(f)
 
 
+_ROWS: dict = {}        # path -> (mtime_ns, size, rows, raw): these files are read every second or two, parsed once per change
+
+
 def _read_rows(p) -> tuple[list, list]:
     """(parsed rows, raw lines). A line that doesn't parse is kept as raw text so a
     rewrite never drops it; it is simply skipped by readers."""
-    if not p.exists():
+    try:
+        st = p.stat()
+    except OSError:
         return [], []
+    hit = _ROWS.get(str(p))
+    if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
+        return [dict(r) if r is not None else None for r in hit[2]], list(hit[3])     # copies: callers change rows in place
     raw = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     rows = []
     for l in raw:
@@ -144,6 +152,7 @@ def _read_rows(p) -> tuple[list, list]:
             rows.append(json.loads(l))
         except json.JSONDecodeError:
             rows.append(None)
+    _ROWS[str(p)] = (st.st_mtime_ns, st.st_size, [dict(r) if r is not None else None for r in rows], list(raw))
     return rows, raw
 
 
@@ -160,6 +169,13 @@ def _append(p, row: dict, lock: str) -> None:
 
 
 # ---------------------------------------------------------------- notes
+# Things the user already did in the dashboard (it tells Claude so it knows): nothing is being worked on,
+# so they never show as a running job. Claude still gets them through `watch` and acknowledges in one line.
+INFO_TYPES = {"published", "plan_scheduled", "post_cancelled", "post_moved", "post_edited", "post_copied", "post_networks",
+              "post_unpublished", "batch_scheduled", "trial_changed", "comment_deleted", "abtest_started", "account_connected",
+              "archive_posts", "story_posted", "dm_sent"}
+
+
 def add_note(text: str, action: dict | None = None) -> dict:
     """A note from the user. `action` makes it a structured request the agent
     must act on (e.g. {"type": "reschedule", "postId": ..., "at": ...})."""

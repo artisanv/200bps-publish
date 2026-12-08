@@ -51,7 +51,7 @@ async function replies() {
         html: !!host.querySelector('.inbox-replyto img, .inbox-replyto i, .ibx-text img') || !!window.__bpsInjected,
         junk: /null|undefined/.test(host.textContent) };
     });
-    await (await p.$('#view-inbox .card')).screenshot({ path: `${out}/inbox_replies_${lang}_${w}.png` });   // the whole comments card
+    await (await p.$('#ibxComments .card')).screenshot({ path: `${out}/inbox_replies_${lang}_${w}.png` });   // the whole comments card
     // a click opens the line (the whole comment), and the reply box opens on a reply item like on any comment
     v.opens = await p.evaluate(() => {
       const l = [...document.querySelectorAll('#comments .inbox-replyto')].find((x) => x.querySelector('.irt-q')); if (!l) return null;
@@ -71,6 +71,30 @@ async function replies() {
       await p.evaluate(() => document.querySelector('#comments .ibx-draftall').click()); await wait(900);
       v.drafts = (sent.find((x) => x.op === 'ask_drafts') || {}).items || null;
     }
+    // Inbox → Messages: the thread list, one thread in chat order, the reply box and what Send posts.
+    // Reading must mark nothing as read (test_ui.py checks what reached the fake Zernio).
+    const dmSent = [];
+    p.on('request', (r) => { if (r.method() === 'POST' && /\/api\/dms$/.test(r.url())) { try { dmSent.push(JSON.parse(r.postData())); } catch (e) {} } });
+    await p.evaluate(() => document.querySelector('#ibxMode .dm-tab').click()); await wait(1500);
+    const dm = await p.evaluate(() => ({ threads: [...document.querySelectorAll('#dmList .dm-th')].map((x) => x.querySelector('b').textContent),
+      badge: (document.querySelector('#ibxMode .dm-badge') || {}).textContent || null, commentsHidden: document.querySelector('#ibxComments').hidden }));
+    await p.evaluate(() => document.querySelector('#dmList .dm-th').click()); await wait(1500);
+    Object.assign(dm, await p.evaluate(() => ({ msgs: [...document.querySelectorAll('#dmChat .dm-msg')].map((m) => [m.classList.contains('mine'), m.querySelector('.dm-bubble').textContent]),
+      win: document.querySelector('#dmChat .dm-win').className, box: !!document.querySelector('#dmChat .dm-box textarea'),
+      seen: !!document.querySelector('#dmChat .dm-seen'), html: !!document.querySelector('#dmChat .dm-bubble img, #dmList .dm-th-last img') || !!window.__bpsInjected,
+      junk: /null|undefined/.test(document.querySelector('#dmView').textContent),
+      spill: document.documentElement.scrollWidth - document.documentElement.clientWidth })));
+    await p.screenshot({ path: `${out}/inbox_messages_${lang}_${w}.png` });
+    if (!report.views.length) {                                    // once: Send posts exactly the text in the box, and the chat shows it
+      await p.evaluate(() => { const ta = document.querySelector('#dmChat .dm-box textarea'); ta.value = 'On its way 👇'; ta.dispatchEvent(new Event('input', { bubbles: true })); });
+      await p.evaluate(() => document.querySelector('#dmChat .dm-send').click()); await wait(1500);
+      dm.sent = dmSent.find((x) => x.op === 'send') || null;
+      dm.after = await p.evaluate(() => [...document.querySelectorAll('#dmChat .dm-msg')].pop().querySelector('.dm-bubble').textContent);
+    }
+    dm.ops = dmSent.map((x) => x.op);
+    v.dm = dm;
+    await p.evaluate(() => document.querySelector('#ibxMode .btn').click()); await wait(300);    // back to Comments
+    v.dm.back = await p.evaluate(() => !document.querySelector('#ibxComments').hidden && document.querySelector('#dmView').hidden);
     report.views.push({ tag, lang, waiting, ...v });
     await p.close();
   }

@@ -267,7 +267,7 @@ def _fmts(p: dict) -> dict:
         except Exception:
             base = p.get("type") or "single"
         s = (p.get("settings") or {}).get(pf) or {}
-        psd = {"contentType": s.get("format") if pf == "facebook" else s.get("contentType")}
+        psd = {"contentType": s.get("format") if pf in ("facebook", "instagram") else s.get("contentType")}
         if pf == "linkedin" and s.get("kind") in ("poll", "repost"):
             psd["poll" if s["kind"] == "poll" else "reshareUrl"] = True
         out[pf] = formats.fmt_of(pf, base, psd, bool(s.get("trial")))
@@ -275,7 +275,8 @@ def _fmts(p: dict) -> dict:
 
 
 SETTABLE = {
-    "instagram": {"firstComment": str, "collaborators": list, "trial": bool, "graduation": str, "locationId": str, "locationName": str},
+    "instagram": {"firstComment": str, "collaborators": list, "trial": bool, "graduation": str, "locationId": str, "locationName": str,
+                  "format": str},      # format: post (feed post / Reel / carousel, the default) or story
     "linkedin": {"firstComment": str, "documentTitle": str, "organizationUrn": str, "kind": str, "poll": dict, "reshareUrl": str},
     "tiktok": {"privacyLevel": str, "allowComment": bool, "allowDuet": bool, "allowStitch": bool, "commercialContentType": str,
                "videoMadeWithAi": bool, "draft": bool, "consent": bool},
@@ -356,6 +357,11 @@ def type_for(plan: dict, platform: str) -> str:
     return checks.post_type(media_for(plan, platform))
 
 
+def ig_story(plan: dict) -> bool:
+    """Is this draft's Instagram post a Story (Network settings → Instagram → Story)?"""
+    return ((plan.get("settings") or {}).get("instagram") or {}).get("format") == "story"
+
+
 def is_split(plan: dict) -> bool:
     kinds = {m.get("kind") for m in plan.get("media") or []}
     return "document" in kinds and len(kinds) > 1
@@ -416,6 +422,8 @@ def set_setting(plan: dict, path: str, raw: str, via: str = "chat", make_current
         raise ValueError("privacyLevel is one of " + ", ".join(TIKTOK_PRIVACY))
     if key == "commercialContentType" and val not in ("none", "brand_organic", "brand_content"):
         raise ValueError("commercialContentType is none, brand_organic or brand_content.")
+    if plat == "instagram" and key == "format" and val not in ("post", "story"):
+        raise ValueError("format is post or story.")
     if plat == "facebook" and key == "format" and val not in ("feed", "reel", "story"):
         raise ValueError("format is feed, reel or story.")
     if plat == "snapchat" and key == "contentType" and val not in ("story", "saved_story", "spotlight"):
@@ -575,6 +583,8 @@ def recheck(plan: dict) -> dict:
         cc = checks.check_caption(plan["captions"].get(p, ""), p, cfg) + checks.check_media({**scan, "media": media_for(plan, p)}, p)
         if p == "snapchat" and ((plan.get("settings") or {}).get("snapchat") or {}).get("contentType", "story") == "story":
             cc = [c for c in cc if c.get("id") not in ("caption.length", "caption.missing")]   # Stories show no caption
+        if ig_story(plan) and p == "instagram":
+            cc = [c for c in cc if str(c.get("id", "")).startswith("media.")]                    # a Story shows no caption: only the media matters
         cc += _extra_checks(plan, p)
         kind = (plan["settings"].get("linkedin") or {}).get("kind") or "post"
         if p == "linkedin" and kind != "post":     # no media is exactly right for a poll or repost
@@ -658,6 +668,25 @@ def _extra_checks(plan: dict, p: str) -> list[dict]:
     if p == "linkedin":
         out += _linkedin_kind_checks(plan, pm)
     out += _gift_checks(plan, p)
+    if p == "instagram" and ig_story(plan):
+        out = [c for c in out if not str(c.get("id", "")).startswith("gift.")]
+        if (plan.get("dm") or {}).get("enabled"):
+            out.append({"id": "instagram.story_gift", "platform": p, "status": "warn",
+                        "msg": "A Story has no comments, so the DM gift can't work on it. Switch the gift off, or post it as a normal post."})
+        if len(pm) != 1:
+            out.append({"id": "instagram.story_one", "platform": p, "status": "fail",
+                        "msg": "An Instagram Story is one photo or one video. For several slides, schedule the post as usual, then use its Story button to pick the slides."})
+        for m in pm[:1]:
+            if m.get("kind") == "video" and m.get("duration") and m["duration"] > 60:
+                out.append({"id": "instagram.story_long", "platform": p, "status": "warn",
+                            "msg": f"The video is {round(m['duration'])}s; Instagram Stories take up to 60 seconds, so Instagram may refuse or cut it."})
+            if m.get("aspect") and abs(m["aspect"] - 9 / 16) > 0.03:
+                out.append({"id": "instagram.story_shape", "platform": p, "status": "info",
+                            "msg": "Stories fill the screen at 9:16 (1080×1920); this one will show with bars or be cropped."})
+        out.append({"id": "instagram.story", "platform": p, "status": "info",
+                    "msg": "Goes out as a Story (24 hours): no caption, first comment, location or collaborators. "
+                           "Stickers, GIFs, links and music can only be added in the Instagram app."})
+        return out
     if p == "instagram" and pt == "reel" and (plan.get("settings") or {}).get("instagram", {}).get("trial"):
         manual = plan["settings"]["instagram"].get("graduation") == "MANUAL"
         out.append({"id": "instagram.trial", "platform": p, "status": "info",
@@ -805,7 +834,11 @@ def build_body(plan: dict, z: Zernio, dry: bool = False, make_current: bool = Tr
         s = plan["settings"].get(p, {})
         psd = {}
         pt = type_for(plan, p)
-        if p == "instagram":
+        if p == "instagram" and s.get("format") == "story":
+            psd["contentType"] = "story"               # a Story: the media only (no caption, comment, location, trial)
+            if cfg.get("label_ai_generated"):
+                psd["isAiGenerated"] = True
+        elif p == "instagram":
             if pt == "reel" and s.get("trial"):
                 psd["trialParams"] = {"graduationStrategy": s.get("graduation") or "SS_PERFORMANCE"}
             if pt == "reel" and plan.get("cover"):

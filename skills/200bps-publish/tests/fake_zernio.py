@@ -36,6 +36,9 @@ class FakeZernio:
         self.comment_posts: list[dict] = []                  # GET /inbox/comments: posts with their comment counts
         self.comments: dict[str, list[dict]] = {}            # post id -> its comment rows, newest first (replies inside)
         self.authors: dict[str, dict] = {}                   # reply id -> the author the API gives when asked for that reply alone
+        self.convs: list[dict] = []                          # GET /inbox/conversations: DM threads, newest first
+        self.dms: dict[str, list[dict]] = {}                 # thread id -> its messages (direction incoming / outgoing)
+        self.slow: float = 0.0                               # seconds every answer waits (a slow Zernio)
         self.uploads: dict[str, int] = {}
         self.lock = threading.Lock()
         self.fail_next: dict[str, tuple[int, dict]] = {}     # "POST /posts" -> (status, body)
@@ -65,6 +68,8 @@ class FakeZernio:
                 u = urlparse(self.path)
                 path = u.path.removeprefix("/api/v1")
                 body = self._body() if method in ("POST", "PUT", "PATCH") else None
+                if fz.slow:
+                    time.sleep(fz.slow)
                 with fz.lock:
                     fz.calls.append({"method": method, "path": path, "query": parse_qs(u.query), "body": body,
                                      "auth": self.headers.get("Authorization", ""), "idem": self.headers.get("Idempotency-Key"),
@@ -206,6 +211,29 @@ class FakeZernio:
                          "pagination": {"hasMore": more, **({"cursor": str(at + size)} if more else {})},
                          "post": {"id": parts[2], "permalink": f"https://www.instagram.com/p/{parts[2]}/", "text": "Fake post caption"},
                          "meta": {"platform": "instagram", "postId": parts[2]}}
+        # Direct messages, as the real API serves them (verified 2026-12-08): threads newest first, messages
+        # oldest first unless sortOrder=desc, a send appends an outgoing message, /read clears the unread count.
+        if path == "/inbox/conversations" and m == "GET":
+            rows = [c for c in self.convs if not q.get("unread") or c.get("unreadCount")]
+            return 200, {"data": rows[:int((q.get("limit") or ["50"])[0])], "pagination": {"hasMore": False, "nextCursor": None}, "meta": {}}
+        if path == "/inbox/unread-count":
+            return 200, {"data": {"unreadConversations": sum(1 for c in self.convs if c.get("unreadCount")), "capped": False}}
+        if parts[:2] == ["inbox", "conversations"] and len(parts) == 4 and parts[3] == "messages":
+            rows = self.dms.setdefault(parts[2], [])
+            if m == "GET":
+                desc = (q.get("sortOrder") or ["asc"])[0] == "desc"
+                out = sorted(rows, key=lambda x: x["createdAt"], reverse=desc)[:int((q.get("limit") or ["100"])[0])]
+                return 200, {"status": "success", "messages": out, "pagination": {"hasMore": False, "nextCursor": None}, "sortOrderApplied": "desc" if desc else "asc"}
+            if m == "POST":
+                msg = {"id": _oid(), "conversationId": parts[2], "accountId": body.get("accountId"), "platform": "instagram", "message": body.get("message"),
+                       "direction": "outgoing", "createdAt": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()), "attachments": [], "deliveryStatus": "sent"}
+                rows.append(msg)
+                return 201, {"status": "success", "message": msg}
+        if parts[:2] == ["inbox", "conversations"] and len(parts) == 4 and parts[3] == "read" and m == "POST":
+            for c in self.convs:
+                if c["id"] == parts[2]:
+                    c["unreadCount"] = 0
+            return 200, {"status": "success"}
         # read-only analytics & inbox: empty but well-formed
         if path.startswith("/analytics") or path.startswith("/inbox") or path.startswith("/accounts/"):
             return 200, {}

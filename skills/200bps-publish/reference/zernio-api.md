@@ -58,3 +58,22 @@ Base URL: `https://zernio.com/api/v1`. Auth header: `Authorization: Bearer sk_�
 - Read back: `GET /posts/{id}` → `recycling` {enabled, recycleCount, nextRecycleAt, lastRecycledAt, contentVariationIndex}.
 - Max 10 active per account; TikTok and YouTube excluded. Analytics rows link to the Zernio post via `latePostId`.
 
+## Stories, direct messages (verified 2026-12-08)
+
+- **Instagram / Facebook Story:** `POST /posts` with one media item and, on the platform entry,
+  `platformSpecificData: {"contentType": "story"}`. Media only: caption, firstComment, location, collaborators are ignored.
+  No stickers, GIFs, links, music or re-share sticker through the API. Stories live 24 h;
+  `GET /accounts/{id}/instagram/stories?includeExpired=true` lists them with metrics.
+- **Trial Reel graduation:** `trialParams.graduationStrategy` is `SS_PERFORMANCE` or `MANUAL` at creation only. A live trial
+  can't be graduated or un-trialled through the API ("MANUAL: graduate from the Instagram app").
+- **DM threads:** `GET /inbox/conversations?limit=&cursor=&unread=true` → `{data: [{id, accountId, accountUsername, platform,
+  participantId, participantName, participantUsername, participantPicture, lastMessage, updatedTime, unreadCount, url}],
+  pagination: {hasMore, nextCursor}}`. `GET /inbox/unread-count` → `{data: {unreadConversations, capped}}`.
+- **Messages of a thread:** `GET /inbox/conversations/{id}/messages?accountId=&limit=&sortOrder=desc` → `{messages: [{id,
+  message, direction: incoming|outgoing, createdAt, attachments[], isStoryMention, noRenderableContent, isDeleted,
+  deliveryStatus, sentVia}], pagination}`. Reading marks nothing as read.
+- **Send:** `POST /inbox/conversations/{id}/messages` body `{accountId, message}` (+ `Idempotency-Key` header). Allowed for
+  24 h after the person's last message; `messageTag: "HUMAN_AGENT"` extends it to 7 days for replies a person typed.
+- **Mark read:** `POST /inbox/conversations/{id}/read`. Also sends Instagram's "seen" receipt to the person.
+- **Rate limit:** 60 requests a minute (0–2 accounts). The plugin keeps background reads to 40 a minute.
+

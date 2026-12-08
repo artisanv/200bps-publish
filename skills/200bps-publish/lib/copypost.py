@@ -65,7 +65,7 @@ def _copy_gifts(z: Zernio, src: dict, new_id: str, when: datetime) -> list[str]:
 
 
 def copy_zernio(post_id: str, at_local: str, text: str | None, platforms: list[str] | None, draft: bool, typed: str,
-                with_gift: bool = False) -> dict:
+                with_gift: bool = False, no_trial: bool = False) -> dict:
     if not draft and (typed or "").strip().lower() != "go":
         raise PermissionError("Type go to schedule the copy.")
     z = Zernio()
@@ -85,22 +85,31 @@ def copy_zernio(post_id: str, at_local: str, text: str | None, platforms: list[s
         if p.get("customMedia"):
             e["customMedia"] = [{"type": m.get("type"), "url": m.get("url")} for m in p["customMedia"] if m.get("url")]
         if p.get("platformSpecificData"):
-            e["platformSpecificData"] = p["platformSpecificData"]
+            e["platformSpecificData"] = dict(p["platformSpecificData"])
+            if no_trial and p["platform"] == "instagram":    # a Trial Reel posted again as a normal Reel
+                e["platformSpecificData"].pop("trialParams", None)
         entries.append(e)
     body = {"content": content, "mediaItems": [{"type": m.get("type"), "url": m.get("url")} for m in src.get("mediaItems") or [] if m.get("url")],
             "platforms": entries, "scheduledFor": when.isoformat(), "timezone": str(when.tzinfo)}
     if draft:
         body["isDraft"] = True
-    key = "bps-copy-" + hashlib.sha1(f"{post_id}|{when.isoformat()}|{content}|{draft}|{','.join(e['platform'] + e['accountId'] for e in entries)}".encode()).hexdigest()[:16]
+    key = "bps-copy-" + hashlib.sha1(f"{post_id}|{when.isoformat()}|{content}|{draft}|{no_trial}|{','.join(e['platform'] + e['accountId'] for e in entries)}".encode()).hexdigest()[:16]
     res = z.create_post(body, idempotency_key=key)
     new = res.get("post", res)
     new_id = new.get("_id") or new.get("id")
     gifts = _copy_gifts(z, src, new_id, when) if with_gift and new_id else []
     append_log({"ts": int(time.time()), "event": "post_copied", "from": post_id, "postId": new_id, "at": when.isoformat(),
-                "draft": draft, "via": "dashboard"})
+                "draft": draft, "via": "dashboard", **({"normalReel": True} if no_trial else {})})
+    if no_trial and new_id and not draft:              # the trial tracker: this live trial was posted again as a normal Reel
+        try:
+            import trial
+            trial.remind_done(post_id, "again", new_id)
+        except Exception:
+            pass
     drop_cache()
     hitl.add_note(f"I copied post {post_id} to {when.isoformat()} from the dashboard"
                   f"{' as a draft in Zernio' if draft else ' and scheduled it (typed go)'}"
+                  f"{' as a normal Reel (Trial off)' if no_trial else ''}"
                   f"{', with its DM gift copied too' if gifts else ''}. It's already done.",
                   {"type": "post_copied", "from": post_id, "postId": new_id, "at": when.isoformat(), "draft": draft, "gifts": gifts})
     return {"postId": new_id, "status": new.get("status"), "at": new.get("scheduledFor") or when.isoformat(), "gifts": len(gifts)}
@@ -142,4 +151,4 @@ def copy(data: dict) -> dict:
     if data.get("planId") and not data.get("postId"):
         return copy_local(str(data["planId"]), str(data.get("at", "")), text, plats, bool(data.get("copyGift")))
     return copy_zernio(str(data.get("postId", "")), str(data.get("at", "")), text, plats, bool(data.get("draft")),
-                       str(data.get("confirm", "")), bool(data.get("copyGift")))
+                       str(data.get("confirm", "")), bool(data.get("copyGift")), bool(data.get("noTrial")))

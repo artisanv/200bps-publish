@@ -665,12 +665,19 @@ def build(force: bool = False) -> dict:
         _BUILD_LOCK.acquire()
     try:
         import jobs
-        with jobs.job("sync", "Refreshing from Zernio", estimate=40, step="Posts, followers, best time…"):
-            for _ in range(3):
-                out = _build()
-                if not out.get("_stale"):      # nothing changed in Zernio while it was reading
-                    break
-            return out
+        try:
+            with jobs.job("sync", "Refreshing from Zernio", estimate=40, step="Posts, followers, best time…"):
+                for _ in range(3):
+                    out = _build()
+                    if not out.get("_stale"):      # nothing changed in Zernio while it was reading
+                        break
+                return out
+        except jobs.Aborted as e:                  # stopped by the user, or it took too long: keep the last good picture
+            old = read_json(cache_p)
+            if old:
+                _apply_goals(old.get("networks"), config())
+                return {**old, "_aborted": str(e)}
+            return {"ok": False, "error": str(e), "warnings": [], "_ts": time.time(), "_v": VERSION}
     finally:
         _BUILD_LOCK.release()
 

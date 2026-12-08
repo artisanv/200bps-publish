@@ -64,6 +64,13 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
 
+## New in v1.23.0 (8 Dec 2026)
+
+- **✉ Direct messages.** Inbox → **Messages**: read your Instagram and Facebook DMs and reply. Reading is private (no "Seen" until you press **Mark as read**). PIX can draft a reply; only you send it.
+- **⭕ Stories.** Post a new photo or video as an Instagram Story, or send any scheduled or published post to your Story: **Story…** → tick the slides → with the post, at a time, or now → type go. (Stickers, GIFs and links are added only in the Instagram app: Instagram's rule for every app.)
+- **🧪 Trial Reel tracker.** See every live Trial Reel with its days and views, and **Make it a regular Reel**: share it in Instagram in one click, or post it again from here as a normal Reel.
+- **Faster, calmer background.** Nothing spins for ever: every background job has a time limit and really stops. Your clicks always go before background refreshes, and the open dashboard uses almost no CPU when nothing changed.
+
 ## New in v1.22.2 (5 Dec 2026)
 
 - **A cover in a photo post is the first slide.** In a folder with no video (a comic, a carousel), `cover.png` / `cover.jpg` is now slide 1; before, it was taken as a Reel cover and left out. Reloading a post also forgets an old cover whose file is gone.
@@ -211,7 +218,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full list.
   before they go out (your draft stays, so you can reschedule). Published posts
   are removed where the network allows it; Instagram posts are deleted in the
   Instagram app. You type **cancel** to confirm.
-- **Plan at a glance.** Every post shows what it is on each network (▶ Reel, ▣ Carousel, ☰ Poll, ◔ Story…), its time and
+- **Plan at a glance.** Every post shows what it is on each network (▶ Reel, ▣ Carousel, ☰ Poll, ⭕ Story…), its time and
   one badge per network (IG·3 = 3 accounts; ✓ live, outline waiting, ! failed). "Show only" chips for a network or an
   account; month, week or day view.
 - **Click a day** for a card per post with every action: View, Networks, Reschedule, Edit caption, Trial Reel, Copy, Cancel.
@@ -308,7 +315,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.22.2.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.23.0.zip -d .claude/skills/
 claude
 ```
 

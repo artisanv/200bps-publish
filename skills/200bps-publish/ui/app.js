@@ -93,6 +93,7 @@
       jobsDoneShort: "Done", jobsNone: "Nothing running right now. Making images, publishing, uploads, key tests and Zernio refreshes show here while they work.",
       jobsFailed: "Didn't finish", jobsLost: "Stopped", jobsWorking: "working…", jobsFinished: "finished",
       jobsWaiting: "Waiting", jobsWaitingN: "{n} waiting for Claude Code", jobsWaitStep: "Claude Code isn't listening. Open it and type /200bps-publish. Your note is saved and PIX picks it up then.",
+      jobsBusyStep: "PIX is busy with a long task. Your note is saved and comes next; nothing is lost.", jobsWaitingBusy: "{n} waiting for PIX", jobsTimeout: "Took too long, so it was stopped by itself. Try again.", jobsLeft: "stops by itself in {t}", jobsLow: "low priority", jobsLowTip: "Runs behind whatever you click: it waits while your own action talks to Zernio.",
       jk_image: "Making images", jk_publish: "Publishing your post", jk_batch: "Scheduling posts", jk_upload: "Adding a file", jk_keytest: "Testing a key",
       jk_sync: "Refreshing from Zernio", jk_newpost: "Making a post folder", jk_claude: "PIX is working",
       imgShort: "Image", imgOpen: "Create image", imgNoKey: "Add your OpenAI key to create images", imgNoKeyHint: "Paste it below and press Save. It's tested right away.",
@@ -197,7 +198,26 @@
       ages: "Age", gender: "Gender", cities: "Top cities", countries: "Top countries", male: "Male", female: "Female", unknown: "Unknown",
       milestone: "Milestone reached", days: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
       daysN: "{n} days", followGated: "follow-gated", iceBreakers: "Ice breakers", postWord: "post", trialShort: "Trial",
-      cvMonth: "Month", cvWeek: "Week", cvDay: "Day", cvPrevWeek: "Previous", cvNextWeek: "Next", mvTitle: "Move this post?", mvFrom: "From", mvTo: "To", mvType: "Type “move” to change it in Zernio", mvBtn: "Move it", mvDone: "Moved to {t}", mvLocal: "Draft moved to {t}", mvNotAll: "Zernio kept the old time on: {p}. Check it in Zernio.", mvPast: "Pick a time at least 15 minutes from now.", mvPick: "New day and time", edTitle: "Edit the caption", edType: "Type “edit” to save it in Zernio", edBtn: "Save caption", edDone: "Caption saved in Zernio", slTitle: "Schedule at {t}", slCurrent: "Put my open draft here", slDrafts: "Or one of my drafts", slNoDrafts: "No drafts waiting.", slNew: "Start a new post for this time", slIdea: "Draft one from an idea", slIdeaSent: "Sent to PIX: a draft for {t}", slSet: "Scheduled for {t}. Publish it with go when it's ready.", pdMove: "Reschedule…", rsTitle: "Reschedule", rsBtn: "Reschedule it", rsDate: "Day", rsTime: "Time", rsQuick: "Quick picks", rsDay: "+1 day", rsWeek: "+1 week", rsBestTip: "One of your best hours for that weekday, from your own results", rsLocal: "A draft on this computer: only its planned time changes.", pdEdit: "Edit caption…", tgDrag: "Drag a post to move it · click or drag on an empty time to plan one", tgNoChange: "Published posts can't be moved or edited.", ibxAll: "All", ibxWaiting: "Waiting", ibxDone: "Handled", ibxReply: "Reply", ibxGift: "Send gift", ibxPrivate: "Private message", ibxHide: "Hide", ibxShow: "Show", ibxDelete: "Delete…", ibxOpenPost: "Open post", ibxOnPost: "On", ibxReplyTo: "Reply to {a}", ibxReplyToAny: "Reply to a comment", ibxSomeone: "Someone", ibxMore: "Showing the newest 2,000 comments of this post.", ibxShowing: "Showing {n} of {t}", ibxShowMore: "Show {n} more", ibxGiftOf: "This post's gift", ibxNoGift: "No gift on this post", ibxReplyPh: "Write your public reply…", ibxSend: "Send reply", ibxGiftHint: "Sent to their DMs. One private message per comment, within 7 days of the comment.", ibxAsButton: "Send the link as a button", ibxBtnWarn: "Instagram may refuse buttons to people who don't follow you, and a refused try still uses up this comment's one message. The link in the text always works.", ibxConfirm: "Confirm: send to @{a}", ibxSent: "Reply sent", ibxGiftSent: "Gift sent to @{a}", ibxHidden: "Comment hidden", ibxShown: "Comment shown", ibxDelTitle: "Delete this comment?", ibxDelType: "Type “delete” to remove it from the post (can't be undone)", ibxDelBtn: "Delete comment", ibxDeleted: "Comment deleted", ibxSt_replied: "✓ Replied", ibxSt_gift: "✓ Gift sent", "ibxSt_gift-used": "Gift already used", "ibxSt_gift-unknown": "Gift probably sent", ibxSt_deleted: "✓ Deleted", ibxSt_marked: "✓ Marked handled", ibxSt_gated: "Gift sends when they follow", ibxSt_notfollower: "Not a follower · no gift", "ibxSt_auto-sent": "✓ Auto: gift sent", "ibxSt_auto-gated": "Auto: gift sends when they follow", "ibxSt_auto-skipped": "Auto: skipped by the automation", "ibxSt_auto-failed": "Auto gift failed", ibxAutoTip: "Zernio's DM automation already handled this comment. Nothing to do here; it moved to Handled by itself.", ibxAutoGatedTip: "Zernio sent them the follow-first message. When they follow and tap the button, the gift goes out by itself.", ibxAutoFailTip: "Zernio's automation tried and failed, so it stays in Waiting. You can send the gift yourself if the comment's one private message isn't used up.", ibxAutoUsed: "This comment's one private message is already used, so no gift can be sent by hand.", tdTitle: "{n} Trial Reels are 3 days old", tdTitle1: "A Trial Reel is 3 days old", tdHow: "If Instagram hasn't shared it with your followers yet, open it in Instagram → ··· → Share to followers. It keeps its views, likes and comments. No app can do this step for you.", tdDays: "live {n} days", tdOpen: "Open in Instagram ↗", tdShared: "I shared it", tdKeep: "Keep it a trial", tdSharedOk: "Noted: shared with your followers", tdKeptOk: "Noted: it stays a trial", trialRemindPref: "Remind me 3 days after a Trial Reel goes live", ibxDraftAll: "✨ Ask PIX to draft replies", ibxHideGifted: "Hide gift received ({n})", ibxShowGifted: "Show gift received ({n})", ibxGiftedHidden: "{n} comments with the gift sent are hidden. Nothing changed on Instagram.", ibxGiftedShown: "{n} comments with the gift sent are back in the list.", ibxHideReplied: "Hide replied ({n})", ibxShowReplied: "Show replied ({n})", ibxRepliedHidden: "{n} comments you replied to are hidden. Nothing changed on Instagram.", ibxRepliedShown: "{n} comments you replied to are back in the list.", ntAll: "All networks", nwBtn: "Networks…", nwKicker: "Networks for this post", nwHint: "Switch each network on or off. The post stays scheduled on the ones left on.", nwHintLocal: "Switch each network on or off for this draft.", nwHintPub: "Already published. You can take it off a network where the network allows it.", nwType: "Type “edit” to change it in Zernio", nwSave: "Save networks", nwKeepOne: "Keep at least one network on. To stop the whole post, use Cancel.", nwSaved: "Networks updated", nwCheck: "Saved, but Zernio shows something different. Check the post.", nwCant: "can't show a {k}", nwNotOn: "not on this post", nwRemove: "Remove from {p}…", nwRemoveTitle: "Remove it from {p}?", nwRemoveHint: "The post is deleted from that network only; the others stay. This can't be undone.", nwTypeRemove: "Type “remove” to confirm", nwRemoved: "Removed from {p}", nwAppOnly: "{p} doesn't let apps delete posts: delete it in the {p} app.", cpGift: "Also copy the gift (“{k}”)", cpGiftHint: "Same keyword, message, link and reply, on the copy. It works once the copy is published.", cpGiftDone: "gift copied", dayOpen: "Open this day", buildWord: "build", cpCopy: "Copy", cpCopied: "Copied. Click a day in Plan, then Paste here (or point at a day and press Ctrl+V).", cpOnClip: "Copied:", cpHow: "click a day → Paste here · or Ctrl+V on a day", cpClear: "Forget the copy", cpKicker: "Paste a copy", cpWhat: "Same photos or video, networks, accounts and settings. Pick the time; change the caption if you like.", cpWhatLocal: "A new local draft with the same files and settings. Nothing goes to Zernio until you publish it with go.", cpWhen: "Day and time", cpNets: "Networks", cpCaption: "Caption", cpSchedule: "Schedule it", cpDraft: "Save as a draft in Zernio", cpTypeGo: "Type “go” to schedule the copy", cpPasteBtn: "Schedule the copy", cpDraftBtn: "Save the draft", cpLocalBtn: "Make the copy", cpPickNet: "Pick at least one network.", cpDone: "Copy scheduled for {t}", cpDoneDraft: "Copy saved as a draft in Zernio for {t}", cpDoneLocal: "Copy made as a draft for {t}", cpPasteHere: "Paste here", dayPosts: "Posts on this day ({n})", tgAccounts: "Post to these accounts", tgHint: "Tick every account this post should go to. Same caption and settings on each.", tgLocked: "This post is already in Zernio; its accounts can't change now.", tgOne: "Keep at least one account.", tgSaved: "Accounts saved", vView: "View", ntPickNet: "Network", ntConnect: "Connect", ntAllAcc: "All {p} accounts ({n})", ntPin: "Pin to the top", ntUnpin: "Unpin", ntFind: "Find an account…", ntAccount: "Account", ntCh7: "7 days", ntCh30: "30 days", ntCompare: "Accounts side by side", ntCompareHint: "last 30 days · click a column to sort, a row to open", ntGoalPerAcc: "Goals are per account: open one account to set its goal.", ntBestPick: "Best times are per account: open one account to see its best times.", nsTitle2: "Where this post goes", nsWhen: "When", nsAccount: "Account", nsStatusOf: "Status", nsMore: "+{n}", nsOpen: "Open on {p} ↗", nsNoTime: "No time set yet", nsLocalNote: "Not uploaded to Zernio yet: it goes to these networks when you publish it with go.", nsOpenPost: "Open the post", nsClick: "Click: see where it goes, open it on each network, or change its networks", ntSince: "{n} since {d}", ntSinceTip: "Zernio has follower history for this network only since that day, so a 30-day change isn't possible yet.", ibxTz: "Times in", ibxTzMine: "{c} (my time)", ibxTzLocal: "This computer's clock", ibxTzAud: "Where your audience is", ibxTzAll: "Every time zone", ntPosts: "Posts", ntImpr: "Impressions", ntReach: "Reach", ntEng: "Engagements", ntER: "Avg engagement rate", ntNewF: "New followers", ntLast30: "last 30 days vs the 30 before", ntWeek: "{n} this week", ntMonth: "{n} in 30 days", ntGoal: "Goal", ntSetGoal: "Set a goal", ntNoGoal: "No goal for this network yet.", ntBest: "Best times", ntBestNone: "No time stands out yet on this network (none beats your average). Every post improves this.", ntLift: "{l}% vs your average", ntRhythm: "Posting rhythm", ntRhythmHint: "posts per week · last 8 weeks", ntTop: "Top posts", ntTopHint: "most engagements · last 90 days", ntOpen: "Open", ntNoPosts: "No posts from the last 90 days on this network.", ntFollowers: "Followers", ntConf_high: "high confidence", ntConf_medium: "medium confidence", ntConf_low: "low confidence", ntN: "{n} posts", "ibxSt_ig-replied": "✓ You replied on Instagram", "ibxSt_ig-mentioned": "✓ You @mentioned them", "ibxSt_ig-dm": "✓ You answered in DMs", "ibxSt_dm-gift": "✓ Got the gift by DM · follows you", ibxGotGift: "Got the gift by DM", ibxFollowUnknown: "Follow not confirmed", ibxNoFollow: "Doesn't follow you", ibxDmGiftTip: "This person already got this post's gift by DM (for another comment of theirs) and follows you, so this comment moved to Handled by itself.", ibxGotGiftTip: "This person already got this post's gift by DM, for another comment of theirs. This comment was written before the gift went out.", ibxFollowTip: "Instagram only says whether someone follows you after they have messaged you, so the comment stays here for you to decide. Once the follow is confirmed, it moves to Handled by itself.", ibxIgTip: "You handled this in the Instagram app, so it moved to Handled by itself.", ibxYouWrote: "You wrote", ibxLiked: "♥ You liked it", ibxDraftSent: "Sent to PIX: drafts for {n} comments", ibxDraftNone: "Every waiting comment already has a draft.", ibxDraftOf: "PIX's draft", ibxSendAll: "Send all drafts ({n})", ibxSendAllTitle: "These replies will be posted publicly:", ibxSendAllGo: "✓ Post {n} replies", ibxSendAllDone: "{n} replies sent", ibxSendAllFail: "Couldn't send to @{a}: {e}", ibxCancel: "Cancel", ibxDraftUse: "Use it", ibxDraftNo: "No thanks", fnTriggered: "Commented the keyword", fnGate: "Got follow-first", fnPassed: "Followed + tapped", fnSent: "Gift DM sent", fnClicked: "Opened the link", fnNone: "No one has triggered it yet.", fnPost: "Open post", folFresh: "updated {t}", folFreshTip: "Zernio refreshes follower counts about once a day, so a new follower can take up to a day to show.", ibxUnmark: "Back to waiting", ibxAddLabel: "+ label", ibxLabelPh: "New label", ibxNone: "No comments waiting. Nice.", ibxLikes: "likes", ibxHiddenTag: "hidden", nsTitle: "Network settings", nsFB: "Facebook", nsFormat: "Format", nsFeed: "Feed post", nsReel: "Reel", nsFbStory: "Story", nsFeedHint: "Text, one photo, up to 10 photos, or a video. No mixing photos and video.", nsReelHint: "One vertical video (9:16), 3-90 seconds.", nsFbStoryHint: "One photo or video, gone after 24 hours. No caption.", nsReelTitle: "Reel title (optional)", nsFirst: "First comment (optional)", nsFbDraft: "Save as a draft in Facebook's Publishing Tools instead of posting", nsPage: "Facebook Page", nsDefaultPage: "My default Page", nsTT: "TikTok", nsSC: "Snapchat", nsWho: "Who can see it", nsComments: "Comments", nsDuet: "Duets", nsStitch: "Stitches", nsDisclose: "Promotional content", nsNone: "Not promotional", nsOwnBrand: "Your own brand", nsBranded: "Branded content (paid partnership)", nsAi: "Made with AI (label it on TikTok)", nsDraft: "Send to my TikTok inbox as a draft; I finish it in the app", nsConsent: "I previewed this post and agree to post it on TikTok", nsConsentHint: "TikTok requires this. If you change the caption or media, it asks again.", nsLimit: "TikTok says this account can't post more right now. Try later.", nsLoading: "Loading your TikTok choices…", nsStory: "Story", nsSaved: "Saved story", nsSpot: "Spotlight", nsStoryHint: "Disappears after 24 hours. Shows no caption.", nsSavedHint: "Stays on your Public Profile. Title up to 45 characters.", nsSpotHint: "The public video feed. Video only, caption up to 160 characters.", nsSkipped: "Skipped", nsChange: "Change…", nsPriv_PUBLIC_TO_EVERYONE: "Everyone", nsPriv_MUTUAL_FOLLOW_FRIENDS: "Friends", nsPriv_FOLLOWER_OF_CREATOR: "Followers", nsPriv_SELF_ONLY: "Only me", nsPick: "Choose…", calPrev: "Previous month", calNext: "Next month", calToday: "Today", calMore: "+{n} more",
+      cvMonth: "Month", cvWeek: "Week", cvDay: "Day", cvPrevWeek: "Previous", cvNextWeek: "Next", mvTitle: "Move this post?", mvFrom: "From", mvTo: "To", mvType: "Type “move” to change it in Zernio", mvBtn: "Move it", mvDone: "Moved to {t}", mvLocal: "Draft moved to {t}", mvNotAll: "Zernio kept the old time on: {p}. Check it in Zernio.", mvPast: "Pick a time at least 15 minutes from now.", mvPick: "New day and time", edTitle: "Edit the caption", edType: "Type “edit” to save it in Zernio", edBtn: "Save caption", edDone: "Caption saved in Zernio", slTitle: "Schedule at {t}", slCurrent: "Put my open draft here", slDrafts: "Or one of my drafts", slNoDrafts: "No drafts waiting.", slNew: "Start a new post for this time", slIdea: "Draft one from an idea", slIdeaSent: "Sent to PIX: a draft for {t}", slSet: "Scheduled for {t}. Publish it with go when it's ready.", pdMove: "Reschedule…", rsTitle: "Reschedule", rsBtn: "Reschedule it", rsDate: "Day", rsTime: "Time", rsQuick: "Quick picks", rsDay: "+1 day", rsWeek: "+1 week", rsBestTip: "One of your best hours for that weekday, from your own results", rsLocal: "A draft on this computer: only its planned time changes.", pdEdit: "Edit caption…", tgDrag: "Drag a post to move it · click or drag on an empty time to plan one", tgNoChange: "Published posts can't be moved or edited.", ibxAll: "All", ibxWaiting: "Waiting", ibxDone: "Handled", ibxReply: "Reply", ibxGift: "Send gift", ibxPrivate: "Private message", ibxHide: "Hide", ibxShow: "Show", ibxDelete: "Delete…", ibxOpenPost: "Open post", ibxOnPost: "On", ibxReplyTo: "Reply to {a}", ibxReplyToAny: "Reply to a comment", ibxSomeone: "Someone", ibxMore: "Showing the newest 2,000 comments of this post.", ibxShowing: "Showing {n} of {t}", ibxShowMore: "Show {n} more", ibxGiftOf: "This post's gift", ibxNoGift: "No gift on this post", ibxReplyPh: "Write your public reply…", ibxSend: "Send reply", ibxGiftHint: "Sent to their DMs. One private message per comment, within 7 days of the comment.", ibxAsButton: "Send the link as a button", ibxBtnWarn: "Instagram may refuse buttons to people who don't follow you, and a refused try still uses up this comment's one message. The link in the text always works.", ibxConfirm: "Confirm: send to @{a}", ibxSent: "Reply sent", ibxGiftSent: "Gift sent to @{a}", ibxHidden: "Comment hidden", ibxShown: "Comment shown", ibxDelTitle: "Delete this comment?", ibxDelType: "Type “delete” to remove it from the post (can't be undone)", ibxDelBtn: "Delete comment", ibxDeleted: "Comment deleted", ibxSt_replied: "✓ Replied", ibxSt_gift: "✓ Gift sent", "ibxSt_gift-used": "Gift already used", "ibxSt_gift-unknown": "Gift probably sent", ibxSt_deleted: "✓ Deleted", ibxSt_marked: "✓ Marked handled", ibxSt_gated: "Gift sends when they follow", ibxSt_notfollower: "Not a follower · no gift", "ibxSt_auto-sent": "✓ Auto: gift sent", "ibxSt_auto-gated": "Auto: gift sends when they follow", "ibxSt_auto-skipped": "Auto: skipped by the automation", "ibxSt_auto-failed": "Auto gift failed", ibxAutoTip: "Zernio's DM automation already handled this comment. Nothing to do here; it moved to Handled by itself.", ibxAutoGatedTip: "Zernio sent them the follow-first message. When they follow and tap the button, the gift goes out by itself.", ibxAutoFailTip: "Zernio's automation tried and failed, so it stays in Waiting. You can send the gift yourself if the comment's one private message isn't used up.", ibxAutoUsed: "This comment's one private message is already used, so no gift can be sent by hand.", tdTitle: "{n} Trial Reels are 3 days old", tdTitle1: "A Trial Reel is 3 days old", tdHow: "If Instagram hasn't shared it with your followers yet, open it in Instagram → ··· → Share to followers. It keeps its views, likes and comments. No app can do this step for you.", tdDays: "trial for {n} days", tdDay1: "trial for 1 day", tdHours: "trial for {n} hours", tdViews: "{n} views", tdNoViews: "views not in yet",
+      tgBtn: "Make it a regular Reel", tgTitle: "Make it a regular Reel", tgWhy: "Instagram lets only its own app turn a live Trial Reel into a regular one, so no app can press that button for you. You have two ways:",
+      tgRec: "Recommended", tgWay1: "Share it in Instagram", tgWay1Hint: "Open the Reel → ··· → Share to followers. It keeps its views, likes and comments.", tgWay1Done: "I shared it",
+      tgWay2: "Post it again as a normal Reel", tgWay2Hint: "A new Instagram post with the same video and Trial off. It starts from zero views, and Instagram may show a repeated video to fewer people. You pick the day and time, then type go.", tgWay2Btn: "Pick day and time…",
+      tgGone: "This Reel isn't in your posts list any more. Refresh from Zernio and try again.", tlTitle: "Live now", tlHint: "Your Trial Reels from the last 30 days: how long each has been a trial, and its views.", tlNone: "No live Trial Reels in the last 30 days.",
+      tlShared: "Shared with followers", tlKept: "Kept as a trial", tlAgain: "Posted again as a normal Reel", tlUndo: "Change", tdAgainOk: "Noted: posted again as a normal Reel", tdUndoOk: "Cleared: PIX will ask again",
+      cpNormal: "This copy goes out as a normal Reel: Trial is off.",
+      dmTabC: "Comments", dmTabM: "Messages", dmUnreadN: "{n} unread", dmAll: "All", dmOnlyUnread: "Unread", dmRefresh: "Refresh", dmNone: "No messages here.", dmPick: "Pick a conversation to read it.",
+      dmQuiet: "Reading here is private: nothing is marked as read, and they don't see “Seen” until you press Mark as read.", dmSeen: "Mark as read", dmSeenTip: "They will see “Seen” in Instagram.", dmSeenOk: "Marked as read",
+      dmOpenIG: "Open in Instagram ↗", dmYou: "You", dmAuto: "automation", dmAttach: "Attachment", dmStory: "Story mention or reply", dmEmptyMsg: "A message Instagram doesn't show to apps (open it in Instagram).", dmDeleted: "Deleted message",
+      dmPh: "Write a reply…", dmSend: "Send", dmSent: "Sent", dmAsk: "Ask PIX to draft a reply", dmAsked: "Sent to PIX: the draft will appear in this box", dmDraft: "PIX's draft: edit it, then Send", dmDraftDrop: "Discard draft",
+      dmWinOpen: "You can reply for {t} more.", dmWinHuman: "Their last message is over 24 hours old. A reply you type here can still go out for {t} more.", dmWinClosed: "Instagram allows a reply only within 7 days of their last message. They need to write to you first.",
+      dmWinNone: "They haven't written to you in this thread, so no app can message them first.", dmMore: "Older messages are in Instagram.", dmLoadMore: "Show more conversations", dmLoading: "Loading…", dmFollows: "follows you", dmHours: "{n} h", dmDays: "{n} days", dmHasDraft: "draft",
+      tdMore: "{n} more in Trial Reels", stBtn: "Story…", stKicker: "Story", stTitle: "Post it as a Story", stWhat: "The post's own photo or video goes out as a Story (24 hours), one Story per slide you tick.",
+      stSlides: "Which slides?", stSlide: "Slide {n}", stNets: "Where", stWhen: "When", stWith: "With the post (+{n} min)", stAt: "Pick a time", stNow: "Now", stTypeGo: "Type “go” to post it",
+      stGo: "Schedule {n} Stories", stGo1: "Schedule the Story", stGoNow: "Post {n} Stories now", stGoNow1: "Post the Story now", stPick: "Tick at least one slide.", stPickNet: "Tick at least one network.",
+      stDone: "{n} Stories scheduled", stDone1: "Story scheduled", stDoneNow: "{n} Stories sent", stDoneNow1: "Story sent", stNoGo: "{n} didn't go", stMade: "Already made from this post: {n}",
+      stVideoLong: "Videos over 60 seconds may be refused as a Story.", stFormat: "Instagram: post it as", stFmtPost: "Post / Reel", stFmtStory: "Story",
+      stFmtHint: "A Story lasts 24 hours and shows only the photo or video: no caption, first comment or location. Stickers, GIFs, links and music can only be added in the Instagram app.",
+      stFmtPostHint: "A normal post: a photo, a carousel or a Reel, with its caption.", tdOpen: "Open in Instagram ↗", tdShared: "I shared it", tdKeep: "Keep it a trial", tdSharedOk: "Noted: shared with your followers", tdKeptOk: "Noted: it stays a trial", trialRemindPref: "Remind me 3 days after a Trial Reel goes live", ibxDraftAll: "✨ Ask PIX to draft replies", ibxHideGifted: "Hide gift received ({n})", ibxShowGifted: "Show gift received ({n})", ibxGiftedHidden: "{n} comments with the gift sent are hidden. Nothing changed on Instagram.", ibxGiftedShown: "{n} comments with the gift sent are back in the list.", ibxHideReplied: "Hide replied ({n})", ibxShowReplied: "Show replied ({n})", ibxRepliedHidden: "{n} comments you replied to are hidden. Nothing changed on Instagram.", ibxRepliedShown: "{n} comments you replied to are back in the list.", ntAll: "All networks", nwBtn: "Networks…", nwKicker: "Networks for this post", nwHint: "Switch each network on or off. The post stays scheduled on the ones left on.", nwHintLocal: "Switch each network on or off for this draft.", nwHintPub: "Already published. You can take it off a network where the network allows it.", nwType: "Type “edit” to change it in Zernio", nwSave: "Save networks", nwKeepOne: "Keep at least one network on. To stop the whole post, use Cancel.", nwSaved: "Networks updated", nwCheck: "Saved, but Zernio shows something different. Check the post.", nwCant: "can't show a {k}", nwNotOn: "not on this post", nwRemove: "Remove from {p}…", nwRemoveTitle: "Remove it from {p}?", nwRemoveHint: "The post is deleted from that network only; the others stay. This can't be undone.", nwTypeRemove: "Type “remove” to confirm", nwRemoved: "Removed from {p}", nwAppOnly: "{p} doesn't let apps delete posts: delete it in the {p} app.", cpGift: "Also copy the gift (“{k}”)", cpGiftHint: "Same keyword, message, link and reply, on the copy. It works once the copy is published.", cpGiftDone: "gift copied", dayOpen: "Open this day", buildWord: "build", cpCopy: "Copy", cpCopied: "Copied. Click a day in Plan, then Paste here (or point at a day and press Ctrl+V).", cpOnClip: "Copied:", cpHow: "click a day → Paste here · or Ctrl+V on a day", cpClear: "Forget the copy", cpKicker: "Paste a copy", cpWhat: "Same photos or video, networks, accounts and settings. Pick the time; change the caption if you like.", cpWhatLocal: "A new local draft with the same files and settings. Nothing goes to Zernio until you publish it with go.", cpWhen: "Day and time", cpNets: "Networks", cpCaption: "Caption", cpSchedule: "Schedule it", cpDraft: "Save as a draft in Zernio", cpTypeGo: "Type “go” to schedule the copy", cpPasteBtn: "Schedule the copy", cpDraftBtn: "Save the draft", cpLocalBtn: "Make the copy", cpPickNet: "Pick at least one network.", cpDone: "Copy scheduled for {t}", cpDoneDraft: "Copy saved as a draft in Zernio for {t}", cpDoneLocal: "Copy made as a draft for {t}", cpPasteHere: "Paste here", dayPosts: "Posts on this day ({n})", tgAccounts: "Post to these accounts", tgHint: "Tick every account this post should go to. Same caption and settings on each.", tgLocked: "This post is already in Zernio; its accounts can't change now.", tgOne: "Keep at least one account.", tgSaved: "Accounts saved", vView: "View", ntPickNet: "Network", ntConnect: "Connect", ntAllAcc: "All {p} accounts ({n})", ntPin: "Pin to the top", ntUnpin: "Unpin", ntFind: "Find an account…", ntAccount: "Account", ntCh7: "7 days", ntCh30: "30 days", ntCompare: "Accounts side by side", ntCompareHint: "last 30 days · click a column to sort, a row to open", ntGoalPerAcc: "Goals are per account: open one account to set its goal.", ntBestPick: "Best times are per account: open one account to see its best times.", nsTitle2: "Where this post goes", nsWhen: "When", nsAccount: "Account", nsStatusOf: "Status", nsMore: "+{n}", nsOpen: "Open on {p} ↗", nsNoTime: "No time set yet", nsLocalNote: "Not uploaded to Zernio yet: it goes to these networks when you publish it with go.", nsOpenPost: "Open the post", nsClick: "Click: see where it goes, open it on each network, or change its networks", ntSince: "{n} since {d}", ntSinceTip: "Zernio has follower history for this network only since that day, so a 30-day change isn't possible yet.", ibxTz: "Times in", ibxTzMine: "{c} (my time)", ibxTzLocal: "This computer's clock", ibxTzAud: "Where your audience is", ibxTzAll: "Every time zone", ntPosts: "Posts", ntImpr: "Impressions", ntReach: "Reach", ntEng: "Engagements", ntER: "Avg engagement rate", ntNewF: "New followers", ntLast30: "last 30 days vs the 30 before", ntWeek: "{n} this week", ntMonth: "{n} in 30 days", ntGoal: "Goal", ntSetGoal: "Set a goal", ntNoGoal: "No goal for this network yet.", ntBest: "Best times", ntBestNone: "No time stands out yet on this network (none beats your average). Every post improves this.", ntLift: "{l}% vs your average", ntRhythm: "Posting rhythm", ntRhythmHint: "posts per week · last 8 weeks", ntTop: "Top posts", ntTopHint: "most engagements · last 90 days", ntOpen: "Open", ntNoPosts: "No posts from the last 90 days on this network.", ntFollowers: "Followers", ntConf_high: "high confidence", ntConf_medium: "medium confidence", ntConf_low: "low confidence", ntN: "{n} posts", "ibxSt_ig-replied": "✓ You replied on Instagram", "ibxSt_ig-mentioned": "✓ You @mentioned them", "ibxSt_ig-dm": "✓ You answered in DMs", "ibxSt_dm-gift": "✓ Got the gift by DM · follows you", ibxGotGift: "Got the gift by DM", ibxFollowUnknown: "Follow not confirmed", ibxNoFollow: "Doesn't follow you", ibxDmGiftTip: "This person already got this post's gift by DM (for another comment of theirs) and follows you, so this comment moved to Handled by itself.", ibxGotGiftTip: "This person already got this post's gift by DM, for another comment of theirs. This comment was written before the gift went out.", ibxFollowTip: "Instagram only says whether someone follows you after they have messaged you, so the comment stays here for you to decide. Once the follow is confirmed, it moves to Handled by itself.", ibxIgTip: "You handled this in the Instagram app, so it moved to Handled by itself.", ibxYouWrote: "You wrote", ibxLiked: "♥ You liked it", ibxDraftSent: "Sent to PIX: drafts for {n} comments", ibxDraftNone: "Every waiting comment already has a draft.", ibxDraftOf: "PIX's draft", ibxSendAll: "Send all drafts ({n})", ibxSendAllTitle: "These replies will be posted publicly:", ibxSendAllGo: "✓ Post {n} replies", ibxSendAllDone: "{n} replies sent", ibxSendAllFail: "Couldn't send to @{a}: {e}", ibxCancel: "Cancel", ibxDraftUse: "Use it", ibxDraftNo: "No thanks", fnTriggered: "Commented the keyword", fnGate: "Got follow-first", fnPassed: "Followed + tapped", fnSent: "Gift DM sent", fnClicked: "Opened the link", fnNone: "No one has triggered it yet.", fnPost: "Open post", folFresh: "updated {t}", folFreshTip: "Zernio refreshes follower counts about once a day, so a new follower can take up to a day to show.", ibxUnmark: "Back to waiting", ibxAddLabel: "+ label", ibxLabelPh: "New label", ibxNone: "No comments waiting. Nice.", ibxLikes: "likes", ibxHiddenTag: "hidden", nsTitle: "Network settings", nsFB: "Facebook", nsFormat: "Format", nsFeed: "Feed post", nsReel: "Reel", nsFbStory: "Story", nsFeedHint: "Text, one photo, up to 10 photos, or a video. No mixing photos and video.", nsReelHint: "One vertical video (9:16), 3-90 seconds.", nsFbStoryHint: "One photo or video, gone after 24 hours. No caption.", nsReelTitle: "Reel title (optional)", nsFirst: "First comment (optional)", nsFbDraft: "Save as a draft in Facebook's Publishing Tools instead of posting", nsPage: "Facebook Page", nsDefaultPage: "My default Page", nsTT: "TikTok", nsSC: "Snapchat", nsWho: "Who can see it", nsComments: "Comments", nsDuet: "Duets", nsStitch: "Stitches", nsDisclose: "Promotional content", nsNone: "Not promotional", nsOwnBrand: "Your own brand", nsBranded: "Branded content (paid partnership)", nsAi: "Made with AI (label it on TikTok)", nsDraft: "Send to my TikTok inbox as a draft; I finish it in the app", nsConsent: "I previewed this post and agree to post it on TikTok", nsConsentHint: "TikTok requires this. If you change the caption or media, it asks again.", nsLimit: "TikTok says this account can't post more right now. Try later.", nsLoading: "Loading your TikTok choices…", nsStory: "Story", nsSaved: "Saved story", nsSpot: "Spotlight", nsStoryHint: "Disappears after 24 hours. Shows no caption.", nsSavedHint: "Stays on your Public Profile. Title up to 45 characters.", nsSpotHint: "The public video feed. Video only, caption up to 160 characters.", nsSkipped: "Skipped", nsChange: "Change…", nsPriv_PUBLIC_TO_EVERYONE: "Everyone", nsPriv_MUTUAL_FOLLOW_FRIENDS: "Friends", nsPriv_FOLLOWER_OF_CREATOR: "Followers", nsPriv_SELF_ONLY: "Only me", nsPick: "Choose…", calPrev: "Previous month", calNext: "Next month", calToday: "Today", calMore: "+{n} more",
       folViewLbl: "Show followers as", folV_total: "Total", folV_day: "Daily", folV_week: "Weekly", folV_month: "Monthly",
       folTip_total: "Your follower count over time", folTip_day: "New followers each day (last 30 days)", folTip_week: "New followers each week (7-day blocks ending today)", folTip_month: "New followers each calendar month",
       folRange_day: "{n} days", folRange_week: "{n} weeks", folRange_month: "{n} months", folSoFar: "so far", folPartial: "part of the period only (history starts here)",
@@ -311,6 +331,7 @@
       jobsDoneShort: "خلص", jobsNone: "ما في شي شغّال الحين. الصور، النشر، رفع الملفات، فحص المفاتيح وتحديث Zernio يطلعون هني وهم يشتغلون.",
       jobsFailed: "ما كمل", jobsLost: "وقف", jobsWorking: "يشتغل…", jobsFinished: "خلص",
       jobsWaiting: "ينتظر", jobsWaitingN: "{n} ينتظر Claude Code", jobsWaitStep: "Claude Code مو قاعد يسمع. افتحه واكتب ‎/200bps-publish. ملاحظتك محفوظة وPIX ياخذها وقتها.",
+      jobsBusyStep: "PIX مشغول بشغلة طويلة. ملاحظتك محفوظة ودورها الجاي؛ ما يضيع شي.", jobsWaitingBusy: "{n} ينتظر PIX", jobsTimeout: "طوّلت وايد، فتوقفت بروحها. جرّب مرة ثانية.", jobsLeft: "توقف بروحها بعد {t}", jobsLow: "أولوية منخفضة", jobsLowTip: "تشتغل ورا أي شي تضغطه: تنتظر لين يخلص طلبك مع Zernio.",
       jk_image: "صنع صور", jk_publish: "نشر البوست", jk_batch: "جدولة بوستات", jk_upload: "إضافة ملف", jk_keytest: "فحص مفتاح",
       jk_sync: "تحديث من Zernio", jk_newpost: "مجلد بوست جديد", jk_claude: "طلب لـPIX",
       imgShort: "صورة", imgOpen: "سوّ صورة", imgNoKey: "أضف مفتاح OpenAI عشان تسوي صور", imgNoKeyHint: "الصقه تحت واضغط حفظ. ينختبر على طول.",
@@ -415,7 +436,26 @@
       ages: "العمر", gender: "الجنس", cities: "أكثر المدن", countries: "أكثر الدول", male: "ذكور", female: "إناث", unknown: "غير محدد",
       milestone: "وصلت لإنجاز جديد", days: ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
       daysN: "{n} يوم", followGated: "للمتابعين بس", iceBreakers: "أسئلة البداية", postWord: "بوست", trialShort: "تجريبي",
-      cvMonth: "شهر", cvWeek: "أسبوع", cvDay: "يوم", cvPrevWeek: "السابق", cvNextWeek: "التالي", mvTitle: "تنقل هالبوست؟", mvFrom: "من", mvTo: "إلى", mvType: "اكتب «move» عشان يتغيّر في Zernio", mvBtn: "انقله", mvDone: "انتقل إلى {t}", mvLocal: "المسودة انتقلت إلى {t}", mvNotAll: "Zernio خلّى الوقت القديم على: {p}. شيّك عليه في Zernio.", mvPast: "اختار وقت بعد 15 دقيقة على الأقل.", mvPick: "اليوم والوقت الجديد", edTitle: "عدّل الكابشن", edType: "اكتب «edit» عشان ينحفظ في Zernio", edBtn: "احفظ الكابشن", edDone: "الكابشن انحفظ في Zernio", slTitle: "جدول على {t}", slCurrent: "حط المسودة المفتوحة هني", slDrafts: "أو وحدة من مسوداتي", slNoDrafts: "ما في مسودات تنتظر.", slNew: "ابدأ بوست جديد لهالوقت", slIdea: "خل PIX يكتب واحد من فكرة", slIdeaSent: "انرسلت لـPIX: مسودة لـ{t}", slSet: "انجدول على {t}. انشره بـgo لما يجهز.", pdMove: "أعد الجدولة…", rsTitle: "أعد الجدولة", rsBtn: "غيّر الموعد", rsDate: "اليوم", rsTime: "الوقت", rsQuick: "اختيارات سريعة", rsDay: "+يوم", rsWeek: "+أسبوع", rsBestTip: "من أفضل ساعاتك لهاليوم من الأسبوع، من نتايجك", rsLocal: "مسودة على هالجهاز: بس موعدها المخطط يتغير.", pdEdit: "عدّل الكابشن…", tgDrag: "اسحب بوست عشان تنقله · اضغط أو اسحب على وقت فاضي عشان تخطط واحد", tgNoChange: "البوستات المنشورة ما تنتقل ولا تتعدّل.", ibxAll: "الكل", ibxWaiting: "تنتظر", ibxDone: "انتهت", ibxReply: "رد", ibxGift: "أرسل الهدية", ibxPrivate: "رسالة خاصة", ibxHide: "اخفِ", ibxShow: "أظهر", ibxDelete: "احذف…", ibxOpenPost: "افتح البوست", ibxOnPost: "على", ibxReplyTo: "ردّ على {a}", ibxReplyToAny: "ردّ على تعليق", ibxSomeone: "شخص", ibxMore: "يعرض أحدث 2,000 تعليق على هالبوست.", ibxShowing: "معروض {n} من {t}", ibxShowMore: "اعرض {n} بعد", ibxGiftOf: "هدية هالبوست", ibxNoGift: "ما في هدية على هالبوست", ibxReplyPh: "اكتب ردك العام…", ibxSend: "أرسل الرد", ibxGiftHint: "توصله بالخاص. رسالة خاصة وحدة لكل تعليق، خلال 7 أيام من التعليق.", ibxAsButton: "أرسل الرابط كزر", ibxBtnWarn: "Instagram ممكن يرفض الأزرار للي ما يتابعونك، والمحاولة المرفوضة تستهلك الرسالة الوحيدة لهالتعليق. الرابط داخل النص يشتغل دايماً.", ibxConfirm: "أكّد: أرسل لـ@{a}", ibxSent: "انرسل الرد", ibxGiftSent: "انرسلت الهدية لـ@{a}", ibxHidden: "انخفى التعليق", ibxShown: "ظهر التعليق", ibxDelTitle: "تحذف هالتعليق؟", ibxDelType: "اكتب «delete» عشان ينشال من البوست (ما يرجع)", ibxDelBtn: "احذف التعليق", ibxDeleted: "انحذف التعليق", ibxSt_replied: "✓ انرد عليه", ibxSt_gift: "✓ انرسلت الهدية", "ibxSt_gift-used": "الهدية مستخدمة", "ibxSt_gift-unknown": "الهدية غالباً وصلت", ibxSt_deleted: "✓ انحذف", ibxSt_marked: "✓ تعلّمت منتهية", ibxSt_gated: "الهدية توصله لما يتابع", ibxSt_notfollower: "مو متابع · بدون هدية", "ibxSt_auto-sent": "✓ تلقائي: انرسلت الهدية", "ibxSt_auto-gated": "تلقائي: الهدية توصله لما يتابع", "ibxSt_auto-skipped": "تلقائي: الأتمتة تجاهلته", "ibxSt_auto-failed": "الهدية التلقائية فشلت", ibxAutoTip: "أتمتة الرسائل في Zernio تعاملت مع هالتعليق. ما عليك شي؛ انتقل لـ«انتهت» بروحه.", ibxAutoGatedTip: "Zernio أرسل له رسالة «تابع أول». لما يتابع ويضغط الزر، توصله الهدية بروحها.", ibxAutoFailTip: "الأتمتة حاولت وفشلت، عشان جذي يظل في «تنتظر». تقدر ترسل الهدية بنفسك إذا الرسالة الخاصة الوحيدة لهالتعليق ما انستخدمت.", ibxAutoUsed: "الرسالة الخاصة الوحيدة لهالتعليق انستخدمت، فما تقدر ترسل هدية يدوياً.", tdTitle: "{n} Trial Reels صار لها 3 أيام", tdTitle1: "Trial Reel صار له 3 أيام", tdHow: "إذا انستقرام ما نشره لمتابعينك للحين، افتحه بانستقرام ← ··· ← Share to followers. يحتفظ بمشاهداته ولايكاته وتعليقاته. ولا تطبيق يقدر يسوي هالخطوة عنك.", tdDays: "صار له {n} يوم", tdOpen: "افتحه بانستقرام ↗", tdShared: "نشرته", tdKeep: "خلّه تجريبي", tdSharedOk: "تمام: انتشر لمتابعينك", tdKeptOk: "تمام: يظل تجريبي", trialRemindPref: "ذكّرني بعد 3 أيام من نزول الـTrial Reel", ibxDraftAll: "✨ خل PIX يكتب الردود", ibxHideGifted: "اخفِ اللي وصلتهم الهدية ({n})", ibxShowGifted: "أظهر اللي وصلتهم الهدية ({n})", ibxGiftedHidden: "انخفى {n} تعليق وصلت أصحابها الهدية. ما تغيّر شي بانستقرام.", ibxGiftedShown: "رجع {n} تعليق وصلت أصحابها الهدية للقائمة.", ibxHideReplied: "اخفِ اللي رديت عليها ({n})", ibxShowReplied: "أظهر اللي رديت عليها ({n})", ibxRepliedHidden: "انخفى {n} تعليق رديت عليه. ما تغيّر شي بانستقرام.", ibxRepliedShown: "رجع {n} تعليق رديت عليه للقائمة.", ntAll: "كل المنصات", nwBtn: "المنصات…", nwKicker: "منصات هالبوست", nwHint: "شغّل أو طفّ كل منصة. البوست يظل مجدول على اللي تظل شغّالة.", nwHintLocal: "شغّل أو طفّ كل منصة لهالمسودة.", nwHintPub: "انشر خلاص. تقدر تشيله من منصة إذا المنصة تسمح.", nwType: "اكتب «edit» عشان يتغيّر في Zernio", nwSave: "احفظ المنصات", nwKeepOne: "خلّ منصة وحدة شغّالة على الأقل. عشان توقف البوست كله، استخدم «ألغِ».", nwSaved: "انحدّثت المنصات", nwCheck: "انحفظ، بس Zernio يبين شي مختلف. شيّك على البوست.", nwCant: "ما تعرض {k}", nwNotOn: "مو على هالبوست", nwRemove: "شيله من {p}…", nwRemoveTitle: "تشيله من {p}؟", nwRemoveHint: "البوست ينحذف من هالمنصة بس؛ والباقي يظل. ما يرجع.", nwTypeRemove: "اكتب «remove» عشان تأكد", nwRemoved: "انشال من {p}", nwAppOnly: "{p} ما يسمح للتطبيقات تحذف البوستات: احذفه من تطبيق {p}.", cpGift: "انسخ الهدية بعد («{k}»)", cpGiftHint: "نفس الكلمة والرسالة والرابط والرد، على النسخة. تشتغل لما تنزل النسخة.", cpGiftDone: "انسخت الهدية", dayOpen: "افتح هاليوم", buildWord: "بناء", cpCopy: "انسخ", cpCopied: "انسخ. اضغط يوم في الخطة، وبعدين «الصق هني» (أو أشّر على يوم واضغط Ctrl+V).", cpOnClip: "منسوخ:", cpHow: "اضغط يوم ← الصق هني · أو Ctrl+V على يوم", cpClear: "انسَ النسخة", cpKicker: "الصق نسخة", cpWhat: "نفس الصور أو الفيديو والمنصات والحسابات والإعدادات. اختار الوقت؛ وعدّل الكابشن إذا تبي.", cpWhatLocal: "مسودة جديدة على جهازك بنفس الملفات والإعدادات. ما يروح شي لـZernio لين تنشره بـgo.", cpWhen: "اليوم والوقت", cpNets: "المنصات", cpCaption: "الكابشن", cpSchedule: "جدوله", cpDraft: "احفظه مسودة في Zernio", cpTypeGo: "اكتب «go» عشان تجدول النسخة", cpPasteBtn: "جدول النسخة", cpDraftBtn: "احفظ المسودة", cpLocalBtn: "سوّ النسخة", cpPickNet: "اختار منصة وحدة على الأقل.", cpDone: "انجدولت النسخة على {t}", cpDoneDraft: "انحفظت النسخة مسودة في Zernio على {t}", cpDoneLocal: "انسوت النسخة كمسودة على {t}", cpPasteHere: "الصق هني", dayPosts: "بوستات هاليوم ({n})", tgAccounts: "انشر على هالحسابات", tgHint: "علّم كل حساب تبي البوست ينزل عليه. نفس الكابشن والإعدادات على كل واحد.", tgLocked: "هالبوست صار في Zernio؛ ما تقدر تغيّر حساباته الحين.", tgOne: "خلّ حساب واحد على الأقل.", tgSaved: "انحفظت الحسابات", vView: "شوفه", ntPickNet: "المنصة", ntConnect: "اربط حساب", ntAllAcc: "كل حسابات {p} ({n})", ntPin: "ثبّته فوق", ntUnpin: "شيل التثبيت", ntFind: "دوّر على حساب…", ntAccount: "الحساب", ntCh7: "7 أيام", ntCh30: "30 يوم", ntCompare: "الحسابات جنب بعض", ntCompareHint: "آخر 30 يوم · اضغط عمود عشان ترتّب، وصف عشان تفتحه", ntGoalPerAcc: "الأهداف لكل حساب: افتح حساب عشان تحط هدفه.", ntBestPick: "أفضل الأوقات لكل حساب: افتح حساب عشان تشوفها.", nsTitle2: "وين ينزل هالبوست", nsWhen: "متى", nsAccount: "الحساب", nsStatusOf: "الحالة", nsMore: "+{n}", nsOpen: "افتحه في {p} ↗", nsNoTime: "ما في وقت للحين", nsLocalNote: "ما انرفع لـZernio للحين: بينزل على هالمنصات لما تنشره بـgo.", nsOpenPost: "افتح البوست", nsClick: "اضغط: تشوف وين ينزل، تفتحه بكل منصة، أو تغيّر منصاته", ntSince: "{n} من {d}", ntSinceTip: "Zernio عنده سجل متابعين لهالمنصة بس من هاليوم، فما نقدر نحسب تغيّر 30 يوم للحين.", ibxTz: "الوقت حسب", ibxTzMine: "{c} (وقتي)", ibxTzLocal: "ساعة هالجهاز", ibxTzAud: "وين جمهورك", ibxTzAll: "كل المناطق الزمنية", ntPosts: "البوستات", ntImpr: "الظهور", ntReach: "الوصول", ntEng: "التفاعلات", ntER: "متوسط نسبة التفاعل", ntNewF: "متابعين جدد", ntLast30: "آخر 30 يوم مقارنة بالـ30 اللي قبلها", ntWeek: "{n} هالأسبوع", ntMonth: "{n} خلال 30 يوم", ntGoal: "الهدف", ntSetGoal: "حط هدف", ntNoGoal: "ما في هدف لهالمنصة للحين.", ntBest: "أفضل الأوقات", ntBestNone: "ما في وقت بارز للحين على هالمنصة (ولا وقت أحسن من متوسطك). كل بوست يحسّن هالشي.", ntLift: "{l}% عن متوسطك", ntRhythm: "إيقاع النشر", ntRhythmHint: "بوستات بالأسبوع · آخر 8 أسابيع", ntTop: "أفضل البوستات", ntTopHint: "أكثر تفاعل · آخر 90 يوم", ntOpen: "افتح", ntNoPosts: "ما في بوستات بآخر 90 يوم على هالمنصة.", ntFollowers: "المتابعين", ntConf_high: "ثقة عالية", ntConf_medium: "ثقة متوسطة", ntConf_low: "ثقة قليلة", ntN: "{n} بوستات", "ibxSt_ig-replied": "✓ رديت عليه في Instagram", "ibxSt_ig-mentioned": "✓ منشنته بتعليقك", "ibxSt_ig-dm": "✓ رديت عليه بالخاص", "ibxSt_dm-gift": "✓ وصلته الهدية بالخاص · يتابعك", ibxGotGift: "وصلته الهدية بالخاص", ibxFollowUnknown: "المتابعة مو مؤكدة", ibxNoFollow: "ما يتابعك", ibxDmGiftTip: "هالشخص وصلته هدية هالبوست بالخاص (على تعليق ثاني له) ويتابعك، فانتقل هالتعليق لـ«انتهت» بروحه.", ibxGotGiftTip: "هالشخص وصلته هدية هالبوست بالخاص على تعليق ثاني له. هالتعليق انكتب قبل لا تطلع الهدية.", ibxFollowTip: "Instagram يقول إذا الشخص يتابعك بس بعد ما يراسلك، فالتعليق يبقى هني عشان تقرر. أول ما تتأكد المتابعة ينتقل لـ«انتهت» بروحه.", ibxIgTip: "تعاملت معاه من تطبيق Instagram، فانتقل لـ«انتهت» بروحه.", ibxYouWrote: "كتبت", ibxLiked: "♥ عجبك", ibxDraftSent: "انرسلت لـPIX: ردود لـ{n} تعليق", ibxDraftNone: "كل التعليقات اللي تنتظر عندها مسودة.", ibxDraftOf: "مسودة PIX", ibxSendAll: "أرسل كل المسودات ({n})", ibxSendAllTitle: "هالردود بتنتشر للكل:", ibxSendAllGo: "✓ انشر {n} ردود", ibxSendAllDone: "انرسلت {n} ردود", ibxSendAllFail: "ما قدرت أرسل لـ@{a}: {e}", ibxCancel: "إلغاء", ibxDraftUse: "استخدمها", ibxDraftNo: "لا، شكراً", fnTriggered: "علّق بالكلمة", fnGate: "وصلته «تابع أول»", fnPassed: "تابع وضغط", fnSent: "وصلته الهدية", fnClicked: "فتح الرابط", fnNone: "محد استخدمها للحين.", fnPost: "افتح البوست", folFresh: "تحدّث {t}", folFreshTip: "Zernio يحدّث عدد المتابعين تقريباً مرة باليوم، فالمتابع الجديد ممكن ياخذ لين يوم عشان يبين.", ibxUnmark: "رجّعه للانتظار", ibxAddLabel: "+ تصنيف", ibxLabelPh: "تصنيف جديد", ibxNone: "ما في تعليقات تنتظر. حلو.", ibxLikes: "لايك", ibxHiddenTag: "مخفي", nsTitle: "إعدادات المنصات", nsFB: "Facebook", nsFormat: "النوع", nsFeed: "بوست عادي", nsReel: "ريل", nsFbStory: "ستوري", nsFeedHint: "نص، صورة وحدة، لين 10 صور، أو فيديو. بدون خلط صور وفيديو.", nsReelHint: "فيديو واحد عمودي (9:16)، من 3 لين 90 ثانية.", nsFbStoryHint: "صورة أو فيديو واحد، تختفي بعد 24 ساعة. بدون كابشن.", nsReelTitle: "عنوان الريل (اختياري)", nsFirst: "أول تعليق (اختياري)", nsFbDraft: "احفظه كمسودة في أدوات النشر بفيسبوك بدال لا ينشر", nsPage: "صفحة Facebook", nsDefaultPage: "صفحتي الأساسية", nsTT: "TikTok", nsSC: "Snapchat", nsWho: "منو يشوفه", nsComments: "التعليقات", nsDuet: "الدويت", nsStitch: "الستيتش", nsDisclose: "محتوى ترويجي", nsNone: "مو ترويجي", nsOwnBrand: "براندك أنت", nsBranded: "محتوى مدفوع (شراكة)", nsAi: "مسوّى بالذكاء الاصطناعي (علّمه في TikTok)", nsDraft: "أرسله لصندوق TikTok كمسودة؛ وأكمله من التطبيق", nsConsent: "شفت البوست وأوافق أنشره على TikTok", nsConsentHint: "TikTok يطلبها. إذا غيّرت الكابشن أو الملفات، يسأل مرة ثانية.", nsLimit: "TikTok يقول هالحساب ما يقدر ينشر أكثر الحين. جرّب بعدين.", nsLoading: "قاعد نجيب خيارات TikTok مالتك…", nsStory: "ستوري", nsSaved: "ستوري محفوظة", nsSpot: "سبوتلايت", nsStoryHint: "تختفي بعد 24 ساعة. ما تبين الكابشن.", nsSavedHint: "تظل في بروفايلك العام. العنوان لين 45 حرف.", nsSpotHint: "فيد الفيديوهات العام. فيديو بس، والكابشن لين 160 حرف.", nsSkipped: "انتجاهل", nsChange: "غيّر…", nsPriv_PUBLIC_TO_EVERYONE: "الكل", nsPriv_MUTUAL_FOLLOW_FRIENDS: "الأصدقاء", nsPriv_FOLLOWER_OF_CREATOR: "المتابعين", nsPriv_SELF_ONLY: "أنا بس", nsPick: "اختار…", calPrev: "الشهر السابق", calNext: "الشهر الجاي", calToday: "اليوم", calMore: "+{n} ثانية",
+      cvMonth: "شهر", cvWeek: "أسبوع", cvDay: "يوم", cvPrevWeek: "السابق", cvNextWeek: "التالي", mvTitle: "تنقل هالبوست؟", mvFrom: "من", mvTo: "إلى", mvType: "اكتب «move» عشان يتغيّر في Zernio", mvBtn: "انقله", mvDone: "انتقل إلى {t}", mvLocal: "المسودة انتقلت إلى {t}", mvNotAll: "Zernio خلّى الوقت القديم على: {p}. شيّك عليه في Zernio.", mvPast: "اختار وقت بعد 15 دقيقة على الأقل.", mvPick: "اليوم والوقت الجديد", edTitle: "عدّل الكابشن", edType: "اكتب «edit» عشان ينحفظ في Zernio", edBtn: "احفظ الكابشن", edDone: "الكابشن انحفظ في Zernio", slTitle: "جدول على {t}", slCurrent: "حط المسودة المفتوحة هني", slDrafts: "أو وحدة من مسوداتي", slNoDrafts: "ما في مسودات تنتظر.", slNew: "ابدأ بوست جديد لهالوقت", slIdea: "خل PIX يكتب واحد من فكرة", slIdeaSent: "انرسلت لـPIX: مسودة لـ{t}", slSet: "انجدول على {t}. انشره بـgo لما يجهز.", pdMove: "أعد الجدولة…", rsTitle: "أعد الجدولة", rsBtn: "غيّر الموعد", rsDate: "اليوم", rsTime: "الوقت", rsQuick: "اختيارات سريعة", rsDay: "+يوم", rsWeek: "+أسبوع", rsBestTip: "من أفضل ساعاتك لهاليوم من الأسبوع، من نتايجك", rsLocal: "مسودة على هالجهاز: بس موعدها المخطط يتغير.", pdEdit: "عدّل الكابشن…", tgDrag: "اسحب بوست عشان تنقله · اضغط أو اسحب على وقت فاضي عشان تخطط واحد", tgNoChange: "البوستات المنشورة ما تنتقل ولا تتعدّل.", ibxAll: "الكل", ibxWaiting: "تنتظر", ibxDone: "انتهت", ibxReply: "رد", ibxGift: "أرسل الهدية", ibxPrivate: "رسالة خاصة", ibxHide: "اخفِ", ibxShow: "أظهر", ibxDelete: "احذف…", ibxOpenPost: "افتح البوست", ibxOnPost: "على", ibxReplyTo: "ردّ على {a}", ibxReplyToAny: "ردّ على تعليق", ibxSomeone: "شخص", ibxMore: "يعرض أحدث 2,000 تعليق على هالبوست.", ibxShowing: "معروض {n} من {t}", ibxShowMore: "اعرض {n} بعد", ibxGiftOf: "هدية هالبوست", ibxNoGift: "ما في هدية على هالبوست", ibxReplyPh: "اكتب ردك العام…", ibxSend: "أرسل الرد", ibxGiftHint: "توصله بالخاص. رسالة خاصة وحدة لكل تعليق، خلال 7 أيام من التعليق.", ibxAsButton: "أرسل الرابط كزر", ibxBtnWarn: "Instagram ممكن يرفض الأزرار للي ما يتابعونك، والمحاولة المرفوضة تستهلك الرسالة الوحيدة لهالتعليق. الرابط داخل النص يشتغل دايماً.", ibxConfirm: "أكّد: أرسل لـ@{a}", ibxSent: "انرسل الرد", ibxGiftSent: "انرسلت الهدية لـ@{a}", ibxHidden: "انخفى التعليق", ibxShown: "ظهر التعليق", ibxDelTitle: "تحذف هالتعليق؟", ibxDelType: "اكتب «delete» عشان ينشال من البوست (ما يرجع)", ibxDelBtn: "احذف التعليق", ibxDeleted: "انحذف التعليق", ibxSt_replied: "✓ انرد عليه", ibxSt_gift: "✓ انرسلت الهدية", "ibxSt_gift-used": "الهدية مستخدمة", "ibxSt_gift-unknown": "الهدية غالباً وصلت", ibxSt_deleted: "✓ انحذف", ibxSt_marked: "✓ تعلّمت منتهية", ibxSt_gated: "الهدية توصله لما يتابع", ibxSt_notfollower: "مو متابع · بدون هدية", "ibxSt_auto-sent": "✓ تلقائي: انرسلت الهدية", "ibxSt_auto-gated": "تلقائي: الهدية توصله لما يتابع", "ibxSt_auto-skipped": "تلقائي: الأتمتة تجاهلته", "ibxSt_auto-failed": "الهدية التلقائية فشلت", ibxAutoTip: "أتمتة الرسائل في Zernio تعاملت مع هالتعليق. ما عليك شي؛ انتقل لـ«انتهت» بروحه.", ibxAutoGatedTip: "Zernio أرسل له رسالة «تابع أول». لما يتابع ويضغط الزر، توصله الهدية بروحها.", ibxAutoFailTip: "الأتمتة حاولت وفشلت، عشان جذي يظل في «تنتظر». تقدر ترسل الهدية بنفسك إذا الرسالة الخاصة الوحيدة لهالتعليق ما انستخدمت.", ibxAutoUsed: "الرسالة الخاصة الوحيدة لهالتعليق انستخدمت، فما تقدر ترسل هدية يدوياً.", tdTitle: "{n} Trial Reels صار لها 3 أيام", tdTitle1: "Trial Reel صار له 3 أيام", tdHow: "إذا انستقرام ما نشره لمتابعينك للحين، افتحه بانستقرام ← ··· ← Share to followers. يحتفظ بمشاهداته ولايكاته وتعليقاته. ولا تطبيق يقدر يسوي هالخطوة عنك.", tdDays: "تجريبي من {n} أيام", tdDay1: "تجريبي من يوم", tdHours: "تجريبي من {n} ساعة", tdViews: "{n} مشاهدة", tdNoViews: "المشاهدات لسا ما وصلت",
+      tgBtn: "خلّه ريل عادي", tgTitle: "خلّه ريل عادي", tgWhy: "انستقرام يخلي بس تطبيقه يحوّل الـTrial Reel اللي نازل إلى ريل عادي، فولا تطبيق يقدر يضغط هالزر عنك. عندك طريقتين:",
+      tgRec: "ننصح فيها", tgWay1: "انشره من انستقرام", tgWay1Hint: "افتح الريل ← ··· ← Share to followers. يحتفظ بمشاهداته ولايكاته وتعليقاته.", tgWay1Done: "نشرته",
+      tgWay2: "انشره مرة ثانية كريل عادي", tgWay2Hint: "بوست جديد بانستقرام بنفس الفيديو والـTrial مطفي. يبدأ من صفر مشاهدات، وانستقرام ممكن يعرض الفيديو المكرر لناس أقل. تختار اليوم والوقت وتكتب go.", tgWay2Btn: "اختار اليوم والوقت…",
+      tgGone: "هالريل مو موجود بقائمة بوستاتك. حدّث من Zernio وجرّب مرة ثانية.", tlTitle: "نازلة الحين", tlHint: "الـTrial Reels مالتك آخر 30 يوم: كل واحد صار له جم يوم تجريبي، ومشاهداته.", tlNone: "ما في Trial Reels نازلة آخر 30 يوم.",
+      tlShared: "انتشر للمتابعين", tlKept: "ظل تجريبي", tlAgain: "انتشر مرة ثانية كريل عادي", tlUndo: "غيّر", tdAgainOk: "تمام: انتشر مرة ثانية كريل عادي", tdUndoOk: "انمسح: PIX بيسألك مرة ثانية",
+      cpNormal: "هالنسخة تنزل ريل عادي: الـTrial مطفي.",
+      dmTabC: "التعليقات", dmTabM: "الرسايل", dmUnreadN: "{n} مو مقروءة", dmAll: "الكل", dmOnlyUnread: "مو مقروءة", dmRefresh: "حدّث", dmNone: "ما في رسايل هني.", dmPick: "اختار محادثة عشان تقراها.",
+      dmQuiet: "القراية هني خاصة: ما ينحط شي كمقروء، وما يشوفون «Seen» إلا إذا ضغطت «علّمها مقروءة».", dmSeen: "علّمها مقروءة", dmSeenTip: "راح يشوفون «Seen» بانستقرام.", dmSeenOk: "انحطت مقروءة",
+      dmOpenIG: "افتحها بانستقرام ↗", dmYou: "أنت", dmAuto: "رد تلقائي", dmAttach: "مرفق", dmStory: "منشن أو رد على ستوري", dmEmptyMsg: "رسالة انستقرام ما يعرضها للتطبيقات (افتحها بانستقرام).", dmDeleted: "رسالة محذوفة",
+      dmPh: "اكتب رد…", dmSend: "أرسل", dmSent: "انرسلت", dmAsk: "خل PIX يكتب رد", dmAsked: "انرسلت لـPIX: المسودة بتطلع بهالمربع", dmDraft: "مسودة PIX: عدّلها وبعدين أرسل", dmDraftDrop: "امسح المسودة",
+      dmWinOpen: "تقدر ترد لمدة {t} بعد.", dmWinHuman: "آخر رسالة منهم صار لها أكثر من 24 ساعة. رد تكتبه هني بيدك يقدر ينرسل لمدة {t} بعد.", dmWinClosed: "انستقرام يسمح بالرد بس خلال 7 أيام من آخر رسالة منهم. لازم يراسلونك أول.",
+      dmWinNone: "ما راسلوك بهالمحادثة، فولا تطبيق يقدر يراسلهم أول.", dmMore: "الرسايل الأقدم موجودة بانستقرام.", dmLoadMore: "اعرض محادثات أكثر", dmLoading: "يحمّل…", dmFollows: "يتابعك", dmHours: "{n} ساعة", dmDays: "{n} أيام", dmHasDraft: "مسودة",
+      tdMore: "{n} غيرها بنافذة Trial Reels", stBtn: "ستوري…", stKicker: "ستوري", stTitle: "انشره كستوري", stWhat: "صورة أو فيديو البوست نفسه ينزل كستوري (24 ساعة)، ستوري لكل شريحة تأشّر عليها.",
+      stSlides: "أي شرايح؟", stSlide: "شريحة {n}", stNets: "وين", stWhen: "متى", stWith: "مع البوست (+{n} دقايق)", stAt: "اختار وقت", stNow: "الحين", stTypeGo: "اكتب «go» عشان ينزل",
+      stGo: "جدول {n} ستوري", stGo1: "جدول الستوري", stGoNow: "نزّل {n} ستوري الحين", stGoNow1: "نزّل الستوري الحين", stPick: "أشّر على شريحة وحدة على الأقل.", stPickNet: "أشّر على منصة وحدة على الأقل.",
+      stDone: "انجدولت {n} ستوري", stDone1: "الستوري انجدول", stDoneNow: "انرسلت {n} ستوري", stDoneNow1: "الستوري انرسل", stNoGo: "{n} ما نزلت", stMade: "انسوّى من هالبوست قبل: {n}",
+      stVideoLong: "الفيديو أطول من 60 ثانية ممكن ينرفض كستوري.", stFormat: "انستقرام: انشره كـ", stFmtPost: "بوست / Reel", stFmtStory: "ستوري",
+      stFmtHint: "الستوري يظل 24 ساعة ويعرض الصورة أو الفيديو بس: بدون كابشن ولا أول تعليق ولا موقع. الستيكرات والـGIF والروابط والموسيقى تنضاف بس من تطبيق انستقرام.",
+      stFmtPostHint: "بوست عادي: صورة أو كاروسيل أو Reel، مع الكابشن.", tdOpen: "افتحه بانستقرام ↗", tdShared: "نشرته", tdKeep: "خلّه تجريبي", tdSharedOk: "تمام: انتشر لمتابعينك", tdKeptOk: "تمام: يظل تجريبي", trialRemindPref: "ذكّرني بعد 3 أيام من نزول الـTrial Reel", ibxDraftAll: "✨ خل PIX يكتب الردود", ibxHideGifted: "اخفِ اللي وصلتهم الهدية ({n})", ibxShowGifted: "أظهر اللي وصلتهم الهدية ({n})", ibxGiftedHidden: "انخفى {n} تعليق وصلت أصحابها الهدية. ما تغيّر شي بانستقرام.", ibxGiftedShown: "رجع {n} تعليق وصلت أصحابها الهدية للقائمة.", ibxHideReplied: "اخفِ اللي رديت عليها ({n})", ibxShowReplied: "أظهر اللي رديت عليها ({n})", ibxRepliedHidden: "انخفى {n} تعليق رديت عليه. ما تغيّر شي بانستقرام.", ibxRepliedShown: "رجع {n} تعليق رديت عليه للقائمة.", ntAll: "كل المنصات", nwBtn: "المنصات…", nwKicker: "منصات هالبوست", nwHint: "شغّل أو طفّ كل منصة. البوست يظل مجدول على اللي تظل شغّالة.", nwHintLocal: "شغّل أو طفّ كل منصة لهالمسودة.", nwHintPub: "انشر خلاص. تقدر تشيله من منصة إذا المنصة تسمح.", nwType: "اكتب «edit» عشان يتغيّر في Zernio", nwSave: "احفظ المنصات", nwKeepOne: "خلّ منصة وحدة شغّالة على الأقل. عشان توقف البوست كله، استخدم «ألغِ».", nwSaved: "انحدّثت المنصات", nwCheck: "انحفظ، بس Zernio يبين شي مختلف. شيّك على البوست.", nwCant: "ما تعرض {k}", nwNotOn: "مو على هالبوست", nwRemove: "شيله من {p}…", nwRemoveTitle: "تشيله من {p}؟", nwRemoveHint: "البوست ينحذف من هالمنصة بس؛ والباقي يظل. ما يرجع.", nwTypeRemove: "اكتب «remove» عشان تأكد", nwRemoved: "انشال من {p}", nwAppOnly: "{p} ما يسمح للتطبيقات تحذف البوستات: احذفه من تطبيق {p}.", cpGift: "انسخ الهدية بعد («{k}»)", cpGiftHint: "نفس الكلمة والرسالة والرابط والرد، على النسخة. تشتغل لما تنزل النسخة.", cpGiftDone: "انسخت الهدية", dayOpen: "افتح هاليوم", buildWord: "بناء", cpCopy: "انسخ", cpCopied: "انسخ. اضغط يوم في الخطة، وبعدين «الصق هني» (أو أشّر على يوم واضغط Ctrl+V).", cpOnClip: "منسوخ:", cpHow: "اضغط يوم ← الصق هني · أو Ctrl+V على يوم", cpClear: "انسَ النسخة", cpKicker: "الصق نسخة", cpWhat: "نفس الصور أو الفيديو والمنصات والحسابات والإعدادات. اختار الوقت؛ وعدّل الكابشن إذا تبي.", cpWhatLocal: "مسودة جديدة على جهازك بنفس الملفات والإعدادات. ما يروح شي لـZernio لين تنشره بـgo.", cpWhen: "اليوم والوقت", cpNets: "المنصات", cpCaption: "الكابشن", cpSchedule: "جدوله", cpDraft: "احفظه مسودة في Zernio", cpTypeGo: "اكتب «go» عشان تجدول النسخة", cpPasteBtn: "جدول النسخة", cpDraftBtn: "احفظ المسودة", cpLocalBtn: "سوّ النسخة", cpPickNet: "اختار منصة وحدة على الأقل.", cpDone: "انجدولت النسخة على {t}", cpDoneDraft: "انحفظت النسخة مسودة في Zernio على {t}", cpDoneLocal: "انسوت النسخة كمسودة على {t}", cpPasteHere: "الصق هني", dayPosts: "بوستات هاليوم ({n})", tgAccounts: "انشر على هالحسابات", tgHint: "علّم كل حساب تبي البوست ينزل عليه. نفس الكابشن والإعدادات على كل واحد.", tgLocked: "هالبوست صار في Zernio؛ ما تقدر تغيّر حساباته الحين.", tgOne: "خلّ حساب واحد على الأقل.", tgSaved: "انحفظت الحسابات", vView: "شوفه", ntPickNet: "المنصة", ntConnect: "اربط حساب", ntAllAcc: "كل حسابات {p} ({n})", ntPin: "ثبّته فوق", ntUnpin: "شيل التثبيت", ntFind: "دوّر على حساب…", ntAccount: "الحساب", ntCh7: "7 أيام", ntCh30: "30 يوم", ntCompare: "الحسابات جنب بعض", ntCompareHint: "آخر 30 يوم · اضغط عمود عشان ترتّب، وصف عشان تفتحه", ntGoalPerAcc: "الأهداف لكل حساب: افتح حساب عشان تحط هدفه.", ntBestPick: "أفضل الأوقات لكل حساب: افتح حساب عشان تشوفها.", nsTitle2: "وين ينزل هالبوست", nsWhen: "متى", nsAccount: "الحساب", nsStatusOf: "الحالة", nsMore: "+{n}", nsOpen: "افتحه في {p} ↗", nsNoTime: "ما في وقت للحين", nsLocalNote: "ما انرفع لـZernio للحين: بينزل على هالمنصات لما تنشره بـgo.", nsOpenPost: "افتح البوست", nsClick: "اضغط: تشوف وين ينزل، تفتحه بكل منصة، أو تغيّر منصاته", ntSince: "{n} من {d}", ntSinceTip: "Zernio عنده سجل متابعين لهالمنصة بس من هاليوم، فما نقدر نحسب تغيّر 30 يوم للحين.", ibxTz: "الوقت حسب", ibxTzMine: "{c} (وقتي)", ibxTzLocal: "ساعة هالجهاز", ibxTzAud: "وين جمهورك", ibxTzAll: "كل المناطق الزمنية", ntPosts: "البوستات", ntImpr: "الظهور", ntReach: "الوصول", ntEng: "التفاعلات", ntER: "متوسط نسبة التفاعل", ntNewF: "متابعين جدد", ntLast30: "آخر 30 يوم مقارنة بالـ30 اللي قبلها", ntWeek: "{n} هالأسبوع", ntMonth: "{n} خلال 30 يوم", ntGoal: "الهدف", ntSetGoal: "حط هدف", ntNoGoal: "ما في هدف لهالمنصة للحين.", ntBest: "أفضل الأوقات", ntBestNone: "ما في وقت بارز للحين على هالمنصة (ولا وقت أحسن من متوسطك). كل بوست يحسّن هالشي.", ntLift: "{l}% عن متوسطك", ntRhythm: "إيقاع النشر", ntRhythmHint: "بوستات بالأسبوع · آخر 8 أسابيع", ntTop: "أفضل البوستات", ntTopHint: "أكثر تفاعل · آخر 90 يوم", ntOpen: "افتح", ntNoPosts: "ما في بوستات بآخر 90 يوم على هالمنصة.", ntFollowers: "المتابعين", ntConf_high: "ثقة عالية", ntConf_medium: "ثقة متوسطة", ntConf_low: "ثقة قليلة", ntN: "{n} بوستات", "ibxSt_ig-replied": "✓ رديت عليه في Instagram", "ibxSt_ig-mentioned": "✓ منشنته بتعليقك", "ibxSt_ig-dm": "✓ رديت عليه بالخاص", "ibxSt_dm-gift": "✓ وصلته الهدية بالخاص · يتابعك", ibxGotGift: "وصلته الهدية بالخاص", ibxFollowUnknown: "المتابعة مو مؤكدة", ibxNoFollow: "ما يتابعك", ibxDmGiftTip: "هالشخص وصلته هدية هالبوست بالخاص (على تعليق ثاني له) ويتابعك، فانتقل هالتعليق لـ«انتهت» بروحه.", ibxGotGiftTip: "هالشخص وصلته هدية هالبوست بالخاص على تعليق ثاني له. هالتعليق انكتب قبل لا تطلع الهدية.", ibxFollowTip: "Instagram يقول إذا الشخص يتابعك بس بعد ما يراسلك، فالتعليق يبقى هني عشان تقرر. أول ما تتأكد المتابعة ينتقل لـ«انتهت» بروحه.", ibxIgTip: "تعاملت معاه من تطبيق Instagram، فانتقل لـ«انتهت» بروحه.", ibxYouWrote: "كتبت", ibxLiked: "♥ عجبك", ibxDraftSent: "انرسلت لـPIX: ردود لـ{n} تعليق", ibxDraftNone: "كل التعليقات اللي تنتظر عندها مسودة.", ibxDraftOf: "مسودة PIX", ibxSendAll: "أرسل كل المسودات ({n})", ibxSendAllTitle: "هالردود بتنتشر للكل:", ibxSendAllGo: "✓ انشر {n} ردود", ibxSendAllDone: "انرسلت {n} ردود", ibxSendAllFail: "ما قدرت أرسل لـ@{a}: {e}", ibxCancel: "إلغاء", ibxDraftUse: "استخدمها", ibxDraftNo: "لا، شكراً", fnTriggered: "علّق بالكلمة", fnGate: "وصلته «تابع أول»", fnPassed: "تابع وضغط", fnSent: "وصلته الهدية", fnClicked: "فتح الرابط", fnNone: "محد استخدمها للحين.", fnPost: "افتح البوست", folFresh: "تحدّث {t}", folFreshTip: "Zernio يحدّث عدد المتابعين تقريباً مرة باليوم، فالمتابع الجديد ممكن ياخذ لين يوم عشان يبين.", ibxUnmark: "رجّعه للانتظار", ibxAddLabel: "+ تصنيف", ibxLabelPh: "تصنيف جديد", ibxNone: "ما في تعليقات تنتظر. حلو.", ibxLikes: "لايك", ibxHiddenTag: "مخفي", nsTitle: "إعدادات المنصات", nsFB: "Facebook", nsFormat: "النوع", nsFeed: "بوست عادي", nsReel: "ريل", nsFbStory: "ستوري", nsFeedHint: "نص، صورة وحدة، لين 10 صور، أو فيديو. بدون خلط صور وفيديو.", nsReelHint: "فيديو واحد عمودي (9:16)، من 3 لين 90 ثانية.", nsFbStoryHint: "صورة أو فيديو واحد، تختفي بعد 24 ساعة. بدون كابشن.", nsReelTitle: "عنوان الريل (اختياري)", nsFirst: "أول تعليق (اختياري)", nsFbDraft: "احفظه كمسودة في أدوات النشر بفيسبوك بدال لا ينشر", nsPage: "صفحة Facebook", nsDefaultPage: "صفحتي الأساسية", nsTT: "TikTok", nsSC: "Snapchat", nsWho: "منو يشوفه", nsComments: "التعليقات", nsDuet: "الدويت", nsStitch: "الستيتش", nsDisclose: "محتوى ترويجي", nsNone: "مو ترويجي", nsOwnBrand: "براندك أنت", nsBranded: "محتوى مدفوع (شراكة)", nsAi: "مسوّى بالذكاء الاصطناعي (علّمه في TikTok)", nsDraft: "أرسله لصندوق TikTok كمسودة؛ وأكمله من التطبيق", nsConsent: "شفت البوست وأوافق أنشره على TikTok", nsConsentHint: "TikTok يطلبها. إذا غيّرت الكابشن أو الملفات، يسأل مرة ثانية.", nsLimit: "TikTok يقول هالحساب ما يقدر ينشر أكثر الحين. جرّب بعدين.", nsLoading: "قاعد نجيب خيارات TikTok مالتك…", nsStory: "ستوري", nsSaved: "ستوري محفوظة", nsSpot: "سبوتلايت", nsStoryHint: "تختفي بعد 24 ساعة. ما تبين الكابشن.", nsSavedHint: "تظل في بروفايلك العام. العنوان لين 45 حرف.", nsSpotHint: "فيد الفيديوهات العام. فيديو بس، والكابشن لين 160 حرف.", nsSkipped: "انتجاهل", nsChange: "غيّر…", nsPriv_PUBLIC_TO_EVERYONE: "الكل", nsPriv_MUTUAL_FOLLOW_FRIENDS: "الأصدقاء", nsPriv_FOLLOWER_OF_CREATOR: "المتابعين", nsPriv_SELF_ONLY: "أنا بس", nsPick: "اختار…", calPrev: "الشهر السابق", calNext: "الشهر الجاي", calToday: "اليوم", calMore: "+{n} ثانية",
       folViewLbl: "اعرض المتابعين", folV_total: "الإجمالي", folV_day: "يومي", folV_week: "أسبوعي", folV_month: "شهري",
       folTip_total: "عدد متابعينك مع الوقت", folTip_day: "المتابعين الجدد كل يوم (آخر 30 يوم)", folTip_week: "المتابعين الجدد كل أسبوع (كل 7 أيام، آخرها اليوم)", folTip_month: "المتابعين الجدد كل شهر",
       folRange_day: "{n} يوم", folRange_week: "{n} أسابيع", folRange_month: "{n} شهور", folSoFar: "لين الحين", folPartial: "جزء من الفترة بس (السجل يبدأ هني)",
@@ -2323,6 +2363,7 @@
   function renderAll() {
     applyLang(); applyToggles(); renderHeader(); renderConnect(); renderNewPost(); renderKeys(); renderPosts(); renderJourney(); renderChanges(); renderPost(); renderCover(); renderGrowth(); renderCalendar(); renderInbox(); renderIdeas(); renderSystem(); renderQuestion(); renderTrialDue(); renderUpdate();
     if (typeof renderGuide === "function" && !$("#drawer").hidden) renderGuide();
+    if (typeof renderIbxMode === "function") renderIbxMode();
   }
 
   /* ---------- human in the loop: pop-up questions, notes, cover ---------- */
@@ -3977,6 +4018,7 @@
       movable ? ["⇄ " + t("pdMove"), () => openReschedule({ ...r, at, row: r })] : null,
       movable && !r.local ? ["✎ " + t("pdEdit"), () => openEditCaption(r)] : null,
       trialAble(r) ? ["🧪 " + t("trBtnOne"), () => openTrials(r.local ? r.planId : r.id)] : null,
+      storyAble(r) ? ["⭕ " + t("stBtn"), () => openStory(r)] : null,
       ["⧉ " + t("cpCopy"), () => copyPost(r)],
       (r.local || future || ["failed", "partial"].includes(r.status)) ? [r.local ? t("cDelDraft") : t("cCancelBtn") + "…", () => openCancel(r), "danger"] : null];
   }
@@ -4043,6 +4085,7 @@
         ["⧉ " + t("cpCopy"), () => copyPost(r)],
         !r.outside ? ["⇆ " + t("nwBtn"), () => openNetEdit(r)] : null,
         trialAble(r) ? ["🧪 " + t("trBtnOne"), () => openTrials(r.local ? r.planId : r.id)] : null,
+        storyAble(r) ? ["⭕ " + t("stBtn"), () => openStory(r)] : null,
         ev.movable ? ["⇄ " + t("pdMove"), () => openReschedule(ev)] : null,
         ev.movable && !r.local ? ["✎ " + t("pdEdit"), () => openEditCaption(r)] : null,
         (r.local || future || ["failed", "partial"].includes(r.status)) ? [r.local ? t("cDelDraft") : t("cCancelBtn") + "…", () => openCancel(r), "danger"] : null]);
@@ -4112,6 +4155,7 @@
         go_.disabled = true;
         try {
           const body = { op: "copy", at: `${date.value}T${time.value}`, platforms, draft, confirm: word.value, copyGift: !!(gift && giftCb.checked) };
+          if (opts.noTrial) body.noTrial = true;
           if (cap.value !== (r.caption || "")) body.text = cap.value;
           if (local) body.planId = r.planId; else body.postId = r.id;
           const res = await post("/api/zpost", body);
@@ -4122,6 +4166,7 @@
       put(body, el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, t("cpKicker")),
         el("h2", { id: "mTitle", dir: "auto" }, ((r.caption || "").split("\n")[0] || "—").slice(0, 80)),
         el("div", { class: "cp-src" }, el("div", { class: "cp-thumb" }, thumbEl(r)), el("p", { class: "hint" }, t(local ? "cpWhatLocal" : "cpWhat"))),
+        opts.noTrial ? el("p", { class: "cp-normal" }, "🧪 " + t("cpNormal")) : null,
         el("div", { class: "cp-when" }, el("label", { class: "label" }, t("cpWhen")), el("div", { class: "row2" }, date, time)),
         el("div", { class: "field" }, el("label", { class: "label" }, t("cpNets")), netBox),
         el("div", { class: "field" }, el("label", { class: "label" }, t("cpCaption")), cap),
@@ -4234,7 +4279,17 @@
     return card;
   }
   const igReel = (p) => (p.platforms || []).includes("instagram") && ((p.types || {}).instagram || p.type) === "reel";
-  function hasNetSettings(p) { return igReel(p) || (p.platforms || []).some((x) => ["tiktok", "snapchat", "facebook", "linkedin"].includes(x)); }
+  const igStory = (p) => ((p.settings || {}).instagram || {}).format === "story";
+  const igCanStory = (p) => (p.platforms || []).includes("instagram") && ["reel", "single", "carousel"].includes((p.types || {}).instagram || p.type);
+  function hasNetSettings(p) { return igReel(p) || igCanStory(p) || (p.platforms || []).some((x) => ["tiktok", "snapchat", "facebook", "linkedin"].includes(x)); }
+  // Instagram: a normal post (photo, carousel, Reel) or a Story (24 hours, the photo or video only)
+  function igFormatCard(p, set) {
+    const story = igStory(p);
+    return el("div", { class: "ns-card ig-format" }, el("h3", {}, "IG · " + t("nsIG")),
+      el("label", { class: "label" }, t("stFormat")),
+      seg([["post", t("stFmtPost")], ["story", "⭕ " + t("stFmtStory")]], story ? "story" : "post", (v) => v !== (story ? "story" : "post") && set("instagram.format", v), "ig-format-seg"),
+      el("p", { class: "hint" }, t(story ? "stFmtHint" : "stFmtPostHint")));
+  }
   // Instagram Reel: Trial Reel (non-followers first) + what happens after the trial
   function igTrialCard(p, set) {
     const s = (p.settings || {}).instagram || {};
@@ -4296,7 +4351,8 @@
       catch (e) { toast(e.message); }
     };
     const plats = p.platforms || [];
-    if (igReel(p)) box.append(igTrialCard(p, set));
+    if (igCanStory(p)) box.append(igFormatCard(p, set));
+    if (igReel(p) && !igStory(p)) box.append(igTrialCard(p, set));
     if (plats.includes("linkedin")) box.append(liKindCard(p, set));
     if (plats.includes("tiktok")) {
       const s = (p.settings || {}).tiktok || {};
@@ -4430,7 +4486,7 @@
     box.append(kindChip(r, "zkind"));
     return box;
   }
-  const KIND_ICON = { poll: "☰", archive: "🗜", carousel: "▣", reel: "▶", trial: "▷", video: "▶", short: "▶", story: "◔", saved_story: "◑", spotlight: "✦",
+  const KIND_ICON = { poll: "☰", archive: "🗜", carousel: "▣", reel: "▶", trial: "▷", video: "▶", short: "▶", story: "⭕", saved_story: "◑", spotlight: "✦",
     document: "▤", article: "¶", text: "¶", post: "▢", photo: "▢", repost: "↻" };
   // what a post is on each of its networks: [{pf, fmt}] (Reel on Instagram, Video on LinkedIn…)
   const isTrial = (r) => (r.platforms || []).some((p) => p.platform === "instagram" && (p.fmt === "trial" || p.trial));
@@ -4546,6 +4602,71 @@
     modal.open ? closeModal(() => showModal("netedit", build)) : showModal("netedit", build);
   }
   /* ---------- Trial Reels: every Instagram Reel not published yet, with advice from your own results ---------- */
+  // A post that is in Zernio (waiting or live), on Instagram or a Facebook Page, with a photo or video: its Story can be made here
+  const storyAble = (r) => r && !r.local && !r.outside && r.kind !== "story" && ["scheduled", "published", "partial", "draft"].includes(r.status) &&
+    (r.platforms || []).some((p) => p.platform === "instagram" || p.platform === "facebook") && (r.items || []).some((i) => i.type === "image" || i.type === "video");
+  function openStory(r) {
+    const build = (body) => {
+      const items = (r.items || []).filter((i) => i.type === "image" || i.type === "video");
+      const picked = new Set([0]);
+      const nets = [...new Set((r.platforms || []).map((p) => p.platform))].filter((pf) => pf === "instagram" || pf === "facebook");
+      const netOn = { instagram: nets.includes("instagram"), facebook: !nets.includes("instagram") };
+      const waiting = r.status === "scheduled" && r.scheduledFor && Date.parse(r.scheduledFor) > Date.now() + 10 * 60000;
+      let when = waiting ? "with" : "at";
+      const soon = new Date(Date.now() + 75 * 60000);
+      const date = el("input", { type: "date", value: localDay(), min: localDay() });
+      const time = el("input", { type: "time", value: String(soon.getHours()).padStart(2, "0") + ":00", step: "300" });
+      const word = el("input", { type: "text", class: "typed", placeholder: "go", autocomplete: "off", spellcheck: "false" });
+      const err = el("div", { class: "err", role: "alert" });
+      const grid = el("div", { class: "st-grid" }), whenBox = el("div", { class: "st-when" }), netBox = el("div", { class: "cp-nets" });
+      const go_ = el("button", { class: "btn on big st-go", type: "button" });
+      const label = () => { const n = picked.size, now = when === "now";
+        go_.textContent = (n === 1 ? t(now ? "stGoNow1" : "stGo1") : t(now ? "stGoNow" : "stGo").replace("{n}", n)); go_.disabled = !n; };
+      const drawGrid = () => { grid.innerHTML = "";
+        items.forEach((it, i) => {
+          const on = picked.has(i);
+          const media = it.type === "video" ? (it.thumb ? el("img", { src: it.thumb, alt: "", loading: "lazy", referrerpolicy: "no-referrer" })
+            : el("video", { src: it.url + "#t=0.5", muted: true, preload: "metadata", playsinline: true })) : el("img", { src: it.url, alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+          grid.append(el("button", { class: "st-item" + (on ? " on" : ""), type: "button", "aria-pressed": String(on), title: t("stSlide").replace("{n}", i + 1),
+            onclick: () => { if (items.length === 1) return; on ? picked.delete(i) : picked.add(i); drawGrid(); label(); } },
+            media, el("span", { class: "st-num" }, (on ? "✓ " : "") + (i + 1)), it.type === "video" ? el("span", { class: "st-vid" }, "▶") : null));
+        }); };
+      const drawWhen = () => { whenBox.innerHTML = "";
+        const opts = (waiting ? [["with", t("stWith").replace("{n}", 5)]] : []).concat([["at", t("stAt")], ["now", t("stNow")]]);
+        whenBox.append(...[seg(opts, when, (v) => { when = v; drawWhen(); label(); }, "st-when-seg"), when === "at" ? el("div", { class: "row2" }, date, time) : null,
+          when === "with" ? el("small", { class: "hint" }, atStr(new Date(Date.parse(r.scheduledFor) + 5 * 60000))) : null].filter(Boolean)); };
+      nets.forEach((pf) => { const cb = el("input", { type: "checkbox" }); cb.checked = netOn[pf]; cb.addEventListener("change", () => { netOn[pf] = cb.checked; });
+        netBox.append(el("label", { class: "tg-acc" }, cb, el("span", {}, NET_NAME[pf] || pf))); });
+      go_.addEventListener("click", async () => {
+        err.textContent = "";
+        const networks = nets.filter((pf) => netOn[pf]);
+        if (!picked.size) { err.textContent = t("stPick"); return; }
+        if (!networks.length) { err.textContent = t("stPickNet"); return; }
+        if (when === "at" && (!date.value || !time.value)) { err.textContent = t("mvPick"); return; }
+        go_.disabled = true;
+        try {
+          // items are numbered among the post's photos and videos, in order
+          const res = await post("/api/story", { op: "create", postId: r.id, items: [...picked].sort((a, b) => a - b), networks, when, at: when === "at" ? `${date.value}T${time.value}` : "", confirm: word.value });
+          const n = res.done || 0, now = when === "now";
+          closeModal(() => { toast((n === 1 ? t(now ? "stDoneNow1" : "stDone1") : t(now ? "stDoneNow" : "stDone").replace("{n}", n)) + (res.failed ? " · " + t("stNoGo").replace("{n}", res.failed) + ": " + ((res.results || []).find((x) => !x.ok) || {}).error : ""));
+            lastSig = ""; lastZSig = ""; load(false); loadZernio(); });
+        } catch (e) { err.textContent = e.message; label(); }
+      });
+      word.addEventListener("keydown", (e) => { if (e.key === "Enter") go_.click(); });
+      drawGrid(); drawWhen(); label();
+      put(body, el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, "⭕ " + t("stKicker")),
+        el("h2", { id: "mTitle", dir: "auto" }, ((r.caption || "").split("\n")[0] || t("stTitle")).slice(0, 80)),
+        el("p", { class: "hint" }, t("stWhat")),
+        items.length > 1 ? el("label", { class: "label" }, t("stSlides")) : null, grid,
+        items.some((i) => i.type === "video") ? el("small", { class: "hint" }, t("stVideoLong")) : null,
+        nets.length > 1 ? el("div", { class: "field" }, el("label", { class: "label" }, t("stNets")), netBox) : null,
+        el("div", { class: "field" }, el("label", { class: "label" }, t("stWhen")), whenBox),
+        el("p", { class: "hint st-limits" }, t("stFmtHint")),
+        el("div", { class: "field" }, el("label", { class: "label" }, t("stTypeGo")), word), err,
+        el("div", { class: "actions" }, el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("cancel")), go_));
+    };
+    modal.open ? closeModal(() => showModal("story", build)) : showModal("story", build);
+  }
   const trialAble = (r) => r && r.kind === "reel" && !r.outside && (r.local || ZEDIT.includes(r.status)) &&
     (r.platforms || []).some((x) => x.platform === "instagram" && x.status !== "published");
   async function trialApi(body) {
@@ -4573,6 +4694,16 @@
         const facts = el("details", { class: "tr-facts" }, el("summary", {}, t("trFacts")),
           el("ul", {}, ...(adv.facts || []).map((f) => el("li", {}, state.lang === "ar" ? f.ar : f.en))),
           el("a", { href: adv.source, target: "_blank", rel: "noopener" }, t("trSource") + " ↗"));
+        // the tracker: every live Trial Reel, how long it has been one, its views, and what you did with it
+        const liveRows = only ? [] : (adv.live || []);
+        const liveBox = only ? null : el("details", { class: "tr-live", open: liveRows.some((x) => !x.answer) ? "" : null },
+          el("summary", {}, t("tlTitle") + " · " + liveRows.length), el("p", { class: "hint" }, t(liveRows.length ? "tlHint" : "tlNone")),
+          ...liveRows.map((x) => el("div", { class: "td-row" }, tdThumb(x),
+            el("div", { class: "td-txt" }, el("div", { class: "td-line", style: "unicode-bidi:plaintext" }, x.firstLine || "Reel"), el("small", { class: "label" }, trialLine(x))),
+            el("div", { class: "td-acts" }, x.answer
+              ? [el("small", { class: "conf " + (x.answer === "keep" ? "low" : "high") }, (x.answer === "keep" ? "" : "✓ ") + t({ shared: "tlShared", keep: "tlKept", again: "tlAgain" }[x.answer] || "tlKept")),
+                el("button", { class: "btn sm", type: "button", onclick: async (e) => { if (await trialAnswer(x.id, "undo", e.target)) { adv = await trialApi({ op: "advice" }); draw(); } } }, t("tlUndo"))]
+              : el("button", { class: "btn sm on tg-btn", type: "button", onclick: () => openGraduate(x, () => openTrials()) }, t("tgBtn"))))));
         const list = el("div", { class: "tr-list" });
         const every = adv.items || [];
         const items = only ? every.filter((i) => i.id === focusId) : every;
@@ -4620,7 +4751,7 @@
           try { await trialApi({ op: "ask", ids: items.map((i) => i.id) }); toast(t("trAsked")); } catch (e) { toast(e.message); } } }, "✨ " + t("trAsk"));
         put(body, el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, "Instagram"),
           el("h2", { id: "mTitle" }, "🧪 " + (only ? t("trBtnOne").replace("…", "") : t("trTitle"))), el("p", { class: "hint" }, t("trHint")),
-          data, facts, list,
+          data, facts, liveBox, list,
           needWord ? el("div", { class: "field" }, el("label", { class: "label" }, t("trType")), word) : null, err,
           el("div", { class: "actions" }, ask, el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("close")), apply));
         const f = focusId && !only && body.querySelector(`.tr-row[data-id="${CSS.escape(focusId)}"]`);
@@ -4826,6 +4957,7 @@
         acts.append(el("button", { class: "btn nw-btn", type: "button", onclick: () => openNetEdit(r) }, "⇆ " + t("nwBtn")));
       acts.append(miniBtn(r, r.scheduledFor));
       if (trialAble(r)) acts.append(el("button", { class: "btn tr-open", type: "button", onclick: () => openTrials(r.local ? r.planId : r.id) }, "🧪 " + t("trBtnOne")));
+      if (storyAble(r)) acts.append(el("button", { class: "btn st-btn", type: "button", onclick: () => openStory(r) }, "⭕ " + t("stBtn")));
       acts.append(el("button", { class: "btn cp-btn", type: "button", onclick: () => closeModal(() => { copyPost(r); go("plan"); }) }, "⧉ " + t("cpCopy")));
       acts.append(el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("close")));
       body.append(acts);
@@ -6601,6 +6733,8 @@
         "<b>PDF + photos:</b> LinkedIn gets the PDF; the other networks get the photos.",
         "<b>Instagram Reels</b> can be up to 15 minutes long.",
         "<b>🧪 Trial Reel</b> (an Instagram Reel: Post tab → Network settings → Instagram, or New post step 2): tick <b>Trial Reel</b> and Instagram shows it to non-followers first. <b>After the trial</b>: <b>Automatic</b> shares it to your followers if it does well; <b>Manual</b> lets you share it yourself in the Instagram app. Only when it's first posted: a Reel already live can't become a trial. The default for new Reels is in Settings → Preferences (Off unless you change it). Posts shows a <b>Trial</b> badge.",
+        "<b>🧪 Trial tracker</b> (Posts → <b>Trial Reels</b>, or Ctrl+K → trial): <b>Live now</b> lists every Trial Reel that is live, with how many days it has been a trial and its views. From day 3 a card also appears at the top. <b>Make it a regular Reel</b> shows the two real ways: <b>1. Share it in Instagram</b> (opens the Reel; you press Share there, then <b>I shared it</b> here) or <b>2. Post it again as a normal Reel</b> (same video and caption, a time you pick, your typed go). <b>Keep it a trial</b> closes the question. No app can switch a live Trial Reel itself: Instagram allows that only inside its own app.",
+        "<b>⭕ Story</b>: two ways. <b>A new post as a Story</b>: Post tab → Network settings → Instagram → <b>Story</b> (one photo or video; no caption, first comment or gift on a Story). <b>A post you already have</b>: right-click it in Posts or the calendar (or open it) → <b>Story…</b>: tick the slides (the cover is ticked), choose Instagram and/or Facebook, then <b>With the post</b> (5 minutes after it), <b>Pick a time</b> or <b>Now</b>, and type go. Each slide is its own Story, a minute apart. Instagram lets apps post only the photo or video: stickers, GIFs, links, music and the re-share sticker are added in the Instagram app.",
         "<b>Text post, LinkedIn poll or repost:</b> in <b>New post</b>, add no media and just write the caption. In step 2 (or Post tab → Network settings → LinkedIn) pick <b>Poll</b> (a question, 2-4 choices up to 30 characters, open 1 day to 2 weeks) or <b>Repost</b> (paste a LinkedIn post link; your caption becomes your comment). Facebook, if on, gets the caption as a text post.",
         "<b>See your poll any time:</b> before scheduling, in the Post tab's Preview; after scheduling or posting, open it in Posts or Plan: the poll card, how long it's open (time left once live), LinkedIn's impressions, reactions and comments, and <b>See the votes on LinkedIn ↗</b> (LinkedIn doesn't share votes with apps).",
         "<b>Fix = one version per network</b>: on a post with 2+ networks, <b>Ask PIX to fix</b> on any check writes a caption for each network (its own length, hook, tone and hashtags) and the same Fix button opens them side by side: use all, some, edit, or no thanks.",
@@ -6687,7 +6821,7 @@
         "Streak (last 14 days), top posts (ranked by follows, then saves + shares) and your audience.",
         "<b>🧪 Trial Reels for waiting Reels</b> (Posts → 🧪 Trial Reels, Ctrl+K, a post's window, or right-click it in Plan): every Instagram Reel that isn't live yet. See what your own results say (trial vs normal Reels, with how many and how sure) and what Instagram says. Tick <b>Trial Reel</b>, pick <b>Automatic</b> or <b>Manual</b> (★ = your default), type <b>edit</b> and <b>Apply</b>: only the Instagram part changes, and it's read back from Zernio. <b>✨ Ask PIX</b> gives advice per Reel in the chat. Trial Reels are easy to spot: 🧪 and a dashed outline in Plan, a lime 🧪 Trial chip in Posts.",
         "<b>🧪 3-day reminder</b>: Instagram's Automatic shares a Trial Reel with your followers only if it does well in its first 72 hours, and Instagram lets no app (not Zernio, not PIX) share it later. So 3 days after a Trial Reel goes live, a card at the top of the dashboard lists it (last 30 days, until you answer): <b>Open in Instagram</b> → ··· → Share to followers (it keeps its views, likes and comments), then <b>I shared it</b> or <b>Keep it a trial</b>. Turn it off in Settings → Preferences.",
-        "<b>What it is on each network</b>: one video can be a Reel on Instagram, a Video on LinkedIn, a Spotlight on Snapchat. Every post shows its format per network: ▶ Reel, ▷ Trial Reel, ▣ Carousel, ▢ Photo, ◔ Story, ◑ Saved story, ✦ Spotlight, ▤ Document, ¶ Text, ☰ Poll, ↻ Repost (point at the icon, or see the day card).",
+        "<b>What it is on each network</b>: one video can be a Reel on Instagram, a Video on LinkedIn, a Spotlight on Snapchat. Every post shows its format per network: ▶ Reel, ▷ Trial Reel, ▣ Carousel, ▢ Photo, ⭕ Story, ◑ Saved story, ✦ Spotlight, ▤ Document, ¶ Text, ☰ Poll, ↻ Repost (point at the icon, or see the day card).",
         "<b>💬 Ask PIX about one post</b> (day cards, a post's window, right-click a post in Plan or Posts): a small chat opens right there. PIX knows which post you mean and answers in the same box. Drag it by its title, resize it from its corner, and it scrolls through the whole chat. The big PIX chat always opens on the newest message. Public changes still need your yes.",
         "<b>Plan at a glance</b>: every post shows its type (▶ Reel, ▣ carousel, ▢ photo, ▤ PDF, ¶ text, ☰ poll), its time and one badge per network (IG·3 = 3 Instagram accounts; lime ✓ all live, outline waiting, red ! something failed; point at it for every account). <b>Show only</b> chips at the top: all, one network or one account. Day view shows full account names.",
         "<b>Click a day</b>: a card per post with its picture, type, time, status and networks, and every action: View, Networks…, <b>Reschedule…</b>, Edit caption…, Trial Reel…, Copy, Cancel. <b>Reschedule</b>: pick any day and minute or a quick pick (+1 day, +1 week, your best hours); From → To shows the full day name and date; type <b>move</b> for a post in Zernio.",
@@ -6708,6 +6842,8 @@
         "<b>✨ Ask PIX to draft replies</b> → <b>Use it</b> → <b>Send reply</b>, or <b>Send all drafts</b> at once. Nothing sends without your click.",
         "<b>Gift funnel</b> (DM automations): commented → followed → got the gift → opened the link.",
         "Answered in the Instagram app (a reply, an @mention or a DM)? It moves to Handled too. <b>▶ View</b> opens the post a comment is on.",
+        "<b>✉ Messages</b> (the switch at the top of the Inbox: Comments | Messages): your Instagram and Facebook direct messages. Pick a conversation to read it; <b>Unread</b> shows only new ones, ↻ refreshes. <b>Reading is private</b>: nothing is marked as read and the person doesn't see “Seen” until you press <b>✓ Mark as read</b>.",
+        "<b>Reply to a message</b>: write in the box and press <b>Send</b> (Ctrl+Enter). <b>✨ Ask PIX to draft a reply</b> puts a draft in the box: edit it, then Send. Nothing is sent without your click. The line above the box says how long you can still reply: Instagram allows 24 hours after their last message, up to 7 days for a reply you type yourself, and nothing after that until they write again.",
         "Below: your keyword → DM automations and ice breakers."]],
       ["Working with PIX", [
         "<b>Enter</b> sends your note; <b>Shift+Enter</b> or <b>Ctrl+Enter</b> adds a new line.",
@@ -6716,6 +6852,7 @@
         "When PIX finishes a note, a <b>notice</b> slides in with the result and the dashboard refreshes itself, so you see the change without reloading.",
         "The <b>Activity</b> bell (top bar) lists every note and request with its status and result; filter by In progress, Done or Couldn't. Its number counts new results.",
         "When PIX needs you, a pop-up asks. Answer there or in the chat; the first answer wins.",
+        "<b>Background jobs</b> (the jobs meter in the top bar): nothing runs for ever. Every job has a time limit and stops by itself when it passes it (the row says <b>stops by itself in…</b>); publishing is never cut halfway. A refresh marked <b>background</b> waits whenever your own click needs Zernio, so the app stays fast. A note PIX hasn't picked up shows as <b>waiting</b>, not spinning. <b>■ Stop</b> really ends the work. In a background tab the page asks for news rarely, to leave your computer alone.",
         "<b>Ctrl+K</b> (⌘K): the command bar. Type cover, fix, time, batch, dark, guide…"]],
       ["Look and settings", [
         "<b>Windows, Mac and Linux</b>: the plugin runs on all three with Python 3.9 or newer. <b>Settings → Readiness</b> checks Python, time zones, ffmpeg and Chrome on your computer, and each missing one shows the exact install command for your system (Windows: winget, Mac: brew, Linux: apt). PIX offers to install it and runs it only after your yes. No Python 3? PIX tells you and offers to install it first.",
@@ -6761,6 +6898,8 @@
         "<b>الهدية بانستقرام بس</b>: الشخص يتابعك، يعلّق بالكلمة، ويوصله الرابط بالخاص (والمتابعة تنفحص داخل الخاص). كابشن انستقرام لازم يقول جذي (فحص ينبهك إذا لا)؛ والمنصات الثانية ما تطلب الكلمة، لأن ما ينرسل شي هناك: بلينكدإن وفيسبوك الرابط ينحط مباشرة بالكابشن مع سطر «تابعني» وسؤال؛ وتيك توك وسناب «الرابط بالبايو». الفحوصات تنبهك إذا الكابشن غلط.",
         "<b>✨ فصّله لكل منصة</b> (تبويب البوست تحت الكابشن، الخطوة 2 بالبوست الجديد، أو Ctrl+K؛ لبوست فيه منصتين أو أكثر): PIX يكتب نسخة لكل منصة (مكان الهوك، الأسلوب، حدود الطول والهاشتاقات)، نفس الرسالة وبأسلوبك. <b>راجعها</b> يعرض كل وحدة جنب الكابشن الحالي مع تغيّر السكور؛ عدّل، أو <b>استخدم هذي</b>، أو <b>استخدم الكل</b>، أو <b>لا شكراً</b>. وتتراجع من التغييرات.",
         "<b>🧪 Trial Reel</b> (ريل انستقرام: تبويب البوست ← إعدادات المنصات ← Instagram، أو بوست جديد خطوة 2): فعّل <b>Trial Reel</b> وانستقرام يعرضه لغير المتابعين أول. <b>بعد التجربة</b>: <b>تلقائي</b> ينشره لمتابعينك إذا أدّى زين؛ <b>يدوي</b> تنشره أنت من تطبيق انستقرام. ينختار بس وقت النشر: الريل المنشور ما يصير تجريبي. الافتراضي للريلز الجديدة في الإعدادات ← التفضيلات (مطفي إلا إذا غيّرته). المنشورات تحط عليه شارة <b>تجريبي</b>.",
+        "<b>🧪 متابعة الـTrial Reels</b> (المنشورات ← <b>Trial Reels</b>، أو Ctrl+K ← trial): قسم <b>نازلة الحين</b> يعرض كل Trial Reel نازل، كم يوم صار له تجريبي وكم مشاهدة. ومن اليوم الثالث يطلع كرت فوق بعد. <b>خلّه ريل عادي</b> يوريك الطريقتين الحقيقيتين: <b>1. انشره من انستقرام</b> (يفتح الريل؛ تضغط Share هناك، وبعدين <b>نشرته</b> هني) أو <b>2. انشره مرة ثانية كريل عادي</b> (نفس الفيديو والكابشن، بوقت تختاره، وتكتب go). <b>خلّه تجريبي</b> يسكّر السؤال. ولا تطبيق يقدر يحوّل Trial Reel نازل: انستقرام يسمح بهالشي بس من تطبيقه.",
+        "<b>⭕ ستوري</b>: طريقتين. <b>بوست جديد كستوري</b>: تبويب البوست ← إعدادات الشبكات ← انستقرام ← <b>ستوري</b> (صورة أو فيديو واحد؛ الستوري ما له كابشن ولا أول تعليق ولا هدية). <b>بوست عندك</b>: كليك يمين عليه بالمنشورات أو التقويم (أو افتحه) ← <b>ستوري…</b>: علّم السلايدات (الكفر معلّم)، اختار انستقرام و/أو فيسبوك، وبعدين <b>مع البوست</b> (5 دقايق بعده) أو <b>اختار وقت</b> أو <b>الحين</b>، واكتب go. كل سلايد ستوري بروحه، بينهم دقيقة. انستقرام يخلي التطبيقات تنشر الصورة أو الفيديو بس: الستيكرات والـGIF والروابط والموسيقى وستيكر إعادة النشر تنضاف من تطبيق انستقرام.",
         "<b>بوست نص، تصويت أو إعادة نشر في LinkedIn:</b> في <b>بوست جديد</b> لا تضيف صور، اكتب الكابشن بس. بالخطوة 2 (أو تبويب البوست ← إعدادات المنصات ← LinkedIn) اختار <b>تصويت</b> (سؤال، و2 إلى 4 خيارات كل واحد لين 30 حرف، مفتوح من يوم لين أسبوعين) أو <b>إعادة نشر</b> (الصق رابط بوست LinkedIn؛ الكابشن مالك يصير تعليقك). وFacebook إذا شغّال ياخذ الكابشن كبوست نص.",
          "<b>شوف تصويتك أي وقت:</b> قبل الجدولة في معاينة تبويب البوست؛ وبعد الجدولة أو النشر افتحه من المنشورات أو الخطة: كرت التصويت، وكم يظل مفتوح (والوقت الباقي لما ينتشر)، ومشاهدات وتفاعل وتعليقات LinkedIn، وزر <b>شوف التصويت في LinkedIn ↗</b> (LinkedIn ما يعطي الأصوات للتطبيقات).",
         "<b>عندك كذا حساب على نفس المنصة؟</b> علّمهم في <b>انشر على هالحسابات</b>. نفس الكابشن على كل واحد.",
@@ -6844,7 +6983,7 @@
         "الأيام المتواصلة (آخر 14 يوم)، أفضل البوستات (حسب المتابعين ثم الحفظ والمشاركة) وجمهورك.",
         "<b>🧪 Trial Reels للريلز اللي تنتظر</b> (المنشورات ← 🧪 Trial Reels، أو Ctrl+K، أو نافذة البوست، أو كليك يمين عليه بالخطة): كل ريل انستقرام لسا ما نزل. تشوف شنو تقول نتايجك (التجريبي ضد العادي، مع كم وحدة وشكثر متأكدين) وشنو يقول انستقرام. فعّل <b>Trial Reel</b>، اختار <b>تلقائي</b> أو <b>يدوي</b> (★ = الافتراضي مالك)، اكتب <b>edit</b> واضغط <b>طبّق</b>: بس جزء انستقرام يتغير، وينقرا من Zernio. <b>✨ اسأل PIX</b> يعطيك نصيحة لكل ريل بالشات. الـTrial Reels واضحة: 🧪 وإطار متقطع بالخطة، وشارة 🧪 تجريبي بالمنشورات.",
         "<b>🧪 تذكير الـ3 أيام</b>: التلقائي بانستقرام ينشر الـTrial Reel لمتابعينك بس إذا أدّى زين أول 72 ساعة، وانستقرام ما يخلّي أي تطبيق (لا Zernio ولا PIX) ينشره بعدين. عشان جذي بعد 3 أيام يطلع كرت فوق الداشبورد لكل Trial Reel ما جاوبت عليه (آخر 30 يوم): <b>افتحه بانستقرام</b> ← ··· ← Share to followers (يحتفظ بمشاهداته ولايكاته وتعليقاته)، وبعدها <b>نشرته</b> أو <b>خلّه تجريبي</b>. تطفيه من الإعدادات ← التفضيلات.",
-        "<b>شنو هو بكل منصة</b>: الفيديو الواحد ممكن يكون ريل بانستقرام، فيديو بلينكدإن، سبوتلايت بسناب. كل بوست يبين نوعه بكل منصة: ▶ ريل، ▷ Trial Reel، ▣ كاروسيل، ▢ صورة، ◔ ستوري، ◑ ستوري محفوظة، ✦ سبوتلايت، ▤ مستند، ¶ نص، ☰ تصويت، ↻ إعادة نشر (أشّر على الأيقونة، أو شوف كرت اليوم).",
+        "<b>شنو هو بكل منصة</b>: الفيديو الواحد ممكن يكون ريل بانستقرام، فيديو بلينكدإن، سبوتلايت بسناب. كل بوست يبين نوعه بكل منصة: ▶ ريل، ▷ Trial Reel، ▣ كاروسيل، ▢ صورة، ⭕ ستوري، ◑ ستوري محفوظة، ✦ سبوتلايت، ▤ مستند، ¶ نص، ☰ تصويت، ↻ إعادة نشر (أشّر على الأيقونة، أو شوف كرت اليوم).",
         "<b>💬 اسأل PIX عن بوست</b> (كروت اليوم، نافذة البوست، كليك يمين على بوست بالخطة أو المنشورات): شات صغير يطلع بمكانه. PIX يعرف أي بوست تقصد ويرد بنفس المربع. اسحبه من عنوانه، وكبّره من الزاوية، ويتمرر لين آخر الشات. وشات PIX الكبير دايماً يفتح على آخر رسالة. أي تغيير عام يحتاج موافقتك.",
         "<b>الخطة بنظرة</b>: كل بوست يبين نوعه (▶ ريل، ▣ كاروسيل، ▢ صورة، ▤ PDF، ¶ نص، ☰ تصويت)، ووقته، وشارة لكل منصة (IG·3 = 3 حسابات انستقرام؛ ليموني ✓ كله منشور، إطار ينتظر، أحمر ! شي فشل؛ أشّر عليها تطلع كل الحسابات). أزرار <b>اعرض بس</b> فوق: الكل، منصة وحدة أو حساب واحد. عرض اليوم يبين أسماء الحسابات كاملة.",
         "<b>اضغط على يوم</b>: كرت لكل بوست بصورته ونوعه ووقته وحالته ومنصاته، وكل الأفعال: شوفه، المنصات…، <b>أعد الجدولة…</b>، عدّل الكابشن…، Trial Reel…، انسخ، ألغِ. <b>أعد الجدولة</b>: اختار أي يوم ودقيقة أو اختيار سريع (+يوم، +أسبوع، أفضل ساعاتك)؛ من ← إلى يبين اسم اليوم والتاريخ كامل؛ اكتب <b>move</b> لبوست بـZernio.",
@@ -6865,6 +7004,8 @@
         "<b>✨ خل PIX يكتب الردود</b> ← <b>استخدمها</b> ← <b>أرسل الرد</b>، أو <b>أرسل كل المسودات</b> مرة وحدة. ما ينرسل شي بدون ضغطتك.",
         "<b>مسار الهدية</b> (الرسائل التلقائية): علّق ← تابع ← وصلته الهدية ← فتح الرابط.",
         "رديت من تطبيق Instagram (رد، أو منشن، أو بالخاص)؟ ينتقل لـ«انتهت» بعد. <b>▶ شوفه</b> يفتح البوست اللي عليه التعليق.",
+        "<b>✉ الرسايل</b> (المفتاح فوق بالرسائل: التعليقات | الرسايل): رسايلك الخاصة بانستقرام وفيسبوك. اختار محادثة عشان تقراها؛ <b>مو مقروءة</b> يعرض الجديدة بس، و↻ يحدّث. <b>القراية خاصة</b>: ما ينحط شي كمقروء والشخص ما يشوف «Seen» إلا إذا ضغطت <b>✓ علّمها مقروءة</b>.",
+        "<b>رد على رسالة</b>: اكتب بالمربع واضغط <b>أرسل</b> (Ctrl+Enter). <b>✨ خل PIX يكتب رد</b> يحط مسودة بالمربع: عدّلها وبعدين أرسل. ما ينرسل شي بدون ضغطتك. والسطر فوق المربع يقول لك لمتى تقدر ترد: انستقرام يسمح 24 ساعة بعد آخر رسالة منهم، ولين 7 أيام لرد تكتبه بيدك، وبعدها لا لين يراسلونك مرة ثانية.",
         "تحت: الرسائل التلقائية بالكلمات وأسئلة البداية."]],
       ["الشغل مع PIX", [
         "<b>Enter</b> يرسل رسالتك؛ و<b>Shift+Enter</b> أو <b>Ctrl+Enter</b> لسطر جديد.",
@@ -6873,6 +7014,7 @@
         "لما PIX يخلّص ملاحظة، يطلع <b>تنبيه</b> فيه النتيجة واللوحة تتحدث بروحها، فتشوف التغيير بدون ما تعيد التحميل.",
         "جرس <b>النشاط</b> (فوق) يعرض كل ملاحظة وطلب مع حالته ونتيجته؛ فلتر حسب قيد الشغل أو خلصت أو ما قدر. والرقم يعد النتايج الجديدة.",
         "لما PIX يحتاجك، تطلع نافذة تسألك. جاوب فيها أو بالمحادثة؛ أول جواب يعتمد.",
+        "<b>المهام بالخلفية</b> (عدّاد المهام فوق): ما في شي يشتغل للأبد. كل مهمة لها وقت محدد وتوقف بروحها إذا عدّته (السطر يقول <b>توقف بروحها بعد…</b>)؛ والنشر ما ينقطع بالنص أبداً. التحديث المكتوب عليه <b>بالخلفية</b> ينتظر كل ما ضغطتك تحتاج Zernio، فالتطبيق يظل سريع. والملاحظة اللي PIX ما أخذها تبين <b>تنتظر</b> مو تدور. <b>■ وقّف</b> يوقف الشغل فعلاً. وبتبويب بالخلفية الصفحة تسأل عن الجديد قليل، عشان تريّح جهازك.",
         "<b>Ctrl+K</b> (⌘K): شريط الأوامر. اكتب غلاف، تصحيح، وقت، جدولة، دليل…"]],
       ["الشكل والإعدادات", [
         "<b>ويندوز وماك ولينكس</b>: الإضافة تشتغل على الثلاثة مع بايثون 3.9 أو أحدث. <b>الإعدادات ← الجاهزية</b> تفحص بايثون والتوقيت وffmpeg وكروم على جهازك، وأي شي ناقص يطلع معاه أمر التنصيب لنظامك بالضبط (ويندوز: winget، ماك: brew، لينكس: apt). PIX يعرض عليك ينصّبه، وما يسويه إلا بعد موافقتك. ما عندك بايثون 3؟ PIX يقول لك ويعرض ينصّبه أول.",
@@ -7091,6 +7233,7 @@
                 e.movable ? btn("⇄ " + t("pdMove"), () => openReschedule(e), "rs-btn") : null,
                 e.movable && !r.local ? btn("✎ " + t("pdEdit"), () => openEditCaption(r)) : null,
                 trialAble(r) ? btn("🧪 " + t("trBtnOne"), () => openTrials(r.local ? r.planId : r.id), "tr-open") : null,
+                storyAble(r) ? btn("⭕ " + t("stBtn"), () => openStory(r), "st-btn") : null,
                 btn("⧉ " + t("cpCopy"), () => closeModal(() => copyPost(r)), "cp-btn"),
                 e.kind === "pub" ? btn(t("getReport"), () => act({ action: "report", postId: e.id }, t("slotQueued"))) : null,
                 e.kind !== "pub" ? btn(r.local ? t("cDelShort") : t("cCancelShort"), () => openCancel(r), "danger-ghost cancel-btn") : null))));
@@ -7244,26 +7387,59 @@
       else toast(u.error ? t("upFail") : fill("upNone", { v: (u.current || {}).version || "" }));
     } catch (e) { toast(e.message); }
   }
+  // One line for a live Trial Reel: how long it has been a trial, its views, what happens after
+  function trialLine(x) {
+    const age = x.hours < 24 ? t("tdHours").replace("{n}", x.hours) : x.days === 1 ? t("tdDay1") : t("tdDays").replace("{n}", x.days);
+    return [age, x.views != null ? t("tdViews").replace("{n}", fmt(x.views)) : t("tdNoViews"), t(x.graduation === "MANUAL" ? "trialManual" : "trialAuto")].join(" · ");
+  }
+  async function trialAnswer(id, how, btn) {
+    if (btn) btn.disabled = true;
+    try {
+      await post("/api/trial", { op: "remind_done", postId: id, how });
+      toast(t({ shared: "tdSharedOk", keep: "tdKeptOk", again: "tdAgainOk", undo: "tdUndoOk" }[how]));
+      lastSig = ""; await load(false); renderTrialDue(); renderUpdate(); return true;
+    } catch (e) { toast(e.message); if (btn) btn.disabled = false; return false; }
+  }
+  // The two ways to turn a live Trial Reel into a regular one (Instagram allows neither from an app, so:
+  // share it in Instagram, which keeps its views; or post the same video again as a normal Reel).
+  function openGraduate(x, back) {
+    const build = (body) => {
+      const again = () => {
+        const r = postRows().find((p) => String(p.id) === String(x.id));
+        if (!r) { toast(t("tgGone")); return; }
+        state.clip = { row: r, at: null }; renderClipBar();
+        openPaste(localDay(), null, { nets: ["instagram"], noTrial: true });
+      };
+      put(body, el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, "🧪 Trial Reel"),
+        el("h2", { id: "mTitle" }, t("tgTitle")),
+        el("div", { class: "td-row tg-src" }, tdThumb(x), el("div", { class: "td-txt" },
+          el("div", { class: "td-line", style: "unicode-bidi:plaintext" }, x.firstLine || "Reel"), el("small", { class: "label" }, trialLine(x)))),
+        el("p", { class: "hint" }, t("tgWhy")),
+        el("div", { class: "tg-way" }, el("b", {}, "1 · " + t("tgWay1"), " ", el("small", { class: "conf high" }, t("tgRec"))), el("p", { class: "hint" }, t("tgWay1Hint")),
+          el("div", { class: "td-acts" },
+            x.url ? el("a", { class: "btn sm on", href: x.url, target: "_blank", rel: "noopener" }, t("tdOpen")) : null,
+            el("button", { class: "btn sm tg-shared", type: "button", onclick: async (e) => { if (await trialAnswer(x.id, "shared", e.target)) closeModal(back || renderQuestion); } }, "✓ " + t("tgWay1Done")))),
+        el("div", { class: "tg-way" }, el("b", {}, "2 · " + t("tgWay2")), el("p", { class: "hint" }, t("tgWay2Hint")),
+          el("div", { class: "td-acts" }, el("button", { class: "btn sm tg-again", type: "button", onclick: again }, t("tgWay2Btn")))),
+        el("div", { class: "actions" }, el("button", { class: "btn", type: "button", onclick: () => closeModal(back || renderQuestion) }, t("close"))));
+    };
+    modal.open ? closeModal(() => showModal("graduate", build)) : showModal("graduate", build);
+  }
   function renderTrialDue() {
     const host = $("#trialDue"); if (!host) return;
     const items = (state.data && state.data.trialDue) || [];
     host.innerHTML = ""; host.hidden = !items.length;
     if (!items.length) return;
-    const answer = async (id, how, btn) => {
-      btn.disabled = true;
-      try { await post("/api/trial", { op: "remind_done", postId: id, how }); toast(t(how === "shared" ? "tdSharedOk" : "tdKeptOk")); lastSig = ""; await load(false); renderTrialDue(); renderUpdate(); }
-      catch (e) { toast(e.message); btn.disabled = false; }
-    };
     host.append(el("div", { class: "td-head" }, el("b", {}, "🧪 " + t(items.length === 1 ? "tdTitle1" : "tdTitle").replace("{n}", items.length)),
       el("span", { class: "hint" }, t("tdHow"))));
-    items.forEach((x) => host.append(el("div", { class: "td-row" },
+    items.slice(0, 2).forEach((x) => host.append(el("div", { class: "td-row" },
       tdThumb(x),
       el("div", { class: "td-txt" }, el("div", { class: "td-line", style: "unicode-bidi:plaintext" }, x.firstLine || "Reel"),
-        el("small", { class: "label" }, t("tdDays").replace("{n}", x.days) + " · " + t(x.graduation === "MANUAL" ? "trialManual" : "trialAuto"))),
+        el("small", { class: "label" }, trialLine(x))),
       el("div", { class: "td-acts" },
-        x.url ? el("a", { class: "btn sm on", href: x.url, target: "_blank", rel: "noopener" }, t("tdOpen")) : null,
-        el("button", { class: "btn sm", type: "button", onclick: (e) => answer(x.id, "shared", e.target) }, "✓ " + t("tdShared")),
-        el("button", { class: "btn sm", type: "button", onclick: (e) => answer(x.id, "keep", e.target) }, t("tdKeep"))))));
+        el("button", { class: "btn sm on tg-btn", type: "button", onclick: () => openGraduate(x) }, t("tgBtn")),
+        el("button", { class: "btn sm", type: "button", onclick: (e) => trialAnswer(x.id, "keep", e.target) }, t("tdKeep"))))));
+    if (items.length > 2) host.append(el("button", { class: "btn sm td-more", type: "button", onclick: () => openTrials() }, t("tdMore").replace("{n}", items.length - 2) + " →"));   // the rest live in the Trial Reels window
   }
   $("#tipsBtn").addEventListener("click", () => { state.tips = !state.tips; try { localStorage.setItem("bps.tips", state.tips ? "1" : "0"); } catch (e) {} if (!state.tips) tipHide(); applyToggles(); });
   const setH12 = (v) => { state.h12 = v; try { localStorage.setItem("bps.h12", v ? "1" : "0"); } catch (e) {} renderAll(); };
@@ -7286,6 +7462,7 @@
   }
   async function loadJobs() {
     clearTimeout(JOBS.timer);
+    if (document.hidden && !JOBS.open) { JOBS.timer = setTimeout(loadJobs, 15000); return; }   // nobody is looking: ask rarely
     try { JOBS.data = await (await fetch("/api/jobs", { cache: "no-store" })).json(); } catch (e) { /* keep the last view */ }
     // PIX reacts when something in the background finishes
     const nowSt = {}; ((JOBS.data && JOBS.data.items) || []).forEach((j) => { nowSt[j.id] = j.state; });
@@ -7309,7 +7486,7 @@
       pill.classList.toggle("wait", !d.running && d.waiting > 0);
       pill.querySelector("span").textContent = d.running
         ? t("jobsRunning").replace("{n}", d.running) + (d.pct != null ? " · " + d.pct + "%" : "")
-        : d.waiting ? "⏸ " + t("jobsWaitingN").replace("{n}", d.waiting) : "✓ " + t("jobsDoneShort");
+        : d.waiting ? "⏸ " + t(items.some((j) => j.state === "waiting" && j.why !== "busy") ? "jobsWaitingN" : "jobsWaitingBusy").replace("{n}", d.waiting) : "✓ " + t("jobsDoneShort");
       const mini = pill.querySelector(".jobs-mini s");
       mini.style.width = (d.running ? (d.pct ?? 30) : 100) + "%";
       pill.querySelector(".jobs-mini").classList.toggle("ind", d.running > 0 && d.pct == null);
@@ -7323,13 +7500,14 @@
       const run = j.state === "running", wait = j.state === "waiting", ind = run && (j.pct == null || j.indeterminate);
       const icon = run ? el("i", { class: "jobs-spin" }) : el("i", { class: "jobs-ic " + j.state }, j.state === "done" ? "✓" : wait ? "⏸" : j.state === "lost" || j.state === "stopped" ? "■" : "✕");
       const pct = run ? (ind ? "" : j.pct + "%") : j.state === "done" ? "100%" : t(wait ? "jobsWaiting" : j.state === "lost" ? "jobsLost" : j.state === "stopped" ? "jobsStopped" : "jobsFailed");
-      const step = wait ? t("jobsWaitStep") : !run && j.error ? j.error : j.step || (j.text || "");
+      const step = wait ? t(j.why === "busy" ? "jobsBusyStep" : "jobsWaitStep") : !run && j.reason === "timeout" ? t("jobsTimeout") : !run && j.error ? j.error : j.step || (j.text || "");
+      const left = run && j.left != null && j.left < 120 ? " · " + t("jobsLeft").replace("{t}", fmtSecs(j.left)) : "";
       list.append(el("li", { class: "job " + j.state },
         icon,
         el("div", { class: "job-main" },
-          el("div", { class: "job-top" }, el("b", {}, jobLabel(j)), el("span", { class: "job-pct" }, pct)),
+          el("div", { class: "job-top" }, el("b", {}, jobLabel(j)), run && j.prio === "low" ? el("em", { class: "job-low", title: t("jobsLowTip") }, t("jobsLow")) : null, el("span", { class: "job-pct" }, pct)),
           el("div", { class: "job-bar" + (ind ? " ind" : "") }, el("s", { style: "width:" + (ind ? 35 : run ? j.pct : wait ? 0 : 100) + "%" })),
-          el("div", { class: "job-sub" }, el("span", {}, step), el("span", { class: "job-time" }, fmtSecs(j.secs) + " · " + (run ? t("jobsWorking") : wait ? t("jobsWaiting") : j.state === "stopped" ? t("jobsStopped") : t("jobsFinished")))),
+          el("div", { class: "job-sub" }, el("span", {}, step), el("span", { class: "job-time" }, fmtSecs(j.secs) + " · " + (run ? t("jobsWorking") : wait ? t("jobsWaiting") : j.state === "stopped" ? t("jobsStopped") : t("jobsFinished")) + left)),
           (run || wait) && j.stoppable ? el("div", { class: "job-acts" }, el("button", { class: "btn sm job-stop", type: "button", onclick: (e) => { e.stopPropagation(); stopJob(j.id); } }, "■ " + t("jobsStop"))) : null
         )));
     }
@@ -7352,13 +7530,161 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && JOBS.open) toggleJobs(false); });
   window.addEventListener("resize", () => JOBS.open && placeJobs());
 
+  /* ---------- Inbox → Messages: read DM threads and reply ---------- */
+  // Reading is quiet (nothing is marked read, no "Seen"); a reply goes out only when you press Send.
+  const DM = { mode: "comments", threads: [], next: null, unread: null, only: false, cur: null, data: null, busy: false, listAt: 0, chatAt: 0, err: "" };
+  try { DM.mode = localStorage.getItem("bps.ibxMode") === "messages" ? "messages" : "comments"; } catch (e) {}
+  const dmApi = async (body) => {      // like post(), without the "sent to PIX" fly-away: reading a thread sends nothing to PIX
+    const r = await fetch("/api/dms", { method: "POST", headers: { "Content-Type": "application/json", "X-BPS-Token": TOKEN }, body: JSON.stringify(body) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
+    return j;
+  };
+  const dmSpan = (hours) => hours >= 48 ? t("dmDays").replace("{n}", Math.floor(hours / 24)) : t("dmHours").replace("{n}", Math.max(1, Math.floor(hours)));
+  const dmWhen = (iso) => { const d = new Date(iso); if (isNaN(d)) return ""; const same = localDay(d) === localDay();
+    return same ? d.toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit", hour12: state.h12 }) : d.toLocaleDateString(loc(), { day: "numeric", month: "short" }); };
+  const dmSafe = (u) => /^https?:\/\//i.test(String(u || "")) ? u : null;
+  function renderIbxMode() {
+    const host = $("#ibxMode"); if (!host) return;
+    host.innerHTML = "";
+    const pick = (m) => { DM.mode = m; try { localStorage.setItem("bps.ibxMode", m); } catch (e) {} renderIbxMode(); if (m === "messages") dmLoad(true); };
+    host.append(el("div", { class: "seg ibx-mode-seg", role: "group" },
+      el("button", { class: "btn" + (DM.mode === "comments" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "comments"), onclick: () => pick("comments") }, "💬 " + t("dmTabC")),
+      el("button", { class: "btn dm-tab" + (DM.mode === "messages" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "messages"), onclick: () => pick("messages") },
+        "✉ " + t("dmTabM"), DM.unread ? el("span", { class: "dm-badge" }, String(DM.unread)) : null)));
+    $("#dmView").hidden = DM.mode !== "messages";
+    $("#ibxComments").hidden = DM.mode === "messages";
+    if (DM.mode === "messages") { renderDmList(); renderDmChat(); }
+  }
+  async function dmLoad(fresh, more) {
+    if (DM.busy) return;
+    DM.busy = true; DM.err = "";
+    try {
+      const r = await dmApi({ op: "list", unread: DM.only, fresh: !!fresh, cursor: more ? DM.next : "" });
+      DM.threads = more ? DM.threads.concat(r.threads || []) : (r.threads || []);
+      DM.next = r.next || null; DM.listAt = Date.now();
+      if (r.unread != null && r.unread !== DM.unread) { DM.unread = r.unread; if (!more) renderIbxMode(); }
+    } catch (e) { DM.err = e.message; }
+    DM.busy = false;
+    renderDmList();
+  }
+  function renderDmList() {
+    const host = $("#dmList"); if (!host || DM.mode !== "messages") return;
+    host.innerHTML = "";
+    const setOnly = (v) => { DM.only = v; DM.threads = []; renderDmList(); dmLoad(true); };
+    host.append(el("div", { class: "dm-bar" },
+      el("div", { class: "seg", role: "group" },
+        el("button", { class: "btn sm" + (!DM.only ? " on" : ""), type: "button", onclick: () => setOnly(false) }, t("dmAll")),
+        el("button", { class: "btn sm dm-only" + (DM.only ? " on" : ""), type: "button", onclick: () => setOnly(true) }, t("dmOnlyUnread") + (DM.unread ? " · " + DM.unread : ""))),
+      el("button", { class: "btn sm dm-refresh", type: "button", "aria-label": t("dmRefresh"), title: t("dmRefresh"), onclick: () => dmLoad(true) }, "↻")));
+    if (DM.err) host.append(el("p", { class: "err" }, DM.err));
+    if (!DM.threads.length) { host.append(el("p", { class: "empty" }, DM.busy || !DM.listAt ? t("dmLoading") : t("dmNone"))); return; }
+    const ul = el("div", { class: "dm-threads", role: "list" });
+    DM.threads.forEach((th) => {
+      const on = DM.cur && DM.cur.id === th.id;
+      const av = dmSafe(th.picture) ? el("img", { class: "dm-av", src: th.picture, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.replaceWith(el("span", { class: "dm-av none" }, (th.name || "?").slice(0, 1).toUpperCase())) })
+        : el("span", { class: "dm-av none" }, (th.name || "?").slice(0, 1).toUpperCase());
+      ul.append(el("button", { class: "dm-th" + (on ? " on" : "") + (th.unread ? " unread" : ""), type: "button", role: "listitem", onclick: () => dmOpen(th) },
+        av, el("span", { class: "dm-th-main" },
+          el("span", { class: "dm-th-top" }, el("b", { dir: "auto" }, th.name || "—"), el("small", {}, dmWhen(th.at))),
+          el("span", { class: "dm-th-last", dir: "auto" }, th.last || "…")),
+        th.unread ? el("span", { class: "dm-badge" }, String(th.unread)) : th.draft ? el("small", { class: "conf medium" }, t("dmHasDraft")) : null));
+    });
+    host.append(ul);
+    if (DM.next) host.append(el("button", { class: "btn sm dm-more", type: "button", onclick: () => dmLoad(false, true) }, t("dmLoadMore")));
+  }
+  async function dmOpen(th, quiet) {
+    if (!quiet) { DM.cur = th; DM.data = null; DM.text = null; renderDmList(); renderDmChat(); }
+    try {
+      const r = await dmApi({ op: "open", thread: th.id, accountId: th.accountId });
+      if (!DM.cur || DM.cur.id !== th.id) return;
+      const sig = JSON.stringify(r.messages) + "|" + (r.draft || "");
+      if (quiet && sig === DM.sig) return;
+      DM.sig = sig; DM.data = r; DM.chatAt = Date.now();
+      renderDmChat(quiet);
+    } catch (e) { if (!quiet) { DM.data = { messages: [], window: { state: "closed" }, error: e.message }; renderDmChat(); } }
+  }
+  function renderDmChat(keepBox) {
+    const host = $("#dmChat"); if (!host || DM.mode !== "messages") return;
+    const th = DM.cur, d = DM.data;
+    const old = host.querySelector(".dm-box textarea");
+    const typed = keepBox && old ? old.value : null, focused = keepBox && old && document.activeElement === old;
+    host.innerHTML = "";
+    if (!th) { host.append(el("div", { class: "dm-empty" }, el("p", {}, "✉ " + t("dmPick")), el("p", { class: "hint" }, t("dmQuiet")))); return; }
+    const seenBtn = th.unread ? el("button", { class: "btn sm dm-seen", type: "button", title: t("dmSeenTip"), onclick: async (e) => {
+      e.target.disabled = true;
+      try { await dmApi({ op: "read", thread: th.id, accountId: th.accountId }); th.unread = 0; toast(t("dmSeenOk")); renderDmList(); renderDmChat(true); dmLoad(true); }
+      catch (x) { toast(x.message); e.target.disabled = false; } } }, "✓ " + t("dmSeen")) : null;
+    host.append(el("header", { class: "dm-head" },
+      el("button", { class: "btn sm dm-back", type: "button", "aria-label": t("back") || "Back", onclick: () => { DM.cur = null; DM.data = null; renderDmList(); renderDmChat(); } }, "←"),
+      el("div", { class: "dm-who" }, el("b", { dir: "auto" }, th.name || "—"),
+        el("small", { dir: "ltr" }, [th.username ? "@" + th.username : "", NET_NAME[th.platform] || th.platform, th.follows ? t("dmFollows") : ""].filter(Boolean).join(" · "))),
+      seenBtn, dmSafe(th.url) ? el("a", { class: "btn sm", href: th.url, target: "_blank", rel: "noopener" }, t("dmOpenIG")) : null));
+    if (!d) { host.append(el("p", { class: "empty pulse" }, t("dmLoading"))); return; }
+    const log = el("div", { class: "dm-log" });
+    if (d.error) log.append(el("p", { class: "err" }, d.error));
+    if (d.more) log.append(el("p", { class: "hint dm-older" }, t("dmMore")));
+    let day = "";
+    (d.messages || []).forEach((m) => {
+      const k = localDay(new Date(m.at));
+      if (k !== day) { day = k; log.append(el("div", { class: "dm-day" }, new Date(m.at).toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" }))); }
+      const atts = (m.attachments || []).map((a) => { const u = dmSafe(a.url); if (!u) return null;
+        return a.type === "image" ? el("a", { href: u, target: "_blank", rel: "noopener" }, el("img", { class: "dm-img", src: u, alt: t("dmAttach"), loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.replaceWith(document.createTextNode("📎 " + t("dmAttach"))) }))
+          : el("a", { class: "dm-file", href: u, target: "_blank", rel: "noopener" }, "📎 " + t("dmAttach") + (a.type ? " · " + a.type : "")); }).filter(Boolean);
+      const body = m.deleted ? el("i", {}, t("dmDeleted")) : m.text ? el("span", { dir: "auto", style: "white-space:pre-wrap" }, m.text) : !atts.length ? el("i", {}, t(m.story ? "dmStory" : "dmEmptyMsg")) : null;
+      log.append(el("div", { class: "dm-msg" + (m.mine ? " mine" : "") },
+        el("div", { class: "dm-bubble" }, body, ...atts),
+        el("small", { class: "dm-meta" }, [m.mine ? t("dmYou") : "", m.mine && m.via && /automation|workflow|sequence/.test(m.via) ? t("dmAuto") : "",
+          new Date(m.at).toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit", hour12: state.h12 })].filter(Boolean).join(" · "))));
+    });
+    host.append(log);
+    const w = d.window || { state: "closed" };
+    const closed = w.state === "closed";
+    host.append(el("p", { class: "dm-win " + w.state }, closed ? t(w.lastIn ? "dmWinClosed" : "dmWinNone") : t(w.state === "human" ? "dmWinHuman" : "dmWinOpen").replace("{t}", dmSpan(w.hoursLeft))));
+    if (!closed) {
+      const ta = el("textarea", { rows: 3, dir: "auto", placeholder: t("dmPh"), maxlength: "1000" });
+      const fromDraft = typed == null && DM.text == null && d.draft;
+      ta.value = typed != null ? typed : DM.text != null ? DM.text : (d.draft || "");
+      ta.addEventListener("input", () => { DM.text = ta.value; cnt.textContent = ta.value.length + " / 1000"; send.disabled = !ta.value.trim(); });
+      const cnt = el("small", { class: "hint dm-count" }, ta.value.length + " / 1000");
+      const err = el("div", { class: "err", role: "alert" });
+      const send = el("button", { class: "btn on dm-send", type: "button", disabled: ta.value.trim() ? null : "", onclick: async () => {
+        const text = ta.value.trim(); if (!text) return;
+        send.disabled = true; err.textContent = "";
+        try { const r = await dmApi({ op: "send", thread: th.id, accountId: th.accountId, text });
+          DM.text = null; DM.data = r; DM.sig = ""; toast("✓ " + t("dmSent")); th.last = text; th.draft = false; renderDmList(); renderDmChat(); }
+        catch (x) { err.textContent = x.message; send.disabled = false; } } }, t("dmSend"));
+      ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) send.click(); });
+      const ask = el("button", { class: "btn sm dm-ask", type: "button", onclick: async (e) => {
+        e.target.disabled = true;
+        try { await post("/api/dms", { op: "ask_draft", thread: th.id, accountId: th.accountId, name: th.name || "" }); toast(t("dmAsked")); }
+        catch (x) { toast(x.message); e.target.disabled = false; } } }, "✨ " + t("dmAsk"));
+      host.append(el("div", { class: "dm-box" },
+        d.draft && (fromDraft || ta.value === d.draft) ? el("div", { class: "dm-draft-note" }, el("small", { class: "conf medium" }, "✨ " + t("dmDraft")),
+          el("button", { class: "btn sm", type: "button", onclick: async () => { try { await dmApi({ op: "drop_draft", thread: th.id }); d.draft = null; DM.text = ""; th.draft = false; renderDmList(); renderDmChat(); } catch (x) { toast(x.message); } } }, t("dmDraftDrop"))) : null,
+        ta, err, el("div", { class: "dm-acts" }, ask, cnt, send)));
+      if (focused) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    }
+    if (!keepBox) log.scrollTop = log.scrollHeight; else if (log.scrollHeight - log.clientHeight < 80) log.scrollTop = log.scrollHeight;
+    requestAnimationFrame(() => { if (!keepBox) log.scrollTop = log.scrollHeight; });
+  }
+  // While Messages is on screen: the list every 30 s, the open thread every 15 s (never in a background tab)
+  setInterval(() => {
+    if (document.hidden || state.view !== "inbox" || DM.mode !== "messages") return;
+    if (Date.now() - DM.listAt > 30000) dmLoad(false);
+    if (DM.cur && DM.data && Date.now() - DM.chatAt > 15000) { DM.chatAt = Date.now(); dmOpen(DM.cur, true); }
+  }, 5000);
+
   /* ---------- data ---------- */
   // Redraw only when something actually changed; a redraw would otherwise
   // restart every entrance animation on the page (the "jumping" effect).
-  let lastSig = "", lastZSig = "";
+  let lastSig = "", lastZSig = "", stateTag = "", zTag = "";
   async function load(first) {
     try {
-      const r = await fetch("/api/state" + (first ? "?visit=1" : ""), { cache: "no-store" });
+      // The server answers 304 (a few bytes) when nothing changed since the last answer: nothing to parse, compare or redraw.
+      const r = await fetch("/api/state" + (first ? "?visit=1" : ""), { cache: "no-store", headers: !first && stateTag && lastSig ? { "If-None-Match": stateTag } : {} });
+      if (r.status === 304) return;
+      stateTag = r.headers.get("ETag") || "";
       const d = await r.json();
       if (d.boot) {
         if (state.boot && state.boot !== d.boot) { try { sessionStorage.setItem("bps.quiet", "1"); } catch (e) {} location.reload(); return; }   // dashboard restarted: load the new version
@@ -7385,7 +7711,9 @@
   }
   async function loadZernio() {
     try {
-      const r = await fetch("/api/zernio", { cache: "no-store" });
+      const r = await fetch("/api/zernio", { cache: "no-store", headers: zTag && lastZSig ? { "If-None-Match": zTag } : {} });
+      if (r.status === 304) return;
+      zTag = r.headers.get("ETag") || "";
       const z = await r.json();
       const sig = JSON.stringify({ ...z, _ts: undefined });
       if (sig === lastZSig) return;
@@ -7625,6 +7953,20 @@
       bwhen: ["Time for this post", "Edit it directly. The line below says why this time was picked."],
       bgo: ["Confirm", "Type go to schedule exactly this list."],
       bblocked: ["Can't be scheduled yet", "Fix these first (PIX can help), or remove them from the batch."],
+      tgBtn: ["Make it a regular Reel", "Shows the two real ways: share it in Instagram yourself, or post it again here as a normal Reel. No app can switch a live Trial Reel."],
+      tgWay: ["Two ways", "1: open the Reel in Instagram and share it there (it keeps its views and likes). 2: post the same video again as a normal Reel at a time you pick (a new post; the trial stays as it is)."],
+      trLive: ["Live Trial Reels", "Every Trial Reel that is live now: days as a trial and views so far. After the trial period Instagram decides by itself (Automatic) or waits for you (Manual)."],
+      stBtn: ["Post it as a Story", "Sends this post's own photo or video as a Story on Instagram or Facebook: with the post, at a time you pick, or now. You tick the slides and type go."],
+      stGrid: ["Slides for the Story", "Each ticked slide becomes its own Story, in order, a minute apart. The cover is ticked for you."],
+      stWhen: ["When", "With the post: 5 minutes after it goes out. Pick a time: any later time. Now: right away."],
+      igFormat: ["Post or Story", "Story: one photo or video for 24 hours, without caption, first comment or DM gift. Stickers and links are added only in the Instagram app."],
+      jobLow: ["Background job", "Runs behind whatever you click: it waits while your own action talks to Zernio, and stops by itself at its time limit."],
+      dmTab: ["Messages", "Your Instagram and Facebook direct messages. Reading them here marks nothing as read."],
+      dmSeen: ["Mark as read", "Clears the unread mark. The person then sees “Seen” in Instagram, so it happens only when you press it."],
+      dmSend: ["Send", "Sends exactly this text as a private message. Nothing is sent without this click. Ctrl+Enter works too."],
+      dmAsk: ["Ask PIX to draft a reply", "PIX reads the last messages of this conversation and puts a draft in the box. You edit it and send it yourself."],
+      dmWin: ["Reply window", "Instagram allows a reply for 24 hours after their last message, up to 7 days when you type it yourself. After that they must write first."],
+      dmOnly: ["Unread", "Shows only conversations with messages you haven't marked as read."],
       cancelBtn: ["Cancel", "Scheduled: removed from Zernio so it never goes out (the draft stays). Published: removed where the network allows; Instagram posts are deleted in the Instagram app. You type cancel to confirm."],
     },
     ar: {
@@ -7831,11 +8173,27 @@
       bwhen: ["وقت هالبوست", "عدّله مباشرة. السطر تحت يقول ليش انختار هالوقت."],
       bgo: ["التأكيد", "اكتب go عشان تجدول هالقائمة بالضبط."],
       bblocked: ["ما ينفع ينجدول للحين", "صلّحها أول (PIX يقدر يساعد)، أو شيلها من المجموعة."],
+      tgBtn: ["خلّه ريل عادي", "يوريك الطريقتين الحقيقيتين: تنشره بنفسك من انستقرام، أو تنشره مرة ثانية من هني كريل عادي. ولا تطبيق يقدر يحوّل Trial Reel نازل."],
+      tgWay: ["طريقتين", "1: افتح الريل بانستقرام وانشره هناك (يحتفظ بمشاهداته ولايكاته). 2: انشر نفس الفيديو مرة ثانية كريل عادي بوقت تختاره (بوست جديد؛ والتجريبي يظل مثل ما هو)."],
+      trLive: ["الـTrial Reels النازلة", "كل Trial Reel نازل الحين: كم يوم صار له تجريبي وكم مشاهدة. بعد فترة التجربة انستقرام يقرر بروحه (تلقائي) أو ينتظرك (يدوي)."],
+      stBtn: ["انشره كستوري", "يرسل صورة أو فيديو هالبوست كستوري بانستقرام أو فيسبوك: مع البوست، أو بوقت تختاره، أو الحين. تعلّم السلايدات وتكتب go."],
+      stGrid: ["سلايدات الستوري", "كل سلايد معلّم يصير ستوري بروحه، بالترتيب، وبينهم دقيقة. الكفر معلّم جاهز."],
+      stWhen: ["متى", "مع البوست: 5 دقايق بعد ما ينزل. اختار وقت: أي وقت بعدين. الحين: فوراً."],
+      igFormat: ["بوست أو ستوري", "ستوري: صورة أو فيديو واحد لمدة 24 ساعة، بدون كابشن ولا أول تعليق ولا هدية بالخاص. الستيكرات والروابط تنضاف بس من تطبيق انستقرام."],
+      jobLow: ["مهمة بالخلفية", "تشتغل ورا أي شي تضغطه: تنتظر لين يخلص طلبك مع Zernio، وتوقف بروحها إذا عدّت وقتها."],
+      dmTab: ["الرسايل", "رسايلك الخاصة بانستقرام وفيسبوك. قرايتها هني ما تحط شي كمقروء."],
+      dmSeen: ["علّمها مقروءة", "تشيل علامة «مو مقروءة». والشخص يشوف «Seen» بانستقرام، عشان جذي ما تصير إلا إذا ضغطتها."],
+      dmSend: ["أرسل", "يرسل هالنص بالضبط كرسالة خاصة. ما ينرسل شي بدون هالضغطة. و Ctrl+Enter يشتغل بعد."],
+      dmAsk: ["خل PIX يكتب رد", "PIX يقرا آخر رسايل هالمحادثة ويحط مسودة بالمربع. أنت تعدّلها وترسلها بنفسك."],
+      dmWin: ["مدة الرد", "انستقرام يسمح بالرد 24 ساعة بعد آخر رسالة منهم، ولين 7 أيام إذا كتبته بيدك. بعدها لازم يراسلونك أول."],
+      dmOnly: ["مو مقروءة", "يعرض بس المحادثات اللي فيها رسايل ما علّمتها مقروءة."],
       cancelBtn: ["إلغاء", "المجدول: ينشال من Zernio وما ينزل (والمسودة تظل). المنشور: ينشال إذا المنصة تسمح؛ بوستات Instagram تنحذف من تطبيق Instagram. تكتب cancel للتأكيد."],
     },
   };
   // where each tip applies (first match wins, most specific first)
   const HELP_MAP = [
+    [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
+    [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"],
     [".pv-wrap", "viewer"], [".img-edit-btn", "imgEditBtn"], [".img-editpc-btn", "imgEditPc"], [".img-saveas-btn", "imgSaveAs"], [".img-folder-btn", "imgFolder"],
     [".img-open", "imgView"], [".img-proj-btn, .img-proj", "imgProj"], [".img-select-btn, .img-seltile", "imgSelect"], [".img-loose-btn", "imgLoose"], [".img-kind", "imgKind"], [".img-count", "imgCountCtl"], [".img-car-post", "imgCarPost"], [".img-tonp-btn", "imgToNP"], [".np-createimg", "npCreateImg"], [".ann-tools", "annTools"], [".ann-stage", "annStage"], [".ann-list", "annList"],
     [".ann-mask", "annMask"], [".ann-fs", "annFs"], [".ann-result", "annResult"],
@@ -8208,7 +8566,16 @@
 
   setView(state.view);
   load(true).then(loadZernio);
-  setInterval(() => load(false), 2000);       // plan changes + questions as the agent works
-  loadJobs();                                 // background jobs meter: 1s while something runs, else 4s
-  setInterval(loadZernio, 5 * 60 * 1000);     // Zernio numbers refresh every 5 min
+  // Plan changes + questions as the agent works: every 2 s while you look at the page, every 15 s when the
+  // tab is in the background (and at once when you come back). Unchanged answers cost a few bytes (304).
+  let lastPoll = 0;
+  setInterval(() => { const now = Date.now(); if (document.hidden && now - lastPoll < 15000) return; lastPoll = now; load(false); }, 2000);
+  loadJobs();                                 // background jobs meter: 1s while something runs, else 4s; 15s in a background tab
+  let lastZ = Date.now();
+  setInterval(() => { if (document.hidden) return; lastZ = Date.now(); loadZernio(); }, 5 * 60 * 1000);     // Zernio numbers refresh every 5 min, only while the page is in view
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    lastPoll = Date.now(); load(false); loadJobs();
+    if (Date.now() - lastZ > 5 * 60 * 1000) { lastZ = Date.now(); loadZernio(); }
+  });
 })();

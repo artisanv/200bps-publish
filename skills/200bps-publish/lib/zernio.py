@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -33,6 +34,54 @@ class ZernioError(Exception):
     @property
     def code(self) -> str | None:
         return self.body.get("code") if isinstance(self.body, dict) else None
+
+
+# ---------------------------------------------------------------- traffic
+# Clicks first. A request made for something the user just did (a reply, a publish, opening a
+# chat) goes straight out. Background reads (the Zernio refresh) wait while such a request is
+# in flight, go one at a time, and keep to a share of Zernio's per-minute allowance, so a
+# refresh can never use it up and leave the user's own action waiting on a 429.
+BG_PER_MIN = 40             # of Zernio's 60 requests a minute (0-2 accounts); the rest stays free for clicks
+BG_WAIT_MAX = 20.0          # a background read never waits longer than this for the road to clear
+_ROAD = threading.Condition()
+_road = {"user": 0, "bg": 0, "sent": []}     # requests in flight, and when the last background ones went out
+STATS = {"user": 0, "bg": 0, "bgWaited": 0.0, "retries": 0}
+
+
+def _enter(bg: bool) -> None:
+    with _ROAD:
+        if not bg:
+            _road["user"] += 1
+            STATS["user"] += 1
+            return
+        t0 = time.time()
+        while True:
+            now = time.time()
+            _road["sent"] = [t for t in _road["sent"] if now - t < 60]
+            busy = _road["user"] > 0 or _road["bg"] > 0
+            full = len(_road["sent"]) >= BG_PER_MIN
+            if not busy and not full:
+                break
+            if busy and now - t0 > BG_WAIT_MAX and not full:       # never starve: the road has been busy too long
+                break
+            _ROAD.wait(min(1.0, max(0.05, 60 - (now - _road["sent"][0]))) if full and not busy else 0.25)
+        _road["bg"] += 1
+        _road["sent"].append(time.time())
+        STATS["bg"] += 1
+        STATS["bgWaited"] += time.time() - t0
+
+
+def _leave(bg: bool) -> None:
+    with _ROAD:
+        _road["bg" if bg else "user"] -= 1
+        _ROAD.notify_all()
+
+
+def traffic() -> dict:
+    """What went to Zernio from this process (for `bps.py jobs` and the jobs panel)."""
+    with _ROAD:
+        return {**STATS, "bgWaited": round(STATS["bgWaited"], 1), "bgLastMinute": len([t for t in _road["sent"] if time.time() - t < 60]),
+                "bgPerMinute": BG_PER_MIN}
 
 
 class Zernio:
@@ -62,12 +111,20 @@ class Zernio:
             data = json.dumps(body).encode()
             h["Content-Type"] = "application/json"
         h.update(headers or {})
+        import jobs
+        bg = jobs.background()
         for attempt in range(retries + 1):
+            jobs.check()                              # stopped by the user, or past its time limit: end here
+            left = jobs.time_left()
             req = urllib.request.Request(url, data=data, method=method, headers=h)
+            _enter(bg)
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    raw = r.read()
-                    return json.loads(raw) if raw else {}
+                try:
+                    with urllib.request.urlopen(req, timeout=60 if left is None else max(2.0, min(60.0, left))) as r:
+                        raw = r.read()
+                        return json.loads(raw) if raw else {}
+                finally:
+                    _leave(bg)                        # the road is free again before any wait below
             except urllib.error.HTTPError as e:
                 raw = e.read()
                 try:
@@ -75,17 +132,18 @@ class Zernio:
                 except json.JSONDecodeError:
                     payload = raw.decode(errors="replace")
                 if e.code == 429 and attempt < retries:
-                    wait = float(e.headers.get("Retry-After") or 2 ** attempt)
-                    time.sleep(min(wait, 30))
+                    STATS["retries"] += 1
+                    time.sleep(min(float(e.headers.get("Retry-After") or 2 ** attempt), 30))
                     continue
                 if e.code == 207 and isinstance(payload, dict):
                     return payload  # partial publish; caller inspects platforms[].errorMessage
                 raise ZernioError(e.code, payload) from None
-            except urllib.error.URLError as e:
+            except (urllib.error.URLError, TimeoutError) as e:
                 if attempt < retries:
+                    STATS["retries"] += 1
                     time.sleep(2 ** attempt)
                     continue
-                raise ZernioError(0, {"code": "network", "error": str(e.reason)}) from None
+                raise ZernioError(0, {"code": "network", "error": str(getattr(e, "reason", e))}) from None
 
     def get(self, path, **q):
         return self._req("GET", path, query=q)

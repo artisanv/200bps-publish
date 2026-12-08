@@ -180,7 +180,9 @@
 
   <!-- INBOX -->
   <section class="view" id="view-inbox">
-    <div class="grid g2">
+    <div class="ibx-mode" id="ibxMode"></div>
+    <div class="card dm-card" id="dmView" hidden><div class="dm-wrap"><aside class="dm-list" id="dmList" aria-label="Message threads"></aside><section class="dm-chat" id="dmChat" aria-live="polite"></section></div></div>
+    <div class="grid g2" id="ibxComments">
       <div class="card"><header><h2 data-i18n="comments">Comments waiting</h2><span class="label" id="cmtCount"></span></header><div id="comments"></div></div>
       <div class="card"><header><h2 data-i18n="automations">DM automations</h2></header><div id="automations"></div></div>
     </div>

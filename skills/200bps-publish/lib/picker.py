@@ -27,7 +27,11 @@ NAME = ""                                 # suggested file name for "save"
 
 
 def _run(cmd: list[str]) -> list[str] | None:
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    import proc
+    try:
+        r = proc.run(cmd, timeout=840, low=False)     # a window left open is closed after 14 minutes, never left behind
+    except subprocess.TimeoutExpired:
+        return []
     if r.returncode not in (0, 1):
         raise RuntimeError((r.stderr or "picker failed").strip()[:300])
     return [x for x in r.stdout.strip().splitlines() if x.strip()] if r.returncode == 0 else []

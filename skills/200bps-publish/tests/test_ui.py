@@ -100,6 +100,16 @@ class Browser(DashboardBase):
         "Show … more" reaches every item (a new filter starts again at 40). "Ask PIX to draft replies"
         sends what a reply answers."""
         long_parent = self.seed_replies()
+        # Inbox → Messages (v1.23.0): two DM threads in the fake Zernio; one message tries to run as HTML
+        from datetime import datetime, timedelta, timezone
+        ago = lambda h: (datetime.now(timezone.utc) - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        msg = lambda tid, d, text, h: {"id": f"{tid}-{h}", "conversationId": tid, "direction": d, "message": text, "createdAt": ago(h), "attachments": []}
+        self.fz.convs = [
+            {"id": "dm-1", "platform": "instagram", "accountId": IG, "participantId": "p1", "participantName": "Sara Codes", "participantUsername": "sara.codes",
+             "lastMessage": "<img src=x onerror=window.__bpsInjected=1> وين الرابط؟", "updatedTime": ago(1), "unreadCount": 2},
+            {"id": "dm-2", "platform": "instagram", "accountId": IG, "participantId": "p2", "participantName": "omar_dev", "lastMessage": "thanks", "updatedTime": ago(30), "unreadCount": 0}]
+        self.fz.dms = {"dm-1": [msg("dm-1", "outgoing", "هلا!", 3), msg("dm-1", "incoming", "<img src=x onerror=window.__bpsInjected=1> وين الرابط؟", 1)],
+                       "dm-2": [msg("dm-2", "incoming", "thanks", 30)]}
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
         r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "replies"],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
@@ -107,6 +117,24 @@ class Browser(DashboardBase):
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))
         self.assertEqual(len(rep["views"]), 4, rep)
+        for v in rep["views"]:                                          # Inbox → Messages
+            dm, tag = v["dm"], v["tag"]
+            self.assertEqual(dm["threads"][:2], ["Sara Codes", "omar_dev"], f"{tag}: the DM threads, newest first")
+            self.assertTrue(dm["commentsHidden"] and dm["back"], f"{tag}: the Comments | Messages switch")
+            self.assertEqual([m[0] for m in dm["msgs"]][:2], [True, False], f"{tag}: a thread reads oldest first, mine on one side")
+            self.assertIn("وين الرابط؟", dm["msgs"][1][1], tag)
+            self.assertTrue(dm["box"] and "open" in dm["win"], f"{tag}: inside 24 hours there is a reply box")
+            self.assertFalse(dm["html"], f"{tag}: a message ran as HTML")
+            self.assertFalse(dm["junk"], f"{tag}: Messages shows null/undefined")
+            self.assertEqual(dm["spill"], 0, f"{tag}: Messages spills past the screen")
+            self.assertNotIn("read", dm["ops"], f"{tag}: opening a thread marked it as read")
+        first = rep["views"][0]["dm"]
+        self.assertEqual(first["badge"], "1", "the unread count on the Messages switch")
+        self.assertTrue(first["seen"], "an unread thread offers Mark as read")
+        self.assertEqual((first["sent"] or {}).get("text"), "On its way 👇")
+        self.assertEqual(first["after"], "On its way 👇", "the sent reply shows in the chat")
+        self.assertEqual([c["body"]["message"] for c in self.fz.sent("POST", "/inbox/conversations/dm-1/messages")], ["On its way 👇"])
+        self.assertEqual(self.fz.sent("POST", "/inbox/conversations/dm-1/read"), [], "reading in the dashboard sent a Seen receipt")
         for v in rep["views"]:
             tag, ar = v["tag"], v["lang"] == "ar"
             cards = {x["text"]: x for x in v["cards"]}

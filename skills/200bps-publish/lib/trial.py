@@ -52,20 +52,25 @@ def _rem_path():
     return state_dir() / "trial_reminders.json"
 
 
-def due(cache: dict | None = None, now: float | None = None) -> list[dict]:
-    """Live Instagram Trial Reels that are 3 days (72 hours) old or more and that the
-    user hasn't answered yet ("I shared it" / "keep it a trial"). No app can share a
-    live trial with followers (Instagram doesn't allow it), so this only reminds the
-    user to do it in the Instagram app, which keeps its views. Last 30 days only."""
-    if ((config().get("instagram") or {}).get("trial_remind", True)) is False:
-        return []
+LIVE_DAYS = 30             # the tracker follows a live Trial Reel for this long
+
+
+def live(cache: dict | None = None, now: float | None = None) -> list[dict]:
+    """Every Instagram Trial Reel that is live (last 30 days), newest first: how long it has been a
+    trial, its views so far (the user's own numbers; None until Instagram reports them) and what the
+    user said about it (`answer`: shared / keep / again). `due` is true from 72 hours on while unanswered.
+
+    No app can turn a live trial into a regular Reel (Instagram allows that only in its own app), so
+    the two ways out are: share it in the Instagram app (keeps its views), or post the same video
+    again as a normal Reel (a new post that starts from zero)."""
     cache = cache if cache is not None else (read_json(state_dir() / "cache.json") or {})
     done = read_json(_rem_path(), {}) or {}
     now = now or time.time()
+    metrics = {p.get("zid"): p.get("metrics") or {} for p in cache.get("posts") or [] if p.get("platform") == "instagram" and p.get("zid")}
     out = []
     for zp in cache.get("zposts") or []:
         ig = _ig(zp)
-        if not ig or not ig.get("trial") or ig.get("status") != "published" or zp["id"] in done:
+        if not ig or not ig.get("trial") or ig.get("status") != "published":
             continue
         try:
             from datetime import datetime
@@ -73,25 +78,48 @@ def due(cache: dict | None = None, now: float | None = None) -> list[dict]:
         except ValueError:
             continue
         hours = (now - t) / 3600
-        if REMIND_HOURS <= hours <= 30 * 24:
-            out.append({"id": zp["id"], "firstLine": (zp.get("caption") or "").split("\n")[0][:120], "url": ig.get("url"),
-                        "publishedAt": ig.get("publishedAt"), "graduation": ig.get("graduation") or "SS_PERFORMANCE",
-                        "days": int(hours // 24), "thumbs": zp.get("thumbs") or [], "video": zp.get("video")})
-    return sorted(out, key=lambda x: x["publishedAt"] or "")
+        if not 0 <= hours <= LIVE_DAYS * 24:
+            continue
+        m = metrics.get(zp["id"]) or {}
+        ans = done.get(zp["id"]) or {}
+        out.append({"id": zp["id"], "firstLine": (zp.get("caption") or "").split("\n")[0][:120], "url": ig.get("url"),
+                    "publishedAt": ig.get("publishedAt"), "graduation": ig.get("graduation") or "SS_PERFORMANCE",
+                    "hours": int(hours), "days": int(hours // 24), "views": m.get("views"), "reach": m.get("reach"),
+                    "answer": ans.get("how"), "answeredAt": ans.get("ts"), "again": ans.get("postId"),
+                    "due": hours >= REMIND_HOURS and not ans, "thumbs": zp.get("thumbs") or [], "video": zp.get("video")})
+    return sorted(out, key=lambda x: x["publishedAt"] or "", reverse=True)
 
 
-def remind_done(post_id: str, how: str) -> dict:
-    """The user answered a 3-day reminder: "shared" (shared it to followers in the app) or "keep" (stays a trial)."""
-    if how not in ("shared", "keep"):
-        raise ValueError("Answer shared or keep.")
+def due(cache: dict | None = None, now: float | None = None) -> list[dict]:
+    """Live Instagram Trial Reels that are 3 days (72 hours) old or more and that the
+    user hasn't answered yet ("I shared it" / "keep it a trial" / "posted it again"). No app can
+    share a live trial with followers (Instagram doesn't allow it), so this only reminds the
+    user to do it in the Instagram app, which keeps its views. Last 30 days only."""
+    if ((config().get("instagram") or {}).get("trial_remind", True)) is False:
+        return []
+    return sorted([x for x in live(cache, now) if x["due"]], key=lambda x: x["publishedAt"] or "")
+
+
+ANSWERS = ("shared", "keep", "again")
+
+
+def remind_done(post_id: str, how: str, again_id: str = "") -> dict:
+    """What the user did with a live Trial Reel: "shared" (shared it to followers in the Instagram app),
+    "keep" (stays a trial), "again" (posted the same video again as a normal Reel: `again_id` is that
+    new post), or "undo" (forget the answer, so it is asked again)."""
     if not post_id:
         raise ValueError("No post.")
     done = read_json(_rem_path(), {}) or {}
-    done[post_id] = {"how": how, "ts": int(time.time())}
     from store import write_json
+    if how == "undo":
+        done.pop(post_id, None)
+    elif how in ANSWERS:
+        done[post_id] = {"how": how, "ts": int(time.time()), **({"postId": again_id} if again_id else {})}
+    else:
+        raise ValueError("Answer shared, keep, again or undo.")
     write_json(_rem_path(), done)
     append_log({"ts": int(time.time()), "event": "trial_reminder", "postId": post_id, "how": how})
-    return {"ok": True, "due": due()}
+    return {"ok": True, "due": due(), "live": live()}
 
 
 def candidates(cache: dict | None = None) -> list[dict]:
@@ -181,7 +209,7 @@ def advice(cache: dict | None = None) -> dict:
                 pass
         rec_trial = st["verdict"] == "trial"
         items.append({**c, "notes": notes, "recTrial": rec_trial, "recGraduation": default})
-    return {"stats": st, "items": items, "facts": FACTS, "source": SOURCE, "default": default}
+    return {"stats": st, "items": items, "facts": FACTS, "source": SOURCE, "default": default, "live": live(cache)}
 
 
 def _set_zernio(z: Zernio, post_id: str, on: bool, grad: str) -> dict:

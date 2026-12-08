@@ -25,10 +25,11 @@ import besttime
 from zernio import ZernioError
 import doctor
 import hitl
+import jobs
 import keys
 import plan as plans
 import summary
-from store import SKILL_DIR, VERSION, build_id, config, drop_cache, read_json, save_config, state_dir, write_json
+from store import SKILL_DIR, VERSION, build_id, config, drop_cache, read_json, save_config, state_dir, workspace, write_json
 
 UI_DIR = SKILL_DIR / "ui"
 _UI = [0.0, 0]
@@ -102,6 +103,29 @@ def _update() -> dict:
         return {"enabled": False}
 
 
+def _state_tag() -> str:
+    """A cheap fingerprint of everything /api/state is built from: the page asks every 2 seconds, and when
+    this hasn't changed the answer is a bare 304 instead of ~300 KB built and compared again. It is made of
+    the size and time of the files in .bps (plans and questions too) and .env, who is listening, and a
+    30-second tick, so anything this misses still shows within half a minute."""
+    import hashlib
+    d = state_dir()
+    skip = {"jobs.json", "watch.json", "active.json", "server.json", "snapshot.json"}     # heartbeats and the jobs meter have their own call
+    parts = [VERSION, BOOT, str(ui_stamp()), hitl.presence(), str(int(time.time() // 30))]
+    try:
+        files = [f for f in d.iterdir() if f.name not in skip] + list((d / "plans").iterdir()) + list((d / "questions").glob("*.json"))
+        files.append(workspace() / ".env")
+        for f in sorted(files):
+            try:
+                st = f.stat()
+                parts.append(f"{f.name}:{st.st_mtime_ns}:{st.st_size}")
+            except OSError:
+                pass
+    except OSError:
+        parts.append(str(time.time()))
+    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:20]
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "200bps-publish"
 
@@ -112,17 +136,29 @@ class Handler(BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").split(":")[0]
         return host in ALLOWED_HOSTS          # blocks DNS-rebinding
 
-    def _send(self, code: int, body: bytes, ctype: str):
+    def _send(self, code: int, body: bytes, ctype: str, tag: str = ""):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
+        if tag:
+            self.send_header("ETag", tag)
         self.end_headers()
         self.wfile.write(body)
 
-    def _json(self, data, code=200):
-        self._send(code, json.dumps(data, ensure_ascii=False, default=str).encode(), "application/json; charset=utf-8")
+    def _json(self, data, code=200, tag: str = ""):
+        self._send(code, json.dumps(data, ensure_ascii=False, default=str).encode(), "application/json; charset=utf-8", tag)
+
+    def _same(self, tag: str) -> bool:
+        """The page already has this exact answer: say so in a few bytes (304), build nothing."""
+        if not tag or (self.headers.get("If-None-Match") or "") != tag:
+            return False
+        self.send_response(304)
+        self.send_header("ETag", tag)
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        return True
 
     def do_GET(self):
         if not self._host_ok():
@@ -130,12 +166,18 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = parse_qs(u.query)
         if u.path == "/api/state":
-            return self._json(self._state(visit="visit" in q))
+            tag = "" if "visit" in q else _state_tag()
+            if self._same(tag):
+                return
+            return self._json(self._state(visit="visit" in q), tag=tag)
         if u.path == "/api/jobs":
-            import jobs
             return self._json({"ok": True, **jobs.summary()})
         if u.path == "/api/zernio":
-            return self._json(summary.build(force="force" in q))
+            z = summary.build(force="force" in q)
+            tag = f"z{z.get('_ts')}-{len(z.get('warnings') or [])}-{hash(json.dumps(z.get('networks'), sort_keys=True, default=str)) & 0xffffffff}"
+            if self._same(tag):
+                return
+            return self._json(z, tag=tag)
         if u.path == "/api/images":
             import images
             return self._json({"ok": True, **images.state()})
@@ -245,7 +287,6 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
         path = urlparse(self.path).path
         try:
             if path == "/api/jobs":             # Stop: a job, or a note Claude hasn't finished
-                import jobs
                 if data.get("op") != "stop":
                     raise ValueError("Unknown action.")
                 return self._json({"ok": True, "job": jobs.stop(str(data.get("id", ""))), **jobs.summary()})
@@ -270,7 +311,6 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
             if path == "/api/ideas":
                 return self._json(self._ideas(data))
             if path == "/api/publish":
-                import jobs
                 if (str(data.get("confirm", "")).strip().lower() != "go"):
                     raise PermissionError("Type go to publish.")
                 with jobs.job("publish", "Publishing your post", estimate=40, step="Checking the post"):
@@ -404,7 +444,6 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 if op == "ask_hook":
                     return self._json({"ok": True, **abtest.ask_hook(p)})
                 if op == "start":
-                    import jobs
                     with jobs.job("abtest", "Starting a hook test", estimate=40):
                         return self._json({"ok": True, "test": abtest.start(p, str(data.get("confirm", "")))})
                 raise ValueError("Unknown action.")
@@ -434,6 +473,33 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 return self._json({"ok": True, **cancel.cancel_post(str(data.get("postId", "")), str(data.get("confirm", "")))})
             if path == "/api/batch":
                 return self._json(self._batch(data))
+            if path == "/api/dms":              # direct messages: read threads, reply (the user presses Send), mark read
+                import dms
+                op, tid, aid = data.get("op"), str(data.get("thread") or ""), str(data.get("accountId") or "")
+                if op == "list":
+                    return self._json({"ok": True, **dms.threads(int(data.get("limit") or 30), str(data.get("cursor") or ""),
+                                                                    bool(data.get("unread")), bool(data.get("fresh")))})
+                if op == "open":                 # reading marks nothing as read
+                    return self._json({"ok": True, **dms.read(tid, aid, int(data.get("limit") or 40))})
+                if op == "send":
+                    return self._json({"ok": True, **dms.send(tid, aid, str(data.get("text") or ""))})
+                if op == "read":                 # the other person sees "Seen"
+                    return self._json({"ok": True, **dms.mark_read(tid, aid)})
+                if op == "ask_draft":
+                    return self._json({"ok": True, **dms.ask_draft(tid, aid, str(data.get("name") or ""))})
+                if op == "drop_draft":
+                    return self._json({"ok": True, **dms.drop_draft(tid)})
+                raise ValueError("Unknown messages action.")
+            if path == "/api/story":            # a post's own photo or video as a Story (typed go)
+                import story
+                if data.get("op") == "options":
+                    return self._json({"ok": True, **story.options(str(data.get("postId", "")))})
+                if data.get("op") == "create":
+                    with jobs.job("story", "Posting your Story", estimate=20, step="Sending to Zernio"):
+                        out = story.create(str(data.get("postId", "")), data.get("items") or [0], data.get("networks") or ["instagram"],
+                                           str(data.get("when") or "with"), str(data.get("at") or ""), str(data.get("confirm") or ""))
+                    return self._json({"ok": True, **out})
+                raise ValueError("Unknown story action.")
             if path == "/api/trial":            # Trial Reels for Instagram Reels not published yet
                 import trial
                 op = data.get("op")
@@ -441,6 +507,8 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                     return self._json({"ok": True, **trial.advice()})
                 if op == "remind_done":          # 3-day reminder answered: shared in the app, or keep it a trial
                     return self._json(trial.remind_done(str(data.get("postId", "")), str(data.get("how", ""))))
+                if op == "live":                 # the tracker: every live Trial Reel, days as a trial, views, your answer
+                    return self._json({"ok": True, "live": trial.live()})
                 if op == "apply":                # Zernio posts need the typed word "edit"
                     return self._json({"ok": True, **trial.apply(data.get("changes") or [], str(data.get("typed") or ""))})
                 if op == "ask":                  # Ask PIX: advice in the user's chat, nothing is changed
@@ -504,6 +572,8 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
             return self._json({"ok": False, "error": str(e)}, 403)
         except ZernioError as e:
             return self._json({"ok": False, "error": "Zernio: " + str(e)}, 502)
+        except jobs.Aborted as e:                    # a job the user stopped, or one that ran past its limit
+            return self._json({"ok": False, "error": str(e), "stopped": True}, 409)
         except ValueError as e:
             print(f"[{time.strftime('%H:%M:%S')}] {path}: {e}", flush=True)
             return self._json({"ok": False, "error": str(e)}, 400)
@@ -1011,7 +1081,6 @@ class _Server(ThreadingHTTPServer):
 
 def _busy_here() -> bool:
     """A job this dashboard process started is still running (refresh, image, publish…)."""
-    import jobs
     try:
         return jobs.mine_running()    # a job left "running" by an earlier run never blocks the restart
     except Exception:

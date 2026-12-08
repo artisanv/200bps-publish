@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.22.2
+version: 1.23.0
 ---
 
 # 200BPS Publish
@@ -381,11 +381,28 @@ trials of content shared before), duplicates among waiting posts, goes out in un
 - Changing a Zernio post is public: the dashboard asks for the typed word **edit**; it updates only the Instagram entry's
   `platformSpecificData.trialParams` (everything else kept) and reads it back. From chat:
   `bps.py trial set --post ID [--off] [--graduation SS_PERFORMANCE|MANUAL] --confirm`, only after the user's yes for that post.
-- **3-day reminder:** no app can share a live Trial Reel with followers (Instagram allows only the comment setting to change after publishing). `bps.py trial due` lists live Trial Reels 72 h+ old (last 30 days) not answered yet; the dashboard shows them in a card at the top. `bps.py trial done --post ID --as shared|keep` records the user's answer. Never claim a Reel was shared unless the user says so. Settings → Preferences turns it off (`instagram.trial_remind`).
+- **Trial tracker and 3-day reminder:** no app can share a live Trial Reel with followers (Instagram allows only the comment setting to change after publishing; Zernio: "MANUAL = graduate from the Instagram app"). `bps.py trial live` lists every live Trial Reel of the last 30 days with `days`/`hours` as a trial, `views`, `graduation`, the user's `answer` and `due`; the Trial Reels window shows it under **Live now**. `bps.py trial due` is the part of it that is 72 h+ old and not answered; the dashboard shows up to two of those in a card at the top (the rest: "n more in Trial Reels"). **Make it a regular Reel** offers the only two real ways: (1) open the Reel in Instagram and share it there, then "I shared it"; (2) **post it again as a normal Reel**: the Paste window for that post with Trial off (`/api/copy` with `noTrial`, typed go; `copypost.copy_zernio(no_trial=True)` strips `trialParams`, keeps everything else, and records `again` + the new post id). `bps.py trial done --post ID --as shared|keep|again|undo` records the user's answer. Never say a trial "was converted": way 2 is a new post, the trial stays as it is. Never claim a Reel was shared unless the user says so. Settings → Preferences turns it off (`instagram.trial_remind`).
 - When a `trial_advice` request arrives (the user pressed ✨ Ask PIX): look at `action.items` (first line, time, trial,
   warnings) and `action.stats`; recommend which Reels to try as trials and Automatic or Manual, each with its reason from
   the data (quote n and confidence; never invent numbers), in one short `say --to <id> --status done` (bullets in the
   user's language). Offer to apply with `--option "Yes, apply" --option "Not now"`; only on yes run `trial set ... --confirm`.
+
+## Stories (Instagram and Facebook)
+
+Instagram's API posts **one photo or one video** as a Story (`platformSpecificData.contentType: "story"`): no caption, first
+comment, location, collaborators or DM gift, and **no stickers, GIFs, links, music, polls or the "re-share this post" sticker**
+(those exist only in the Instagram app). Say that plainly when the user asks for them; never promise a sticker. Two ways:
+- **A new post as a Story:** Post tab → Network settings → Instagram → **Post / Reel | Story**, or
+  `bps.py set instagram.format story|post`. Caption checks are dropped for it; `instagram.story_one` blocks more than one
+  file, `instagram.story_gift` warns that a DM gift can't work (no comments on a Story), `instagram.story_long` warns over 60 s.
+  Publishing is the normal flow (typed go / `publish --confirm`).
+- **A post that already exists in Zernio** (scheduled, draft, published): **⭕ Story…** in the post's window, the Posts and
+  calendar right-click menus and the day card. The window shows the post's slides (cover ticked; the user ticks more),
+  Instagram and/or Facebook, and when: **With the post** (5 minutes after it; only for a scheduled post), **Pick a time** or
+  **Now**; typed **go**. Each ticked slide becomes its own Story post, one minute apart, max 10 (`lib/story.py`, `/api/story`).
+  From chat: `bps.py story options --post ID`, then only after the user's go for exactly those slides, networks and time:
+  `bps.py story post --post ID [--slides 1,3] [--networks instagram,facebook] [--at with|now|ISO] --confirm`.
+  `bps.py story list` shows what was made (`.bps/stories.json`). A `story_posted` request then arrives: acknowledge in one line.
 
 ## Recycle best posts
 
@@ -557,6 +574,8 @@ returns the unread requests. For each one:
 | `abtest_started` | The user started a hook test from the dashboard. Already done; acknowledge in one line and say results come after 48 hours |
 | plain note starting with `[About … post …]` | Sent from the small 💬 Ask PIX chat next to a post (day card, post window, right-click in Plan/Posts). The bracket says which post (Zernio id or local draft id, first line, time, status, networks with format). Answer about that post in 1-3 short lines with `say --to <id> --status done`; it shows in the same small chat. Public changes still need the user's yes |
 | `trial_advice` | The user pressed ✨ Ask PIX in the Trial Reels window. Advise per Reel from `action.items` + `action.stats` (see "Trial Reels for waiting Reels"); change nothing without their yes |
+| `story_posted` | The user posted or scheduled Stories from a post in the dashboard (typed go). Already done in Zernio (`action.results`); acknowledge in one line with `say --to <id> --status done` |
+| `dm_draft` | The user pressed "Ask PIX to draft a reply" in Inbox → Messages. Draft one reply from `action.messages`, save it with `bps.py dms draft --thread <action.thread> --text "..."`, then `say --to <id> --status done`. Never send it (see "Direct messages") |
 | `trial_changed` | The user switched Trial on/off from the dashboard (typed edit). Already done in Zernio; acknowledge in one line with `say --to <id> --status done` |
 | `recycle_hooks` | The user pressed "Ask Claude for new hooks" in the Recycle window. `action.caption`, `metrics` and `platforms` describe the post. Write 3-5 new versions and save them with `bps.py recycle hooks` (see "Recycle best posts"). Never start recycling yourself |
 | (any note) stopped | The user can press ■ Stop on a note or a job. `watch` never returns a stopped note; if one you're already working on shows `status: stopped` (in `bps.py notes`), drop it and don't `say` done. `image claude` refuses a stopped design request |
@@ -660,6 +679,28 @@ handled by itself (`autoLog` `dm-gift`) and hides with 🎁 Hide gift received. 
 who have messaged the account) it stays waiting and `cache.giftLog[commentId] = {at, follows}` shows the chips "🎁 Got the gift by DM" +
 "Follow not confirmed"; `bps.py inbox waiting` returns the same as `gift`. Answer "who got the gift / who follows" from that; never guess a follow.
 
+## Direct messages (Inbox → Messages)
+
+The Inbox has a **Comments | Messages** switch. Messages lists the account's Instagram and Facebook DM threads (name,
+last message, unread count; **Unread** filter), and a thread opens as a chat (`lib/dms.py`, `/api/dms`; read live from
+Zernio, nothing stored but PIX's drafts in `.bps/inbox.json → dmDrafts`).
+- **Reading is quiet.** Listing and opening threads never marks anything read. **✓ Mark as read** (`bps.py dms seen
+  --thread ID`) makes the person see "Seen" in Instagram, so do it only when the user asks.
+- **A reply is a private message to a real person.** In the dashboard the user types it (or edits a draft) and presses
+  **Send**. From chat: `bps.py dms list [--unread]`, `bps.py dms read --thread ID` to read, and
+  `bps.py dms send --thread ID --text "..." --confirm` **only after the user's yes for that exact text, per message**.
+  Prefer drafting: `bps.py dms draft --thread ID --text "..."` puts the text in that thread's box for the user to send.
+- **Reply window (Meta's rule):** 24 hours after the person's last message for anyone; up to 7 days for a reply a person
+  types (the dashboard's Send adds `messageTag: HUMAN_AGENT` then; `dms send` from chat never does and is refused after
+  24 h); after 7 days, or when they never wrote, nobody can message them until they write. `read` returns
+  `window {state: open|human|closed, hoursLeft}`: quote it, never promise a send outside it.
+- When a `dm_draft` request arrives (the user pressed ✨ Ask PIX to draft a reply): `action.messages` holds the last
+  messages (`from: me|them`), `action.window` the reply window. Write one reply in the user's voice and language (short,
+  answers the last message, no invented facts or links), save it with `dms draft`, then
+  `say --to <id> --status done` in one line. Never send it yourself.
+- DM content is private: quote it in chat only as far as the user's question needs, and never put it in a request to
+  another service.
+
 ## Background jobs meter
 
 The top bar shows what is working in the background and how far along it is
@@ -668,6 +709,21 @@ requests you haven't marked read yet). `bps.py jobs` prints the same list.
 Requests stay listed as "Claude: …" until `notes --mark-read`, so mark them
 read once handled. New long-running code reports through `lib/jobs.py`
 (`jobs.job(kind, label, total=, estimate=)` + `jobs.progress` / `jobs.here`).
+**Nothing loops, nothing hogs the app** (`lib/jobs.py`, `lib/zernio.py`, `lib/proc.py`):
+- Requests that only report something the user already did (`hitl.INFO_TYPES`: published, plan_scheduled, post_cancelled,
+  story_posted…) never show as running jobs; they still reach you through `watch`, and still need their one-line `say`.
+- A request you haven't picked up for 5 minutes shows as **waiting** (not spinning); one marked working with no news for
+  30 minutes is closed as failed. So send `--status working --step` updates on long work, and always finish with done/failed.
+- Every safe job kind has a time limit (`jobs.LIMITS`: refresh 5 min, key test 1 min, unpack 10, upload 30, new post 10,
+  image 30) and is stopped for real when it passes it or when the user presses ■ Stop (`jobs.check()` raises
+  `jobs.Aborted` inside the Zernio client; a stopped refresh keeps the last good numbers). Publishing and batch runs have
+  no limit: they are never cut halfway.
+- The Zernio refresh is a **background** job: it yields to anything the user clicks (their request goes first) and uses at
+  most 40 of Zernio's 60 requests a minute. Helper programs (ffmpeg, ffprobe, the cover browser, unpacking) run at low
+  priority with a time limit, and their whole process family is ended afterwards.
+- The page asks `/api/state` with `If-None-Match` and gets a bare 304 when nothing changed; in a background tab it asks
+  every 15 s instead of 2 s. New long work should use `jobs.job(...)`, call `jobs.check()` between steps, and run helper
+  programs through `proc.run(cmd, timeout=...)`.
 
 ## Create images (OpenAI gpt-image)
 

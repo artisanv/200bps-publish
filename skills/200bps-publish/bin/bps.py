@@ -54,9 +54,17 @@
     bps.py abtest hook --file B.txt [--note ".."]   save hook B (full caption) for the open Reel's A/B test
     bps.py abtest start --confirm        create both Instagram Trial Reels (only after the user's go)
     bps.py abtest list | results --test ID   tests and their results (skip rate, watch time, reach)
+    bps.py dms list [--unread] | read --thread ID        direct messages: threads, and one thread's last messages (marks nothing read)
+    bps.py dms draft --thread ID --text "..."            a reply draft the user sees and sends in the dashboard
+    bps.py dms send --thread ID --text "..." --confirm   send a DM reply. Only after the user's yes for that exact text
+    bps.py dms seen --thread ID                          mark a thread read (the person sees "Seen"). Only when the user asks
+    bps.py story options --post ID        a post's slides and the networks a Story of it can go to
+    bps.py story post --post ID [--slides 1,3] [--networks instagram,facebook] [--at with|now|2026-12-10T19:30] --confirm
+                                          the post's own photo/video as a Story (one per slide). Only after the user's go
+    bps.py story list                     Stories made from posts
     bps.py trial list | advice           Instagram Reels not published yet, their Trial state and advice
     bps.py trial set --post ID [--off] [--graduation SS_PERFORMANCE|MANUAL] --confirm
-    bps.py trial due | done --post ID --as shared|keep   3-day reminder for live Trial Reels
+    bps.py trial due | live | done --post ID --as shared|keep|again|undo   live Trial Reels: tracker + 3-day reminder
                                          Trial on/off for a waiting Reel (only after the user's yes for that post)
     bps.py cancel --draft PLAN_ID        set a never-uploaded draft aside (.bps/trash; the folder is untouched)
     bps.py dashboard [--no-open] [--port N]
@@ -157,7 +165,13 @@ def main() -> None:
     rw = sub.add_parser("rewrite"); rw.add_argument("--file", required=True); rw.add_argument("--note", default=""); rw.add_argument("--check", action="append", default=[])
     ab = sub.add_parser("abtest"); ab.add_argument("action", choices=["hook", "start", "list", "results"])
     ab.add_argument("--file", default=""); ab.add_argument("--note", default=""); ab.add_argument("--test", default=""); ab.add_argument("--confirm", action="store_true")
-    tr = sub.add_parser("trial"); tr.add_argument("action", choices=["list", "advice", "set", "due", "done"]); tr.add_argument("--as", dest="answer", default=""); tr.add_argument("--post", default="")
+    dmp = sub.add_parser("dms"); dmp.add_argument("action", choices=["list", "read", "send", "draft", "seen"]); dmp.add_argument("--thread", default="")
+    dmp.add_argument("--account", default=""); dmp.add_argument("--text", default=""); dmp.add_argument("--limit", type=int, default=30)
+    dmp.add_argument("--unread", action="store_true"); dmp.add_argument("--confirm", action="store_true")
+    stp = sub.add_parser("story"); stp.add_argument("action", choices=["options", "post", "list"]); stp.add_argument("--post", default="")
+    stp.add_argument("--slides", default="1"); stp.add_argument("--networks", default="instagram"); stp.add_argument("--at", default="with")
+    stp.add_argument("--confirm", action="store_true")
+    tr = sub.add_parser("trial"); tr.add_argument("action", choices=["list", "advice", "set", "due", "live", "done"]); tr.add_argument("--as", dest="answer", default=""); tr.add_argument("--post", default="")
     tr.add_argument("--off", action="store_true"); tr.add_argument("--graduation", default="SS_PERFORMANCE"); tr.add_argument("--confirm", action="store_true")
     rc = sub.add_parser("recycle"); rc.add_argument("action", choices=["list", "hooks", "state", "on", "off"]); rc.add_argument("--post", default="")
     rc.add_argument("--file", default=""); rc.add_argument("--note", default=""); rc.add_argument("--every", type=int, default=0)
@@ -308,6 +322,33 @@ def run(args) -> None:
             emit(abtest.tests())
         elif a == "results":
             emit(abtest.results(args.test))
+    elif c == "dms":
+        import dms
+        if args.action == "list":              # threads, newest first (--unread: only unread ones)
+            emit({"ok": True, **dms.threads(args.limit, unread=args.unread, fresh=True)})
+        elif args.action == "read":            # the last messages of one thread; marks nothing as read
+            emit({"ok": True, **dms.read(args.thread, args.account, args.limit)})
+        elif args.action == "draft":           # a reply draft the user sees in the dashboard and sends themselves
+            emit({"ok": True, **dms.save_draft(args.thread, args.text)})
+        elif args.action == "seen":            # the other person sees "Seen": only when the user asks
+            emit({"ok": True, **dms.mark_read(args.thread, args.account)})
+        else:                                  # send: a private message to a real person, only after the user's yes for this exact text
+            if not args.confirm:
+                raise PermissionError("A DM reply goes to a real person: only after the user's yes for this exact text (--confirm).")
+            acc = args.account or ((store.config().get("accounts") or {}).get("instagram") or {}).get("id") or ""
+            emit({"ok": True, **dms.send(args.thread, acc, args.text, via="chat")})
+    elif c == "story":
+        import story
+        if args.action == "options":           # the post's slides, its networks, Stories already made from it
+            emit({"ok": True, **story.options(args.post)})
+        elif args.action == "list":
+            emit({"ok": True, "stories": story.made()})
+        else:                                  # post: public, only after the user's go for these exact slides and time
+            if not args.confirm:
+                raise PermissionError("A Story goes public: only after the user's go for this exact post, slides and time (--confirm).")
+            items = [int(x) - 1 for x in str(args.slides or "1").split(",") if x.strip()]     # 1 = the first slide
+            mode = "now" if args.at == "now" else "with" if args.at in ("", "with") else "at"
+            emit({"ok": True, **story.create(args.post, items, [n for n in args.networks.split(",") if n], mode, args.at, "go", via="chat")})
     elif c == "trial":
         import trial
         if args.action == "list":
@@ -316,7 +357,9 @@ def run(args) -> None:
             emit({"ok": True, **trial.advice()})
         elif args.action == "due":            # live Trial Reels 3+ days old, not answered yet
             emit({"ok": True, "items": trial.due()})
-        elif args.action == "done":           # --post ID --as shared|keep
+        elif args.action == "live":           # the tracker: every live Trial Reel, days as a trial, views, your answer
+            emit({"ok": True, "items": trial.live()})
+        elif args.action == "done":           # --post ID --as shared|keep|again|undo
             emit(trial.remind_done(args.post, args.answer))
         else:
             if not args.confirm:

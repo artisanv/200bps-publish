@@ -1,8 +1,8 @@
 {
- "version": "1.22.2",
- "build": "2026-12-05T17:39Z",
- "date": "2026-12-05",
- "notes": "Comic and carousel covers: cover.png is now the first slide; Fix on 'No first comment' suggests a comment; a clear Send to PIX message.",
- "notes_ar": "كفر الكوميك والكاروسيل: cover.png صار أول شريحة؛ تصحيح «أول تعليق» يقترح تعليق؛ ورسالة أوضح لـ«أرسل لـPIX».",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.22.2"
+ "version": "1.23.0",
+ "build": "2026-12-08T16:49Z",
+ "date": "2026-12-08",
+ "notes": "Direct messages in the Inbox (read and reply), Stories for new and existing posts, a Trial Reel tracker with 'Make it a regular Reel', and background jobs that never loop or slow your clicks.",
+ "notes_ar": "الرسايل الخاصة داخل الرسائل (اقرا ورد)، ستوري للبوستات الجديدة والموجودة، متابعة الـTrial Reels مع «خلّه ريل عادي»، ومهام خلفية ما تدور للأبد ولا تبطّئ ضغطاتك.",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.23.0"
 }
