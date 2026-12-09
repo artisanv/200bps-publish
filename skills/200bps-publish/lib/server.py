@@ -78,12 +78,29 @@ def _public_config(cfg: dict) -> dict:
                            "remind": ig.get("trial_remind", True) is not False}
     import accounts as acct
     out["updatesCheck"] = (cfg.get("updates") or {}).get("check", True) is not False
+    try:
+        import uimode
+        out["uiMode"] = uimode.get()
+    except Exception:
+        out["uiMode"] = "pro"
     out["connectable"] = list(acct.CONNECTABLE)
     out["comingSoon"] = list(acct.COMING_SOON)
     lim = acct.known_limit()
     out["accountLimit"] = {"max": lim.get("max"), "at": lim.get("at")} if lim else None
     return out
 
+
+
+POINT_KEYS = {"label": 160, "role": 40, "card": 120, "view": 40, "mode": 40, "modal": 60, "selector": 300, "help": 60,
+              "helpTitle": 120, "post": 80, "plan": 80, "html": 600, "lang": 4, "size": 40}
+
+
+def _point_target(t) -> dict | None:
+    """What the user pointed at, from the page: only known keys, only short text (it goes to Claude as a note)."""
+    if not isinstance(t, dict):
+        return None
+    out = {k: str(t[k])[:n] for k, n in POINT_KEYS.items() if t.get(k) not in (None, "")}
+    return out if out.get("label") or out.get("selector") else None
 
 
 def _trial_due() -> list:
@@ -295,7 +312,23 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                                 edited=str(data.get("edited", ""))[:5000])
                 return self._json({"ok": True, "question": q})
             if path == "/api/note":
-                return self._json({"ok": True, "note": hitl.add_note(str(data.get("text", "")))})
+                tg = _point_target(data.get("target"))       # point-and-fix: the element the user dragged PIX's line to
+                return self._json({"ok": True, "note": hitl.add_note(str(data.get("text", "")), {"type": "point", "target": tg} if tg else None)})
+            if path == "/api/uimode":           # Simple or Pro: how much of the dashboard shows
+                import uimode
+                return self._json({"ok": True, "mode": uimode.set_mode(str(data.get("mode") or ""))})
+            if path == "/api/leads":            # Inbox → Leads: everyone who asked for a gift; CSV on request
+                import leads
+                op = data.get("op") or "list"
+                if op == "list":
+                    with jobs.job("leads", "Reading who asked for your gifts", estimate=15, step="Gift lists"):
+                        out = leads.build(fresh=bool(data.get("fresh")))
+                    return self._json({"ok": True, **out})
+                if op == "csv":
+                    rows = leads.pick(leads.build(), str(data.get("show") or "all"), str(data.get("gift") or ""), str(data.get("q") or ""))
+                    return self._json({"ok": True, "csv": leads.csv_text(rows), "rows": len(rows),
+                                       "name": time.strftime("leads-%Y-%m-%d.csv")})
+                raise ValueError("Unknown leads action.")
             if path == "/api/chat":
                 op = str(data.get("op", ""))
                 if op == "seen":

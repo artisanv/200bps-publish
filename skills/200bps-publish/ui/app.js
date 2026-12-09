@@ -98,7 +98,7 @@
       jk_sync: "Refreshing from Zernio", jk_newpost: "Making a post folder", jk_claude: "PIX is working",
       imgShort: "Image", imgOpen: "Create image", imgNoKey: "Add your OpenAI key to create images", imgNoKeyHint: "Paste it below and press Save. It's tested right away.",
       imgStep1: "Describe the image", imgPh: "e.g. A lime-green paper airplane on a dark desk, soft light, minimal, room for a headline at the top",
-      dockKey: "N", dockHint: "Note to PIX (N) · drop files anywhere to send them", dropTitle: "Drop to send to PIX", dropHint: "Photos, a video, a PDF or a zip. Added to your note.",
+      dockKey: "N", dockHint: "Note to PIX (N) · drag from PIX to point at anything · drop files anywhere to send them", dropTitle: "Drop to send to PIX", dropHint: "Photos, a video, a PDF or a zip. Added to your note.",
       attach: "Attach", attachHint: "Photos, video, PDF or zip. Or paste or drop them here.", attUploading: "Adding {n}…", attWord: "Attached",
       chatStop: "Stop", chatStopped: "Stopped", jobsStop: "Stop", jobsStopped: "Stopped", jobsStopDone: "Stopped", jobsStopNo: "Can't stop this one",
       ibxIgnore: "Ignore", ibxIgnored: "Ignored", ibxUndo: "Undo", ibxIgnoreAll: "Ignore all ({n})", ibxIgnoreAllQ: "Ignore {n} waiting comments? They move to Handled. Nothing is posted or deleted.", "ibxSt_ignored": "Ignored",
@@ -109,7 +109,7 @@
       hiRead: "Point at any hour to read its numbers. Click to plan a post there.", hrEmpty: "{slot}: you haven't posted at this hour yet, so there's no data. Click to plan one.",
       hrLine: "{slot} · {avg} engagement per post on average · {n} posts · {lift} vs your average · {conf} confidence", hrSched: "{k} scheduled here",
       keyEmpty: "no posts yet", heatScale: "engagement per post", heatMore: "More detail: peaks by day and your audience's clocks",
-      passSum: "{n} checks passed", passShow: "show", passHide: "hide", kbTabs: "Keys 1-5 switch tabs",
+      passSum: "{n} checks passed", passShow: "show", passHide: "hide", kbTabs: "Keys 1-6 switch tabs",
       engOpenAI: "OpenAI image", engOpenAISub: "Photos and illustrations, drawn by gpt-image. Uses your OpenAI credit.",
       engClaude: "PIX designs it", engClaudeSub: "Typography, carousel slides, quote cards, charts. Built in code at the exact post size. Free.",
       shapeStory: "Story", qDesign: "design", clGo: "Ask PIX to design it", clGoEdit: "Ask PIX to change it",
@@ -272,6 +272,35 @@
       bNoneFound: "No post folders in what you chose. A post folder has a caption.txt with its images or video.",
       bExplorer: "Folder browser", bUp: "Up", bHome: "Home", bWs: "This workspace", bAddSel: "Add {n}", bPostTag: "post",
       bExplorerHint: "Tick post folders, or a folder that holds many posts. Click a name to open it.", bDone: "Done",
+      // v1.25: Today, Simple / Pro, Leads, point-and-fix
+      tabToday: "Today", tdyMorning: "Good morning", tdyAfternoon: "Good afternoon", tdyEvening: "Good evening",
+      tdyNeed1: "1 thing needs you", tdyNeedN: "{n} things need you", tdyClear: "All clear. Nothing needs you right now.",
+      tdyNeeds: "Needs you", tdyUpcoming: "Coming up · next 7 days", tdyQuick: "Start something",
+      tdyQuestion: "PIX is waiting for your answer", tdyAnswer: "Answer",
+      tdyFailed1: "A post failed", tdyFailedN: "{n} posts failed", tdyFailedSub: "Open it to see why, or ask PIX to fix it.",
+      tdyDraft1: "A post isn't in Zernio yet", tdyDraftN: "{n} posts aren't in Zernio yet", tdyDraftSub: "They have a time, but nothing goes out until you press Publish and type go.", tdyMissed: "time passed",
+      tdyComments1: "1 comment waiting", tdyCommentsN: "{n} comments waiting", tdyCommentsGift: "{n} got the gift by DM", tdyCommentsDrafts: "{n} reply drafts ready",
+      tdyMsgs1: "1 conversation waits for your reply", tdyMsgsN: "{n} conversations wait for your reply", tdyMsgsSub: "The other person wrote last.",
+      tdyTrials1: "A Trial Reel is 3 days live", tdyTrialsN: "{n} Trial Reels are 3 days live", tdyTrialsSub: "Share it with your followers in Instagram, or keep it a trial.",
+      tdyIncoming1: "A post arrived from {from}", tdyIncomingN: "{n} posts arrived from {from}", tdyIncomingSub: "Check them and schedule them with one go.",
+      tdyOpen: "Open", tdyOpenInbox: "Open Inbox", tdyOpenMsgs: "Open messages", tdyReview: "Review", tdyContinue: "Continue",
+      tdyNothing: "Nothing planned", tdyPlanIt: "Plan a post", tdyToday: "Today", tdyTomorrow: "Tomorrow",
+      tdyGaps: "{n} of the next 7 days have no post.", tdyNoGaps: "Every one of the next 7 days has a post.",
+      tdyNew: "New post", tdyBatch: "Batch schedule", tdyImage: "Create an image", tdyNote: "Note to PIX", tdyPoint: "Point at something",
+      tdyModeHint: "Simple shows the everyday tools. Pro shows everything.",
+      hfFold: "Fold", hfOpen: "Show the big header", hfFoldTip: "Fold the header into a slim strip", hfClear: "All clear", hfNext: "next post {t}", hfNoNext: "nothing planned this week",
+      modeLabel: "Dashboard", modeSimple: "Simple", modePro: "Pro", modeSaved: "Dashboard: {m}", modeProOnly: "That's a Pro tool. Switch to Pro to use it.",
+      ldTab: "Leads", ldAll: "All", ldGot: "Got the gift", ldClicked: "Opened the link", ldFollows: "Follow you", ldWaiting: "Not yet",
+      ldRead: "Read again", ldReading: "Reading your gift lists…", ldReadAt: "read {t}", ldCsv: "Download CSV", ldCsvDone: "Saved {n} rows as {f}",
+      ldSearch: "Search a name or word", ldAllGifts: "All gifts", ldNone: "No one has asked for a gift yet.", ldNoMatch: "No one matches.",
+      ldNote: "Everyone who commented a gift word: from Zernio's DM automations and the gifts you sent from the Inbox. Follows = yes only when Instagram or Zernio said so. Opened the link = Zernio's tracked link button. It stays on this computer.",
+      ldSt_sent: "Got the gift", ldSt_manual: "Got it (sent by you)", ldSt_gated: "Asked to follow first", ldSt_failed: "Failed", ldSt_skipped: "Not sent",
+      ldFolYes: "Follows", ldFolNo: "Doesn't follow", ldFolUnknown: "Follow unknown", ldClickYes: "Opened the link", ldTimes: "{n} times",
+      ldProfile: "Profile", ldPartial: "Only part of a very long gift list was read.", ldMore: "Show {n} more",
+      ldFunnel: "{a} asked → {b} got it → {c} opened the link → {d} follow you", ldInbox: "Sent from the Inbox",
+      pkTitle: "Point and fix", pkHint: "Drag a line from PIX to anything on the page (or click it now) and say what should change.",
+      pkPick: "Click the thing you mean. Esc cancels.", pkAsk: "What should change here?", pkPh: "e.g. this number looks wrong · make this button clearer",
+      pkSend: "Send to PIX", pkSent: "Sent to PIX with what you pointed at", pkAt: "You pointed at", pkDrag: "Drag from PIX to point at anything",
     },
     ar: {
       kicker: "200 اختراق في الثانية", heroTitle: "انشر بذكاء. وانمُ أسرع.",
@@ -350,7 +379,7 @@
       jk_sync: "تحديث من Zernio", jk_newpost: "مجلد بوست جديد", jk_claude: "طلب لـPIX",
       imgShort: "صورة", imgOpen: "سوّ صورة", imgNoKey: "أضف مفتاح OpenAI عشان تسوي صور", imgNoKeyHint: "الصقه تحت واضغط حفظ. ينختبر على طول.",
       imgStep1: "اوصف الصورة", imgPh: "مثلاً: طيارة ورق لونها ليموني على مكتب غامق، إضاءة ناعمة، بسيطة، وفي مكان للعنوان فوق",
-      dockKey: "N", dockHint: "رسالة لـPIX (N) · اسحب ملفات لأي مكان عشان ترسلها", dropTitle: "أفلت الملفات عشان ترسلها لـPIX", dropHint: "صور، فيديو، PDF أو ملف مضغوط. تنضاف لرسالتك.",
+      dockKey: "N", dockHint: "رسالة لـPIX (N) · اسحب من PIX عشان تأشّر على أي شي · اسحب ملفات لأي مكان عشان ترسلها", dropTitle: "أفلت الملفات عشان ترسلها لـPIX", dropHint: "صور، فيديو، PDF أو ملف مضغوط. تنضاف لرسالتك.",
       attach: "أرفق", attachHint: "صور، فيديو، PDF أو ملف مضغوط. أو الصقها أو اسحبها هني.", attUploading: "قاعد يضيف {n}…", attWord: "مرفقات",
       chatStop: "وقّف", chatStopped: "توقّفت", jobsStop: "وقّف", jobsStopped: "توقّف", jobsStopDone: "توقّف", jobsStopNo: "هذي ما تتوقف",
       ibxIgnore: "تجاهل", ibxIgnored: "انتجاهل", ibxUndo: "تراجع", ibxIgnoreAll: "تجاهل الكل ({n})", ibxIgnoreAllQ: "تتجاهل {n} تعليق ينتظر؟ تنتقل لـ«انتهت». ما ينشر ولا ينحذف شي.", "ibxSt_ignored": "انتجاهل",
@@ -361,7 +390,7 @@
       hiRead: "أشّر على أي ساعة عشان تشوف أرقامها. اضغط عشان تخطط بوست فيها.", hrEmpty: "{slot}: ما نشرت بهالساعة للحين، فما في بيانات. اضغط عشان تخطط واحد.",
       hrLine: "{slot} · معدل {avg} تفاعل للبوست · {n} بوستات · {lift} مقارنة بمعدلك · ثقة {conf}", hrSched: "{k} مجدول هني",
       keyEmpty: "ما في بوستات", heatScale: "التفاعل للبوست", heatMore: "تفاصيل أكثر: أفضل وقت لكل يوم وساعات جمهورك",
-      passSum: "{n} فحص نجح", passShow: "اعرض", passHide: "اخفِ", kbTabs: "الأزرار 1-5 تبدّل التبويبات",
+      passSum: "{n} فحص نجح", passShow: "اعرض", passHide: "اخفِ", kbTabs: "الأزرار 1-6 تبدّل التبويبات",
       engOpenAI: "صورة OpenAI", engOpenAISub: "صور ورسومات يرسمها gpt-image. تستهلك رصيد OpenAI.",
       engClaude: "PIX يصممها", engClaudeSub: "كتابة وتصاميم، سلايدات كاروسيل، اقتباسات، رسوم بيانية. تنبني بالكود بنفس مقاس البوست. ببلاش.",
       shapeStory: "ستوري", qDesign: "تصميم", clGo: "خل PIX يصممها", clGoEdit: "خل PIX يعدّلها",
@@ -524,15 +553,44 @@
       bNoneFound: "ما في مجلدات بوستات في اللي اخترته. مجلد البوست فيه caption.txt مع الصور أو الفيديو.",
       bExplorer: "متصفح المجلدات", bUp: "فوق", bHome: "الرئيسية", bWs: "هالمساحة", bAddSel: "أضف {n}", bPostTag: "بوست",
       bExplorerHint: "علّم على مجلدات البوستات، أو مجلد فيه بوستات كثيرة. اضغط الاسم عشان تفتحه.", bDone: "تم",
+      tabToday: "اليوم", tdyMorning: "صباح الخير", tdyAfternoon: "مساء الخير", tdyEvening: "مساء الخير",
+      tdyNeed1: "شي واحد يحتاجك", tdyNeedN: "{n} أشياء تحتاجك", tdyClear: "كل شي تمام. ما في شي يحتاجك الحين.",
+      tdyNeeds: "يحتاجك", tdyUpcoming: "الجاي · السبعة أيام الجاية", tdyQuick: "ابدأ شي",
+      tdyQuestion: "PIX ينتظر جوابك", tdyAnswer: "جاوب",
+      tdyFailed1: "بوست فشل", tdyFailedN: "{n} بوستات فشلت", tdyFailedSub: "افتحه وشوف السبب، أو خل PIX يصلّحه.",
+      tdyDraft1: "بوست مو موجود بـZernio للحين", tdyDraftN: "{n} بوستات مو موجودة بـZernio للحين", tdyDraftSub: "لها وقت، بس ما ينزل شي إلا لما تضغط نشر وتكتب go.", tdyMissed: "فات وقته",
+      tdyComments1: "تعليق واحد ينتظر", tdyCommentsN: "{n} تعليقات تنتظر", tdyCommentsGift: "{n} وصلتهم الهدية بالخاص", tdyCommentsDrafts: "{n} ردود جاهزة",
+      tdyMsgs1: "محادثة وحدة تنتظر ردك", tdyMsgsN: "{n} محادثات تنتظر ردك", tdyMsgsSub: "الطرف الثاني هو اللي كتب آخر شي.",
+      tdyTrials1: "ريل تجريبي صار له ٣ أيام", tdyTrialsN: "{n} ريلز تجريبية صار لها ٣ أيام", tdyTrialsSub: "شاركه لمتابعينك من انستقرام، أو خلّه تجريبي.",
+      tdyIncoming1: "وصلك بوست من {from}", tdyIncomingN: "وصلتك {n} بوستات من {from}", tdyIncomingSub: "شيّك عليها وجدولها بـgo وحدة.",
+      tdyOpen: "افتح", tdyOpenInbox: "افتح الوارد", tdyOpenMsgs: "افتح الرسائل", tdyReview: "راجع", tdyContinue: "كمّل",
+      tdyNothing: "ما في شي مخطط", tdyPlanIt: "خطط بوست", tdyToday: "اليوم", tdyTomorrow: "باجر",
+      tdyGaps: "{n} من السبعة أيام الجاية ما فيها بوست.", tdyNoGaps: "كل يوم من السبعة أيام الجاية فيه بوست.",
+      tdyNew: "بوست جديد", tdyBatch: "جدولة دفعة", tdyImage: "سوّ صورة", tdyNote: "رسالة لـPIX", tdyPoint: "أشّر على شي",
+      tdyModeHint: "البسيط يبين الأدوات اليومية. الاحترافي يبين كل شي.",
+      hfFold: "اطوِ", hfOpen: "اعرض الهيدر الكبير", hfFoldTip: "اطوِ الهيدر لشريط رفيع", hfClear: "كل شي تمام", hfNext: "البوست الجاي {t}", hfNoNext: "ما في شي مخطط هالأسبوع",
+      modeLabel: "الداشبورد", modeSimple: "بسيط", modePro: "احترافي", modeSaved: "الداشبورد: {m}", modeProOnly: "هذي أداة احترافية. حوّل للاحترافي عشان تستخدمها.",
+      ldTab: "المهتمين", ldAll: "الكل", ldGot: "وصلتهم الهدية", ldClicked: "فتحوا الرابط", ldFollows: "يتابعونك", ldWaiting: "للحين لا",
+      ldRead: "اقرا من جديد", ldReading: "أقرا قوائم الهدايا…", ldReadAt: "انقرت {t}", ldCsv: "نزّل CSV", ldCsvDone: "انحفظ {n} صف باسم {f}",
+      ldSearch: "دوّر اسم أو كلمة", ldAllGifts: "كل الهدايا", ldNone: "محد طلب هدية للحين.", ldNoMatch: "محد يطابق.",
+      ldNote: "كل اللي علّقوا بكلمة الهدية: من أتمتة Zernio للرسائل، والهدايا اللي أرسلتها من الوارد. يتابعونك = نعم بس إذا انستقرام أو Zernio قالوا. فتحوا الرابط = زر الرابط اللي يتتبعه Zernio. كل شي يبقى على جهازك.",
+      ldSt_sent: "وصلته الهدية", ldSt_manual: "وصلته (منك)", ldSt_gated: "طلبنا منه يتابع أول", ldSt_failed: "فشل", ldSt_skipped: "ما انرسل",
+      ldFolYes: "يتابعك", ldFolNo: "ما يتابعك", ldFolUnknown: "المتابعة مو معروفة", ldClickYes: "فتح الرابط", ldTimes: "{n} مرات",
+      ldProfile: "البروفايل", ldPartial: "انقرا جزء بس من قائمة هدية طويلة وايد.", ldMore: "اعرض {n} زيادة",
+      ldFunnel: "{a} طلبوا ← {b} وصلتهم ← {c} فتحوا الرابط ← {d} يتابعونك", ldInbox: "انرسلت من الوارد",
+      pkTitle: "أشّر وصلّح", pkHint: "اسحب خط من PIX لأي شي بالصفحة (أو اضغط عليه الحين) وقول شنو لازم يتغيّر.",
+      pkPick: "اضغط على الشي اللي تقصده. Esc يلغي.", pkAsk: "شنو تبي يتغيّر هني؟", pkPh: "مثلاً: هالرقم شكله غلط · خل هالزر أوضح",
+      pkSend: "أرسل لـPIX", pkSent: "انرسل لـPIX مع الشي اللي أشّرت عليه", pkAt: "أشّرت على", pkDrag: "اسحب من PIX عشان تأشّر على أي شي",
     },
   };
 
   const state = {
-    lang: "en", view: "post", data: null, z: null, plat: null, dismissed: {}, counted: false, fixAsked: {},
+    lang: "en", view: "today", data: null, z: null, plat: null, dismissed: {}, counted: false, fixAsked: {},
     calMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   };
   state.h12 = (() => { try { const v = localStorage.getItem("bps.h12"); if (v != null) return v === "1"; } catch (e) {} return !!Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hour12; })();
-  try { state.lang = localStorage.getItem("bps.lang") || state.lang; state.view = localStorage.getItem("bps.view") || state.view; } catch (e) {}
+  try { state.lang = localStorage.getItem("bps.lang") || state.lang; } catch (e) {}
+  try { state.view = sessionStorage.getItem("bps.view") || state.view; } catch (e) {}   // a reload keeps your tab; a new visit opens Today
   try { const qv = new URLSearchParams(location.search).get("view"); if (qv) state.view = qv; } catch (e) {}   // a link can open a tab directly: ?view=post
   const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) ?? I18N.en[k] ?? k;
   const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -556,19 +614,23 @@
     if (parts.length > 1) { ht.textContent = parts.slice(0, -1).join(" ") + " "; ht.append(el("span", { class: "hl" }, parts[parts.length - 1])); }
     $("#langBtn").textContent = state.lang === "ar" ? "English" : "العربية";
     document.querySelectorAll("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); n.title = t(n.dataset.i18nLabel); });
+    heroLabel();
   }
 
+  const TABS = ["today", "post", "posts", "plan", "growth", "inbox"];
   function setView(v) {
-    if (!["post", "posts", "plan", "growth", "inbox"].includes(v)) v = { calendar: "plan", ideas: "growth" }[v] || "post";
+    if (!TABS.includes(v)) v = { calendar: "plan", ideas: "growth", leads: "inbox" }[v] || "today";
     if (state.view && state.view !== v && window.PIX3D) window.PIX3D.lookAtEl(document.querySelector(`.tab[data-view="${v}"]`), 900);
     if (state.view && state.view !== v && !matchMedia("(prefers-reduced-motion: reduce)").matches) {   // the aperture cut
       const a = el("div", { class: "aperture", "aria-hidden": "true" }); document.body.append(a);
       a.addEventListener("animationend", () => a.remove()); setTimeout(() => a.remove(), 800);
     }
     state.view = v;
-    try { localStorage.setItem("bps.view", v); } catch (e) {}
+    try { sessionStorage.setItem("bps.view", v); } catch (e) {}
     document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
     document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === "view-" + v));
+    if (v === "today" && typeof renderToday === "function") renderToday(true);
+    if (v === "inbox" && DM.mode === "leads" && !LD.data && !LD.busy) ldLoad(false);
   }
 
   /* ---------- rings ---------- */
@@ -2303,6 +2365,7 @@
     lp.classList.toggle("busy", pres === "working");
     lp.querySelector("span").textContent = pres === "listening" ? t("listening") : pres === "working" ? t("working") : t("away");
     lp.title = pres === "listening" ? t("listeningHint") : pres === "working" ? t("workingHint") : t("awayHint");
+    const bd = $("#brandDot"); if (bd) { bd.classList.toggle("on", pres === "listening"); bd.classList.toggle("busy", pres === "working"); }
     const thr = (state.data && state.data.thread) || [];
     const sig = thr.map((m) => m.id + (m.read ? 1 : 0) + (m.status || "") + (m.step || "")).join();
     if (modal.open === "note" && state.chatDraw && sig !== state.chatSig) { state.chatSig = sig; state.chatDraw(); }
@@ -2360,6 +2423,49 @@
       onclick: () => { go(view); $(".tabs").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); },
       onkeydown: (e) => { if (e.key === "Enter") e.currentTarget.click(); } }, el("b", { class: red ? "red" : "" }, String(v)), " " + lbl)));
   }
+  /* the header: big on the first visit of the day (or while the user keeps it open), else a slim strip.
+     The <head> script already decided before the first paint; this keeps it and handles the button. */
+  const HERO = { auto: false, busy: 0 };
+  const heroDay = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  const heroPin = (v) => { try { if (v === undefined) return localStorage.getItem("bps.heroPin"); if (v) localStorage.setItem("bps.heroPin", v); else localStorage.removeItem("bps.heroPin"); } catch (e) {} return null; };
+  function heroLabel() {
+    const b = $("#heroFold"); if (!b) return;
+    const folded = document.documentElement.classList.contains("hero-folded");
+    b.setAttribute("aria-expanded", String(!folded));
+    b.setAttribute("aria-label", t(folded ? "hfOpen" : "hfFoldTip")); b.title = t(folded ? "hfOpen" : "hfFoldTip");
+    b.querySelector("span").textContent = folded ? "" : t("hfFold");
+  }
+  function heroFold(fold, anim) {
+    const root = document.documentElement, h = $("#hero");
+    if (!h || root.classList.contains("hero-folded") === fold) return false;
+    const from = h.offsetHeight;
+    root.classList.toggle("hero-folded", fold);
+    const to = h.offsetHeight;
+    heroLabel();
+    if (anim && !reduced && h.animate && from !== to) {
+      HERO.busy = Date.now() + 460;
+      h.animate([{ height: from + "px", overflow: "hidden" }, { height: to + "px", overflow: "hidden" }], { duration: 440, easing: "cubic-bezier(.65, 0, .35, 1)" });
+    }
+    requestAnimationFrame(placeKnee);
+    return true;
+  }
+  (function heroStart() {
+    const pin = heroPin(), today = heroDay();
+    let seen = null; try { seen = localStorage.getItem("bps.heroDay"); localStorage.setItem("bps.heroDay", today); } catch (e) {}
+    HERO.auto = pin !== "open" && pin !== "fold" && seen !== today;     // open only because it's the first visit today
+    heroLabel();
+    const hn = $("#heroNote");
+    if (hn) hn.addEventListener("click", () => { go("today"); scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
+    const b = $("#heroFold");
+    if (b) b.addEventListener("click", () => {
+      const fold = !document.documentElement.classList.contains("hero-folded");
+      HERO.auto = false; heroPin(fold ? "fold" : "open"); heroFold(fold, true);
+      if (!fold) placeKnee();
+    });
+  })();
+  // a tab click on the day's first visit folds it: the work moves up instead of the page scrolling down
+  function heroAutoFold() { if (!HERO.auto) return false; HERO.auto = false; return heroFold(true, true); }
+
   // the red knee sits at 61.8% of the hero curve's length
   function placeKnee() {
     const k = $("#heroKnee"), path = $(".hero-art .hero-line"), host = $(".hero-art");
@@ -2392,6 +2498,7 @@
     applyLang(); applyToggles(); renderHeader(); renderConnect(); renderNewPost(); renderKeys(); renderPosts(); renderJourney(); renderChanges(); renderPost(); renderCover(); renderGrowth(); renderCalendar(); renderInbox(); renderIdeas(); renderSystem(); renderQuestion(); renderTrialDue(); renderUpdate();
     if (typeof renderGuide === "function" && !$("#drawer").hidden) renderGuide();
     if (typeof renderIbxMode === "function") renderIbxMode();
+    if (typeof applyMode === "function") { applyMode(); renderToday(); renderHeroNote(); }
   }
 
   /* ---------- human in the loop: pop-up questions, notes, cover ---------- */
@@ -4379,8 +4486,8 @@
       catch (e) { toast(e.message); }
     };
     const plats = p.platforms || [];
-    if (igCanStory(p)) box.append(igFormatCard(p, set));
-    if (igReel(p) && !igStory(p)) box.append(igTrialCard(p, set));
+    if (igCanStory(p) && (isPro() || igStory(p))) box.append(igFormatCard(p, set));                        // Simple: only when it's already a Story
+    if (igReel(p) && !igStory(p) && (isPro() || ((p.settings || {}).instagram || {}).trial)) box.append(igTrialCard(p, set));
     if (plats.includes("linkedin")) box.append(liKindCard(p, set));
     if (plats.includes("tiktok")) {
       const s = (p.settings || {}).tiktok || {};
@@ -4631,7 +4738,7 @@
   }
   /* ---------- Trial Reels: every Instagram Reel not published yet, with advice from your own results ---------- */
   // A post that is in Zernio (waiting or live), on Instagram or a Facebook Page, with a photo or video: its Story can be made here
-  const storyAble = (r) => r && !r.local && !r.outside && r.kind !== "story" && ["scheduled", "published", "partial", "draft"].includes(r.status) &&
+  const storyAble = (r) => isPro() && r && !r.local && !r.outside && r.kind !== "story" && ["scheduled", "published", "partial", "draft"].includes(r.status) &&
     (r.platforms || []).some((p) => p.platform === "instagram" || p.platform === "facebook") && (r.items || []).some((i) => i.type === "image" || i.type === "video");
   function openStory(r) {
     const build = (body) => {
@@ -4695,7 +4802,7 @@
     };
     modal.open ? closeModal(() => showModal("story", build)) : showModal("story", build);
   }
-  const trialAble = (r) => r && r.kind === "reel" && !r.outside && (r.local || ZEDIT.includes(r.status)) &&
+  const trialAble = (r) => isPro() && r && r.kind === "reel" && !r.outside && (r.local || ZEDIT.includes(r.status)) &&
     (r.platforms || []).some((x) => x.platform === "instagram" && x.status !== "published");
   async function trialApi(body) {
     const r = await fetch("/api/trial", { method: "POST", headers: { "Content-Type": "application/json", "X-BPS-Token": TOKEN }, body: JSON.stringify(body) });
@@ -6134,7 +6241,7 @@
     if (!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
     return j;
   }
-  function abEligible(p) { return !!(p && (p.platforms || []).includes("instagram") && ((p.types || {}).instagram || p.type) === "reel" && !["published", "scheduled"].includes(p.status)); }
+  function abEligible(p) { return !!(isPro() && p && (p.platforms || []).includes("instagram") && ((p.types || {}).instagram || p.type) === "reel" && !["published", "scheduled"].includes(p.status)); }
   function openAbTest() {
     const p = state.data && state.data.plan;
     if (!abEligible(p)) { toast(t("abNotReel")); return; }
@@ -6749,7 +6856,7 @@
         "<b>Talk to PIX like a person</b>: ask how anything here works (\"how do I recycle a post?\"), or ask it to do things (\"fit this caption for LinkedIn\", \"make a carousel cover\", \"move Friday's post to 7 PM\"). It does them and tells you the result; anything public still waits for your yes or a typed go. Hover PIX for a trick, wiggle the mouse over it, or press it.",
         "<b>Post to</b> (Post tab): tap a network to switch it on or off for this post. <b>Posts</b>: ▶ on a video plays it with sound inside the dashboard, with its results (reach, likes, saves…). <b>Inbox</b>: <b>⊘ Ignore</b> a comment that needs no reply (or <b>Ignore all</b>); Undo is right there.",
         "<b>Heatmap verdict</b>: point at any hour for a small card: <b>Good / OK / Weak time</b> compared with a typical hour, and how carousels, videos and photos did there, per network. From your own posts only.",
-        "<b>Quick moves</b>: press <b>1-5</b> to switch tabs (Post, Posts, Plan, Growth, Inbox); click any number in the strip to jump to it. In <b>Checks</b>, passed checks fold into one line so what needs you stands out. In the <b>heatmap</b>, the two lines on top say what it means; point at an hour to read its numbers.",
+        "<b>Quick moves</b>: press <b>1-6</b> to switch tabs (Today, Post, Posts, Plan, Growth, Inbox); click any number in the strip to jump to it. In <b>Checks</b>, passed checks fold into one line so what needs you stands out. In the <b>heatmap</b>, the two lines on top say what it means; point at an hour to read its numbers.",
         "Paste your Zernio API key in the <b>Connect Zernio</b> card and press Save. It's tested right away and stays in this folder's .env file.",
         "Answer the one-time setup questions (accounts, keywords, words to avoid, goal…), or say \"defaults\".",
         "Connect Instagram, LinkedIn, <b>Facebook</b>, <b>TikTok</b> or <b>Snapchat</b> from <b>Posts → + Connect account</b>. You approve on the network's own site.",
@@ -6758,6 +6865,13 @@
         "<b>TikTok</b> needs two things from you before it can be scheduled: who can see it, and your OK that you previewed the post and agree to post it (asked again if the caption or media change). You can also set comments, duets, stitches, a promotional label, an AI label, or send it to your TikTok inbox as a draft.",
         "<b>Facebook</b> (a Page): Feed post (text, a photo, up to 10 photos, or a video; no mixing), Reel (one vertical video, 3-90 s, optional title) or Story (one item, 24 hours, no caption). Add a first comment, save it as a draft in Facebook's Publishing Tools, and pick the Page if you have several.",
         "<b>Snapchat</b>: choose Story (24 hours, no caption), Saved story (stays on your Public Profile, title up to 45 characters) or Spotlight (video only, caption up to 160). Snapchat needs a Public Profile."]],
+      ["Today: start here", [
+        "<b>Today</b> is the first tab (press <b>1</b>). At the top: how many things need you, or <b>All clear</b>.",
+        "<b>Needs you</b>, most urgent first, each with one button: PIX waiting for an answer, a post that failed, a post with a time that is only on this computer (nothing goes out until you press Publish and type go), comments and messages waiting for you, Trial Reels at 3 days, posts that arrived from Content OS.",
+        "<b>Coming up</b>: the next 7 days, every post with its time, type and networks. Click one to open it. A day with no post shows <b>＋ Plan a post</b>.",
+        "<b>Start something</b>: New post, Batch schedule, Create an image, Note to PIX, Point at something.",
+        "<b>Simple or Pro</b> (top of Today, Settings → Preferences, or Ctrl+K): Simple shows the everyday tools and hides the advanced ones (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change list, Growth per network, Audience, the build number). Pro shows everything. Nothing is switched off. New users start Simple; if you already had posts you start Pro.",
+      ]],
       ["Publish one post", [
         "Make one folder per post: <code>caption.txt</code> plus images, one video (Reel) or a PDF. Optional: <code>caption.linkedin.txt</code>, <code>cover.jpg</code> (the Reel cover; with no video it is the first slide).",
         "Type <code>/200bps-publish posts/my-post</code> in Claude Code, or use the <b>New post</b> card: photos or video from your computer, your images, a post folder, or <b>Create an image</b>.",
@@ -6865,6 +6979,7 @@
         "<b>Idea bank:</b> ideas from your best posts. Click one for hook, outline, hashtags and best time; plan it on a day, or <b>✎ Edit</b> it.",
         "<b>Idea bank tools:</b> tick ideas (or Select all) to <b>Delete</b> them (Undo brings them back) or save them as a readable document (.md) or a backup (.json) wherever you choose. <b>Add an idea</b> writes your own; <b>Load ideas from a file</b> brings a backup back; <b>Clear all</b> empties the bank (with Undo)."]],
       ["Inbox", [
+        "<b>🎯 Leads</b> (the fourth switch at the top of the Inbox, or Ctrl+K → leads): everyone who asked for one of your DM gifts, newest first: the gift reached them or not, whether they follow you (yes only when Instagram or Zernio said so) and whether they opened the link (Zernio's tracked link button). Filter All · Got the gift · Opened the link · Follow you · Not yet, pick one gift, or search a name or word. <b>⬇ Download CSV</b> saves exactly what you see as a spreadsheet (Arabic names show correctly in Excel). <b>↻ Read again</b> asks Zernio now. It all stays on this computer.",
         "<b>Comments waiting:</b> each comment shows the post it's on (click to open it) and that post's gift. Filter Waiting · Handled · All, or by label. The list shows 40 at a time; <b>Show 40 more</b> under it brings the rest.",
         "<b>↳ Replies inside a thread</b> show as their own items: when someone answers under a comment (for example after you replied to them), it appears here with <b>Reply to @name</b> and the comment it answers. Hover or click that line to read the whole comment. Reply, send a gift, label, hide or delete it like any comment. <b>Every comment</b> of a post is read; a post with more than 2,000 shows its newest 2,000 and says so.",
         "<b>Reply</b> answers publicly under the comment. <b>Send gift</b> sends the post's gift (or any message) privately: one per comment, within 7 days. The link goes in the text; a link button is optional, because Instagram may refuse buttons to non-followers and a refused try uses up the message.",
@@ -6882,6 +6997,7 @@
         "<b>⚡ Interactions</b> (the third switch at the top of the Inbox): everything people did in one list, newest first: comments, replies inside threads, messages waiting for you, and mentions. It is read <b>on demand</b>: when you open it, and when you press <b>↻ Check now</b>. Nothing there checks in the background. <b>New</b> marks what came since your last look. Click a row to act: a comment opens its post's conversation, a message opens the chat, a mention opens a small window where you can answer it (Instagram) or open it on the network. Mentions cover the last 7 days: LinkedIn company pages, Facebook Pages, and Instagram accounts connected through Facebook Login.",
         "Below: your keyword → DM automations and ice breakers."]],
       ["Working with PIX", [
+        "<b>🎯 Point and fix</b>: drag from PIX (bottom corner) to anything on the page. A line follows your mouse like connecting two nodes; let go on the thing you mean, write what should change, and PIX gets your note together with exactly what you pointed at (its label, card, tab and place on the page). No drag? Press <b>Point at something</b> (Today, or Ctrl+K) and click it. Esc cancels.",
         "<b>Enter</b> sends your note; <b>Shift+Enter</b> or <b>Ctrl+Enter</b> adds a new line.",
         "The <b>PIX is listening</b> light: green means your clicks reach Claude Code right away.",
         "<b>Note to PIX</b>: tell PIX anything (\"use frame 4\", \"shorter hook\"). Each note shows where PIX is: waiting → PIX got it → working (with the current step) → <b>done</b> or <b>couldn't do it</b>. PIX's answer appears right under your note.",
@@ -6891,6 +7007,7 @@
         "<b>Background jobs</b> (the jobs meter in the top bar): nothing runs for ever. Every job has a time limit and stops by itself when it passes it (the row says <b>stops by itself in…</b>); publishing is never cut halfway. A refresh marked <b>background</b> waits whenever your own click needs Zernio, so the app stays fast. A note PIX hasn't picked up shows as <b>waiting</b>, not spinning. <b>■ Stop</b> really ends the work. In a background tab the page asks for news rarely, to leave your computer alone.",
         "<b>Ctrl+K</b> (⌘K): the command bar. Type cover, fix, time, batch, dark, guide…"]],
       ["Look and settings", [
+        "<b>The header</b>: big on your first visit of the day, then it folds into a slim strip with a small growth curve, what needs you and your next post (click it to open Today) and your live numbers, so your work starts at the top. ⌃ folds it, ⌄ opens it (open stays open until you fold it). On a phone the listening light is the small dot on the logo.",
         "<b>Windows, Mac and Linux</b>: the plugin runs on all three with Python 3.9 or newer. <b>Settings → Readiness</b> checks Python, time zones, ffmpeg and Chrome on your computer, and each missing one shows the exact install command for your system (Windows: winget, Mac: brew, Linux: apt). PIX offers to install it and runs it only after your yes. No Python 3? PIX tells you and offers to install it first.",
         "<b>Version and build</b> (top bar, footer, Settings): \"v1.18.0 · build YYYYMMDD.HHMM\", updated by itself with every change. Tell PIX this number when reporting a problem.",
         "English and Arabic look and read the same; switch in Settings → Language.",
@@ -6915,7 +7032,7 @@
         "<b>كلّم PIX كأنه إنسان</b>: اسأله عن أي شي هني («شلون أعيد نشر بوست؟»)، أو اطلب منه يسوي أشياء («فصّل الكابشن للينكدإن»، «سوّ غلاف للكاروسيل»، «انقل بوست الجمعة للساعة 7»). يسويها ويقولك النتيجة؛ وأي شي ينشر للناس يظل ينتظر موافقتك أو تكتب go. أشّر على PIX عشان يسوي حركة، أو حرّك الماوس فوقه، أو اضغطه.",
         "<b>انشر على</b> (تبويب البوست): اضغط على منصة عشان تشغّلها أو تطفيها لهالبوست. <b>المنشورات</b>: ▶ على الفيديو يشغّله بالصوت داخل اللوحة، مع نتايجه (الوصول، اللايكات، الحفظ…). <b>الرسائل</b>: <b>⊘ تجاهل</b> التعليق اللي ما يحتاج رد (أو <b>تجاهل الكل</b>)؛ والتراجع موجود.",
         "<b>حكم خريطة التفاعل</b>: أشّر على أي ساعة وتطلع بطاقة صغيرة: <b>وقت حلو / عادي / ضعيف</b> مقارنة بساعة عادية، وشلون سوّت الكاروسيل والفيديو والصور فيها، لكل منصة. من بوستاتك بس.",
-        "<b>حركات سريعة</b>: اضغط <b>1-5</b> عشان تبدّل التبويبات (البوست، المنشورات، الخطة، النمو، الرسائل)؛ واضغط أي رقم بالشريط عشان تروح له. في <b>الفحوصات</b>، اللي نجحت تنطوي بسطر واحد عشان اللي يحتاجك يبين. وفي <b>خريطة التفاعل</b>، السطرين فوق يشرحون معناها؛ وأشّر على أي ساعة عشان تقرا أرقامها.",
+        "<b>حركات سريعة</b>: اضغط <b>1-6</b> عشان تبدّل التبويبات (اليوم، البوست، المنشورات، الخطة، النمو، الرسائل)؛ واضغط أي رقم بالشريط عشان تروح له. في <b>الفحوصات</b>، اللي نجحت تنطوي بسطر واحد عشان اللي يحتاجك يبين. وفي <b>خريطة التفاعل</b>، السطرين فوق يشرحون معناها؛ وأشّر على أي ساعة عشان تقرا أرقامها.",
         "الصق مفتاح Zernio في بطاقة <b>اربط Zernio</b> واضغط حفظ. ينختبر على طول ويظل في ملف ‎.env‎ بهالمجلد.",
         "جاوب أسئلة الإعداد مرة وحدة (الحسابات، الكلمات، الكلمات الممنوعة، الهدف…)، أو قول «defaults».",
         "اربط Instagram أو LinkedIn أو <b>Facebook</b> أو <b>TikTok</b> أو <b>Snapchat</b> من <b>المنشورات ← + اربط حساب</b>. توافق في موقع الشبكة نفسها.",
@@ -6924,6 +7041,13 @@
         "<b>TikTok</b> يحتاج منك شيئين قبل الجدولة: منو يشوفه، وموافقتك إنك شفت البوست وتبي تنشره (تنطلب مرة ثانية إذا تغيّر الكابشن أو الملفات). وتقدر بعد تحدد التعليقات والدويت والستيتش، علامة ترويج، علامة ذكاء اصطناعي، أو ترسله لصندوق TikTok كمسودة.",
         "<b>Facebook</b> (صفحة): بوست عادي (نص، صورة، لين 10 صور، أو فيديو؛ بدون خلط)، ريل (فيديو عمودي واحد، 3-90 ثانية، وعنوان اختياري) أو ستوري (عنصر واحد، 24 ساعة، بدون كابشن). أضف أول تعليق، احفظه كمسودة في أدوات النشر بفيسبوك، واختار الصفحة إذا عندك أكثر من وحدة.",
         "<b>Snapchat</b>: اختار ستوري (24 ساعة، بدون كابشن)، ستوري محفوظة (تظل في بروفايلك العام، العنوان لين 45 حرف) أو سبوتلايت (فيديو بس، الكابشن لين 160). Snapchat يحتاج بروفايل عام."]],
+      ["اليوم: ابدأ من هني", [
+        "<b>اليوم</b> أول تبويب (اضغط <b>1</b>). فوق: كم شي يحتاجك، أو <b>كل شي تمام</b>.",
+        "<b>يحتاجك</b>، الأهم أول، وكل سطر له زر واحد: PIX ينتظر جوابك، بوست فشل، بوست له وقت بس موجود على جهازك بس (ما ينزل شي إلا لما تضغط نشر وتكتب go)، تعليقات ورسايل تنتظرك، ريلز تجريبية صار لها ٣ أيام، بوستات وصلت من Content OS.",
+        "<b>الجاي</b>: السبعة أيام الجاية، كل بوست بوقته ونوعه ومنصاته. اضغط عليه عشان تفتحه. واليوم اللي ما فيه بوست يبين <b>＋ خطط بوست</b>.",
+        "<b>ابدأ شي</b>: بوست جديد، جدولة دفعة، سوّ صورة، رسالة لـPIX، أشّر على شي.",
+        "<b>بسيط أو احترافي</b> (فوق بـاليوم، أو الإعدادات ← التفضيلات، أو Ctrl+K): البسيط يبين الأدوات اليومية ويخفي المتقدمة (اختبار الهوك، إعادة النشر، الستوري من بوست، الريلز التجريبية، عرض البروفايل، التفاعلات، قائمة التغييرات، النمو لكل منصة، الجمهور، رقم البناء). الاحترافي يبين كل شي. ولا شي ينطفي. المستخدم الجديد يبدأ بسيط؛ واللي عنده بوستات من قبل يبدأ احترافي.",
+      ]],
       ["انشر بوست واحد", [
         "سوّ مجلد لكل بوست: <code>caption.txt</code> مع الصور، أو فيديو واحد (ريل)، أو PDF. اختياري: <code>caption.linkedin.txt</code> و<code>cover.jpg</code> (كفر الريل؛ وإذا ما في فيديو يصير أول شريحة).",
         "اكتب <code>/200bps-publish posts/my-post</code> في Claude Code، أو استخدم بطاقة <b>بوست جديد</b>: صور أو فيديو من جهازك، صورك، مجلد بوست، أو <b>سوّ صورة</b>.",
@@ -7031,6 +7155,7 @@
         "<b>بنك الأفكار:</b> أفكار من أفضل بوستاتك. اضغط وحدة للافتتاحية والمخطط والهاشتاقات وأفضل وقت؛ خطط لها بيوم، أو <b>✎ عدّلها</b>.",
         "<b>أدوات بنك الأفكار:</b> علّم على الأفكار (أو اختار الكل) عشان <b>تحذفها</b> («تراجع» يرجعها) أو تحفظها كمستند مقروء (‎.md‎) أو نسخة احتياطية (‎.json‎) وين ما تبي. <b>أضف فكرة</b> تكتب فكرتك؛ <b>حمّل أفكار من ملف</b> يرجّع نسخة؛ <b>امسح الكل</b> يفضي البنك (مع تراجع)."]],
       ["الرسائل", [
+        "<b>🎯 المهتمين</b> (رابع زر فوق بالرسائل، أو Ctrl+K ← leads): كل اللي طلبوا وحدة من هداياك بالخاص، الأحدث أول: وصلتهم الهدية أو لا، إذا يتابعونك (نعم بس إذا انستقرام أو Zernio قالوا) وإذا فتحوا الرابط (زر الرابط اللي يتتبعه Zernio). فلتر الكل · وصلتهم الهدية · فتحوا الرابط · يتابعونك · للحين لا، اختار هدية وحدة، أو دوّر اسم أو كلمة. <b>⬇ نزّل CSV</b> يحفظ اللي تشوفه بالضبط كجدول (الأسماء العربية تطلع صح بالإكسل). <b>↻ اقرا من جديد</b> يسأل Zernio الحين. كل شي يبقى على جهازك.",
         "<b>تعليقات تنتظر:</b> كل تعليق يوريك البوست اللي عليه (اضغط عشان تفتحه) وهدية البوست. فلتر تنتظر · انتهت · الكل، أو حسب التصنيف. القائمة تعرض 40 كل مرة؛ و<b>اعرض 40 بعد</b> تحتها يطلّع الباقي.",
         "<b>↳ الردود داخل التعليق</b> تطلع كعناصر بروحها: لما أحد يرد تحت تعليق (مثلاً بعد ما رديت عليه)، يطلع هني وعليه <b>ردّ على @name</b> والتعليق اللي رد عليه. مرّر الماوس على هالسطر أو اضغط عليه عشان تقرا التعليق كامل. رد عليه، أرسل له هدية، صنّفه، اخفه أو احذفه مثل أي تعليق. و<b>كل تعليقات</b> البوست تنقرا؛ والبوست اللي عليه أكثر من 2,000 يعرض أحدث 2,000 ويقول لك.",
         "<b>رد</b> يجاوب علناً تحت التعليق. <b>أرسل الهدية</b> يرسل هدية البوست (أو أي رسالة) بالخاص: وحدة لكل تعليق، خلال 7 أيام. الرابط ينحط في النص؛ والزر اختياري، لأن Instagram ممكن يرفض الأزرار للي ما يتابعونك والمحاولة المرفوضة تستهلك الرسالة.",
@@ -7048,6 +7173,7 @@
         "<b>⚡ التفاعلات</b> (المفتاح الثالث فوق بالرسائل): كل اللي سووه الناس بقائمة وحدة، الأحدث أول: تعليقات، ردود داخل المحادثات، رسايل تنتظرك، ومنشن. تنقرا <b>عند الطلب</b>: لما تفتحها، ولما تضغط <b>↻ شيّك الحين</b>. وما في شي هناك يشيّك بالخلفية. <b>جديد</b> يعلّم اللي وصل من آخر مرة شفتها. اضغط سطر عشان تتصرف: التعليق يفتح محادثة بوسته، الرسالة تفتح الشات، والمنشن يفتح نافذة صغيرة ترد منها (انستقرام) أو تفتحه بالمنصة. المنشن يغطي آخر 7 أيام: صفحات شركات لينكدإن، صفحات فيسبوك، وحسابات انستقرام المربوطة عن طريق Facebook Login.",
         "تحت: الرسائل التلقائية بالكلمات وأسئلة البداية."]],
       ["الشغل مع PIX", [
+        "<b>🎯 أشّر وصلّح</b>: اسحب من PIX (الزاوية تحت) لأي شي بالصفحة. خط يلحق الماوس مثل توصيل عقدتين؛ فكّه على الشي اللي تقصده، اكتب شنو لازم يتغيّر، ويوصل PIX رسالتك مع الشي اللي أشّرت عليه بالضبط (اسمه، الكارت، التبويب ومكانه بالصفحة). ما تبي تسحب؟ اضغط <b>أشّر على شي</b> (من اليوم أو Ctrl+K) واضغط عليه. Esc يلغي.",
         "<b>Enter</b> يرسل رسالتك؛ و<b>Shift+Enter</b> أو <b>Ctrl+Enter</b> لسطر جديد.",
         "ضوء <b>PIX يسمعك</b>: الأخضر يعني ضغطاتك توصل Claude Code فوراً.",
         "<b>رسالة لـPIX</b>: قول له أي شي («استخدم اللقطة 4»، «قصّر الافتتاحية»). كل ملاحظة توريك وين وصل PIX: ينتظر ← وصلت PIX ← قاعد يشتغل (مع الخطوة) ← <b>خلصت</b> أو <b>ما قدر</b>. وجواب PIX يطلع تحت ملاحظتك على طول.",
@@ -7057,6 +7183,7 @@
         "<b>المهام بالخلفية</b> (عدّاد المهام فوق): ما في شي يشتغل للأبد. كل مهمة لها وقت محدد وتوقف بروحها إذا عدّته (السطر يقول <b>توقف بروحها بعد…</b>)؛ والنشر ما ينقطع بالنص أبداً. التحديث المكتوب عليه <b>بالخلفية</b> ينتظر كل ما ضغطتك تحتاج Zernio، فالتطبيق يظل سريع. والملاحظة اللي PIX ما أخذها تبين <b>تنتظر</b> مو تدور. <b>■ وقّف</b> يوقف الشغل فعلاً. وبتبويب بالخلفية الصفحة تسأل عن الجديد قليل، عشان تريّح جهازك.",
         "<b>Ctrl+K</b> (⌘K): شريط الأوامر. اكتب غلاف، تصحيح، وقت، جدولة، دليل…"]],
       ["الشكل والإعدادات", [
+        "<b>الهيدر</b>: كبير بأول زيارة باليوم، وبعدها ينطوي لشريط رفيع فيه منحنى نمو صغير، شنو يحتاجك وبوستك الجاي (اضغطه يفتح اليوم) وأرقامك الحية، فشغلك يبدأ من فوق. ⌃ تطويه، و⌄ تفتحه (وإذا فتحته يبقى مفتوح لين ما تطويه). بالجوال، ضوء الاستماع هو النقطة الصغيرة على الشعار.",
         "<b>ويندوز وماك ولينكس</b>: الإضافة تشتغل على الثلاثة مع بايثون 3.9 أو أحدث. <b>الإعدادات ← الجاهزية</b> تفحص بايثون والتوقيت وffmpeg وكروم على جهازك، وأي شي ناقص يطلع معاه أمر التنصيب لنظامك بالضبط (ويندوز: winget، ماك: brew، لينكس: apt). PIX يعرض عليك ينصّبه، وما يسويه إلا بعد موافقتك. ما عندك بايثون 3؟ PIX يقول لك ويعرض ينصّبه أول.",
         "<b>الإصدار والبِلد</b> (الشريط العلوي، أسفل الصفحة، الإعدادات): \"v1.18.0 · build YYYYMMDD.HHMM\"، يتحدّث بروحه مع كل تعديل. عطه PIX إذا بلّغت عن مشكلة.",
         "العربي والإنجليزي نفس الشكل والمحتوى؛ بدّل من الإعدادات ← اللغة.",
@@ -7102,6 +7229,7 @@
       { k: "go", label: t("pubBtn"), hint: "go", run: openPublish, show: !!p },
       { k: "note", label: t("noteTitle"), hint: "PIX", run: () => $("#noteFab").click() },
       { k: "new", label: t("newPost"), hint: t("newPostKeepShort"), run: confirmNewPost },
+      { k: "today needs home", label: t("tabToday"), hint: "tab", run: () => go("today") },
       { k: "post", label: t("tabPost"), hint: "tab", run: () => go("post") },
       { k: "posts", label: t("tabPosts"), hint: "Zernio", run: () => go("posts") },
       { k: "plan", label: t("tabPlan"), hint: "tab", run: () => go("plan") },
@@ -7111,16 +7239,19 @@
       { k: "incoming", label: t("inTitle"), hint: "📥", run: () => setTimeout(() => toggleIn(true), 60) },
       { k: "update", label: t("upNow"), hint: "⬆", run: () => checkUpdateNow() },
       { k: "batch", label: t("bBtn"), hint: "Plan", run: () => openBatch() },
-      { k: "trial reels instagram viral non-followers test", label: "🧪 " + t("trTitle"), hint: "Instagram", run: () => openTrials() },
+      { k: "trial reels instagram viral non-followers test", label: "🧪 " + t("trTitle"), hint: "Instagram", run: () => openTrials(), show: isPro() },
       { k: "guide", label: t("guideTitle"), hint: "?", run: () => openGuide() },
       { k: "instagram trial reel linkedin poll repost tiktok snapchat facebook network settings", label: t("nsTitle"), hint: "Instagram Trial Reel · LinkedIn poll/repost · TikTok · Snapchat · Facebook", run: openNetSettings, show: !!(p && hasNetSettings(p)) },
       { k: "activity notes results bell", label: t("actTitle"), hint: t("actHint"), run: () => setTimeout(() => toggleAct(true), 50) },
       { k: "cancel", label: t("cPickTitle"), hint: "Posts", run: () => openCancelChooser() },
       { k: "rewrite every network fit caption each platform versions", label: "✨ " + t("rwAsk"), hint: t("rwHintShort"), run: () => { const pp = state.data.plan; (pp && pp.rewrite && ["ready", "partial"].includes(pp.rewrite.status)) ? openRewrite() : rwApi({ op: "ask" }).then(() => { toast(t("rwSent")); lastSig = ""; load(false); }).catch((e) => toast(e.message)); }, show: rwEligible(p) },
       { k: "hook a/b test ab trial reels two hooks", label: "🅰🅱 " + t("abOpen"), hint: "Instagram Reel", run: () => openAbTest(), show: abEligible(p) },
-      { k: "recycle repost best posts again evergreen", label: "♻ " + t("rcOpen"), hint: "Growth", run: () => openRecycle() },
+      { k: "recycle repost best posts again evergreen", label: "♻ " + t("rcOpen"), hint: "Growth", run: () => openRecycle(), show: isPro() },
       { k: "growth", label: t("tabGrowth"), hint: "tab", run: () => go("growth") },
       { k: "inbox", label: t("tabInbox"), hint: "tab", run: () => go("inbox") },
+      { k: "leads gift people csv export followers clicked", label: "🎯 " + t("ldTab"), hint: t("tabInbox"), run: () => openLeads() },
+      { k: "point fix element pick target show pix", label: "🎯 " + t("tdyPoint"), hint: t("pkTitle"), run: () => setTimeout(pkPick, 80) },
+      { k: "simple pro mode dashboard advanced", label: t("modeLabel") + ": " + t(isPro() ? "modeSimple" : "modePro"), hint: t("tdyModeHint"), run: () => setMode(isPro() ? "simple" : "pro") },
       { k: "back", label: t("back"), hint: "Esc", run: () => goBack(), show: !!state.navStack.length },
       { k: "theme", label: t("cTheme"), hint: "light / dark", run: () => $("#themeBtn").click() },
       { k: "color blind colorblind cb", label: t("cCb"), hint: "colors", run: () => $("#cbBtn").click() },
@@ -7573,7 +7704,7 @@
   /* ---------- Inbox → Messages: read DM threads and reply ---------- */
   // Reading is quiet (nothing is marked read, no "Seen"); a reply goes out only when you press Send.
   const DM = { mode: "comments", threads: [], next: null, unread: null, only: false, cur: null, data: null, busy: false, listAt: 0, chatAt: 0, err: "" };
-  try { const m = localStorage.getItem("bps.ibxMode"); DM.mode = ["messages", "activity"].includes(m) ? m : "comments"; } catch (e) {}
+  try { const m = localStorage.getItem("bps.ibxMode"); DM.mode = ["messages", "activity", "leads"].includes(m) ? m : "comments"; } catch (e) {}
   const quietApi = async (path, body) => {      // an action of the user's own that sends nothing to PIX
     const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-BPS-Token": TOKEN }, body: JSON.stringify(body) });
     let j = {}; try { j = await r.json(); } catch (e) {}
@@ -7593,14 +7724,17 @@
   function renderIbxMode() {
     const host = $("#ibxMode"); if (!host) return;
     host.innerHTML = "";
-    const pick = (m) => { DM.mode = m; try { localStorage.setItem("bps.ibxMode", m); } catch (e) {} renderIbxMode(); if (m === "messages") dmLoad(true); if (m === "activity") { IX.base = null; ixLoad(false); } };
+    const pick = (m) => { DM.mode = m; try { localStorage.setItem("bps.ibxMode", m); } catch (e) {} renderIbxMode(); if (m === "messages") dmLoad(true); if (m === "activity") { IX.base = null; ixLoad(false); } if (m === "leads" && !LD.data) ldLoad(false); };
     host.append(el("div", { class: "seg ibx-mode-seg", role: "group" },
       el("button", { class: "btn" + (DM.mode === "comments" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "comments"), onclick: () => pick("comments") }, "💬 " + t("dmTabC")),
       el("button", { class: "btn dm-tab" + (DM.mode === "messages" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "messages"), onclick: () => pick("messages") },
         "✉ " + t("dmTabM"), DM.unread ? el("span", { class: "dm-badge" }, String(DM.unread)) : null),
-      el("button", { class: "btn ix-tab" + (DM.mode === "activity" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "activity"), onclick: () => pick("activity") }, "⚡ " + t("ixTab"))));
+      el("button", { class: "btn ix-tab" + (DM.mode === "activity" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "activity"), onclick: () => pick("activity") }, "⚡ " + t("ixTab")),
+      el("button", { class: "btn ld-tab" + (DM.mode === "leads" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "leads"), onclick: () => pick("leads") }, "🎯 " + t("ldTab"))));
     $("#dmView").hidden = DM.mode !== "messages";
     $("#ixView").hidden = DM.mode !== "activity";
+    $("#ldView").hidden = DM.mode !== "leads";
+    if (DM.mode === "leads") { if (!LD.data && !LD.busy && !LD.err) { if (state.view === "inbox") ldLoad(false); } else renderLeads(); }
     $("#ibxComments").hidden = DM.mode !== "comments";
     if (DM.mode === "messages") { renderDmList(); renderDmChat(); }
     if (DM.mode === "activity") renderIx();
@@ -8007,6 +8141,428 @@
     if (DM.cur && DM.data && Date.now() - DM.chatAt > 120000) { DM.chatAt = Date.now(); dmOpen(DM.cur, true); }
   }, 5000);
 
+  /* ---------- v1.25: Simple / Pro ----------
+     Simple hides the advanced tools (hook tests, recycling, Stories from a post, Trial Reels, the Profile view,
+     Interactions, the change list); nothing is switched off and Pro is one click away. New workspaces start Simple. */
+  const isPro = () => ((((state.data || {}).config || {}).uiMode) || (document.documentElement.getAttribute("data-mode") === "simple" ? "simple" : "pro")) !== "simple";
+  function applyMode() {
+    const pro = isPro();
+    document.documentElement.setAttribute("data-mode", pro ? "pro" : "simple");
+    try { localStorage.setItem("bps.mode", pro ? "pro" : "simple"); } catch (e) {}
+    [["#modeSimpleBtn", !pro], ["#modeProBtn", pro]].forEach(([id, on]) => { const b = $(id); if (b) { b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); } });
+    if (!pro && DM.mode === "activity") { DM.mode = "comments"; renderIbxMode(); }
+    if (!pro && state.zview === "profile") { state.zview = "grid"; renderPosts(); }
+    if (!pro && state.net !== "all") { state.net = "all"; state.netMenu = null; renderGrowth(); }
+  }
+  async function setMode(m) {
+    try {
+      const r = await quietApi("/api/uimode", { mode: m });
+      if (state.data) state.data.config = Object.assign({}, state.data.config, { uiMode: r.mode });
+      TDY.sig = ""; renderAll();
+      toast(t("modeSaved").replace("{m}", t(r.mode === "pro" ? "modePro" : "modeSimple")));
+    } catch (e) { toast(e.message); }
+  }
+  $("#modeSimpleBtn").addEventListener("click", () => setMode("simple"));
+  $("#modeProBtn").addEventListener("click", () => setMode("pro"));
+
+  /* ---------- v1.25: Today: everything that needs you now, and the next 7 days ----------
+     Built from what the page already has (the same numbers as the Posts, Inbox and Plan tabs). The only
+     extra read is the top of the DM list, at most every 2 minutes while Today is on screen. */
+  const TDY = { sig: "", dmAt: 0, dmBusy: false };
+  function commentsWaiting() {      // the Inbox's own rule: not handled here, by the automation or in the app (a PIX draft still waits)
+    const z = state.z || {}, ib = (state.data && state.data.inbox) || {}, auto = z.autoLog || {}, done = ib.handled || {}, dr = ib.drafts || {};
+    return (z.comments || []).filter((x) => !done[x.id] && (dr[x.id] || !auto[x.id] || auto[x.id].how === "auto-failed"));
+  }
+  const tdyTime = (iso) => { try { return new Date(iso).toLocaleTimeString(loc(), { hour: "numeric", minute: "2-digit", hour12: state.h12 }); } catch (e) { return ""; } };
+  const firstLine = (s) => (String(s || "").trim().split("\n")[0] || "").slice(0, 110);
+  const plural = (n, one, many) => n === 1 ? t(one) : t(many).replace("{n}", n);
+  function todayModel() {
+    const d = state.data || {}, needs = [], now = Date.now();
+    const rows = postRows();
+    if (d.question) needs.push({ k: "question", icon: "?", tone: "on", title: t("tdyQuestion"), sub: String(d.question.question || "").slice(0, 160),
+      act: [t("tdyAnswer"), () => $("#decisionPill").click()] });
+    const failed = rows.filter((r) => ["failed", "partial"].includes(r.status) && (Date.parse(r.scheduledFor || r.createdAt || 0) || now) > now - 14 * 864e5);
+    if (failed.length) needs.push({ k: "failed", icon: "!", tone: "bad", title: plural(failed.length, "tdyFailed1", "tdyFailedN"), sub: t("tdyFailedSub"), posts: failed,
+      act: [t("tdyOpen"), () => openPostDetail(failed[0])] });
+    const drafts = rows.filter((r) => r.local && r.scheduledFor);
+    if (drafts.length) needs.push({ k: "draft", icon: "◌", tone: "warn", title: plural(drafts.length, "tdyDraft1", "tdyDraftN"), sub: t("tdyDraftSub"), posts: drafts,
+      act: [t("tdyContinue"), () => openPostDetail(drafts[0])] });
+    const cw = commentsWaiting();
+    if (cw.length) {
+      const gl = (state.z || {}).giftLog || {}, dr = ((d.inbox || {}).drafts) || {};
+      const g = cw.filter((x) => gl[x.id]).length, nd = cw.filter((x) => dr[x.id]).length;
+      needs.push({ k: "comments", icon: "💬", title: plural(cw.length, "tdyComments1", "tdyCommentsN"),
+        sub: [g ? t("tdyCommentsGift").replace("{n}", g) : "", nd ? t("tdyCommentsDrafts").replace("{n}", nd) : ""].filter(Boolean).join(" · "),
+        act: [t("tdyOpenInbox"), () => { DM.mode = "comments"; try { localStorage.setItem("bps.ibxMode", "comments"); } catch (e) {} go("inbox"); renderIbxMode(); }] });
+    }
+    if (DM.unread) needs.push({ k: "messages", icon: "✉", title: plural(DM.unread, "tdyMsgs1", "tdyMsgsN"), sub: t("tdyMsgsSub"),
+      act: [t("tdyOpenMsgs"), () => { DM.mode = "messages"; try { localStorage.setItem("bps.ibxMode", "messages"); } catch (e) {} go("inbox"); renderIbxMode(); dmLoad(true); }] });
+    const due = d.trialDue || [];
+    if (due.length) needs.push({ k: "trials", icon: "🧪", title: plural(due.length, "tdyTrials1", "tdyTrialsN"), sub: t("tdyTrialsSub"),
+      act: [t("tdyReview"), () => { const c = $("#trialDue"); if (c && !c.hidden) c.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); else openTrials(); }] });
+    const inc = (d.incoming || []).filter((x) => x.state !== "scheduled");
+    if (inc.length) {
+      const from = [...new Set(inc.map((x) => x.from).filter(Boolean))].join(", ") || "Content OS";
+      needs.push({ k: "incoming", icon: "📥", title: (inc.length === 1 ? t("tdyIncoming1") : t("tdyIncomingN").replace("{n}", inc.length)).replace("{from}", from),
+        sub: t("tdyIncomingSub"), act: [t("tdyOpen"), () => setTimeout(() => toggleIn(true), 60)] });
+    }
+    // the next 7 days on this computer's clock: each day's posts, or a gap
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const day = new Date(); day.setHours(0, 0, 0, 0); day.setDate(day.getDate() + i);
+      const key = localDay(day);
+      const posts = rows.filter((r) => r.scheduledFor && r.status !== "cancelled" && localDay(new Date(r.scheduledFor)) === key)
+        .sort((a, b) => Date.parse(a.scheduledFor) - Date.parse(b.scheduledFor));
+      days.push({ key, day, posts });
+    }
+    return { needs, days };
+  }
+  function tdyDm() {        // the DM number for Today: the top of the list, at most every 2 minutes, only while Today is on screen
+    if (TDY.dmBusy || document.hidden || state.view !== "today" || Date.now() - TDY.dmAt < 120000) return;
+    const accs = ((state.data || {}).config || {}).accounts || {};
+    if (!accs.instagram && !accs.facebook) return;
+    TDY.dmBusy = true;
+    dmApi({ op: "list", unread: false, fresh: false, cursor: "" }).then((r) => {
+      if (r.waiting != null && r.waiting !== DM.unread) { DM.unread = r.waiting; renderIbxMode(); }
+      TDY.dmAt = r.checking ? Date.now() - 105000 : Date.now();      // still checking threads: look again in 15 s
+    }).catch(() => { TDY.dmAt = Date.now(); }).finally(() => { TDY.dmBusy = false; renderToday(); });
+  }
+  function tdyPostRow(r) {
+    return el("button", { class: "tdy-post", type: "button", onclick: () => openPostDetail(r) },
+      el("span", { class: "mono tdy-t" }, r.scheduledFor ? tdyTime(r.scheduledFor) : "–"),
+      kindChip(r, "tdy-k"),
+      el("span", { class: "tdy-line", dir: "auto" }, firstLine(r.caption) || "—"),
+      el("span", { class: "tdy-nets" }, (r.platforms || []).slice(0, 4).map((p) => el("span", { class: "net n-" + p.platform }, NET[p.platform] || p.platform))),
+      r.local ? el("span", { class: "zbadge st-local" }, t("stLocal")) : null);
+  }
+  // the slim header strip says the day in one line: what needs you, and the next post. A click opens Today.
+  function renderHeroNote() {
+    const b = $("#heroNote"); if (!b) return;
+    const m = todayModel(), n = m.needs.length, now = Date.now();
+    const next = m.days.flatMap((d) => d.posts).filter((r) => Date.parse(r.scheduledFor) > now).sort((a, c) => Date.parse(a.scheduledFor) - Date.parse(c.scheduledFor))[0];
+    const sig = [state.lang, state.h12, n, next && next.id, next && next.scheduledFor].join("|");
+    if (b.dataset.sig === sig) return;
+    b.dataset.sig = sig;
+    b.replaceChildren(el("b", { class: n ? "warn" : "ok" }, n ? (n === 1 ? t("tdyNeed1") : t("tdyNeedN").replace("{n}", fmt(n))) : "✓ " + t("hfClear")),
+      el("span", { class: "hn-sep", "aria-hidden": "true" }, "·"), el("span", { class: "hn-next" }, next ? t("hfNext").replace("{t}", dt(next.scheduledFor)) : t("hfNoNext")));
+  }
+  function renderToday(force) {
+    const host = $("#today"); if (!host) return;
+    if (state.view !== "today" && !force && host.firstChild) return;
+    tdyDm();
+    const m = todayModel();
+    const sig = JSON.stringify([state.lang, state.h12, isPro(), m.needs.map((n) => [n.k, n.title, n.sub, (n.posts || []).map((r) => r.id)]),
+      m.days.map((d) => [d.key, d.posts.map((r) => [r.id, r.status, r.scheduledFor, firstLine(r.caption)])]), new Date().getHours() < 12, localDay()]);
+    if (sig === TDY.sig && host.firstChild) return;
+    TDY.sig = sig;
+    host.innerHTML = "";
+    const h = new Date().getHours();
+    const hello = t(h < 12 ? "tdyMorning" : h < 17 ? "tdyAfternoon" : "tdyEvening");
+    const n = m.needs.length;
+    const modeSeg = el("span", { class: "seg tdy-mode", role: "group", "aria-label": t("modeLabel") },
+      el("button", { class: "btn sm" + (!isPro() ? " on" : ""), type: "button", "aria-pressed": String(!isPro()), onclick: () => !isPro() || setMode("simple") }, t("modeSimple")),
+      el("button", { class: "btn sm" + (isPro() ? " on" : ""), type: "button", "aria-pressed": String(isPro()), onclick: () => isPro() || setMode("pro") }, t("modePro")));
+    host.append(el("header", { class: "tdy-head" },
+      el("div", {}, el("div", { class: "label kicker" }, hello + " · " + new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })),
+        el("h2", { class: "tdy-sum" + (n ? "" : " clear") }, n ? el("b", {}, String(n)) : el("b", {}, "✓"), " ", n ? (n === 1 ? t("tdyNeed1") : t("tdyNeedN").replace("{n}", n)).replace(/^\d+\s*/, "") : t("tdyClear"))),
+      el("div", { class: "tdy-modebox" }, modeSeg, el("small", { class: "hint" }, t("tdyModeHint")))));
+    if (n) {
+      const box = el("div", { class: "card tdy-needs" }, el("header", {}, el("h2", {}, t("tdyNeeds"))));
+      m.needs.forEach((x) => {
+        box.append(el("div", { class: "tdy-need" + (x.tone ? " tone-" + x.tone : ""), "data-k": x.k },
+          el("span", { class: "tdy-ico", "aria-hidden": "true" }, x.icon),
+          el("div", { class: "tdy-main" }, el("b", {}, x.title), x.sub ? el("span", { class: "hint", dir: "auto" }, x.sub) : null,
+            x.posts ? el("div", { class: "tdy-plist" }, x.posts.slice(0, 3).map((r) => el("button", { class: "tdy-mini", type: "button", onclick: () => openPostDetail(r) },
+              el("span", { dir: "auto" }, firstLine(r.caption) || "—"),
+              r.scheduledFor ? el("small", { class: "mono" }, dt(r.scheduledFor) + (x.k === "draft" && Date.parse(r.scheduledFor) < Date.now() ? " · " + t("tdyMissed") : "")) : null))) : null),
+          el("button", { class: "btn sm on tdy-go", type: "button", onclick: x.act[1] }, x.act[0])));
+      });
+      host.append(box);
+    }
+    const gaps = m.days.filter((d) => !d.posts.length).length;
+    const up = el("div", { class: "card tdy-up" }, el("header", {}, el("h2", {}, t("tdyUpcoming")), el("span", { class: "label" }, gaps ? t("tdyGaps").replace("{n}", gaps) : t("tdyNoGaps"))));
+    m.days.forEach((d, i) => {
+      const name = i === 0 ? t("tdyToday") : i === 1 ? t("tdyTomorrow") : d.day.toLocaleDateString(loc(), { weekday: "long" });
+      up.append(el("div", { class: "tdy-day" + (d.posts.length ? "" : " gap"), "data-day": d.key },
+        el("div", { class: "tdy-dl" }, el("b", {}, name), el("small", { class: "mono" }, d.day.toLocaleDateString(loc(), { day: "numeric", month: "short" }))),
+        d.posts.length ? el("div", { class: "tdy-dposts" }, d.posts.map(tdyPostRow))
+          : el("div", { class: "tdy-dposts" }, el("span", { class: "tdy-empty" }, t("tdyNothing")),
+            el("button", { class: "btn sm tdy-plan", type: "button", onclick: () => openDay(d.key, []) }, "＋ " + t("tdyPlanIt")))));
+    });
+    host.append(up);
+    const q = (label, fn, cls) => el("button", { class: "btn tdy-q " + (cls || ""), type: "button", onclick: fn }, label);
+    host.append(el("div", { class: "card tdy-quick" }, el("header", {}, el("h2", {}, t("tdyQuick"))),
+      el("div", { class: "tdy-qrow" }, q("＋ " + t("tdyNew"), () => openNewPost(), "on"), q("▦ " + t("tdyBatch"), () => openBatch()), q("🖼 " + t("tdyImage"), () => openImage()),
+        q("💬 " + t("tdyNote"), () => openChat()), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point"))));
+  }
+  setInterval(() => { if (state.view === "today" && !document.hidden) { tdyDm(); renderToday(); } }, 30000);     // the clock moves on (greeting, "time passed")
+
+  /* ---------- v1.25: Inbox → Leads: everyone who asked for a gift ---------- */
+  const LD = { data: null, busy: false, err: "", show: "all", gift: "", q: "", shown: 80, at: 0 };
+  async function ldLoad(fresh) {
+    if (LD.busy) return;
+    LD.busy = true; LD.err = ""; renderLeads();
+    try { LD.data = await quietApi("/api/leads", { op: "list", fresh: !!fresh }); LD.at = Date.now(); }
+    catch (e) { LD.err = e.message; }
+    LD.busy = false; renderLeads();
+  }
+  function openLeads() {
+    DM.mode = "leads"; try { localStorage.setItem("bps.ibxMode", "leads"); } catch (e) {}
+    go("inbox"); renderIbxMode(); if (!LD.data) ldLoad(false);
+  }
+  function ldRows() {
+    const q = LD.q.trim().toLowerCase().replace(/^@/, "");
+    return ((LD.data || {}).people || []).filter((p) => (!LD.gift || p.gifts.some((g) => g.gift === LD.gift))
+      && (LD.show === "all" || (LD.show === "got" && p.got) || (LD.show === "clicked" && p.clicked) || (LD.show === "follows" && p.follows === true) || (LD.show === "waiting" && !p.got))
+      && (!q || (p.username || "").toLowerCase().includes(q) || (p.name || "").toLowerCase().includes(q) || p.gifts.some((g) => (g.word || "").toLowerCase().includes(q))));
+  }
+  async function ldCsv() {
+    try {
+      const r = await quietApi("/api/leads", { op: "csv", show: LD.show, gift: LD.gift, q: LD.q });
+      const a = el("a", { href: URL.createObjectURL(new Blob([r.csv], { type: "text/csv;charset=utf-8" })), download: r.name });
+      document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      toast("⬇ " + t("ldCsvDone").replace("{n}", r.rows).replace("{f}", r.name));
+    } catch (e) { toast(e.message); }
+  }
+  function renderLeads() {
+    const host = $("#ldView"); if (!host || DM.mode !== "leads") return;
+    host.innerHTML = "";
+    const d = LD.data || {}, tot = d.totals || {}, all = d.people || [];
+    const pool = all.filter((p) => !LD.gift || p.gifts.some((g) => g.gift === LD.gift));
+    const cnt = { all: pool.length, got: pool.filter((p) => p.got).length, clicked: pool.filter((p) => p.clicked).length,
+      follows: pool.filter((p) => p.follows === true).length, waiting: pool.filter((p) => !p.got).length };
+    host.append(el("header", { class: "ld-bar" },
+      el("h2", {}, "🎯 " + t("ldTab")),
+      el("span", { class: "label ld-when" }, LD.busy ? t("ldReading") : LD.at ? t("ldReadAt").replace("{t}", ago(LD.at / 1000)) : ""),
+      el("button", { class: "btn sm ld-read", type: "button", disabled: LD.busy ? "" : null, onclick: () => ldLoad(true) }, "↻ " + t("ldRead")),
+      el("button", { class: "btn sm on ld-csv", type: "button", disabled: !all.length ? "" : null, onclick: ldCsv }, "⬇ " + t("ldCsv"))));
+    if (tot.people) host.append(el("p", { class: "ld-funnel mono", dir: "auto" }, t("ldFunnel").replace("{a}", fmt(tot.people)).replace("{b}", fmt(tot.got)).replace("{c}", fmt(tot.clicked)).replace("{d}", fmt(tot.follows))));
+    host.append(el("p", { class: "hint ld-note" }, t("ldNote")));
+    if (d.partial) host.append(el("p", { class: "hint" }, "⚠ " + t("ldPartial")));
+    if (LD.err) host.append(el("p", { class: "err" }, LD.err));
+    const gsel = el("select", { class: "ld-gift", "aria-label": t("ldAllGifts") }, el("option", { value: "" }, t("ldAllGifts")),
+      (d.gifts || []).filter((g) => g.people).map((g) => { const o = el("option", { value: g.id }, (g.name || g.post || g.id).slice(0, 70) + " · " + g.people); if (g.id === LD.gift) o.selected = true; return o; }));
+    gsel.addEventListener("change", () => { LD.gift = gsel.value; LD.shown = 80; renderLeads(); });
+    const qin = el("input", { type: "search", class: "ld-q", placeholder: t("ldSearch"), value: LD.q, dir: "auto" });
+    const list = el("div", { class: "ld-list", role: "list" });
+    qin.addEventListener("input", () => { LD.q = qin.value; LD.shown = 80; drawList(); });
+    host.append(el("div", { class: "ld-tools" },
+      el("div", { class: "seg ld-seg", role: "group" }, [["all", "ldAll"], ["got", "ldGot"], ["clicked", "ldClicked"], ["follows", "ldFollows"], ["waiting", "ldWaiting"]].map(([k, key]) =>
+        el("button", { class: "btn sm ld-f" + (LD.show === k ? " on" : ""), type: "button", "data-f": k, "aria-pressed": String(LD.show === k), onclick: () => { LD.show = k; LD.shown = 80; renderLeads(); } }, t(key) + " · " + fmt(cnt[k])))),
+      gsel, qin), list);
+    function drawList() {
+      list.innerHTML = "";
+      const rows = ldRows();
+      if (!rows.length) { list.append(el("p", { class: "empty" + (LD.busy ? " pulse" : "") }, LD.busy ? t("ldReading") : all.length ? t("ldNoMatch") : t("ldNone"))); return; }
+      rows.slice(0, LD.shown).forEach((p) => {
+        const g0 = p.gifts[0] || {};
+        const words = [...new Set(p.gifts.map((g) => (g.word || "").trim()).filter(Boolean))].slice(0, 3);
+        const names = [...new Set(p.gifts.map((g) => g.name || t("ldInbox")))];
+        const user = p.username || p.name || "?";
+        list.append(el("div", { class: "ld-row", role: "listitem" },
+          el("span", { class: "ld-av", "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·"),
+          el("span", { class: "ld-main" },
+            el("span", { class: "ld-top" }, el("b", { dir: "auto" }, "@" + user), p.count > 1 ? el("span", { class: "ld-times mono" }, t("ldTimes").replace("{n}", p.count)) : null,
+              el("small", {}, p.last ? ibxTime(p.last) : "")),
+            el("span", { class: "ld-chips" },
+              el("span", { class: "ld-chip st-" + p.status }, t("ldSt_" + p.status)),
+              el("span", { class: "ld-chip fol-" + (p.follows === true ? "yes" : p.follows === false ? "no" : "unk") }, t(p.follows === true ? "ldFolYes" : p.follows === false ? "ldFolNo" : "ldFolUnknown")),
+              p.clicked ? el("span", { class: "ld-chip clk" }, "🔗 " + t("ldClickYes")) : null),
+            // the line follows the page's direction; each word keeps its own (an Arabic word on an English page stays in place)
+            el("span", { class: "ld-sub" }, ...words.flatMap((w, i) => [i ? ", " : "", "“", el("bdi", {}, w), "”"]), words.length && names.length ? " · " : "", el("bdi", {}, names.join(" · ")))),
+          p.username ? el("a", { class: "btn sm ld-prof", href: "https://www.instagram.com/" + encodeURIComponent(p.username) + "/", target: "_blank", rel: "noopener" }, t("ldProfile") + " ↗") : null));
+        void g0;
+      });
+      if (rows.length > LD.shown) list.append(el("button", { class: "btn sm ld-more", type: "button", onclick: () => { LD.shown += 120; drawList(); } }, t("ldMore").replace("{n}", fmt(rows.length - LD.shown))));
+    }
+    drawList();
+  }
+
+  /* ---------- v1.25: point and fix ----------
+     Drag a line from PIX (bottom corner) onto anything on the page, like connecting two nodes, or press
+     "Point at something" and click it. A small box opens by that thing: say what should change, and the note
+     goes to PIX together with what you pointed at (its label, card, tab, hover-tip name and a CSS path). */
+  const PK = { mode: "", svg: null, path: null, dot: null, hl: null, chip: null, target: null, box: null, noclick: false, onMove: null, onClick: null, onKey: null };
+  const pkTxt = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  function pkHelpKey(n) {
+    for (const [sel, key] of HELP_MAP) { const m = n.closest && n.closest(sel); if (m) { const k = typeof key === "function" ? key(m) : key; if ((HELP.en || {})[k]) return k; } }
+    return "";
+  }
+  function pkLabel(n) {
+    // what the user sees first (a tab's title is a keyboard hint, not its name); the hints only when nothing is written on it
+    const shown = pkTxt(n.innerText || ""), own = n.getAttribute("aria-label") || n.dataset.tipTitle;
+    let s = pkTxt(own || (shown && shown.length <= 80 ? shown : "") || n.getAttribute("title") || n.getAttribute("placeholder") || n.getAttribute("alt") || shown || n.value || "");
+    if (!s && n.querySelector) { const im = n.querySelector("img[alt], [aria-label]"); if (im) s = pkTxt(im.getAttribute("alt") || im.getAttribute("aria-label")); }
+    return (s || n.tagName.toLowerCase()).slice(0, 160);
+  }
+  function pkSelector(n) {
+    const parts = [];
+    for (let x = n, i = 0; x && x.nodeType === 1 && i < 5; x = x.parentElement, i++) {
+      if (x.id) { parts.unshift("#" + x.id); break; }
+      let p = x.tagName.toLowerCase();
+      const cls = [...x.classList].filter((c) => !/^(on|in|out|active|pulse|swap|fresh|is-3d)$/.test(c)).slice(0, 2);
+      if (cls.length) p += "." + cls.join(".");
+      const sib = x.parentElement ? [...x.parentElement.children].filter((c) => c.tagName === x.tagName) : [];
+      if (sib.length > 1) p += `:nth-of-type(${sib.indexOf(x) + 1})`;
+      parts.unshift(p);
+    }
+    return parts.join(" > ");
+  }
+  function pkDescribe(n) {
+    const wrap = n.closest(".modal, .card, .drawer-panel, .tdy-day, .pref, header, section.view");
+    const head = wrap ? pkTxt((wrap.querySelector("h2, h3, .label.kicker") || {}).textContent).slice(0, 120) : "";
+    const key = pkHelpKey(n);
+    const withId = n.closest("[data-post], [data-plan], [data-id], [data-day]");
+    return { label: pkLabel(n), role: n.getAttribute("role") || n.tagName.toLowerCase(), card: head, view: state.view,
+      mode: state.view === "inbox" ? DM.mode : state.view === "posts" ? state.zview : "", modal: modal.open || "",
+      selector: pkSelector(n), help: key, helpTitle: key ? ((HELP.en || {})[key] || [""])[0] : "",
+      post: withId ? (withId.dataset.post || withId.dataset.id || withId.dataset.day || "") : "", plan: (withId && withId.dataset.plan) || ((state.data || {}).plan || {}).id || "",
+      html: (n.outerHTML || "").replace(/\s+/g, " ").slice(0, 600), lang: state.lang, size: innerWidth + "x" + innerHeight };
+  }
+  function pkOverlay() {
+    if (PK.svg) return;
+    const ns = "http://www.w3.org/2000/svg";
+    PK.svg = document.createElementNS(ns, "svg"); PK.svg.setAttribute("class", "pk-svg"); PK.svg.setAttribute("aria-hidden", "true");
+    PK.path = document.createElementNS(ns, "path"); PK.path.setAttribute("class", "pk-line");
+    PK.dot = document.createElementNS(ns, "circle"); PK.dot.setAttribute("r", "7"); PK.dot.setAttribute("class", "pk-dot");
+    const start = document.createElementNS(ns, "circle"); start.setAttribute("r", "5"); start.setAttribute("class", "pk-start");
+    PK.start = start;
+    PK.svg.append(PK.path, start, PK.dot);
+    PK.hl = el("div", { class: "pk-hl", "aria-hidden": "true", hidden: true });
+    PK.chip = el("div", { class: "pk-chip", "aria-hidden": "true", hidden: true });
+    document.body.append(PK.svg, PK.hl, PK.chip);
+    document.body.classList.add("pk-on");
+  }
+  function pkFrom() {
+    const f = $("#noteFab"); if (!f || f.offsetParent === null) return { x: innerWidth - 40, y: innerHeight - 40 };
+    const r = f.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + Math.min(r.height / 2, 30) };
+  }
+  function pkDraw(x, y) {
+    if (!PK.path) return;
+    const a = pkFrom(), k = Math.max(70, Math.abs(y - a.y) * 0.55), up = y < a.y ? -1 : 1;
+    PK.path.setAttribute("d", `M ${a.x} ${a.y} C ${a.x} ${a.y + up * k}, ${x} ${y - up * k}, ${x} ${y}`);     // a node-editor curve: leaves PIX, arrives at the target
+    PK.start.setAttribute("cx", a.x); PK.start.setAttribute("cy", a.y);
+    PK.dot.setAttribute("cx", x); PK.dot.setAttribute("cy", y);
+  }
+  const pkOurs = (n) => !n || n === document.body || n === document.documentElement || !!(n.closest && n.closest(".pk-svg, .pk-hl, .pk-chip, .pk-box, #noteFab, .tip, .toast"));
+  function pkTargetAt(x, y) {
+    const n = document.elementFromPoint(x, y);
+    if (pkOurs(n)) return null;
+    const pick = n.closest("button, a, input, select, textarea, label, [role=button], [role=tab], [role=listitem], .kpi, .ztile, .zrow, .ev, .daycard, .c, .pill, .zbadge, .chip, .net, .tdy-need, .tdy-post, .ld-row, .ix-row, .dm-th, li, h2, h3, img, video, canvas, .ring, .pref, .card > header") || n;
+    const r = pick.getBoundingClientRect();
+    return r.width * r.height > innerWidth * innerHeight * 0.55 ? n : pick;      // never the whole page: the thing under the pointer instead
+  }
+  function pkPlace() {
+    const n = PK.target; if (!n || !PK.hl) return;
+    if (!n.isConnected) { pkEnd(); return; }
+    const r = n.getBoundingClientRect();
+    Object.assign(PK.hl.style, { left: r.left - 4 + "px", top: r.top - 4 + "px", width: r.width + 8 + "px", height: r.height + 8 + "px" });
+    PK.hl.hidden = false;
+    PK.chip.textContent = "🎯 " + pkLabel(n).slice(0, 60);
+    PK.chip.hidden = !!PK.box;
+    const cw = Math.min(280, PK.chip.offsetWidth || 200);
+    PK.chip.style.left = Math.max(8, Math.min(innerWidth - cw - 8, r.left)) + "px";
+    PK.chip.style.top = Math.max(8, r.top - 34) + "px";
+    if (PK.box) {
+      const bw = PK.box.offsetWidth, bh = PK.box.offsetHeight, below = r.bottom + 12 + bh < innerHeight - 8;
+      const top = below ? r.bottom + 12 : Math.max(8, r.top - bh - 12);
+      PK.box.style.left = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)) + "px";
+      PK.box.style.top = Math.min(innerHeight - bh - 8, top) + "px";
+      const br = PK.box.getBoundingClientRect();
+      pkDraw(br.left + br.width / 2, below ? br.top : br.bottom);
+    }
+  }
+  function pkHover(x, y) {
+    pkDraw(x, y);
+    const n = pkTargetAt(x, y);
+    if (n !== PK.target) { PK.target = n; if (n) pkPlace(); else { PK.hl.hidden = true; PK.chip.hidden = true; } }
+  }
+  function pkEnd() {
+    if (PK.onMove) removeEventListener("pointermove", PK.onMove, true);
+    if (PK.onClick) removeEventListener("click", PK.onClick, true);
+    if (PK.onKey) removeEventListener("keydown", PK.onKey, true);
+    removeEventListener("scroll", pkPlace, true); removeEventListener("resize", pkPlace);
+    [PK.svg, PK.hl, PK.chip, PK.box].forEach((x) => x && x.remove());
+    Object.assign(PK, { mode: "", svg: null, path: null, dot: null, hl: null, chip: null, target: null, box: null, onMove: null, onClick: null, onKey: null });
+    document.body.classList.remove("pk-on", "pk-picking");
+  }
+  function pkBegin(mode) {
+    if (PK.mode) pkEnd();
+    if (modal.open && modal.open !== "note") { /* point at things inside a window too */ }
+    PK.mode = mode; pkOverlay();
+    PK.onKey = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); pkEnd(); } };
+    addEventListener("keydown", PK.onKey, true);
+    addEventListener("scroll", pkPlace, true); addEventListener("resize", pkPlace);
+  }
+  function pkPick() {                 // "Point at something": click the thing (or Esc)
+    if (modal.open === "note") closeModal();
+    pkBegin("pick");
+    document.body.classList.add("pk-picking");
+    toast("🎯 " + t("pkPick"));
+    PK.onMove = (e) => { if (!PK.box) pkHover(e.clientX, e.clientY); };
+    PK.onClick = (e) => {
+      if (PK.box || !PK.mode) return;
+      if (e.target.closest && e.target.closest(".pk-box")) return;
+      e.preventDefault(); e.stopPropagation();
+      const n = pkTargetAt(e.clientX, e.clientY);
+      if (n) pkAsk(n);
+    };
+    addEventListener("pointermove", PK.onMove, true);
+    setTimeout(() => PK.mode && addEventListener("click", PK.onClick, true), 0);
+  }
+  function pkAsk(n) {
+    PK.target = n; document.body.classList.remove("pk-picking");
+    if (PK.onMove) { removeEventListener("pointermove", PK.onMove, true); PK.onMove = null; }
+    const info = pkDescribe(n);
+    const ta = el("textarea", { rows: 3, dir: "auto", maxlength: "2000", placeholder: t("pkPh"), "aria-label": t("pkAsk") });
+    const send = el("button", { class: "btn on sm pk-send", type: "button", disabled: "" }, t("pkSend"));
+    ta.addEventListener("input", () => { send.disabled = !ta.value.trim(); });
+    const doSend = async () => {
+      if (!ta.value.trim()) return;
+      send.disabled = true;
+      try {
+        await post("/api/note", { text: "🎯 [" + info.label.slice(0, 80) + "] " + ta.value.trim(), target: info });
+        pkEnd(); toast("✓ " + t("pkSent")); if (typeof dockPose === "function") dockPose("point", 1800);
+      } catch (e) { toast(e.message); send.disabled = false; }
+    };
+    send.addEventListener("click", doSend);
+    enterSends(ta, doSend);
+    PK.box = el("div", { class: "pk-box", role: "dialog", "aria-label": t("pkTitle") },
+      el("div", { class: "label kicker" }, "🎯 " + t("pkTitle")),
+      el("div", { class: "pk-at" }, el("small", { class: "hint" }, t("pkAt")), el("b", { dir: "auto" }, info.label.slice(0, 90)),
+        info.card && info.card !== info.label ? el("small", { class: "hint", dir: "auto" }, info.card) : null),
+      el("label", { class: "pk-q" }, t("pkAsk")), ta,
+      el("div", { class: "actions" }, el("button", { class: "btn sm", type: "button", onclick: pkEnd }, t("close")), send));
+    document.body.append(PK.box);
+    PK.chip.hidden = true;
+    pkPlace();
+    setTimeout(() => ta.focus(), 30);
+  }
+  (function pkDock() {               // drag from PIX: the line follows the pointer; let go on the thing you mean
+    const fab = $("#noteFab"); if (!fab) return;
+    let st = null;
+    fab.addEventListener("pointerdown", (e) => { if (e.button !== 0) return; st = { x: e.clientX, y: e.clientY, id: e.pointerId, drag: false }; });
+    addEventListener("pointermove", (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      if (!st.drag && Math.hypot(e.clientX - st.x, e.clientY - st.y) > 14) {
+        st.drag = true; pkBegin("drag"); try { fab.setPointerCapture(e.pointerId); } catch (x) {}
+        if (typeof dockPose === "function") dockPose("point");
+      }
+      if (st.drag && !PK.box) { e.preventDefault(); pkHover(e.clientX, e.clientY); }
+    }, { passive: false });
+    const up = (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const was = st.drag; st = null;
+      try { fab.releasePointerCapture(e.pointerId); } catch (x) {}
+      if (!was) return;
+      PK.noclick = true; setTimeout(() => { PK.noclick = false; }, 80);
+      const n = e.type === "pointerup" ? pkTargetAt(e.clientX, e.clientY) : null;
+      if (n) pkAsk(n); else pkEnd();
+    };
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    document.addEventListener("click", (e) => { if (PK.noclick && e.target.closest && e.target.closest("#noteFab")) { e.preventDefault(); e.stopPropagation(); } }, true);
+  })();
+
   /* ---------- data ---------- */
   // Redraw only when something actually changed; a redraw would otherwise
   // restart every entrance animation on the page (the "jumping" effect).
@@ -8056,13 +8612,13 @@
   }
   function localStorageLang() { try { return localStorage.getItem("bps.lang"); } catch (e) { return null; } }
 
-  const toContent = () => { const tb = $(".tabs"); if (tb && innerWidth > 700 && tb.getBoundingClientRect().top > 140) window.scrollTo({ top: scrollY + tb.getBoundingClientRect().top - 72, behavior: reduced ? "auto" : "smooth" }); };
-  document.querySelectorAll(".tab[data-view]").forEach((b) => { b.addEventListener("click", () => { go(b.dataset.view); toContent(); }); b.title = t("kbTabs"); });
-  document.addEventListener("keydown", (e) => {                 // 1-5: switch tabs (never while typing or in a window)
+  const toContent = () => { const tb = $(".tabs"); if (Date.now() < HERO.busy) return; if (tb && innerWidth > 700 && tb.getBoundingClientRect().top > 140) window.scrollTo({ top: scrollY + tb.getBoundingClientRect().top - 72, behavior: reduced ? "auto" : "smooth" }); };
+  document.querySelectorAll(".tab[data-view]").forEach((b) => { b.addEventListener("click", () => { heroAutoFold(); go(b.dataset.view); toContent(); }); b.title = t("kbTabs"); });
+  document.addEventListener("keydown", (e) => {                 // 1-6: switch tabs (never while typing or in a window)
     if (e.ctrlKey || e.metaKey || e.altKey || modal.open || !$("#palette").hidden || !$("#drawer").hidden) return;
     const tg = e.target; if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
-    const v = ["post", "posts", "plan", "growth", "inbox"][+e.key - 1];
-    if (v && /^[1-5]$/.test(e.key)) { e.preventDefault(); go(v); toContent(); }
+    const v = TABS[+e.key - 1];
+    if (v && /^[1-6]$/.test(e.key)) { e.preventDefault(); heroAutoFold(); go(v); toContent(); }
   });
   ["#noteTop", "#noteTab"].forEach((id) => $(id).addEventListener("click", () => $("#noteFab").click()));
   $("#langBtn").addEventListener("click", () => { state.langChosen = true; state.lang = state.lang === "ar" ? "en" : "ar"; try { localStorage.setItem("bps.lang", state.lang); } catch (e) {} renderAll(); });
@@ -8307,6 +8863,22 @@
       ppLike: ["Like", "Likes it as your account. Instagram allows this only for accounts connected through Facebook Login; if yours isn't, the hearts hide and a message says why."],
       ixTab: ["Interactions", "One list of what people did, newest first: comments, replies, messages waiting for you, and mentions. Read only when you open it or press Check now."],
       ixCheck: ["Check now", "Reads your posts' comment counts, the newest messages and the mentions now (a few requests, a few seconds). Nothing here checks in the background."],
+      hfFold: ["The header", "Big on your first visit of the day, then a slim strip: your growth curve, what needs you, your next post (click it for Today) and your live numbers, so your work starts at the top. ⌃ folds it, ⌄ opens it; open stays open until you fold it again."],
+      tabToday: ["Today", "Start here: everything that needs you now (a failed post, a draft not in Zernio, comments and messages waiting, Trial Reels at 3 days, posts that arrived), then the next 7 days. Press 1."],
+      tdyNeeds: ["Needs you", "Most urgent first. Each line has one button that takes you straight to it. When nothing needs you, it says All clear."],
+      tdyUp: ["Coming up", "Your next 7 days on this computer's clock: every post with its time, type and networks. Click one to open it. A day with no post shows Plan a post."],
+      tdyPlan: ["Plan a post", "Opens that day: put your open draft there, start a new post for it, or have PIX draft one from an idea."],
+      tdyQuick: ["Start something", "The everyday starts in one place: a new post, a batch, an image, a note to PIX, or point at something on the page."],
+      tdyMode: ["Simple or Pro", "Simple shows the everyday tools and hides the advanced ones (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change list, Growth per network, Audience, the build number). Pro shows everything. Nothing is switched off; switch any time."],
+      ldTab: ["Leads", "Everyone who asked for one of your DM gifts: who got it, who follows you, who opened the link. Download them as a CSV. It stays on this computer."],
+      ldSeg: ["Filter people", "All, Got the gift, Opened the link (Zernio's tracked link button), Follow you (only when Instagram or Zernio said so), or Not yet (asked to follow first, failed or not sent)."],
+      ldGift: ["Which gift", "Show the people of one gift (one DM automation) only."],
+      ldCsv: ["Download CSV", "Saves the people you see now (filter, gift and search) as a spreadsheet: username, profile link, status, follows, opened the link, gifts, words, first and last time. Arabic names show correctly in Excel."],
+      ldRead: ["Read again", "Asks Zernio for every gift list again now. Lists that didn't change aren't read again, so it's quick."],
+      ldRow: ["One person", "Their status, whether they follow you and opened the link, the words they commented and which gifts. Profile ↗ opens them on Instagram."],
+      pkDock: ["PIX", "Click (or press N) to write to PIX. Drag from PIX to anything on the page to point at it: a line follows your mouse, let go on the thing you mean and say what should change."],
+      pkPoint: ["Point at something", "Click it, then click anything on the page (Esc cancels). A small box opens by it: write what should change and PIX gets your note together with exactly what you pointed at."],
+      pkBox: ["Point and fix", "Your note goes to PIX with what you pointed at: its label, card, tab and where it is on the page, so you don't have to describe it."],
       cancelBtn: ["Cancel", "Scheduled: removed from Zernio so it never goes out (the draft stays). Published: removed where the network allows; Instagram posts are deleted in the Instagram app. You type cancel to confirm."],
     },
     ar: {
@@ -8535,11 +9107,29 @@
       ppLike: ["لايك", "يسوي لايك باسم حسابك. انستقرام يسمح بهالشي بس للحسابات المربوطة عن طريق Facebook Login؛ وإذا حسابك مو جذي، القلوب تختفي ورسالة تقول ليش."],
       ixTab: ["التفاعلات", "قائمة وحدة بكل اللي سووه الناس، الأحدث أول: تعليقات، ردود، رسايل تنتظرك، ومنشن. تنقرا بس لما تفتحها أو تضغط «شيّك الحين»."],
       ixCheck: ["شيّك الحين", "يقرا عدد تعليقات بوستاتك وأحدث الرسايل والمنشن الحين (كم طلب، كم ثانية). وما في شي هني يشيّك بالخلفية."],
+      hfFold: ["الهيدر", "كبير بأول زيارة باليوم، وبعدها شريط رفيع: منحنى نموك، شنو يحتاجك، بوستك الجاي (اضغطه يوديك لـاليوم) وأرقامك الحية، فشغلك يبدأ من فوق. ⌃ تطويه، و⌄ تفتحه؛ وإذا فتحته يبقى مفتوح لين ما تطويه."],
+      tabToday: ["اليوم", "ابدأ من هني: كل شي يحتاجك الحين (بوست فشل، مسودة مو بـZernio، تعليقات ورسايل تنتظر، ريلز تجريبية صار لها ٣ أيام، بوستات وصلت)، وبعدها السبعة أيام الجاية. اضغط 1."],
+      tdyNeeds: ["يحتاجك", "الأهم أول. كل سطر فيه زر واحد يوديك له على طول. وإذا ما في شي يحتاجك، يقول كل شي تمام."],
+      tdyUp: ["الجاي", "السبعة أيام الجاية على ساعة جهازك: كل بوست بوقته ونوعه ومنصاته. اضغط عليه عشان تفتحه. واليوم اللي ما فيه بوست يبين «خطط بوست»."],
+      tdyPlan: ["خطط بوست", "يفتح هاليوم: حط مسودتك المفتوحة فيه، أو ابدأ بوست جديد له، أو خل PIX يكتب واحد من فكرة."],
+      tdyQuick: ["ابدأ شي", "البدايات اليومية بمكان واحد: بوست جديد، دفعة، صورة، رسالة لـPIX، أو أشّر على شي بالصفحة."],
+      tdyMode: ["بسيط أو احترافي", "البسيط يبين الأدوات اليومية ويخفي المتقدمة (اختبار الهوك، إعادة النشر، الستوري من بوست، الريلز التجريبية، عرض البروفايل، التفاعلات، قائمة التغييرات، النمو لكل منصة، الجمهور، رقم البناء). الاحترافي يبين كل شي. ولا شي ينطفي؛ بدّل متى ما تبي."],
+      ldTab: ["المهتمين", "كل اللي طلبوا وحدة من هداياك بالخاص: منو وصلته، منو يتابعك، ومنو فتح الرابط. نزّلهم كملف CSV. كل شي يبقى على جهازك."],
+      ldSeg: ["فلتر الناس", "الكل، وصلتهم الهدية، فتحوا الرابط (زر الرابط اللي يتتبعه Zernio)، يتابعونك (بس إذا انستقرام أو Zernio قالوا)، أو للحين لا (طلبنا يتابعون أول، فشل، أو ما انرسل)."],
+      ldGift: ["أي هدية", "اعرض ناس هدية وحدة بس (أتمتة رسائل وحدة)."],
+      ldCsv: ["نزّل CSV", "يحفظ الناس اللي تشوفهم الحين (الفلتر والهدية والبحث) كجدول: اليوزر، رابط البروفايل، الحالة، يتابع، فتح الرابط، الهدايا، الكلمات، أول وآخر مرة. الأسماء العربية تطلع صح بالإكسل."],
+      ldRead: ["اقرا من جديد", "يطلب من Zernio كل قوائم الهدايا الحين. القوائم اللي ما تغيّرت ما تنقرا مرة ثانية، فيخلص بسرعة."],
+      ldRow: ["شخص واحد", "حالته، إذا يتابعك وفتح الرابط، الكلمات اللي علّق فيها وأي هدايا. «البروفايل ↗» يفتحه بانستقرام."],
+      pkDock: ["PIX", "اضغط (أو N) عشان تكتب لـPIX. واسحب من PIX لأي شي بالصفحة عشان تأشّر عليه: خط يلحق الماوس، فكّه على الشي اللي تقصده وقول شنو لازم يتغيّر."],
+      pkPoint: ["أشّر على شي", "اضغطه، وبعدين اضغط أي شي بالصفحة (Esc يلغي). يطلع مربع صغير جنبه: اكتب شنو لازم يتغيّر، ويوصل PIX رسالتك مع الشي اللي أشّرت عليه بالضبط."],
+      pkBox: ["أشّر وصلّح", "رسالتك توصل PIX مع الشي اللي أشّرت عليه: اسمه، الكارت، التبويب، ومكانه بالصفحة، فما تحتاج توصفه."],
       cancelBtn: ["إلغاء", "المجدول: ينشال من Zernio وما ينزل (والمسودة تظل). المنشور: ينشال إذا المنصة تسمح؛ بوستات Instagram تنحذف من تطبيق Instagram. تكتب cancel للتأكيد."],
     },
   };
   // where each tip applies (first match wins, most specific first)
   const HELP_MAP = [
+    ["#heroFold, .hero-mini, #heroNote", "hfFold"], [".tab[data-view=today]", "tabToday"], [".tdy-needs", "tdyNeeds"], [".tdy-plan", "tdyPlan"], [".tdy-up", "tdyUp"], [".tdy-point", "pkPoint"], [".tdy-quick", "tdyQuick"], [".tdy-mode, .mode-pref", "tdyMode"],
+    [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
     [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
     [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"], [".dm-dot", "dmDot"],
     [".zview-profile", "pfTab"], [".pf-refresh", "pfRefresh"], [".pf-tile", "pfTile"], [".pp-send", "ppSend"], [".pp-like, .pp-like-post", "ppLike"], [".ix-tab", "ixTab"], [".ix-check", "ixCheck"],

@@ -33,6 +33,7 @@ class FakeZernio:
         self.calls: list[dict] = []
         self.posts: dict[str, dict] = {}
         self.automations: dict[str, dict] = {}
+        self.auto_logs: dict[str, list[dict]] = {}           # automation id -> its log rows, newest first (GET …/logs pages them)
         self.comment_posts: list[dict] = []                  # GET /inbox/comments: posts with their comment counts
         self.comments: dict[str, list[dict]] = {}            # post id -> its comment rows, newest first (replies inside)
         self.authors: dict[str, dict] = {}                   # reply id -> the author the API gives when asked for that reply alone
@@ -184,6 +185,13 @@ class FakeZernio:
                 a = {"id": aid, **body, "isActive": True}
                 self.automations[aid] = a
                 return 201, {"automation": a}
+        if parts[:1] == ["comment-automations"] and len(parts) == 3 and parts[2] == "logs" and m == "GET":
+            limit, skip = int((q.get("limit") or ["50"])[0]), int((q.get("skip") or ["0"])[0])
+            if limit > 200:                                  # the real API's own limit
+                return 400, {"error": "limit: Too big: expected number to be <=200"}
+            rows = self.auto_logs.get(parts[1], [])
+            return 200, {"success": True, "logs": rows[skip:skip + limit],
+                         "pagination": {"total": len(rows), "limit": limit, "skip": skip, "hasMore": skip + limit < len(rows)}}
         if parts[:1] == ["comment-automations"] and len(parts) == 2:
             aid = parts[1]
             if m == "DELETE":

@@ -200,7 +200,18 @@ function shadowTexture() {
   g.fillStyle = rg; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t;
 }
 
+// Asked once: can this browser draw WebGL at all? (Without it three.js fills the console with errors on every try.)
+let canGL = null;
+function hasGL() {
+  if (canGL === null) {
+    try { const c = document.createElement("canvas"), x = c.getContext("webgl2") || c.getContext("webgl");
+      canGL = !!x; if (x) { const l = x.getExtension("WEBGL_lose_context"); l && l.loseContext(); } } catch (e) { canGL = false; }
+  }
+  return canGL;
+}
+
 function mount(host, opts = {}) {
+  if (!hasGL()) return null;                                  // the flat pictures stay
   let gl;
   try { gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); } catch (e) { return null; }
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

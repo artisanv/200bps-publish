@@ -17,7 +17,7 @@ async function replies() {
     const tag = `${w}px ${theme} ${lang}`;
     p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
     p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
-    await p.evaluateOnNewDocument((l) => { try { localStorage.setItem('bps.lang', l); localStorage.setItem('bps.view', 'inbox'); } catch (e) {} }, lang);
+    await p.evaluateOnNewDocument((l) => { try { localStorage.setItem('bps.lang', l); sessionStorage.setItem('bps.view', 'inbox'); } catch (e) {} }, lang);
     await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
     await p.evaluate((th) => { document.documentElement.dataset.theme = th; }, theme);
     await p.evaluate(() => document.querySelector('.tab[data-view=inbox]').click()); await wait(700);
@@ -152,7 +152,7 @@ async function v124() {
     const open = async (store) => { const p = await b.newPage(); await p.setViewport({ width: w, height: h });
       p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
       p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
-      await p.evaluateOnNewDocument((l, st) => { try { localStorage.setItem('bps.lang', l); Object.entries(st).forEach(([k, x]) => localStorage.setItem(k, x)); } catch (e) {} }, lang, store);
+      await p.evaluateOnNewDocument((l, st) => { try { localStorage.setItem('bps.lang', l); Object.entries(st).forEach(([k, x]) => (k === 'bps.view' ? sessionStorage : localStorage).setItem(k, x)); } catch (e) {} }, lang, store);
       await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
       return p; };
     const junk = (p, sel) => p.evaluate((s) => /\b(null|undefined|NaN)\b/.test((document.querySelector(s) || {}).innerText || ''), sel);
@@ -235,8 +235,123 @@ async function v124() {
   console.log(JSON.stringify(report));
 }
 
+// mode "v125": Today (the first tab: what needs you, the next 7 days), Simple / Pro, Inbox → Leads (filters, CSV)
+// and point-and-fix (Point at something + click, and a drag from PIX), in English and Arabic, desktop and phone.
+async function v125() {
+  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const report = { errors: [], views: [] };
+  const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
+  for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
+    const tag = `${w}px ${lang}`, first = !report.views.length, v = { tag };
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+    const sent = [];
+    p.on('request', (r) => { if (r.method() === 'POST' && /\/api\/(note|leads|uimode)$/.test(r.url())) { try { sent.push({ path: r.url().split('/api/')[1], body: JSON.parse(r.postData()) }); } catch (e) {} } });
+    await p.evaluateOnNewDocument((l, th) => { try { localStorage.setItem('bps.lang', l); localStorage.setItem('bps.theme', th); localStorage.setItem('bps.view', 'posts'); localStorage.setItem('bps.ibxMode', 'comments');
+      if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', 1); localStorage.removeItem('bps.heroDay'); localStorage.removeItem('bps.heroPin'); } } catch (e) {} }, lang, theme);   // each page: the first visit today
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+    const spill = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const junk = (sel) => p.evaluate((s) => /\b(null|undefined|NaN)\b/.test((document.querySelector(s) || {}).innerText || ''), sel);
+    // Today opens first on a new visit (an old stored tab doesn't win)
+    await until(p, () => document.querySelectorAll('.tdy-day').length === 7, 8000);
+    v.today = await p.evaluate(() => ({ view: (document.querySelector('.tab[aria-selected=true]') || {}).dataset.view, firstTab: document.querySelector('.tabs .tab').dataset.view,
+      needs: [...document.querySelectorAll('.tdy-need')].map((n) => n.dataset.k), days: document.querySelectorAll('.tdy-day').length,
+      gaps: document.querySelectorAll('.tdy-day.gap').length, posts: document.querySelectorAll('.tdy-post').length,
+      sum: (document.querySelector('.tdy-sum') || {}).textContent || '', quick: document.querySelectorAll('.tdy-q').length }));
+    v.today.junk = await junk('#today'); v.today.spill = await spill();
+    await p.screenshot({ path: `${out}/today_${lang}_${w}.png`, fullPage: true });
+    // the header: big on the first visit of the day; the first tab change folds it into a slim strip
+    const hero = () => p.evaluate(() => ({ folded: document.documentElement.classList.contains('hero-folded'), h: Math.round(document.querySelector('#hero').getBoundingClientRect().height),
+      btn: document.querySelector('#heroFold').getAttribute('aria-expanded'), mini: getComputedStyle(document.querySelector('.hero-mini')).display !== 'none',
+      top: Math.round(document.querySelector('.topbar').getBoundingClientRect().height), listen: getComputedStyle(document.querySelector('#listenPill')).display !== 'none',
+      dot: getComputedStyle(document.querySelector('#brandDot')).display !== 'none',
+      note: getComputedStyle(document.querySelector('#heroNote')).display !== 'none' ? document.querySelector('#heroNote').textContent : '' }));
+    v.hero = { first: await hero() };
+    // the key 3 still goes to Posts (tabs are 1-6 now)
+    await p.keyboard.press('3'); await wait(700);
+    v.key3 = await p.evaluate(() => document.querySelector('.tab[aria-selected=true]').dataset.view);
+    v.hero.afterTab = await hero();
+    await p.screenshot({ path: `${out}/strip_${lang}_${w}.png` });
+    await p.evaluate(() => document.querySelector('#heroNote').click()); await wait(500);       // the strip's line opens Today
+    v.hero.noteGoes = await p.evaluate(() => document.querySelector('.tab[aria-selected=true]').dataset.view);
+    await p.evaluate(() => document.querySelector('.tab[data-view=posts]').click()); await wait(400);
+    await p.keyboard.press('1'); await wait(400);
+    if (first) {                                     // Simple hides the advanced tools; Pro brings them back (saved in the workspace)
+      const shown = () => p.evaluate(() => ({ trials: getComputedStyle(document.querySelector('#zTrials')).display !== 'none', mode: document.documentElement.dataset.mode,
+        ixTab: !!document.querySelector('.ix-tab') && getComputedStyle(document.querySelector('.ix-tab')).display !== 'none',
+        ldTab: !!document.querySelector('.ld-tab') && getComputedStyle(document.querySelector('.ld-tab')).display !== 'none' }));
+      v.pro = await shown();
+      await p.evaluate(() => document.querySelectorAll('.tdy-mode button')[0].click()); await until(p, () => document.documentElement.dataset.mode === 'simple', 5000); await wait(300);
+      v.simple = await shown();
+      v.simpleMore = await p.evaluate(() => ({ net: getComputedStyle(document.querySelector('#netTabs')).display !== 'none',
+        audience: getComputedStyle(document.querySelector('#demo').closest('.card')).display !== 'none', ver: getComputedStyle(document.querySelector('#topVersion')).display !== 'none' }));
+      await p.reload({ waitUntil: 'domcontentloaded' }); await wait(2500);
+      v.simpleAfterReload = await shown();
+      v.hero.reload = await hero();                                  // later the same day: the strip from the start
+      await p.evaluate(() => document.querySelector('#heroFold').click()); await wait(700);
+      v.hero.opened = await hero();
+      await p.reload({ waitUntil: 'domcontentloaded' }); await wait(2500);
+      v.hero.keptOpen = await hero();                                // opened by hand: stays open
+      await p.evaluate(() => document.querySelector('#heroFold').click()); await wait(700);
+      v.hero.foldedAgain = await hero();
+      await p.evaluate(() => document.querySelectorAll('.tdy-mode button')[1].click()); await until(p, () => document.documentElement.dataset.mode === 'pro', 5000); await wait(300);
+      v.proAgain = await shown();
+    }
+    // Inbox → Leads
+    await p.evaluate(() => document.querySelector('.tab[data-view=inbox]').click()); await wait(500);
+    await p.evaluate(() => document.querySelector('#ibxMode .ld-tab').click());
+    v.ldLoaded = await until(p, () => document.querySelectorAll('.ld-row').length > 0, 15000);
+    v.ld = await p.evaluate(() => ({ rows: document.querySelectorAll('.ld-row').length, funnel: (document.querySelector('.ld-funnel') || {}).textContent || '',
+      filters: [...document.querySelectorAll('.ld-f')].map((x) => x.textContent), first: (document.querySelector('.ld-row .ld-top b') || {}).textContent || '',
+      more: !!document.querySelector('.ld-more'), html: !!document.querySelector('.ld-list img') || !!window.__bpsInjected3,
+      hidden: document.querySelector('#ibxComments').hidden && document.querySelector('#dmView').hidden }));
+    v.ld.junk = await junk('#ldView'); v.ld.spill = await spill();
+    await p.screenshot({ path: `${out}/leads_${lang}_${w}.png` });
+    await p.evaluate(() => document.querySelector('.ld-f[data-f=clicked]').click()); await wait(300);
+    v.ld.clicked = await p.evaluate(() => document.querySelectorAll('.ld-row').length);
+    await p.evaluate(() => document.querySelector('.ld-f[data-f=all]').click()); await wait(300);
+    await p.type('.ld-q', 'noura'); await wait(300);
+    v.ld.search = await p.evaluate(() => [...document.querySelectorAll('.ld-row .ld-top b')].map((x) => x.textContent));
+    if (first) { await p.evaluate(() => document.querySelector('.ld-csv').click()); await wait(1200); }
+    await p.evaluate(() => document.querySelector('#ibxMode .btn').click()); await wait(300);       // back to Comments for the next visit
+    // point and fix: "Point at something", then click a tab
+    await p.evaluate(() => document.querySelector('.tab[data-view=today]').click()); await wait(500);
+    await p.evaluate(() => document.querySelector('.tdy-point').click()); await wait(400);
+    const at = await p.evaluate(() => { const r = document.querySelector('.tab[data-view=plan]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await p.mouse.move(at[0], at[1], { steps: 6 }); await wait(200);
+    v.pk = { chip: await p.evaluate(() => (document.querySelector('.pk-chip:not([hidden])') || {}).textContent || '') };
+    await p.mouse.click(at[0], at[1]); await wait(400);
+    v.pk.box = await p.evaluate(() => ({ open: !!document.querySelector('.pk-box'), label: (document.querySelector('.pk-box .pk-at b') || {}).textContent || '',
+      stillToday: document.querySelector('.tab[aria-selected=true]').dataset.view }));
+    v.pk.boxSpill = await p.evaluate(() => { const r = document.querySelector('.pk-box').getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight; });
+    await p.screenshot({ path: `${out}/point_${lang}_${w}.png` });
+    if (first) {
+      await p.type('.pk-box textarea', 'Make the Plan tab clearer');
+      await p.evaluate(() => document.querySelector('.pk-send').click()); await wait(900);
+      v.pk.closed = await p.evaluate(() => !document.querySelector('.pk-box') && !document.querySelector('.pk-svg'));
+      // drag a line from PIX onto the Growth tab: the box opens there; the chat does not
+      const fab = await p.evaluate(() => { const r = document.querySelector('#noteFab').getBoundingClientRect(); return [r.left + r.width / 2, r.top + Math.min(r.height / 2, 30)]; });
+      const to = await p.evaluate(() => { const r = document.querySelector('.tab[data-view=growth]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      await p.mouse.move(fab[0], fab[1]); await p.mouse.down(); await p.mouse.move(to[0], to[1], { steps: 14 }); await wait(150);
+      v.pk.line = await p.evaluate(() => !!document.querySelector('.pk-svg .pk-line') && (document.querySelector('.pk-line').getAttribute('d') || '').startsWith('M'));
+      await p.mouse.up(); await wait(500);
+      v.pk.drag = await p.evaluate(() => ({ open: !!document.querySelector('.pk-box'), label: (document.querySelector('.pk-box .pk-at b') || {}).textContent || '',
+        chat: !document.querySelector('#modal').hidden }));
+      await p.keyboard.press('Escape'); await wait(300);
+      v.pk.esc = await p.evaluate(() => !document.querySelector('.pk-box') && !document.querySelector('.pk-svg'));
+    } else { await p.keyboard.press('Escape'); await wait(200); }
+    v.sent = sent;
+    report.views.push(v);
+    await p.close();
+  }
+  await b.close();
+  console.log(JSON.stringify(report));
+}
+
 if (mode === 'replies') replies().catch(fail);
 else if (mode === 'v124') v124().catch(fail);
+else if (mode === 'v125') v125().catch(fail);
 else if (mode === 'sort') sortCheck().catch(fail);
 else (async () => {
   const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });

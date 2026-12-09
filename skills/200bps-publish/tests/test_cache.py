@@ -71,7 +71,8 @@ class KeptAnswers(Here):
         self.assertEqual([p for p in self.gets() if p.startswith("/inbox/comments/")], ["/inbox/comments/kp1"])
         for kind in ("comments", "auto_log", "dm_threads"):       # only these may outlive a refresh the user asked for, each with proof
             self.assertIn(kind, self.zcache.TTL)
-        self.assertEqual(sorted(self.zcache.FORCED), ["comments", "dm_tail", "dm_threads", "insights_prev"])     # each has proof
+        # each has proof (lead_log: a gift's whole log, kept while that automation's counters are the same)
+        self.assertEqual(sorted(self.zcache.FORCED), ["comments", "dm_tail", "dm_threads", "insights_prev", "lead_log"])
         for never in ("posts", "accounts", "comment_posts", "automations"):
             self.assertNotIn(never, self.zcache.TTL, f"{never} must always be read fresh")
 

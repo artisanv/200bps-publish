@@ -48,6 +48,7 @@ class Workspace(unittest.TestCase):
             "language": "en", "timezone": "Asia/Kuwait", "platforms": ["instagram", "linkedin"], "profile_id": PROFILE,
             "accounts": {"instagram": {"id": IG, "username": "test.account"}, "linkedin": {"id": LI, "username": "Test Person"}},
             "keywords": ["Claude Code"], "instagram": {"trial_reels": False, "trial_graduation": "SS_PERFORMANCE"},
+            "ui": {"mode": "pro"},          # an existing user: every tool shows (test_v125 checks how a new workspace starts)
         }))
         cls.env = {**os.environ, "BPS_WORKSPACE": str(cls.ws), "ZERNIO_BASE_URL": cls.fz.base,
                    "ZERNIO_API_KEY": f"sk_test_{'0' * 40}", "PYTHONDONTWRITEBYTECODE": "1",

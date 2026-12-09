@@ -125,6 +125,14 @@ def post_kind(platform, media_type, product, count, item_types, url="") -> str:
     return "post"
 
 
+def norm_automation(a: dict) -> dict:
+    """One Zernio DM automation, as the dashboard keeps it (cache.json → automations)."""
+    return {"id": a.get("id") or a.get("_id"), "name": a.get("name"), "keywords": a.get("keywords", []), "active": a.get("isActive", True),
+            "followGate": bool(a.get("followGate")), "postId": a.get("platformPostId") or a.get("postId"),
+            "message": a.get("dmMessage") or "", "buttons": a.get("buttons") or [], "stats": a.get("stats") or {},
+            "zPostId": a.get("postId") if a.get("platformPostId") else None}
+
+
 def _auto_log(z, section, automations: list[dict], post_ids: set, forced: bool = False) -> dict:
     """What Zernio's DM automations already did with each comment, so the Inbox
     doesn't list them as waiting: {commentId: {how, error, at, consumed}}.
@@ -1065,12 +1073,7 @@ def _build(forced: bool = False) -> dict:
     out["commentPosts"] = cposts
 
     au = section("automations", lambda: z.automations(cfg.get("profile_id")))
-    out["automations"] = [
-        {"id": a.get("id") or a.get("_id"), "name": a.get("name"), "keywords": a.get("keywords", []), "active": a.get("isActive", True),
-         "followGate": bool(a.get("followGate")), "postId": a.get("platformPostId") or a.get("postId"),
-         "message": a.get("dmMessage") or "", "buttons": a.get("buttons") or [], "stats": a.get("stats") or {}, "zPostId": a.get("postId") if a.get("platformPostId") else None}
-        for a in _items(au)
-    ]
+    out["automations"] = [norm_automation(a) for a in _items(au)]
     out["autoLog"] = _auto_log(z, section, out["automations"], {c["postId"] for c in comments}, forced)
     # What you did yourself in Instagram (or Facebook): replied under the comment,
     # @mentioned them in your own comment, or wrote to them in DMs afterwards.

@@ -1,8 +1,8 @@
 {
- "version": "1.24.0",
- "build": "2026-12-08T18:56Z",
- "date": "2026-12-08",
- "notes": "Profile view (browse your live posts, read comments as a conversation, reply, comment, like), Interactions on demand, and unread numbers that clear when you open a conversation",
- "notes_ar": "عرض البروفايل (تصفح بوستاتك النازلة، اقرا التعليقات كمحادثة، رد، علّق، لايك)، التفاعلات عند الطلب، وأرقام «مو مقروءة» تروح لما تفتح المحادثة",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.24.0"
+ "version": "1.25.0",
+ "build": "2026-12-09T18:23Z",
+ "date": "2026-12-09",
+ "notes": "v1.25.0: Today first tab, Simple or Pro, point and fix, Inbox Leads with CSV, a calmer screen",
+ "notes_ar": "v1.25.0: تبويب اليوم، بسيط أو احترافي، أشّر وصلّح، المهتمين مع CSV، وشاشة أهدى",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.0"
 }

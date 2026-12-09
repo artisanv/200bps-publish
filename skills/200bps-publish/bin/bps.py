@@ -178,6 +178,14 @@ def main() -> None:
     pfp.add_argument("--account", default=""); pfp.add_argument("--cursor", default=""); pfp.add_argument("--post", default="")
     pfp.add_argument("--text", default=""); pfp.add_argument("--confirm", action="store_true")
     acp = sub.add_parser("activity"); acp.add_argument("--fresh", action="store_true")
+    tdp = sub.add_parser("today", help="everything that needs the user now + the next 7 days")
+    tdp.add_argument("--quick", action="store_true", help="don't read the DM list from Zernio")
+    ldp = sub.add_parser("leads", help="everyone who asked for a DM gift: got it, follows, opened the link")
+    ldp.add_argument("--fresh", action="store_true"); ldp.add_argument("--show", default="all", choices=["all", "got", "clicked", "follows", "waiting"])
+    ldp.add_argument("--gift", default=""); ldp.add_argument("--q", default=""); ldp.add_argument("--csv", default="", help="save the rows as a CSV file")
+    ldp.add_argument("--limit", type=int, default=50)
+    mdp = sub.add_parser("mode", help="dashboard mode: simple (everyday tools) or pro (everything)")
+    mdp.add_argument("mode", nargs="?", default="", choices=["", "simple", "pro"])
     stp = sub.add_parser("story"); stp.add_argument("action", choices=["options", "post", "list"]); stp.add_argument("--post", default="")
     stp.add_argument("--slides", default="1"); stp.add_argument("--networks", default="instagram"); stp.add_argument("--at", default="with")
     stp.add_argument("--confirm", action="store_true")
@@ -369,6 +377,24 @@ def run(args) -> None:
                 if not args.confirm:
                     raise PermissionError("A comment is public: only after the user's yes for this exact text (--confirm).")
                 emit({"ok": True, **profile_view.comment(args.post, acc, args.text)})
+    elif c == "today":                         # what needs the user now (the Today tab), most urgent first
+        import today
+        emit({"ok": True, **today.build(messages=not args.quick)})
+    elif c == "leads":                         # Inbox → Leads: who asked for a gift, got it, follows, opened the link
+        import leads
+        data = leads.build(fresh=args.fresh)
+        rows = leads.pick(data, args.show, args.gift, args.q)
+        if args.csv:
+            out = Path(args.csv).expanduser()
+            out.write_text(leads.csv_text(rows), encoding="utf-8")
+            emit({"ok": True, "saved": str(out), "rows": len(rows), "totals": data["totals"]})
+        else:
+            emit({"ok": True, "totals": data["totals"], "partial": data["partial"], "gifts": data["gifts"], "shown": len(rows),
+                  "people": [{k: v for k, v in p.items() if k != "gifts"} | {"words": sorted({g["word"] for g in p["gifts"] if g["word"]})[:5]}
+                             for p in rows[:max(0, args.limit)]]})
+    elif c == "mode":                          # Simple or Pro dashboard
+        import uimode
+        emit({"ok": True, "mode": uimode.set_mode(args.mode) if args.mode else uimode.get()})
     elif c == "activity":                      # Interactions: message threads and mentions now; comments are in `bps.py inbox`
         import activity
         emit({"ok": True, **activity.check(fresh=args.fresh)})

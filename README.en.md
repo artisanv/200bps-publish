@@ -64,6 +64,14 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
 
+## New in v1.25.0 (9 Dec 2026)
+
+- **🏠 Today.** The dashboard now opens on what needs you, most urgent first, each with one button: a failed post, a post that isn't in Zernio yet, comments and messages waiting, Trial Reels at 3 days. Under it, your next 7 days (an empty day offers **＋ Plan a post**). Keys 1-6 switch tabs.
+- **Simple or Pro.** Simple shows the everyday tools and hides the advanced ones; Pro shows everything. Nothing is switched off. New users start Simple.
+- **🎯 Point and fix.** Drag from PIX to anything on the page, let go, write what should change. PIX gets your note with exactly what you pointed at.
+- **🎯 Leads.** Inbox → **Leads**: everyone who asked for a DM gift: got it, follows you, opened the link. Filter, search, and **⬇ Download CSV**. It stays on your computer.
+- **A calmer screen.** The big header shows on your first visit of the day, then folds into a slim strip: "2 things need you · next post …" (click it for Today) and your live numbers. On a phone the listening light is a dot on the logo.
+
 ## New in v1.24.0 (8 Dec 2026)
 
 - **👤 Profile.** Posts → **Profile**: your account as people see it. Every live post, newest first, with likes, comments and views, your live Stories on top, and posts made outside the app included. Click a post to read its comments as a conversation, **reply**, write **a comment of your own**, hide or delete one, and **like**.
@@ -327,7 +335,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.24.0.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.25.0.zip -d .claude/skills/
 claude
 ```
 

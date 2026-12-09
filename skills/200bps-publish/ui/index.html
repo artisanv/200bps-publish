@@ -16,6 +16,10 @@
   try { var t = localStorage.getItem("bps.theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
   try { if (localStorage.getItem("bps.cb") === "1") document.documentElement.setAttribute("data-cb", "on"); } catch (e) {}
+  try { var md = localStorage.getItem("bps.mode"); if (md === "simple" || md === "pro") document.documentElement.setAttribute("data-mode", md); } catch (e) {}
+  // the big header: open on the first visit of the day (or when the user keeps it open), else a slim strip
+  try { const d = new Date(), day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), pin = localStorage.getItem("bps.heroPin");
+    if (pin === "fold" || (pin !== "open" && localStorage.getItem("bps.heroDay") === day)) document.documentElement.classList.add("hero-folded"); } catch (e) {}
   // the splash: every time the dashboard is opened, not when it reloads itself after an update
   try { if (sessionStorage.getItem("bps.quiet") === "1") { sessionStorage.removeItem("bps.quiet"); document.documentElement.classList.add("no-splash"); } } catch (e) {}
 </script>
@@ -42,6 +46,7 @@
 <div class="topbar">
   <a class="brand" href="https://www.200bps.ai" target="_blank" rel="noopener">
     <img class="mark" src="assets/200bps-mark.webp" alt="">
+    <span class="brand-dot" id="brandDot" aria-hidden="true"></span>
     <span class="brand-rule" aria-hidden="true"></span>
     <span class="name" dir="ltr">200BPS<b>.ai</b><span class="nm-pipe" aria-hidden="true">|</span><i class="nm2">Publish</i></span><span class="nm-ver mono" id="topVersion" dir="ltr" title="Version and build"></span>
   </a>
@@ -76,6 +81,7 @@
     </svg>
     <span class="knee" id="heroKnee"><i></i><i></i><i></i></span>
   </div>
+  <svg class="hero-mini" viewBox="0 0 120 40" aria-hidden="true"><path class="hm-base" d="M2 36 L118 36"/><path class="hm-line" pathLength="100" d="M2 33 C 74 33, 102 20, 118 3"/><circle class="hm-knee" cx="86" cy="24" r="3.4"/></svg>
   <div class="hero-inner">
     <div class="label kicker" data-i18n="kicker">200 breakthroughs per second</div>
     <h1 id="heroTitle" data-i18n="heroTitle">Post smarter. Grow faster.</h1>
@@ -83,13 +89,16 @@
     <div class="since" id="since"></div>
   </div>
   <div class="ticker" id="ticker" hidden aria-label="Your numbers"><div class="ticker-track" id="tickerTrack"></div></div>
+  <button class="hero-note" id="heroNote" type="button"></button>
+  <button class="hero-fold" id="heroFold" type="button" aria-expanded="true" aria-controls="hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span></span></button>
 </section>
 <div class="update-banner" id="updateBanner" hidden role="region" aria-live="polite"></div>
 <div class="trial-due" id="trialDue" hidden role="region" aria-live="polite"></div>
 
 <main>
   <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" data-view="post" aria-selected="true" data-i18n="tabPost">Post</button>
+    <button class="tab" role="tab" data-view="today" aria-selected="true" data-i18n="tabToday">Today</button>
+    <button class="tab" role="tab" data-view="post" aria-selected="false" data-i18n="tabPost">Post</button>
     <button class="tab" role="tab" data-view="posts" aria-selected="false" data-i18n="tabPosts">Posts</button>
     <button class="tab" role="tab" data-view="plan" aria-selected="false" data-i18n="tabPlan">Plan</button>
     <button class="tab" role="tab" data-view="growth" aria-selected="false" data-i18n="tabGrowth">Growth</button>
@@ -97,8 +106,11 @@
     <button class="tab note-tab" id="noteTab" type="button"><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v12H9l-5 4z"/></svg><span data-i18n="noteShort">Note</span></button>
   </nav>
 
+  <!-- TODAY: everything that needs you now, and the next 7 days -->
+  <section class="view active" id="view-today"><div class="today" id="today" aria-live="polite"></div></section>
+
   <!-- THIS POST -->
-  <section class="view active" id="view-post">
+  <section class="view" id="view-post">
     <div class="card connect" id="connectCard" hidden></div>
     <div class="card newpost" id="newPostCard" hidden></div>
     <div class="journey card" id="journey"></div>
@@ -183,6 +195,7 @@
     <div class="ibx-mode" id="ibxMode"></div>
     <div class="card dm-card" id="dmView" hidden><div class="dm-wrap"><aside class="dm-list" id="dmList" aria-label="Message threads"></aside><section class="dm-chat" id="dmChat" aria-live="polite"></section></div></div>
     <div class="card ix-card" id="ixView" hidden aria-live="polite"></div>
+    <div class="card ld-card" id="ldView" hidden aria-live="polite"></div>
     <div class="grid g2" id="ibxComments">
       <div class="card"><header><h2 data-i18n="comments">Comments waiting</h2><span class="label" id="cmtCount"></span></header><div id="comments"></div></div>
       <div class="card"><header><h2 data-i18n="automations">DM automations</h2></header><div id="automations"></div></div>
@@ -210,6 +223,7 @@
     <div class="card keys-card"><header><h3 data-i18n="keysTitle">API keys</h3><span class="label" data-i18n="keysLocal">stored on this computer only</span></header><div id="keysList"></div></div>
     <div class="card prefs">
       <h3 data-i18n="prefs">Preferences</h3>
+      <div class="pref mode-pref"><span data-i18n="modeLabel">Dashboard</span><span class="seg" role="group"><button class="btn" id="modeSimpleBtn" type="button" data-i18n="modeSimple">Simple</button><button class="btn" id="modeProBtn" type="button" data-i18n="modePro">Pro</button></span></div>
       <div class="pref"><span data-i18n="language">Language</span><button class="btn" id="langBtn" type="button" aria-label="Switch language">العربية</button></div>
       <div class="pref"><span data-i18n="timeFormat">Time format</span><span class="seg" role="group"><button class="btn" id="h12Btn" type="button">12h</button><button class="btn" id="h24Btn" type="button">24h</button></span></div>
       <div class="pref"><span data-i18n="theme">Theme</span><button class="btn icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode"></button></div>

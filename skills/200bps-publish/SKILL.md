@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.24.0
+version: 1.25.0
 ---
 
 # 200BPS Publish
@@ -581,6 +581,7 @@ returns the unread requests. For each one:
 | (any note) stopped | The user can press ■ Stop on a note or a job. `watch` never returns a stopped note; if one you're already working on shows `status: stopped` (in `bps.py notes`), drop it and don't `say` done. `image claude` refuses a stopped design request |
 | note with `Attached: <paths>` | The user dropped or attached files (photos, video, PDF, zip) in the dashboard; they're in `.bps/uploads/`. Look at them before answering |
 | `claude_image` | The user picked **Claude designs it** in the image window. Design `n` images for `prompt` at `width`×`height` (`shape`). `kind: "carousel"` = `n` slides of ONE carousel: one story in order (cover with the hook → one point per slide → closing takeaway/CTA), same layout system, colours and type on every slide, numbered `k / N`, passed to `image claude` in slide order (they become one set). `kind: "single"` = `n` different takes on the same idea. `auto: true` (n = 0) = **you decide how many** (≤ `maxN`): the count the prompt states, else what the story needs (a carousel usually 5-8 slides, single 2-4 takes); say the count and why in `--note`. Otherwise: copy `templates/claude-image.html` (brand v2 tokens, φ-curve), write one self-contained HTML file per image (Google Fonts OK, no network-waiting scripts, phone-readable text, Arabic RTL in Cairo/IBM Plex Sans Arabic, technical terms in Latin). Look at any `refs` first. With `editOf`, change the existing design: edit its `html` (a workspace path) and keep everything not asked for. Then `bps.py image claude --html f1.html [--html f2.html] --shape SHAPE --note "<one line what you made>"`, check the PNG it prints by viewing it, and `say --to <id> --status done`. Never publish it yourself |
+| `point` | The user dragged a line from PIX onto something on the page (or used Point at something) and wrote what should change. The text starts with `🎯 [label]`; `action.target` says exactly what they pointed at: `label`, `role`, `card` (the heading of its card), `view` (tab), `mode` (Inbox/Posts sub-view), `modal`, `selector`, `help`/`helpTitle` (its hover-tip key), `post`/`plan`, `html` (its markup, ≤600 chars), `lang`, `size` (window). Locate it with `selector`/`help`/`label`, then answer or fix exactly that (a question about it: answer from `reference/features.md`; a change to the dashboard when the user is developing it: edit that element). Reply with `say --to <id> --status done`. Public actions still need their own yes |
 | `image_prompt` | The user pressed "Ask Claude to improve it" in the image window. Turn `action.text` (and any guide pictures in `action.refs`) into one clear, specific image prompt in their language, then `bps.py image prompt --prompt "…" --note "…"`. It appears in the window with a "Use this prompt" button. Don't generate the image yourself |
 
 Then run `bps.py notes --mark-read` and start `watch` again **right away**. `--mark-read` marks only the notes you were shown; anything that arrived meanwhile stays unread and the next `watch` returns it at once. Never leave the dashboard open without a `watch` running: notes then wait on "Waiting for Claude…" with no one to answer them.
@@ -646,6 +647,36 @@ others are listed in `skipped_reasons`. Never work around a skip.
 Set them with `bps.py set tiktok.privacyLevel PUBLIC_TO_EVERYONE` style
 commands or the dashboard's Network settings.
 
+## Today (the first tab) and Simple / Pro
+
+The dashboard opens on **Today** (keys 1-6 switch tabs: Today, Post, Posts, Plan, Growth, Inbox). It shows, most urgent
+first, everything that needs the user, each with one button: PIX waiting for an answer, a post that failed (last 14 days or
+still ahead), a post with a time that exists only on this computer (nothing goes out until Publish + typed go), comments and
+messages waiting, Trial Reels at 3 days, posts that arrived from other apps. Under it: the next 7 days (every post with
+time, type, networks; empty days offer **＋ Plan a post**) and **Start something**. From chat: `bps.py today [--quick]`
+(`needs`, `count`, `upcoming`, `gaps`; `--quick` skips the DM look). Answer "what do I need to do today?" from it.
+
+**Simple / Pro** (`ui.mode` in config; Today, Settings → Preferences, Ctrl+K, or `bps.py mode simple|pro`): Simple hides
+the advanced tools (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change
+list, Growth per network, Audience, the build number); Pro shows everything. Nothing is switched off, only hidden. A new workspace starts Simple; one that already has posts
+starts Pro. When the user asks where a hidden tool went, tell them to switch to Pro.
+
+**The header** is big on the first visit of the day, then folds into a slim strip (a small growth curve, "n things need
+you · next post …" which opens Today, and the live numbers); ⌃/⌄ folds or opens it and an opened one stays open
+(`localStorage bps.heroPin`). On a phone the "listening" light is the small dot on the logo.
+
+## Leads (Inbox → 🎯 Leads)
+
+Everyone who asked for one of the user's DM gifts, one row per person, newest first (`lib/leads.py`, `/api/leads`):
+status (got the gift, asked to follow first, failed, skipped, sent from the Inbox), **follows** (true only when Instagram
+or Zernio said so: a passed follow-first gate, `commenterIsFollower`, or `.bps/follow_cache.json`; else unknown, never
+guessed), **opened the link** (Zernio's tracked button `clickCount`), the words they commented and which gifts. Every page
+of every automation's log is read (200 a page), kept in `.bps/zcache` while its counters are the same, so a second look
+costs one request. From chat: `bps.py leads [--fresh] [--show all|got|clicked|follows|waiting] [--gift ID] [--q TEXT]
+[--csv FILE] [--limit 50]`. The CSV (UTF-8 with BOM; cells starting with = + - @ get a leading ') has username, profile
+link, name, status, follows, opened_link, gifts, words, first_seen, last_seen, times. The list is the user's private data:
+never send it to another service; save a CSV only where the user asks.
+
 ## Inbox (dashboard)
 
 The Inbox lists comments waiting (posts published in the last 30 days: the 10 newest with comments plus the 5 busiest older ones),
@@ -681,7 +712,7 @@ who have messaged the account) it stays waiting and `cache.giftLog[commentId] = 
 
 ## Direct messages (Inbox → Messages)
 
-The Inbox has a **Comments | Messages | Interactions** switch. Messages lists the account's Instagram and Facebook DM
+The Inbox has a **Comments | Messages | Interactions | Leads** switch. Messages lists the account's Instagram and Facebook DM
 threads (name, last message, unread number; **Unread** filter), and a thread opens as a chat (`lib/dms.py`, `/api/dms`;
 read live from Zernio, nothing stored but PIX's drafts in `.bps/inbox.json → dmDrafts`).
 - **The unread number is the user's, not Zernio's.** Zernio's `unreadCount` counts every message a person sent since the

@@ -12,7 +12,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **Talk to PIX like a person**: ask how anything here works ("how do I recycle a post?"), or ask it to do things ("fit this caption for LinkedIn", "make a carousel cover", "move Friday's post to 7 PM"). It does them and tells you the result; anything public still waits for your yes or a typed go. Hover PIX for a trick, wiggle the mouse over it, or press it.
 - **Post to** (Post tab): tap a network to switch it on or off for this post. **Posts**: ▶ on a video plays it with sound inside the dashboard, with its results (reach, likes, saves…). **Inbox**: **⊘ Ignore** a comment that needs no reply (or **Ignore all**); Undo is right there.
 - **Heatmap verdict**: point at any hour for a small card: **Good / OK / Weak time** compared with a typical hour, and how carousels, videos and photos did there, per network. From your own posts only.
-- **Quick moves**: press **1-5** to switch tabs (Post, Posts, Plan, Growth, Inbox); click any number in the strip to jump to it. In **Checks**, passed checks fold into one line so what needs you stands out. In the **heatmap**, the two lines on top say what it means; point at an hour to read its numbers.
+- **Quick moves**: press **1-6** to switch tabs (Today, Post, Posts, Plan, Growth, Inbox); click any number in the strip to jump to it. In **Checks**, passed checks fold into one line so what needs you stands out. In the **heatmap**, the two lines on top say what it means; point at an hour to read its numbers.
 - Paste your Zernio API key in the **Connect Zernio** card and press Save. It's tested right away and stays in this folder's .env file.
 - Answer the one-time setup questions (accounts, keywords, words to avoid, goal…), or say "defaults".
 - Connect Instagram, LinkedIn, **Facebook**, **TikTok** or **Snapchat** from **Posts → + Connect account**. You approve on the network's own site.
@@ -21,6 +21,14 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **TikTok** needs two things from you before it can be scheduled: who can see it, and your OK that you previewed the post and agree to post it (asked again if the caption or media change). You can also set comments, duets, stitches, a promotional label, an AI label, or send it to your TikTok inbox as a draft.
 - **Facebook** (a Page): Feed post (text, a photo, up to 10 photos, or a video; no mixing), Reel (one vertical video, 3-90 s, optional title) or Story (one item, 24 hours, no caption). Add a first comment, save it as a draft in Facebook's Publishing Tools, and pick the Page if you have several.
 - **Snapchat**: choose Story (24 hours, no caption), Saved story (stays on your Public Profile, title up to 45 characters) or Spotlight (video only, caption up to 160). Snapchat needs a Public Profile.
+
+### Today: start here
+
+- **Today** is the first tab (press **1**). At the top: how many things need you, or **All clear**.
+- **Needs you**, most urgent first, each with one button: PIX waiting for an answer, a post that failed, a post with a time that is only on this computer (nothing goes out until you press Publish and type go), comments and messages waiting for you, Trial Reels at 3 days, posts that arrived from Content OS.
+- **Coming up**: the next 7 days, every post with its time, type and networks. Click one to open it. A day with no post shows **＋ Plan a post**.
+- **Start something**: New post, Batch schedule, Create an image, Note to PIX, Point at something.
+- **Simple or Pro** (top of Today, Settings → Preferences, or Ctrl+K): Simple shows the everyday tools and hides the advanced ones (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change list, Growth per network, Audience, the build number). Pro shows everything. Nothing is switched off. New users start Simple; if you already had posts you start Pro.
 
 ### Publish one post
 
@@ -146,6 +154,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### Inbox
 
+- **🎯 Leads** (the fourth switch at the top of the Inbox, or Ctrl+K → leads): everyone who asked for one of your DM gifts, newest first: the gift reached them or not, whether they follow you (yes only when Instagram or Zernio said so) and whether they opened the link (Zernio's tracked link button). Filter All · Got the gift · Opened the link · Follow you · Not yet, pick one gift, or search a name or word. **⬇ Download CSV** saves exactly what you see as a spreadsheet (Arabic names show correctly in Excel). **↻ Read again** asks Zernio now. It all stays on this computer.
 - **Comments waiting:** each comment shows the post it's on (click to open it) and that post's gift. Filter Waiting · Handled · All, or by label. The list shows 40 at a time; **Show 40 more** under it brings the rest.
 - **↳ Replies inside a thread** show as their own items: when someone answers under a comment (for example after you replied to them), it appears here with **Reply to @name** and the comment it answers. Hover or click that line to read the whole comment. Reply, send a gift, label, hide or delete it like any comment. **Every comment** of a post is read; a post with more than 2,000 shows its newest 2,000 and says so.
 - **Reply** answers publicly under the comment. **Send gift** sends the post's gift (or any message) privately: one per comment, within 7 days. The link goes in the text; a link button is optional, because Instagram may refuse buttons to non-followers and a refused try uses up the message.
@@ -165,6 +174,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### Working with PIX
 
+- **🎯 Point and fix**: drag from PIX (bottom corner) to anything on the page. A line follows your mouse like connecting two nodes; let go on the thing you mean, write what should change, and PIX gets your note together with exactly what you pointed at (its label, card, tab and place on the page). No drag? Press **Point at something** (Today, or Ctrl+K) and click it. Esc cancels.
 - **Enter** sends your note; **Shift+Enter** or **Ctrl+Enter** adds a new line.
 - The **PIX is listening** light: green means your clicks reach Claude Code right away.
 - **Note to PIX**: tell PIX anything ("use frame 4", "shorter hook"). Each note shows where PIX is: waiting → PIX got it → working (with the current step) → **done** or **couldn't do it**. PIX's answer appears right under your note.
@@ -176,6 +186,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### Look and settings
 
+- **The header**: big on your first visit of the day, then it folds into a slim strip with a small growth curve, what needs you and your next post (click it to open Today) and your live numbers, so your work starts at the top. ⌃ folds it, ⌄ opens it (open stays open until you fold it). On a phone the listening light is the small dot on the logo.
 - **Windows, Mac and Linux**: the plugin runs on all three with Python 3.9 or newer. **Settings → Readiness** checks Python, time zones, ffmpeg and Chrome on your computer, and each missing one shows the exact install command for your system (Windows: winget, Mac: brew, Linux: apt). PIX offers to install it and runs it only after your yes. No Python 3? PIX tells you and offers to install it first.
 - **Version and build** (top bar, footer, Settings): "v1.18.0 · build YYYYMMDD.HHMM", updated by itself with every change. Tell PIX this number when reporting a problem.
 - English and Arabic look and read the same; switch in Settings → Language.
@@ -206,7 +217,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **كلّم PIX كأنه إنسان**: اسأله عن أي شي هني («شلون أعيد نشر بوست؟»)، أو اطلب منه يسوي أشياء («فصّل الكابشن للينكدإن»، «سوّ غلاف للكاروسيل»، «انقل بوست الجمعة للساعة 7»). يسويها ويقولك النتيجة؛ وأي شي ينشر للناس يظل ينتظر موافقتك أو تكتب go. أشّر على PIX عشان يسوي حركة، أو حرّك الماوس فوقه، أو اضغطه.
 - **انشر على** (تبويب البوست): اضغط على منصة عشان تشغّلها أو تطفيها لهالبوست. **المنشورات**: ▶ على الفيديو يشغّله بالصوت داخل اللوحة، مع نتايجه (الوصول، اللايكات، الحفظ…). **الرسائل**: **⊘ تجاهل** التعليق اللي ما يحتاج رد (أو **تجاهل الكل**)؛ والتراجع موجود.
 - **حكم خريطة التفاعل**: أشّر على أي ساعة وتطلع بطاقة صغيرة: **وقت حلو / عادي / ضعيف** مقارنة بساعة عادية، وشلون سوّت الكاروسيل والفيديو والصور فيها، لكل منصة. من بوستاتك بس.
-- **حركات سريعة**: اضغط **1-5** عشان تبدّل التبويبات (البوست، المنشورات، الخطة، النمو، الرسائل)؛ واضغط أي رقم بالشريط عشان تروح له. في **الفحوصات**، اللي نجحت تنطوي بسطر واحد عشان اللي يحتاجك يبين. وفي **خريطة التفاعل**، السطرين فوق يشرحون معناها؛ وأشّر على أي ساعة عشان تقرا أرقامها.
+- **حركات سريعة**: اضغط **1-6** عشان تبدّل التبويبات (اليوم، البوست، المنشورات، الخطة، النمو، الرسائل)؛ واضغط أي رقم بالشريط عشان تروح له. في **الفحوصات**، اللي نجحت تنطوي بسطر واحد عشان اللي يحتاجك يبين. وفي **خريطة التفاعل**، السطرين فوق يشرحون معناها؛ وأشّر على أي ساعة عشان تقرا أرقامها.
 - الصق مفتاح Zernio في بطاقة **اربط Zernio** واضغط حفظ. ينختبر على طول ويظل في ملف ‎.env‎ بهالمجلد.
 - جاوب أسئلة الإعداد مرة وحدة (الحسابات، الكلمات، الكلمات الممنوعة، الهدف…)، أو قول «defaults».
 - اربط Instagram أو LinkedIn أو **Facebook** أو **TikTok** أو **Snapchat** من **المنشورات ← + اربط حساب**. توافق في موقع الشبكة نفسها.
@@ -215,6 +226,14 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **TikTok** يحتاج منك شيئين قبل الجدولة: منو يشوفه، وموافقتك إنك شفت البوست وتبي تنشره (تنطلب مرة ثانية إذا تغيّر الكابشن أو الملفات). وتقدر بعد تحدد التعليقات والدويت والستيتش، علامة ترويج، علامة ذكاء اصطناعي، أو ترسله لصندوق TikTok كمسودة.
 - **Facebook** (صفحة): بوست عادي (نص، صورة، لين 10 صور، أو فيديو؛ بدون خلط)، ريل (فيديو عمودي واحد، 3-90 ثانية، وعنوان اختياري) أو ستوري (عنصر واحد، 24 ساعة، بدون كابشن). أضف أول تعليق، احفظه كمسودة في أدوات النشر بفيسبوك، واختار الصفحة إذا عندك أكثر من وحدة.
 - **Snapchat**: اختار ستوري (24 ساعة، بدون كابشن)، ستوري محفوظة (تظل في بروفايلك العام، العنوان لين 45 حرف) أو سبوتلايت (فيديو بس، الكابشن لين 160). Snapchat يحتاج بروفايل عام.
+
+### اليوم: ابدأ من هني
+
+- **اليوم** أول تبويب (اضغط **1**). فوق: كم شي يحتاجك، أو **كل شي تمام**.
+- **يحتاجك**، الأهم أول، وكل سطر له زر واحد: PIX ينتظر جوابك، بوست فشل، بوست له وقت بس موجود على جهازك بس (ما ينزل شي إلا لما تضغط نشر وتكتب go)، تعليقات ورسايل تنتظرك، ريلز تجريبية صار لها ٣ أيام، بوستات وصلت من Content OS.
+- **الجاي**: السبعة أيام الجاية، كل بوست بوقته ونوعه ومنصاته. اضغط عليه عشان تفتحه. واليوم اللي ما فيه بوست يبين **＋ خطط بوست**.
+- **ابدأ شي**: بوست جديد، جدولة دفعة، سوّ صورة، رسالة لـPIX، أشّر على شي.
+- **بسيط أو احترافي** (فوق بـاليوم، أو الإعدادات ← التفضيلات، أو Ctrl+K): البسيط يبين الأدوات اليومية ويخفي المتقدمة (اختبار الهوك، إعادة النشر، الستوري من بوست، الريلز التجريبية، عرض البروفايل، التفاعلات، قائمة التغييرات، النمو لكل منصة، الجمهور، رقم البناء). الاحترافي يبين كل شي. ولا شي ينطفي. المستخدم الجديد يبدأ بسيط؛ واللي عنده بوستات من قبل يبدأ احترافي.
 
 ### انشر بوست واحد
 
@@ -340,6 +359,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### الرسائل
 
+- **🎯 المهتمين** (رابع زر فوق بالرسائل، أو Ctrl+K ← leads): كل اللي طلبوا وحدة من هداياك بالخاص، الأحدث أول: وصلتهم الهدية أو لا، إذا يتابعونك (نعم بس إذا انستقرام أو Zernio قالوا) وإذا فتحوا الرابط (زر الرابط اللي يتتبعه Zernio). فلتر الكل · وصلتهم الهدية · فتحوا الرابط · يتابعونك · للحين لا، اختار هدية وحدة، أو دوّر اسم أو كلمة. **⬇ نزّل CSV** يحفظ اللي تشوفه بالضبط كجدول (الأسماء العربية تطلع صح بالإكسل). **↻ اقرا من جديد** يسأل Zernio الحين. كل شي يبقى على جهازك.
 - **تعليقات تنتظر:** كل تعليق يوريك البوست اللي عليه (اضغط عشان تفتحه) وهدية البوست. فلتر تنتظر · انتهت · الكل، أو حسب التصنيف. القائمة تعرض 40 كل مرة؛ و**اعرض 40 بعد** تحتها يطلّع الباقي.
 - **↳ الردود داخل التعليق** تطلع كعناصر بروحها: لما أحد يرد تحت تعليق (مثلاً بعد ما رديت عليه)، يطلع هني وعليه **ردّ على @name** والتعليق اللي رد عليه. مرّر الماوس على هالسطر أو اضغط عليه عشان تقرا التعليق كامل. رد عليه، أرسل له هدية، صنّفه، اخفه أو احذفه مثل أي تعليق. و**كل تعليقات** البوست تنقرا؛ والبوست اللي عليه أكثر من 2,000 يعرض أحدث 2,000 ويقول لك.
 - **رد** يجاوب علناً تحت التعليق. **أرسل الهدية** يرسل هدية البوست (أو أي رسالة) بالخاص: وحدة لكل تعليق، خلال 7 أيام. الرابط ينحط في النص؛ والزر اختياري، لأن Instagram ممكن يرفض الأزرار للي ما يتابعونك والمحاولة المرفوضة تستهلك الرسالة.
@@ -359,6 +379,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### الشغل مع PIX
 
+- **🎯 أشّر وصلّح**: اسحب من PIX (الزاوية تحت) لأي شي بالصفحة. خط يلحق الماوس مثل توصيل عقدتين؛ فكّه على الشي اللي تقصده، اكتب شنو لازم يتغيّر، ويوصل PIX رسالتك مع الشي اللي أشّرت عليه بالضبط (اسمه، الكارت، التبويب ومكانه بالصفحة). ما تبي تسحب؟ اضغط **أشّر على شي** (من اليوم أو Ctrl+K) واضغط عليه. Esc يلغي.
 - **Enter** يرسل رسالتك؛ و**Shift+Enter** أو **Ctrl+Enter** لسطر جديد.
 - ضوء **PIX يسمعك**: الأخضر يعني ضغطاتك توصل Claude Code فوراً.
 - **رسالة لـPIX**: قول له أي شي («استخدم اللقطة 4»، «قصّر الافتتاحية»). كل ملاحظة توريك وين وصل PIX: ينتظر ← وصلت PIX ← قاعد يشتغل (مع الخطوة) ← **خلصت** أو **ما قدر**. وجواب PIX يطلع تحت ملاحظتك على طول.
@@ -370,6 +391,7 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 
 ### الشكل والإعدادات
 
+- **الهيدر**: كبير بأول زيارة باليوم، وبعدها ينطوي لشريط رفيع فيه منحنى نمو صغير، شنو يحتاجك وبوستك الجاي (اضغطه يفتح اليوم) وأرقامك الحية، فشغلك يبدأ من فوق. ⌃ تطويه، و⌄ تفتحه (وإذا فتحته يبقى مفتوح لين ما تطويه). بالجوال، ضوء الاستماع هو النقطة الصغيرة على الشعار.
 - **ويندوز وماك ولينكس**: الإضافة تشتغل على الثلاثة مع بايثون 3.9 أو أحدث. **الإعدادات ← الجاهزية** تفحص بايثون والتوقيت وffmpeg وكروم على جهازك، وأي شي ناقص يطلع معاه أمر التنصيب لنظامك بالضبط (ويندوز: winget، ماك: brew، لينكس: apt). PIX يعرض عليك ينصّبه، وما يسويه إلا بعد موافقتك. ما عندك بايثون 3؟ PIX يقول لك ويعرض ينصّبه أول.
 - **الإصدار والبِلد** (الشريط العلوي، أسفل الصفحة، الإعدادات): "v1.18.0 · build YYYYMMDD.HHMM"، يتحدّث بروحه مع كل تعديل. عطه PIX إذا بلّغت عن مشكلة.
 - العربي والإنجليزي نفس الشكل والمحتوى؛ بدّل من الإعدادات ← اللغة.

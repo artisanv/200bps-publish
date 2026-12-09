@@ -41,9 +41,10 @@ TTL = {
     "profile_head": 15 * MIN,       # your name, picture and bio
     "stories": 5 * MIN,             # your Stories that are live now
     "mentions": 5 * MIN,            # who mentioned you (Interactions)
+    "lead_log": 24 * HOUR,          # with proof: the automation's counters (every page of its log, for Leads)
 }
 # what a refresh the user asked for may still reuse (seconds); everything else is read again
-FORCED = {"insights_prev": 24 * HOUR, "comments": 10 * MIN, "dm_threads": 6 * HOUR, "dm_tail": 7 * 24 * HOUR}
+FORCED = {"insights_prev": 24 * HOUR, "comments": 10 * MIN, "dm_threads": 6 * HOUR, "dm_tail": 7 * 24 * HOUR, "lead_log": 24 * HOUR}
 STALE_OK = 24 * HOUR                # a failed read may fall back to an answer this old
 KEEP_DAYS = 14
 STATS = {"hit": 0, "miss": 0, "stale": 0}
