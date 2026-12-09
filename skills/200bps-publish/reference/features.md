@@ -27,6 +27,8 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **Today** is the first tab (press **1**). At the top: how many things need you, or **All clear**.
 - **Needs you**, most urgent first, each with one button: PIX waiting for an answer, a post that failed, a post with a time that is only on this computer (nothing goes out until you press Publish and type go), comments and messages waiting for you, Trial Reels at 3 days, posts that arrived from Content OS.
 - **Coming up**: the next 7 days, every post with its time, type and networks. Click one to open it. A day with no post shows **＋ Plan a post**.
+- **Today in Simple**: only the essentials: what needs you, the days that have posts (the free days together in one row of **＋** buttons) and three big buttons: New post, Note to PIX, Point at something. A line at the bottom says what Pro adds.
+- **Today in Pro**: also **your numbers** on top (followers, reach, engagement and new follows for 7 days, DM gifts sent and how many opened the link; click one for Growth or Leads), an alert when 3 or more days this week have no post (with Batch schedule), **★ the best hour** next to each free day (from your own results, only when it beats your average), Trial Reels at 3 days, and every tool (Batch schedule, Create an image, Trial Reels, Leads).
 - **Start something**: New post, Batch schedule, Create an image, Note to PIX, Point at something.
 - **Simple or Pro** (top of Today, Settings → Preferences, or Ctrl+K): Simple shows the everyday tools and hides the advanced ones (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change list, Growth per network, Audience, the build number). Pro shows everything. Nothing is switched off. New users start Simple; if you already had posts you start Pro.
 
@@ -232,6 +234,8 @@ Generated from the dashboard's Guide by `tools/gen_features.py`. Answer users fr
 - **اليوم** أول تبويب (اضغط **1**). فوق: كم شي يحتاجك، أو **كل شي تمام**.
 - **يحتاجك**، الأهم أول، وكل سطر له زر واحد: PIX ينتظر جوابك، بوست فشل، بوست له وقت بس موجود على جهازك بس (ما ينزل شي إلا لما تضغط نشر وتكتب go)، تعليقات ورسايل تنتظرك، ريلز تجريبية صار لها ٣ أيام، بوستات وصلت من Content OS.
 - **الجاي**: السبعة أيام الجاية، كل بوست بوقته ونوعه ومنصاته. اضغط عليه عشان تفتحه. واليوم اللي ما فيه بوست يبين **＋ خطط بوست**.
+- **اليوم بالبسيط**: الأساسيات بس: اللي يحتاجك، والأيام اللي فيها بوستات (والأيام الفاضية مع بعض بسطر واحد من أزرار **＋**)، وثلاث أزرار كبيرة: بوست جديد، رسالة لـPIX، أشّر على شي. وسطر تحت يقول شنو يزيد الاحترافي.
+- **اليوم بالاحترافي**: وفوق بعد **أرقامك** (المتابعين، الوصول، التفاعل والمتابعين الجدد لسبعة أيام، والهدايا اللي انرسلت بالخاص وكم واحد فتح الرابط؛ اضغط وحدة تروح للنمو أو المهتمين)، وتنبيه إذا ٣ أيام أو أكثر هالأسبوع ما فيها بوست (مع جدولة دفعة)، و**★ أحسن ساعة** جنب كل يوم فاضي (من نتايجك، بس إذا أحسن من معدلك)، والريلز التجريبية اللي صار لها ٣ أيام، وكل الأدوات (جدولة دفعة، سوّ صورة، الريلز التجريبية، المهتمين).
 - **ابدأ شي**: بوست جديد، جدولة دفعة، سوّ صورة، رسالة لـPIX، أشّر على شي.
 - **بسيط أو احترافي** (فوق بـاليوم، أو الإعدادات ← التفضيلات، أو Ctrl+K): البسيط يبين الأدوات اليومية ويخفي المتقدمة (اختبار الهوك، إعادة النشر، الستوري من بوست، الريلز التجريبية، عرض البروفايل، التفاعلات، قائمة التغييرات، النمو لكل منصة، الجمهور، رقم البناء). الاحترافي يبين كل شي. ولا شي ينطفي. المستخدم الجديد يبدأ بسيط؛ واللي عنده بوستات من قبل يبدأ احترافي.
 

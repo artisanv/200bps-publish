@@ -2737,3 +2737,25 @@ body.pk-picking, body.pk-picking * { cursor: crosshair !important; }
   :root.hero-folded .hero .hero-note { font-size: 12px; gap: 6px; min-width: 0; overflow: hidden; flex: 1 1 auto; }
   :root.hero-folded .hero .hero-note .hn-next { overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* ---------- v1.25.1: Today in Pro (numbers, best hours, every tool) and Simple (calm) ---------- */
+.tdy-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 var(--s4); }
+.tdy-num { display: grid; gap: 4px; text-align: start; padding: 14px 16px; border: 1px solid var(--bps-line); border-radius: var(--r-card, 14px);
+  background: var(--bps-panel); color: var(--bps-text); cursor: pointer; font: inherit; transition: border-color 160ms var(--bps-ease), transform 160ms var(--bps-ease); }
+.tdy-num:hover, .tdy-num:focus-visible { border-color: var(--accent-ink); transform: translateY(-1px); }
+.tdy-num .label { font-size: 11px; }
+.tdy-num b { font-size: 26px; line-height: 1.1; letter-spacing: -.02em; }
+.tdy-num small { font-size: 12px; color: var(--bps-mute); }
+.tdy-num small.up { color: var(--accent-ink); } .tdy-num small.down { color: var(--red-ink, #ff6b5e); }
+.tdy-best { font: 12px var(--bps-font-mono); color: var(--accent-ink); white-space: nowrap; }
+.tdy-free { display: grid; gap: 8px; padding: 14px 0 4px; }
+.tdy-freerow { display: flex; flex-wrap: wrap; gap: 8px; }
+.tdy-quick.simple .tdy-qrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tdy-q.big { min-height: 64px; font-size: 15px; justify-content: center; }
+.tdy-prohint { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--bps-mute); font-size: 13px; margin: var(--s3) 2px 0; }
+@media (max-width: 700px) {
+  .tdy-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tdy-num b { font-size: 22px; }
+  .tdy-quick.simple .tdy-qrow { grid-template-columns: minmax(0, 1fr); }
+  .tdy-best { white-space: normal; }
+}

@@ -55,6 +55,8 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 | | |
 |---|---|
+| ![Today in Simple](media/today-simple-en.png) | ![Today in Pro](media/today-pro-en.png) |
+| **Today in Simple** (new in 1.25.1): what needs you, your days with posts, three big buttons. | **Today in Pro**: your numbers on top, an alert for free days, ★ the best hour on each free day, every tool. |
 | ![Dashboard](media/dashboard.png) | ![Arabic](media/dashboard-ar.png) |
 | **The dashboard**: a self-drawing growth curve, a live strip of your real numbers, PIX in the corner. | **Arabic**, right to left, all the way. |
 | ![PIX moods](media/pix-moods-1.png) | ![PIX moods](media/pix-moods-2.png) |
@@ -63,6 +65,10 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | **Chat with PIX**: ask how anything works, or ask it to do things. Public actions still wait for your go. | **Heatmap verdict**: point at any hour: good, OK or weak, and for which format and network. |
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
+
+## New in v1.25.1 (9 Dec 2026)
+
+- **Today differs in Simple and Pro.** **Simple** is calm: what needs you, only the days that have posts (the free days in one row of **＋** buttons), and three big buttons: New post, Note to PIX, Point at something. **Pro** adds **your numbers** on top (followers; reach, engagement and new follows for 7 days with the change; DM gifts sent and how many opened the link), an alert when 3 or more days this week are free, **★ the best hour** next to each free day from your own results, and every tool.
 
 ## New in v1.25.0 (9 Dec 2026)
 
@@ -335,7 +341,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.25.0.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.25.1.zip -d .claude/skills/
 claude
 ```
 

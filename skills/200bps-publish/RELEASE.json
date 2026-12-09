@@ -1,8 +1,8 @@
 {
- "version": "1.25.0",
- "build": "2026-12-09T18:23Z",
+ "version": "1.25.1",
+ "build": "2026-12-09T20:10Z",
  "date": "2026-12-09",
- "notes": "v1.25.0: Today first tab, Simple or Pro, point and fix, Inbox Leads with CSV, a calmer screen",
- "notes_ar": "v1.25.0: تبويب اليوم، بسيط أو احترافي، أشّر وصلّح، المهتمين مع CSV، وشاشة أهدى",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.0"
+ "notes": "Today differs in Simple (calm) and Pro (your numbers, best hour per free day, every tool)",
+ "notes_ar": "«اليوم» يختلف بين البسيط (هادي) والاحترافي (أرقامك، أحسن ساعة لكل يوم فاضي، وكل الأدوات)",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.1"
 }

@@ -285,8 +285,11 @@ class Browser(DashboardBase):
         num = lambda s: s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
         for v in rep["views"]:
             tag, td, ld, pk = v["tag"], v["today"], v["ld"], v["pk"]
-            self.assertEqual((td["view"], td["firstTab"], td["days"], td["quick"]), ("today", "today", 7, 5), f"{tag}: {td}")
+            self.assertEqual((td["view"], td["firstTab"], td["days"], td["quick"]), ("today", "today", 7, 7), f"{tag}: Pro: 7 days, every tool: {td}")
             self.assertIn("failed", td["needs"], tag); self.assertIn("draft", td["needs"], tag)
+            self.assertIn("gaps", td["needs"], f"{tag}: Pro says when the week has free days")
+            self.assertGreaterEqual(td["nums"], 4, f"{tag}: Pro shows your numbers")
+            self.assertFalse(td["free"] or td["hint"], tag)
             self.assertGreaterEqual(td["posts"], 2, tag)
             self.assertFalse(td["junk"] or ld["junk"], f"{tag}: null/undefined on screen")
             self.assertEqual((td["spill"], ld["spill"]), (0, 0), f"{tag}: something spills past the screen")
@@ -321,6 +324,11 @@ class Browser(DashboardBase):
         self.assertEqual((hd["opened"]["folded"], hd["keptOpen"]["folded"], hd["foldedAgain"]["folded"]), (False, False, True), hd)
         v = rep["views"][0]
         self.assertEqual(v["simpleMore"], {"net": False, "audience": False, "ver": False}, "Simple hides the network tabs, Audience and the build number")
+        ts = v["todaySimple"]                                          # 2026-12-09: "I don't see any differences between Simple and Pro on Today"
+        self.assertEqual((ts["quick"], ts["nums"], ts["hint"]), (3, 0, True), f"Simple Today: 3 big starts, no numbers, a hint about Pro: {ts}")
+        self.assertEqual((ts["days"], ts["free"]), (2, 5), f"Simple Today: only the days with posts, the free days in one row: {ts}")
+        self.assertNotIn("gaps", ts["needs"]); self.assertIn("failed", ts["needs"])
+        self.assertEqual(ts["spill"], 0)
         self.assertTrue(v["pro"]["trials"] and v["pro"]["ixTab"], v["pro"])
         self.assertEqual((v["simple"]["mode"], v["simple"]["trials"], v["simple"]["ixTab"], v["simple"]["ldTab"]), ("simple", False, False, True), v["simple"])
         self.assertEqual((v["simpleAfterReload"]["mode"], v["simpleAfterReload"]["trials"]), ("simple", False), "Simple stays after a reload")

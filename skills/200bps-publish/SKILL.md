@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.25.0
+version: 1.25.1
 ---
 
 # 200BPS Publish
@@ -660,6 +660,12 @@ time, type, networks; empty days offer **＋ Plan a post**) and **Start somethin
 the advanced tools (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change
 list, Growth per network, Audience, the build number); Pro shows everything. Nothing is switched off, only hidden. A new workspace starts Simple; one that already has posts
 starts Pro. When the user asks where a hidden tool went, tell them to switch to Pro.
+**Today itself differs by mode** (1.25.1): Simple shows what needs the user, only the days with posts (free days in one row of
+＋ buttons) and three big starts (New post, Note to PIX, Point at something), plus a line on what Pro adds. Pro adds the
+numbers on top (followers, 7-day reach, engagement, new follows with the change, DM gifts sent and link opens), a "n days
+this week have no post" need (3+ free days, with Batch schedule), **★ best hour** on each free day (from `besttime.byDay`,
+only a peak with lift > 0 and medium/high confidence, shown with lift and n) and every tool (Batch schedule, Create an image,
+Trial Reels, Leads); Trial Reels at 3 days are a Pro need only.
 
 **The header** is big on the first visit of the day, then folds into a slim strip (a small growth curve, "n things need
 you · next post …" which opens Today, and the live numbers); ⌃/⌄ folds or opens it and an opened one stays open

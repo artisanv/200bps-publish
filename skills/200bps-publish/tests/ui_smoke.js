@@ -258,7 +258,8 @@ async function v125() {
     v.today = await p.evaluate(() => ({ view: (document.querySelector('.tab[aria-selected=true]') || {}).dataset.view, firstTab: document.querySelector('.tabs .tab').dataset.view,
       needs: [...document.querySelectorAll('.tdy-need')].map((n) => n.dataset.k), days: document.querySelectorAll('.tdy-day').length,
       gaps: document.querySelectorAll('.tdy-day.gap').length, posts: document.querySelectorAll('.tdy-post').length,
-      sum: (document.querySelector('.tdy-sum') || {}).textContent || '', quick: document.querySelectorAll('.tdy-q').length }));
+      sum: (document.querySelector('.tdy-sum') || {}).textContent || '', quick: document.querySelectorAll('.tdy-q').length,
+      nums: document.querySelectorAll('.tdy-num').length, free: !!document.querySelector('.tdy-free'), hint: !!document.querySelector('.tdy-prohint') }));
     v.today.junk = await junk('#today'); v.today.spill = await spill();
     await p.screenshot({ path: `${out}/today_${lang}_${w}.png`, fullPage: true });
     // the header: big on the first visit of the day; the first tab change folds it into a slim strip
@@ -284,6 +285,12 @@ async function v125() {
       v.pro = await shown();
       await p.evaluate(() => document.querySelectorAll('.tdy-mode button')[0].click()); await until(p, () => document.documentElement.dataset.mode === 'simple', 5000); await wait(300);
       v.simple = await shown();
+      await p.evaluate(() => document.querySelector('.tab[data-view=today]').click()); await wait(500);
+      v.todaySimple = await p.evaluate(() => ({ quick: document.querySelectorAll('.tdy-q').length, nums: document.querySelectorAll('.tdy-num').length,
+        days: document.querySelectorAll('.tdy-day').length, free: document.querySelectorAll('.tdy-free .tdy-plan').length, hint: !!document.querySelector('.tdy-prohint'),
+        needs: [...document.querySelectorAll('.tdy-need')].map((n) => n.dataset.k) }));
+      v.todaySimple.spill = await spill();
+      await p.screenshot({ path: `${out}/today_simple_${lang}_${w}.png` });
       v.simpleMore = await p.evaluate(() => ({ net: getComputedStyle(document.querySelector('#netTabs')).display !== 'none',
         audience: getComputedStyle(document.querySelector('#demo').closest('.card')).display !== 'none', ver: getComputedStyle(document.querySelector('#topVersion')).display !== 'none' }));
       await p.reload({ waitUntil: 'domcontentloaded' }); await wait(2500);

@@ -288,6 +288,7 @@
       tdyGaps: "{n} of the next 7 days have no post.", tdyNoGaps: "Every one of the next 7 days has a post.",
       tdyNew: "New post", tdyBatch: "Batch schedule", tdyImage: "Create an image", tdyNote: "Note to PIX", tdyPoint: "Point at something",
       tdyModeHint: "Simple shows the everyday tools. Pro shows everything.",
+      tdyGapsNeed: "{n} days this week have no post", tdyGapsSub: "Batch schedule fills them from your post folders, each at its best time.", tdyBestAt: "best {h}", tdyFolLbl: "Followers", tdyNumFol: "right now", tdyGifts: "DM gifts sent", tdyGiftsSub: "{n} opened the link", tdyFree: "Free days", tdyProHint: "Pro also shows your numbers, the best hour for each free day and every tool.", tdyToPro: "Switch to Pro",
       hfFold: "Fold", hfOpen: "Show the big header", hfFoldTip: "Fold the header into a slim strip", hfClear: "All clear", hfNext: "next post {t}", hfNoNext: "nothing planned this week",
       modeLabel: "Dashboard", modeSimple: "Simple", modePro: "Pro", modeSaved: "Dashboard: {m}", modeProOnly: "That's a Pro tool. Switch to Pro to use it.",
       ldTab: "Leads", ldAll: "All", ldGot: "Got the gift", ldClicked: "Opened the link", ldFollows: "Follow you", ldWaiting: "Not yet",
@@ -568,6 +569,7 @@
       tdyGaps: "{n} من السبعة أيام الجاية ما فيها بوست.", tdyNoGaps: "كل يوم من السبعة أيام الجاية فيه بوست.",
       tdyNew: "بوست جديد", tdyBatch: "جدولة دفعة", tdyImage: "سوّ صورة", tdyNote: "رسالة لـPIX", tdyPoint: "أشّر على شي",
       tdyModeHint: "البسيط يبين الأدوات اليومية. الاحترافي يبين كل شي.",
+      tdyGapsNeed: "{n} أيام هالأسبوع ما فيها بوست", tdyGapsSub: "جدولة الدفعة تعبيها من فولدرات بوستاتك، كل واحد بأحسن وقت له.", tdyBestAt: "أحسن وقت {h}", tdyFolLbl: "المتابعين", tdyNumFol: "الحين", tdyGifts: "هدايا انرسلت بالخاص", tdyGiftsSub: "{n} فتحوا الرابط", tdyFree: "أيام فاضية", tdyProHint: "الاحترافي يبين بعد أرقامك، وأحسن ساعة لكل يوم فاضي، وكل الأدوات.", tdyToPro: "حوّل للاحترافي",
       hfFold: "اطوِ", hfOpen: "اعرض الهيدر الكبير", hfFoldTip: "اطوِ الهيدر لشريط رفيع", hfClear: "كل شي تمام", hfNext: "البوست الجاي {t}", hfNoNext: "ما في شي مخطط هالأسبوع",
       modeLabel: "الداشبورد", modeSimple: "بسيط", modePro: "احترافي", modeSaved: "الداشبورد: {m}", modeProOnly: "هذي أداة احترافية. حوّل للاحترافي عشان تستخدمها.",
       ldTab: "المهتمين", ldAll: "الكل", ldGot: "وصلتهم الهدية", ldClicked: "فتحوا الرابط", ldFollows: "يتابعونك", ldWaiting: "للحين لا",
@@ -6869,6 +6871,8 @@
         "<b>Today</b> is the first tab (press <b>1</b>). At the top: how many things need you, or <b>All clear</b>.",
         "<b>Needs you</b>, most urgent first, each with one button: PIX waiting for an answer, a post that failed, a post with a time that is only on this computer (nothing goes out until you press Publish and type go), comments and messages waiting for you, Trial Reels at 3 days, posts that arrived from Content OS.",
         "<b>Coming up</b>: the next 7 days, every post with its time, type and networks. Click one to open it. A day with no post shows <b>＋ Plan a post</b>.",
+        "<b>Today in Simple</b>: only the essentials: what needs you, the days that have posts (the free days together in one row of <b>＋</b> buttons) and three big buttons: New post, Note to PIX, Point at something. A line at the bottom says what Pro adds.",
+        "<b>Today in Pro</b>: also <b>your numbers</b> on top (followers, reach, engagement and new follows for 7 days, DM gifts sent and how many opened the link; click one for Growth or Leads), an alert when 3 or more days this week have no post (with Batch schedule), <b>★ the best hour</b> next to each free day (from your own results, only when it beats your average), Trial Reels at 3 days, and every tool (Batch schedule, Create an image, Trial Reels, Leads).",
         "<b>Start something</b>: New post, Batch schedule, Create an image, Note to PIX, Point at something.",
         "<b>Simple or Pro</b> (top of Today, Settings → Preferences, or Ctrl+K): Simple shows the everyday tools and hides the advanced ones (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change list, Growth per network, Audience, the build number). Pro shows everything. Nothing is switched off. New users start Simple; if you already had posts you start Pro.",
       ]],
@@ -7045,6 +7049,8 @@
         "<b>اليوم</b> أول تبويب (اضغط <b>1</b>). فوق: كم شي يحتاجك، أو <b>كل شي تمام</b>.",
         "<b>يحتاجك</b>، الأهم أول، وكل سطر له زر واحد: PIX ينتظر جوابك، بوست فشل، بوست له وقت بس موجود على جهازك بس (ما ينزل شي إلا لما تضغط نشر وتكتب go)، تعليقات ورسايل تنتظرك، ريلز تجريبية صار لها ٣ أيام، بوستات وصلت من Content OS.",
         "<b>الجاي</b>: السبعة أيام الجاية، كل بوست بوقته ونوعه ومنصاته. اضغط عليه عشان تفتحه. واليوم اللي ما فيه بوست يبين <b>＋ خطط بوست</b>.",
+        "<b>اليوم بالبسيط</b>: الأساسيات بس: اللي يحتاجك، والأيام اللي فيها بوستات (والأيام الفاضية مع بعض بسطر واحد من أزرار <b>＋</b>)، وثلاث أزرار كبيرة: بوست جديد، رسالة لـPIX، أشّر على شي. وسطر تحت يقول شنو يزيد الاحترافي.",
+        "<b>اليوم بالاحترافي</b>: وفوق بعد <b>أرقامك</b> (المتابعين، الوصول، التفاعل والمتابعين الجدد لسبعة أيام، والهدايا اللي انرسلت بالخاص وكم واحد فتح الرابط؛ اضغط وحدة تروح للنمو أو المهتمين)، وتنبيه إذا ٣ أيام أو أكثر هالأسبوع ما فيها بوست (مع جدولة دفعة)، و<b>★ أحسن ساعة</b> جنب كل يوم فاضي (من نتايجك، بس إذا أحسن من معدلك)، والريلز التجريبية اللي صار لها ٣ أيام، وكل الأدوات (جدولة دفعة، سوّ صورة، الريلز التجريبية، المهتمين).",
         "<b>ابدأ شي</b>: بوست جديد، جدولة دفعة، سوّ صورة، رسالة لـPIX، أشّر على شي.",
         "<b>بسيط أو احترافي</b> (فوق بـاليوم، أو الإعدادات ← التفضيلات، أو Ctrl+K): البسيط يبين الأدوات اليومية ويخفي المتقدمة (اختبار الهوك، إعادة النشر، الستوري من بوست، الريلز التجريبية، عرض البروفايل، التفاعلات، قائمة التغييرات، النمو لكل منصة، الجمهور، رقم البناء). الاحترافي يبين كل شي. ولا شي ينطفي. المستخدم الجديد يبدأ بسيط؛ واللي عنده بوستات من قبل يبدأ احترافي.",
       ]],
@@ -8197,7 +8203,7 @@
     }
     if (DM.unread) needs.push({ k: "messages", icon: "✉", title: plural(DM.unread, "tdyMsgs1", "tdyMsgsN"), sub: t("tdyMsgsSub"),
       act: [t("tdyOpenMsgs"), () => { DM.mode = "messages"; try { localStorage.setItem("bps.ibxMode", "messages"); } catch (e) {} go("inbox"); renderIbxMode(); dmLoad(true); }] });
-    const due = d.trialDue || [];
+    const due = isPro() ? (d.trialDue || []) : [];          // Trial Reels are a Pro tool
     if (due.length) needs.push({ k: "trials", icon: "🧪", title: plural(due.length, "tdyTrials1", "tdyTrialsN"), sub: t("tdyTrialsSub"),
       act: [t("tdyReview"), () => { const c = $("#trialDue"); if (c && !c.hidden) c.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); else openTrials(); }] });
     const inc = (d.incoming || []).filter((x) => x.state !== "scheduled");
@@ -8215,7 +8221,34 @@
         .sort((a, b) => Date.parse(a.scheduledFor) - Date.parse(b.scheduledFor));
       days.push({ key, day, posts });
     }
+    const free = days.filter((x) => !x.posts.length).length;
+    if (isPro() && free >= 3) needs.push({ k: "gaps", icon: "▦", title: t("tdyGapsNeed").replace("{n}", fmt(free)), sub: t("tdyGapsSub"),
+      act: [t("tdyBatch"), () => openBatch()] });
     return { needs, days };
+  }
+  // Pro: the best hour of a weekday from the user's own results (Zernio best time), only when it beats their average
+  function tdyBest(day) {
+    const bt = (state.z && state.z.besttime) || {};
+    if (bt.basis !== "data") return null;
+    const pk = (((bt.byDay || [])[day.getDay()] || {}).peaks || []).filter((x) => x.lift != null && x.lift > 0 && x.confidence !== "low")[0];
+    return pk || null;
+  }
+  // Pro: four numbers that move, each opens Growth; the DM gifts tile opens Leads
+  function tdyNumbers() {
+    const z = state.z || {}, kp = z.kpis || {};
+    if (!z.ok) return null;
+    const tile = (lbl, v, d, fn, extra) => el("button", { class: "tdy-num", type: "button", onclick: fn },
+      el("span", { class: "label" }, lbl), el("b", { class: "mono" }, v == null ? "–" : fmt(v)),
+      el("small", { class: "d " + (d == null ? "" : d >= 0 ? "up" : "down") }, extra || (d == null ? " " : (d >= 0 ? "▲ +" : "▼ ") + d + "%")));
+    const growth = () => go("growth");
+    const au = z.automations || [], sum = (k) => au.reduce((a, x) => a + (((x.stats || {})[k]) || 0), 0);
+    const sent = sum("dmsSent"), clicks = sum("uniqueClicks");
+    return el("div", { class: "tdy-nums" },
+      tile(t("tdyFolLbl"), (z.followers || {}).current, null, growth, (z.followers || {}).current != null ? t("tdyNumFol") : " "),
+      tile(t("reach7"), kp.reach, delta(kp.reach, kp.reach_prev), growth),
+      tile(t("eng7"), kp.engagement, delta(kp.engagement, kp.engagement_prev), growth),
+      tile(t("follows7"), kp.follows, delta(kp.follows, kp.follows_prev), growth),
+      au.length ? tile(t("tdyGifts"), sent, null, () => openLeads(), t("tdyGiftsSub").replace("{n}", fmt(clicks))) : null);
   }
   function tdyDm() {        // the DM number for Today: the top of the list, at most every 2 minutes, only while Today is on screen
     if (TDY.dmBusy || document.hidden || state.view !== "today" || Date.now() - TDY.dmAt < 120000) return;
@@ -8251,7 +8284,7 @@
     if (state.view !== "today" && !force && host.firstChild) return;
     tdyDm();
     const m = todayModel();
-    const sig = JSON.stringify([state.lang, state.h12, isPro(), m.needs.map((n) => [n.k, n.title, n.sub, (n.posts || []).map((r) => r.id)]),
+    const zk = state.z || {}, sig = JSON.stringify([state.lang, state.h12, isPro(), zk.kpis, (zk.followers || {}).current, (zk.automations || []).length, (zk.besttime || {}).basis, m.needs.map((n) => [n.k, n.title, n.sub, (n.posts || []).map((r) => r.id)]),
       m.days.map((d) => [d.key, d.posts.map((r) => [r.id, r.status, r.scheduledFor, firstLine(r.caption)])]), new Date().getHours() < 12, localDay()]);
     if (sig === TDY.sig && host.firstChild) return;
     TDY.sig = sig;
@@ -8266,6 +8299,8 @@
       el("div", {}, el("div", { class: "label kicker" }, hello + " · " + new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })),
         el("h2", { class: "tdy-sum" + (n ? "" : " clear") }, n ? el("b", {}, String(n)) : el("b", {}, "✓"), " ", n ? (n === 1 ? t("tdyNeed1") : t("tdyNeedN").replace("{n}", n)).replace(/^\d+\s*/, "") : t("tdyClear"))),
       el("div", { class: "tdy-modebox" }, modeSeg, el("small", { class: "hint" }, t("tdyModeHint")))));
+    const pro = isPro();
+    if (pro) { const nums = tdyNumbers(); if (nums) host.append(nums); }
     if (n) {
       const box = el("div", { class: "card tdy-needs" }, el("header", {}, el("h2", {}, t("tdyNeeds"))));
       m.needs.forEach((x) => {
@@ -8280,20 +8315,37 @@
       host.append(box);
     }
     const gaps = m.days.filter((d) => !d.posts.length).length;
+    const dayName = (d, i) => i === 0 ? t("tdyToday") : i === 1 ? t("tdyTomorrow") : d.day.toLocaleDateString(loc(), { weekday: "long" });
     const up = el("div", { class: "card tdy-up" }, el("header", {}, el("h2", {}, t("tdyUpcoming")), el("span", { class: "label" }, gaps ? t("tdyGaps").replace("{n}", gaps) : t("tdyNoGaps"))));
-    m.days.forEach((d, i) => {
-      const name = i === 0 ? t("tdyToday") : i === 1 ? t("tdyTomorrow") : d.day.toLocaleDateString(loc(), { weekday: "long" });
-      up.append(el("div", { class: "tdy-day" + (d.posts.length ? "" : " gap"), "data-day": d.key },
-        el("div", { class: "tdy-dl" }, el("b", {}, name), el("small", { class: "mono" }, d.day.toLocaleDateString(loc(), { day: "numeric", month: "short" }))),
-        d.posts.length ? el("div", { class: "tdy-dposts" }, d.posts.map(tdyPostRow))
-          : el("div", { class: "tdy-dposts" }, el("span", { class: "tdy-empty" }, t("tdyNothing")),
-            el("button", { class: "btn sm tdy-plan", type: "button", onclick: () => openDay(d.key, []) }, "＋ " + t("tdyPlanIt")))));
-    });
+    if (pro) {                     // Pro: every day; a free day shows its best hour from your own results
+      m.days.forEach((d, i) => {
+        const bp = d.posts.length ? null : tdyBest(d.day);
+        up.append(el("div", { class: "tdy-day" + (d.posts.length ? "" : " gap"), "data-day": d.key },
+          el("div", { class: "tdy-dl" }, el("b", {}, dayName(d, i)), el("small", { class: "mono" }, d.day.toLocaleDateString(loc(), { day: "numeric", month: "short" }))),
+          d.posts.length ? el("div", { class: "tdy-dposts" }, d.posts.map(tdyPostRow))
+            : el("div", { class: "tdy-dposts" }, el("span", { class: "tdy-empty" }, t("tdyNothing")),
+              bp ? el("span", { class: "tdy-best" }, "★ ", el("bdi", {}, t("tdyBestAt").replace("{h}", hourLabel(bp.hour))), " · ",
+                el("bdi", { dir: "ltr" }, liftTxt(bp.lift)), " · ", el("bdi", { dir: "ltr" }, "n=" + bp.posts)) : null,
+              el("button", { class: "btn sm tdy-plan", type: "button", onclick: () => openDay(d.key, []) }, "＋ " + t("tdyPlanIt")))));
+      });
+    } else {                       // Simple: the days that have posts, then the free days together in one row
+      m.days.forEach((d, i) => { if (d.posts.length) up.append(el("div", { class: "tdy-day", "data-day": d.key },
+        el("div", { class: "tdy-dl" }, el("b", {}, dayName(d, i)), el("small", { class: "mono" }, d.day.toLocaleDateString(loc(), { day: "numeric", month: "short" }))),
+        el("div", { class: "tdy-dposts" }, d.posts.map(tdyPostRow)))); });
+      const freeDays = m.days.map((d, i) => [d, i]).filter(([d]) => !d.posts.length);
+      if (freeDays.length) up.append(el("div", { class: "tdy-free" }, el("span", { class: "label" }, t("tdyFree")),
+        el("div", { class: "tdy-freerow" }, freeDays.map(([d, i]) => el("button", { class: "btn sm tdy-plan", type: "button", "data-day": d.key, onclick: () => openDay(d.key, []) },
+          "＋ " + dayName(d, i) + " " + d.day.toLocaleDateString(loc(), { day: "numeric" }))))));
+    }
     host.append(up);
     const q = (label, fn, cls) => el("button", { class: "btn tdy-q " + (cls || ""), type: "button", onclick: fn }, label);
-    host.append(el("div", { class: "card tdy-quick" }, el("header", {}, el("h2", {}, t("tdyQuick"))),
-      el("div", { class: "tdy-qrow" }, q("＋ " + t("tdyNew"), () => openNewPost(), "on"), q("▦ " + t("tdyBatch"), () => openBatch()), q("🖼 " + t("tdyImage"), () => openImage()),
-        q("💬 " + t("tdyNote"), () => openChat()), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point"))));
+    const qs = pro
+      ? [q("＋ " + t("tdyNew"), () => openNewPost(), "on"), q("▦ " + t("tdyBatch"), () => openBatch()), q("🖼 " + t("tdyImage"), () => openImage()),
+         q("🧪 " + t("trTitle"), () => openTrials()), q("🎯 " + t("ldTab"), () => openLeads()), q("💬 " + t("tdyNote"), () => openChat()), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point")]
+      : [q("＋ " + t("tdyNew"), () => openNewPost(), "on big"), q("💬 " + t("tdyNote"), () => openChat(), "big"), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point big")];
+    host.append(el("div", { class: "card tdy-quick" + (pro ? "" : " simple") }, el("header", {}, el("h2", {}, t("tdyQuick"))), el("div", { class: "tdy-qrow" }, qs)));
+    if (!pro) host.append(el("p", { class: "tdy-prohint" }, t("tdyProHint") + " ",
+      el("button", { class: "btn sm", type: "button", onclick: () => setMode("pro") }, t("tdyToPro"))));
   }
   setInterval(() => { if (state.view === "today" && !document.hidden) { tdyDm(); renderToday(); } }, 30000);     // the clock moves on (greeting, "time passed")
 
@@ -8867,6 +8919,10 @@
       tabToday: ["Today", "Start here: everything that needs you now (a failed post, a draft not in Zernio, comments and messages waiting, Trial Reels at 3 days, posts that arrived), then the next 7 days. Press 1."],
       tdyNeeds: ["Needs you", "Most urgent first. Each line has one button that takes you straight to it. When nothing needs you, it says All clear."],
       tdyUp: ["Coming up", "Your next 7 days on this computer's clock: every post with its time, type and networks. Click one to open it. A day with no post shows Plan a post."],
+      tdyNums: ["Your numbers (Pro)", "Followers now, then reach, engagement and new follows for the last 7 days with the change against the 7 before, and the DM gifts sent with how many opened the link. Click one for Growth (or Leads)."],
+      tdyBest: ["Best hour (Pro)", "The best hour for that weekday from your own results: how much better than your average, and on how many posts (n). Shown only when it beats your average with enough posts."],
+      tdyFree: ["Free days", "The days of the next 7 with no post. Press one to plan a post for it."],
+      tdyProHint: ["What Pro adds", "Pro shows the same Today plus your numbers, the best hour on each free day, an alert for free days, Trial Reels and every tool. Switch back any time."],
       tdyPlan: ["Plan a post", "Opens that day: put your open draft there, start a new post for it, or have PIX draft one from an idea."],
       tdyQuick: ["Start something", "The everyday starts in one place: a new post, a batch, an image, a note to PIX, or point at something on the page."],
       tdyMode: ["Simple or Pro", "Simple shows the everyday tools and hides the advanced ones (hook tests, recycling, Stories from a post, Trial Reels, the Profile view, Interactions, the change list, Growth per network, Audience, the build number). Pro shows everything. Nothing is switched off; switch any time."],
@@ -9111,6 +9167,10 @@
       tabToday: ["اليوم", "ابدأ من هني: كل شي يحتاجك الحين (بوست فشل، مسودة مو بـZernio، تعليقات ورسايل تنتظر، ريلز تجريبية صار لها ٣ أيام، بوستات وصلت)، وبعدها السبعة أيام الجاية. اضغط 1."],
       tdyNeeds: ["يحتاجك", "الأهم أول. كل سطر فيه زر واحد يوديك له على طول. وإذا ما في شي يحتاجك، يقول كل شي تمام."],
       tdyUp: ["الجاي", "السبعة أيام الجاية على ساعة جهازك: كل بوست بوقته ونوعه ومنصاته. اضغط عليه عشان تفتحه. واليوم اللي ما فيه بوست يبين «خطط بوست»."],
+      tdyNums: ["أرقامك (احترافي)", "متابعينك الحين، والوصول والتفاعل والمتابعين الجدد لآخر سبعة أيام مع التغيير عن السبعة اللي قبلها، والهدايا اللي انرسلت بالخاص وكم واحد فتح الرابط. اضغط وحدة تروح للنمو (أو المهتمين)."],
+      tdyBest: ["أحسن ساعة (احترافي)", "أحسن ساعة لهاليوم من الأسبوع من نتايجك: قد إيش أحسن من معدلك، وعلى كم بوست (n). تطلع بس إذا أحسن من معدلك وعلى بوستات كافية."],
+      tdyFree: ["أيام فاضية", "أيام السبعة الجاية اللي ما فيها بوست. اضغط واحد عشان تخطط له بوست."],
+      tdyProHint: ["شنو يزيد الاحترافي", "الاحترافي يبين نفس اليوم ومعاه أرقامك، وأحسن ساعة لكل يوم فاضي، وتنبيه للأيام الفاضية، والريلز التجريبية وكل الأدوات. وترجع متى ما تبي."],
       tdyPlan: ["خطط بوست", "يفتح هاليوم: حط مسودتك المفتوحة فيه، أو ابدأ بوست جديد له، أو خل PIX يكتب واحد من فكرة."],
       tdyQuick: ["ابدأ شي", "البدايات اليومية بمكان واحد: بوست جديد، دفعة، صورة، رسالة لـPIX، أو أشّر على شي بالصفحة."],
       tdyMode: ["بسيط أو احترافي", "البسيط يبين الأدوات اليومية ويخفي المتقدمة (اختبار الهوك، إعادة النشر، الستوري من بوست، الريلز التجريبية، عرض البروفايل، التفاعلات، قائمة التغييرات، النمو لكل منصة، الجمهور، رقم البناء). الاحترافي يبين كل شي. ولا شي ينطفي؛ بدّل متى ما تبي."],
@@ -9128,7 +9188,7 @@
   };
   // where each tip applies (first match wins, most specific first)
   const HELP_MAP = [
-    ["#heroFold, .hero-mini, #heroNote", "hfFold"], [".tab[data-view=today]", "tabToday"], [".tdy-needs", "tdyNeeds"], [".tdy-plan", "tdyPlan"], [".tdy-up", "tdyUp"], [".tdy-point", "pkPoint"], [".tdy-quick", "tdyQuick"], [".tdy-mode, .mode-pref", "tdyMode"],
+    ["#heroFold, .hero-mini, #heroNote", "hfFold"], [".tdy-nums", "tdyNums"], [".tdy-best", "tdyBest"], [".tdy-free", "tdyFree"], [".tdy-prohint", "tdyProHint"], [".tab[data-view=today]", "tabToday"], [".tdy-needs", "tdyNeeds"], [".tdy-plan", "tdyPlan"], [".tdy-up", "tdyUp"], [".tdy-point", "pkPoint"], [".tdy-quick", "tdyQuick"], [".tdy-mode, .mode-pref", "tdyMode"],
     [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
     [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
     [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"], [".dm-dot", "dmDot"],
