@@ -1,8 +1,8 @@
 {
  "version": "1.25.1",
- "build": "2026-12-11T20:16Z",
+ "build": "2026-12-11T21:45Z",
  "date": "2026-12-11",
- "notes": "New: Inbox → People. Everyone who left a trace on your account, with their Instagram ID and the posts they touched",
- "notes_ar": "جديد: الرسائل ← المتفاعلين. كل واحد ترك أثر بحسابك، مع ID انستقرام والبوستات اللي تفاعل وياها",
+ "notes": "Top fans and a fan score, a page per person, thank-you drafts, Offers (what each gift brought), Why it worked, weekly report PDF, Hook library, Series planner, plus Threads, X and YouTube.",
+ "notes_ar": "أهم المتابعين ودرجة التفاعل، صفحة لكل شخص، مسودات شكر، العروض (شنو جابت كل هدية)، ليش نجح، تقرير الأسبوع PDF، مكتبة الهوكات، مخطط السلسلة، وزيادة Threads و X و YouTube.",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.1"
 }

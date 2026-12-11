@@ -1,6 +1,6 @@
 ---
 name: 200bps-publish
-description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok and Snapchat through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
+description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok, Snapchat, Threads, X and YouTube through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
 version: 1.25.1
 ---
 
@@ -139,7 +139,7 @@ the user can accept by saying "defaults":
 | LinkedIn: personal profile or company page | personal | `linkedin.organization_urn` (from `GET /accounts/{id}/linkedin-organizations`) |
 | DM ice breakers (up to 4 buttons, 80 chars max) | skip | `ice_breakers` |
 
-Connecting accounts: the user can connect Instagram or LinkedIn from the
+Connecting accounts: the user can connect Instagram, LinkedIn, Facebook, TikTok, Snapchat, Threads, X or YouTube from the
 dashboard (Settings → Accounts, or "+ Connect" in the Posts tab). It opens
 Zernio's sign-in link; they approve on the network's own site, and the new
 account is saved and enabled automatically. From chat, `bps.py connect linkedin`
@@ -147,7 +147,8 @@ prints the link to give them. **Zernio's account limit:** Zernio connects 2 acco
 added to the user's Zernio account; it then answers 402 `PAYMENT_REQUIRED`. The dashboard explains it in a window
 (Open Zernio ↗ / Try again; Settings → Accounts shows "2 of 2 accounts used") and `connect` says the same. It is
 Zernio's rule, never this skill's: tell the user plainly and never try to work around it. Never ask for social-network passwords. Other
-networks are listed as "coming soon" (`lib/accounts.py → CONNECTABLE`).
+networks are listed as "coming soon" (`lib/accounts.py → CONNECTABLE`, `COMING_SOON`). X has its own cost rule: see
+"Threads, X and YouTube".
 
 Accounts: `doctor` and `analyze` save the connected account automatically
 when a platform has exactly one (say so: "Using @200bps.ai for Instagram").
@@ -322,7 +323,7 @@ job is recognised without `--from`; `BPS_FROM` works too). The post opens as usu
 
 ## LinkedIn polls, reposts and text posts
 
-A post folder with only a caption (no media) is a **text post**: LinkedIn and Facebook take it; the
+A post folder with only a caption (no media) is a **text post**: LinkedIn, Facebook, Threads and X take it; the
 others are skipped. The New post window allows it (write the caption, add no media). On LinkedIn
 the post type can be (`bps.py set linkedin.kind post|poll|repost`, or Network settings → LinkedIn):
 - **poll**: `bps.py set linkedin.poll '{"question":"…","options":["A","B"],"duration":"SEVEN_DAYS"}'`
@@ -349,12 +350,13 @@ The gift works on Instagram only: the person **follows first**, then **comments 
 have no DM gift. So when the gift is on (`rewrite.gift_info`):
 - **Instagram caption:** must end with that call to action ("Follow us, then comment 'WORD' and the link comes in your
   DM"). Checks: `gift.cta_missing` (keyword missing), `gift.follow_hint` (follow-first not said), `gift.ok`.
-- **LinkedIn, Facebook, Threads:** must **not** ask for the keyword or promise a DM (comment-bait lines lose reach;
+- **LinkedIn, Facebook, Threads, X:** must **not** ask for the keyword or promise a DM (comment-bait lines lose reach;
   `gift.not_here`). Give the gift **directly**: the link typed at the end of the caption, after the value, then a
   "Follow me for more like this" line and a real question (`gift.link_missing` if the link is absent). Plain URL in the
   text, no link preview card. Why: on personal LinkedIn profiles large 2025-26 studies find little reach cost for a typed
   link, a first-comment link costs about the same and gets fewer clicks, and "comment WORD" posts got about half the reach.
-- **TikTok, Snapchat** (links not clickable): "the link is in my bio" and invite a follow.
+- **TikTok, Snapchat, YouTube** (links not clickable): "the link is in my bio" and invite a follow.
+- **X:** a post with a link costs about $0.20 instead of $0.015 (`twitter.cost` says so on the post). Tell the user before adding the link there.
 - Rewrites and per-network fixes get these rules in `rules[p].tip` and `gift`; follow them in every version.
 
 ## Hook A/B test (Instagram Trial Reels)
@@ -583,6 +585,10 @@ returns the unread requests. For each one:
 | `claude_image` | The user picked **Claude designs it** in the image window. Design `n` images for `prompt` at `width`×`height` (`shape`). `kind: "carousel"` = `n` slides of ONE carousel: one story in order (cover with the hook → one point per slide → closing takeaway/CTA), same layout system, colours and type on every slide, numbered `k / N`, passed to `image claude` in slide order (they become one set). `kind: "single"` = `n` different takes on the same idea. `auto: true` (n = 0) = **you decide how many** (≤ `maxN`): the count the prompt states, else what the story needs (a carousel usually 5-8 slides, single 2-4 takes); say the count and why in `--note`. Otherwise: copy `templates/claude-image.html` (brand v2 tokens, φ-curve), write one self-contained HTML file per image (Google Fonts OK, no network-waiting scripts, phone-readable text, Arabic RTL in Cairo/IBM Plex Sans Arabic, technical terms in Latin). Look at any `refs` first. With `editOf`, change the existing design: edit its `html` (a workspace path) and keep everything not asked for. Then `bps.py image claude --html f1.html [--html f2.html] --shape SHAPE --note "<one line what you made>"`, check the PNG it prints by viewing it, and `say --to <id> --status done`. Never publish it yourself |
 | `point` | The user dragged a line from PIX onto something on the page (or used Point at something) and wrote what should change. The text starts with `🎯 [label]`; `action.target` says exactly what they pointed at: `label`, `role`, `card` (the heading of its card), `view` (tab), `mode` (Inbox/Posts sub-view), `modal`, `selector`, `help`/`helpTitle` (its hover-tip key), `post`/`plan`, `html` (its markup, ≤600 chars), `lang`, `size` (window). Locate it with `selector`/`help`/`label`, then answer or fix exactly that (a question about it: answer from `reference/features.md`; a change to the dashboard when the user is developing it: edit that element). Reply with `say --to <id> --status done`. Public actions still need their own yes |
 | `image_prompt` | The user pressed "Ask Claude to improve it" in the image window. Turn `action.text` (and any guide pictures in `action.refs`) into one clear, specific image prompt in their language, then `bps.py image prompt --prompt "…" --note "…"`. It appears in the window with a "Use this prompt" button. Don't generate the image yourself |
+| `fan_thanks` | The user pressed 💌 Thank top fans → Ask PIX to draft. `action.fans` lists each fan: `username`, `name`, `score`, `why`, `via`, `thread` + `window` open|typed (via `dm`), `comment` (via `comment`), `lastWords` (their latest comment), `post`, and the user's own `note` and `tags`; `action.tone` is what the user wants mentioned. Write one short, personal thank-you per fan in the user's voice and the fan's language (name what they did: their comment, the post; no invented facts, no links, no selling). Save each as a **draft only**: via `dm` → `bps.py dms draft --thread ID --text "…"`; via `comment` → `bps.py inbox draft --comment ID --text "…"`. Never send any. Finish with `say --to <id> --status done` saying how many drafts wait and where (Messages / Comments) |
+| `why_worked` | The user pressed Ask PIX to explain in 🔍 Why it worked. `action.facts` (each: `key`, `type`, top vs bottom, `n`), `top`, `bottom`, `median`, `k`, `platform`. Explain in 3-5 short bullets what the best posts share and what to repeat next, quoting the numbers as given ("2 of your 3 best…"); say it is a pattern in `k` posts per side, not proof; never add a number that is not in the action. `say --to <id> --status done` |
+| `hook_ideas` | The user pressed ✨ 5 like this in the 🪝 Hook library. `action.like` is the line to follow (empty = the style of `action.best`), `action.topic` an optional subject. Write 5 new first lines: same mechanism (question, number, contrast…), new subjects from the user's field, their language and voice, within the network's hook length. Save them as a JSON list and run `bps.py hooks add --file h.json --note "<like which line>"`; they appear under "Kept by you" marked PIX. `say --to <id> --status done` |
+| `series_plan` | The user pressed Ask PIX to plan it in the 🧩 Series planner. `action.idea`, `action.count`, `action.slots` (`[{at, basis, lift, posts, confidence}]`: a suggested day and hour per part; `basis: "data"` = one of their own best hours, `"fixed"` = a plain 8 PM because the results are too few: never call that one a best time), `action.format`. Write the series as JSON `{"title", "parts": [{"title", "hook", "outline": ["…"], "cta", "format", "at", "basis"}]}`: one part per slot in order (`at` and `basis` copied from that slot), each part complete alone but leading to the next, the user's voice and language. Save with `bps.py series save --file s.json --idea "<the idea>"`. **Nothing is scheduled**: it is a plan the user turns into posts one by one (each still needs its own typed go). `say --to <id> --status done` |
 
 Then run `bps.py notes --mark-read` and start `watch` again **right away**. `--mark-read` marks only the notes you were shown; anything that arrived meanwhile stays unread and the next `watch` returns it at once. Never leave the dashboard open without a `watch` running: notes then wait on "Waiting for Claude…" with no one to answer them.
 
@@ -697,6 +703,79 @@ watch"; a post without a number stays without one. Opening the list asks Zernio 
 light refresh first. From chat: `bps.py people [--fresh] [--show all|repeat|new|follows|dm|gift] [--post ID] [--q TEXT]
 [--sort active|new] [--csv FILE] [--limit 50]`. The CSV writes ids as `id:…` (a spreadsheet would round a 16-digit number).
 Like Leads, the list is the user's private data: never send it to another service; save a CSV only where the user asks.
+
+**Top fans, the fan score, went quiet** (same list, 1.25.1). Every person also has `score` (0-100) with `why` (the points per
+reason: comments ≤5×4, replies ≤4×3, more than one post ≤3×8, a gift 6 +4 when it arrived, opened the link 14, follows 10, a DM
+thread 8, mentions ≤2×6) and `away` (×1 seen in 14 days, ×0.85 in 30, ×0.6 in 90, ×0.4 older). It is a plain sum of what they
+did: when the user asks "is this person going to buy / how loyal are they", say it is not Instagram's number and not a
+prediction. `fan` = the 10 highest with score ≥30, plus everyone starred; `quiet` = mattered (2+ actions, follows or starred)
+and last seen 30+ days ago; `alert` + `waiting[]` = a top fan whose comment still waits in the Inbox (also `fanAlerts` in the
+dashboard state, a need of kind `fans` in `bps.py today`, and one quiet notice per person in the dashboard). First and last
+seen are remembered in `.bps/people.json` (`seen`), so they survive comments leaving the dashboard's 30-day window. More shows:
+`--show fans|waiting|quiet|starred|customers`, `--sort score`. From chat: `bps.py fans [alerts|thanks]`.
+- **A person's page** (👤 on a row; `bps.py person --key ID|@username`): the full history (`events`), the posts they touched,
+  the score with its reasons, `source` (the first post they touched), and the user's own marks: `--star|--unstar`,
+  `--note "…"`, `--tags a,b`, `--customer [--value 49]`, `--not-customer`. Marks live in `.bps/people.json` (`marks`) and are
+  never sent anywhere. Set a mark only when the user says so ("star Sara", "Omar bought the course for 49").
+- **Thank your top fans** (💌): `people.thanks()` says for each fan how they can be reached today: `via: dm` (their thread moved
+  in the last 7 days: Meta's reply window), `comment` (a reply under their latest comment) or `none` (nobody can reach them:
+  say so). The dashboard sends a `fan_thanks` request; you write drafts only (see the listening-loop table). The user sends.
+
+## Offers: what each gift brought (People → 💰 Offers)
+
+`bps.py offers` / `/api/offers` (`lib/offers.py`): one row per DM gift with `views` (the post's own number; null when the
+dashboard no longer holds it: say "views not kept", never estimate), `asked`, `got`, `follows` (only where known), `clicked`
+(only when the gift used Zernio's tracked link button: `tracked`), `customers`, `value` and `rates`. `sources` = which post
+brought each person (first touch: the first post they ever acted on), with leads and customers per post. **Customers and
+money are the user's own marks** (`person --customer --value`): the plugin cannot see a sale, a payment or a signup that
+happens outside Instagram. Say that plainly when asked "how many sales did this post make", and offer to mark the people they name.
+
+## Growth tools: why it worked, weekly report, hook library, series planner
+
+The row at the top of Growth (also Today in Pro, and Ctrl+K). Each reads what the dashboard already holds; none posts anything.
+- **🔍 Why it worked** (`bps.py why [--platform P]`, `lib/insight.py`): the top `k` posts against the bottom `k` by views on one
+  network. Needs 8 posts with views (`enough: false` otherwise: say how many are missing); Stories, posts without a caption
+  and posts younger than 48 hours are left out. `facts` holds only clear differences (a question / a number / an emoji in the
+  first line, a gift, hook and caption length, hashtags, type, weekday, hour), each with both sides and `n`. Quote them as
+  given; it is a pattern in a few posts, never "the reason".
+- **📄 Weekly report** (`bps.py weekly [--lang en|ar] [--no-pdf]`, `lib/weekly.py`): one A4 page of the last 7 days (followers and
+  change, posts, views, engagement, new people, comments, gifts, the best post, the next 7 days, what the best posts share),
+  written to `.bps/reports/week-YYYY-MM-DD-<lang>.html` and `.pdf` (the PDF needs Chrome; without it the HTML is returned with
+  a note). Made on this computer; a number the dashboard doesn't have shows as "—". Give the user the file path. Send it
+  anywhere only if they ask.
+- **🪝 Hook library** (`bps.py hooks [list] [--platform P]`, `lib/hooks.py`): the first line of every published post, best
+  first, with `lift` against that network's middle post (only with 5+ posts there; else null: no comparison). The user keeps
+  lines (`hooks keep --text "…"`, `.bps/hooks.json`), copies one, starts a new post with it, or asks for 5 like it (`hook_ideas`).
+- **🧩 Series planner** (`bps.py series [list|slots|save|part|drop]`, `lib/series.py`, `.bps/series.json`): one idea → 3-7 posts
+  with a hook, points, a call to action and a suggested day and hour (`series slots --count N --every 2`, via `batch.suggest`:
+  `basis: "data"` = one of the user's own best hours, shown with ★; `"fixed"` = a plain 8 PM when the results are too few). The plan is local: **nothing is created in Zernio**. "＋ Start this post" opens New post with
+  the hook; `series part --id S --n 2 --status todo|drafted|posted|skipped` keeps track.
+
+## Threads, X and YouTube
+
+Three more networks through Zernio (platform names `threads`, `twitter`, `youtube`); connect them like the others. A post
+goes to each one that can show it (`plan.FITS`), else it is skipped with the reason.
+- **Threads:** text, photos, carousels (≤20 images; ≤10 items with a video) and videos ≤5 min; 500 characters. Settings:
+  `bps.py set threads.topic_tag "AI"` (one topic, 1-50 characters, no `.` or `&`), `threads.firstComment` (≤500). Connects
+  through the Instagram sign-in (needs an Instagram Business or Creator account).
+- **X:** text, ≤20 photos or one video (no mixing: `twitter.mixed`). 280 characters on a free X account, up to 25,000 with X
+  Premium: over 280 is a warning (`twitter.length`), never a block; a link counts as 23, an emoji as 2 (`plan.x_length`).
+  Settings: `twitter.replySettings` (empty = everyone, `following`, `mentionedUsers`, `verified`, `subscribers`),
+  `twitter.madeWithAi`. X's "use no more than 2 hashtags" is its advice: a warning.
+  **X is paid per post** (X charges through Zernio): about $0.015 a post, $0.20 with a link, $0.005 per analytics read, taken
+  from the user's Zernio balance (`twitter.cost` on every post). Zernio answers 402 (`twitter_passthrough` /
+  `insufficient_balance`) until the account has a payment method and balance: the dashboard shows a window before connecting,
+  `connect twitter` says the same (`accounts.x_billing`, code `x_billing`). It is X's and Zernio's price, never this skill's:
+  tell the user the cost before they connect X or add it to a post, and never try to work around it.
+- **YouTube:** one video per post, nothing else. Vertical or square and ≤3 minutes = a **Short** (`plan.is_short`,
+  `youtube.short` says which it will be; there is no flag to set). Settings: `youtube.title` (≤100; empty = the caption's first
+  line), `youtube.visibility` public|unlisted|private, `youtube.tags` (search keywords, sent as the post's top-level `tags`),
+  `youtube.firstComment`, `youtube.madeForKids` (YouTube then turns comments off **for good**: `youtube.kids` warns; set it only
+  on the user's explicit yes), `youtube.containsSyntheticMedia` (realistic AI content), `youtube.notifySubscribers`,
+  `youtube.categoryId`. The caption is the description (≤5,000; more than 60 hashtags and YouTube ignores them all).
+  YouTube posts are never recycled.
+The DM gift, Stories, Trial Reels, the Inbox, Leads and People stay Instagram (and Facebook) features: say so when asked for
+them on these three.
 
 ## Inbox (dashboard)
 
@@ -904,7 +983,8 @@ Show generated images to the user by path; run `image gen` only when the user as
     dashboard labels those "not based on results yet". Never invent metrics.
   - **Status:** the dashboard marks ideas `drafted` or `posted` and can drop them. Keep those
     marks, and don't re-suggest dropped ideas.
-- Weekly: the top 3 posts, what they share, and one thing to do more of.
+- Weekly: `bps.py weekly --lang ar|en` makes the one-page report (see "Growth tools"); in chat give the top 3 posts, what they
+  share (`bps.py why`), and one thing to do more of.
 
 ## Reference
 

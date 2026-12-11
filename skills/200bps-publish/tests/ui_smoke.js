@@ -358,6 +358,119 @@ async function v125() {
 
 // mode "people": Inbox → People (who left a trace, their Instagram id, the posts they touched), English desktop
 // and Arabic phone: the list, the posts strip, filters, search by id, a row's details, copy the id, the CSV.
+// "extras": the windows added on 2026-12-12 (top fans, a person's page, thank-you drafts, offers, why it worked,
+// hook library, series planner, weekly report, three more networks). English desktop dark + Arabic phone light.
+async function extras() {
+  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const report = { errors: [], views: [] };
+  const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(200); } return false; };
+  for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
+    const tag = `${w}px ${lang}`, first = !report.views.length, v = { tag, spills: {}, junk: [] };
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+    const sent = [];
+    p.on('request', (r) => { const m = /\/api\/(people|offers|insight|hooks|series|weekly|connect)$/.exec(r.url()); if (r.method() === 'POST' && m) { try { sent.push({ path: m[1], body: JSON.parse(r.postData() || '{}') }); } catch (e) {} } });
+    await p.evaluateOnNewDocument((l, th) => { try { localStorage.setItem('bps.lang', l); localStorage.setItem('bps.theme', th); localStorage.setItem('bps.ibxMode', 'comments'); } catch (e) {} }, lang, theme);
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+    // every window: nothing past the screen edge, nothing wider than its own box, no null/undefined on screen
+    const look = async (name) => {
+      const r = await p.evaluate(() => { const m = document.querySelector('#modal .modal'), open = m && !document.querySelector('#modal').hidden;
+        const page = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        const out = open ? [...m.querySelectorAll('*')].filter((n) => { const r = n.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1); }).length : 0;
+        const host = open ? m : document.querySelector('main') || document.body;
+        return { open, page, out, junk: /\b(null|undefined|NaN)\b/.test(host.innerText || '') }; });
+      if (r.page > 0 || r.out > 0) v.spills[name] = r;
+      if (r.junk) v.junk.push(name);
+      await p.screenshot({ path: `${out}/x_${name}_${lang}_${w}.png` });
+      return r.open;
+    };
+    const shut = async () => { await p.evaluate(() => { const c = document.querySelector('#modal .x-close') || document.querySelector('#modal .modal-x'); if (c) c.click(); });
+      if (!(await until(p, () => document.querySelector('#modal').hidden, 2500))) { await p.keyboard.press('Escape'); await until(p, () => document.querySelector('#modal').hidden, 2500); } await wait(250); };
+    const click = (sel) => p.evaluate((s) => { const n = document.querySelector(s); if (n) n.click(); return !!n; }, sel);
+    const names = () => p.evaluate(() => [...document.querySelectorAll('.pp-row .ld-top b')].map((x) => x.textContent.replace(/^★\s*/, '')));
+    // Today: the top fan who waits
+    await click('.tab[data-view=today]'); await wait(600);
+    v.today = await until(p, () => !!document.querySelector('.tdy-need[data-k=fans]'), 8000);
+    await look('today');
+    // People: Top fans, the score, the star
+    await click('.tab[data-view=inbox]'); await wait(500);
+    await click('#ibxMode .pp-tab');
+    await until(p, () => document.querySelectorAll('.pp-row').length > 0, 15000); await wait(400);
+    await click('.pp-f[data-f=fans]'); await wait(400);
+    v.fans = await names();
+    v.score = await p.evaluate(() => ((document.querySelector('.pp-row .pp-score') || {}).textContent || '').trim());
+    await look('fans');
+    if (first) { await click('.pp-row .pp-star'); v.starred = await until(p, () => { const s = document.querySelector('.pp-row .pp-star'); return !!s && s.getAttribute('aria-pressed') === 'true'; }, 6000); }
+    // one person's page
+    await click('.pp-row .pp-page');
+    await until(p, () => !!document.querySelector('#modal .pn-head'), 8000); await wait(300);
+    v.person = await p.evaluate(() => ({ id: ((document.querySelector('#modal .pp-id') || {}).textContent || '').trim(), why: document.querySelectorAll('#modal .pn-why .ld-chip').length,
+      events: document.querySelectorAll('#modal .pn-hist .pp-ev').length, reply: document.querySelectorAll('#modal .pn-reply').length }));
+    await look('person');
+    await p.evaluate((txt) => { const n = document.querySelector('#modal .pn-note'); n.value = txt; n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); }, 'Asked about the course ' + lang);
+    await click('#modal .pn-save');
+    v.person.saved = await until(p, () => !!document.querySelector('#modal .pn-save') && !document.querySelector('#modal .pn-save').disabled && !(document.querySelector('#modal .err') || {}).textContent, 6000)
+      && sent.some((x) => x.path === 'people' && x.body.op === 'mark' && /Asked about the course/.test(x.body.note || ''));
+    await shut();
+    // thank-you drafts
+    await click('.pp-thank');
+    await until(p, () => !!document.querySelector('#modal .tk-row, #modal .empty'), 8000); await wait(300);
+    v.thanks = { rows: await p.evaluate(() => document.querySelectorAll('#modal .tk-row').length) };
+    await look('thanks');
+    await click('#modal .tk-ask');
+    v.thanks.asked = await until(p, () => document.querySelector('#modal').hidden, 6000) || sent.some((x) => x.body.op === 'thanks_ask');
+    v.thanks.asked = v.thanks.asked && sent.some((x) => x.body.op === 'thanks_ask');
+    await shut();
+    // offers
+    await click('.pp-offers');
+    await until(p, () => !!document.querySelector('#modal .of-row, #modal .empty'), 8000); await wait(300);
+    v.offers = await p.evaluate(() => ({ rows: document.querySelectorAll('#modal .of-row').length, steps: document.querySelectorAll('#modal .of-step').length }));
+    await look('offers'); await shut();
+    // Growth tools
+    await click('.tab[data-view=growth]'); await wait(700);
+    await look('growth');
+    await click('#gtWhy');
+    await until(p, () => !!document.querySelector('#modal .wh-facts, #modal .wh-none'), 8000); await wait(300);
+    v.why = await p.evaluate(() => ({ facts: document.querySelectorAll('#modal .wh-list li').length, cols: document.querySelectorAll('#modal .wh-col').length }));
+    await look('why'); await shut();
+    await click('#gtHooks');
+    await until(p, () => !!document.querySelector('#modal .hk-kept'), 8000); await wait(300);
+    v.hooks = await p.evaluate(() => ({ rows: document.querySelectorAll('#modal .hk-row:not([data-kept])').length, kept: document.querySelectorAll('#modal .hk-row[data-kept]').length }));
+    await look('hooks');
+    if (first) { await p.evaluate(() => { const k = [...document.querySelectorAll('#modal .hk-keep')].find((x) => !x.disabled); if (k) k.click(); }); await until(p, () => document.querySelectorAll('#modal .hk-row[data-kept]').length > 1, 5000); }
+    await shut();
+    await click('#gtSeries');
+    await until(p, () => !!document.querySelector('#modal .sr-form'), 8000); await wait(300);
+    v.series = { parts: await p.evaluate(() => document.querySelectorAll('#modal .sr-part').length) };
+    await look('series');
+    await p.evaluate(() => { const n = document.querySelector('#modal .sr-idea'); n.value = 'Teach agents from zero'; n.dispatchEvent(new Event('input', { bubbles: true })); });
+    await click('#modal .sr-ask');
+    v.series.asked = await until(p, () => !document.querySelector('#modal .sr-idea') || document.querySelector('#modal .sr-idea').value === '', 6000) && sent.some((x) => x.path === 'series' && x.body.op === 'ask');
+    await shut();
+    await click('#gtWeekly');
+    await until(p, () => !!document.querySelector('#modal .wk-make'), 8000);
+    await click('#modal .wk-make');
+    v.weekly = { link: await until(p, () => { const a = document.querySelector('#modal .wk-html'); return !!a && /\/report\?f=week-/.test(a.getAttribute('href') || ''); }, 30000),
+      pdf: await p.evaluate(() => !!document.querySelector('#modal .wk-pdf')), err: await p.evaluate(() => (document.querySelector('#modal .err') || {}).textContent || '') };
+    await look('weekly'); await shut();
+    // three more networks; X says what it costs before connecting
+    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(500);
+    await p.keyboard.type('connect'); await wait(400); await p.keyboard.press('Enter');
+    await until(p, () => !!document.querySelector('#modal .acc-row'), 6000); await wait(300);
+    v.nets = await p.evaluate(() => [...document.querySelectorAll('#modal .acc-row')].map((x) => x.dataset.net).filter((x) => ['threads', 'twitter', 'youtube'].includes(x)));
+    await look('connect');
+    if (first) { await click('#modal .acc-row[data-net=twitter] .btn'); v.xcost = await until(p, () => !!document.querySelector('#modal .x-cost-p'), 5000); await look('xcost');
+      v.xcostSent = sent.some((x) => x.path === 'connect'); }
+    await p.keyboard.press('Escape'); await wait(400);
+    v.sent = sent;
+    report.views.push(v);
+    await p.close();
+  }
+  await b.close();
+  console.log(JSON.stringify(report));
+}
+
 async function people() {
   const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
   const report = { errors: [], views: [] };
@@ -379,7 +492,7 @@ async function people() {
     v.loaded = await until(p, () => document.querySelectorAll('.pp-row').length > 0, 15000);
     await wait(400);
     v.pp = await p.evaluate(() => ({ rows: document.querySelectorAll('.pp-row').length, funnel: (document.querySelector('.pp-funnel') || {}).textContent || '',
-      filters: [...document.querySelectorAll('.pp-f')].map((x) => x.textContent), first: (document.querySelector('.pp-row .ld-top b') || {}).textContent || '',
+      filters: [...document.querySelectorAll('.pp-f')].map((x) => x.textContent), filterKeys: [...document.querySelectorAll('.pp-f')].map((x) => x.dataset.f), first: (document.querySelector('.pp-row .ld-top b') || {}).textContent || '',
       firstId: (document.querySelector('.pp-row .pp-id') || {}).textContent || '', strip: document.querySelectorAll('.pp-post').length,
       thumbs: document.querySelectorAll('.pp-row:first-child .pp-th').length, more: !!document.querySelector('.pp-more'),
       junk: /\b(null|undefined|NaN)\b/.test(document.querySelector('#ppView').innerText || ''),
@@ -434,6 +547,7 @@ else if (mode === 'v124') v124().catch(fail);
 else if (mode === 'v125') v125().catch(fail);
 else if (mode === 'sort') sortCheck().catch(fail);
 else if (mode === 'people') people().catch(fail);
+else if (mode === 'extras') extras().catch(fail);
 else (async () => {
   const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
   const report = { errors: [], tabs: [], overflow: [], chat: null };

@@ -40,6 +40,7 @@ def _line(text) -> str:
 
 def build(messages: bool = False, now: float | None = None, cache: dict | None = None) -> dict:
     now = now or time.time()
+    live = cache is None
     cache = cache if cache is not None else (read_json(state_dir() / "cache.json", {}) or {})
     needs: list[dict] = []
 
@@ -76,6 +77,15 @@ def build(messages: bool = False, now: float | None = None, cache: dict | None =
             n = 0
         if n:
             needs.append({"kind": "messages", "count": n})
+
+    try:                                           # a top fan's comment that still waits: reply to them first
+        import people
+        fa = people.alerts() if live else []
+    except Exception:
+        fa = []
+    if fa:
+        needs.append({"kind": "fans", "count": len(fa), "people": [{"username": a.get("username"), "score": a.get("score"),
+                      "comment": a.get("comment"), "text": a.get("text"), "post": a.get("line")} for a in fa[:5]]})
 
     try:
         import trial

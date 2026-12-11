@@ -78,7 +78,7 @@ MAX_IMPORT = 4 * 1024 ** 3                  # 4 GB per imported folder
 
 
 # folder names that say where a post came from, not what it is (an app's "output/instagram", an "export"…)
-GENERIC_NAMES = {"instagram", "linkedin", "facebook", "tiktok", "snapchat", "threads", "x", "output", "outputs", "out",
+GENERIC_NAMES = {"instagram", "linkedin", "facebook", "tiktok", "snapchat", "threads", "x", "twitter", "youtube", "output", "outputs", "out",
                  "export", "exports", "post", "posts", "final", "slides", "dist", "build", "media", "images", "carousel",
                  "reel", "video", "ready", "publish", "upload", "uploads"}
 

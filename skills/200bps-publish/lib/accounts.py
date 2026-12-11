@@ -11,11 +11,18 @@ import time
 
 from store import config, read_json, save_config, state_dir, write_json
 
-SUPPORTED = ("instagram", "linkedin", "tiktok", "snapchat", "facebook")
+SUPPORTED = ("instagram", "linkedin", "tiktok", "snapchat", "facebook", "threads", "twitter", "youtube")
 # Networks the dashboard can connect today, and ones shown as "coming soon".
 # To add a network later: move it into CONNECTABLE and into plan.PLATFORMS.
-CONNECTABLE = ("instagram", "linkedin", "tiktok", "snapchat", "facebook")
-COMING_SOON = ("threads", "twitter", "youtube", "pinterest", "bluesky")
+CONNECTABLE = ("instagram", "linkedin", "tiktok", "snapchat", "facebook", "threads", "twitter", "youtube")
+COMING_SOON = ("pinterest", "bluesky")
+# What the user should know before connecting (Zernio's docs, read 2026-12-11). "twitter" is Zernio's name for X.
+CONNECT_NOTES = {
+    "threads": "Threads connects through your Instagram sign-in and needs an Instagram Business or Creator account.",
+    "twitter": "X is paid per post: X charges through Zernio about $0.015 for a post and $0.20 for a post with a link, taken from "
+               "your Zernio balance. Zernio needs a payment method on your account before X can be connected.",
+    "youtube": "YouTube takes one video per post. A vertical or square video up to 3 minutes goes out as a Short. One channel per Zernio profile.",
+}
 
 
 def profile_id(z) -> str | None:
@@ -41,9 +48,19 @@ def profile_id(z) -> str | None:
 LIMIT_FILE = "account_limit.json"
 
 
+def x_billing(err) -> bool:
+    """Zernio's 402 for X: X is billed per post, and the account has no payment method or no balance.
+    (Not the account limit: nothing is remembered for it.)"""
+    if getattr(err, "status", None) != 402:
+        return False
+    body = getattr(err, "body", None)
+    raw = (str(body) + " " + str(err)).lower()
+    return "twitter_passthrough" in raw or "insufficient_balance" in raw
+
+
 def limit_hit(err) -> dict | None:
     """If a Zernio error is its account-limit answer (402), remember it and return {max, at, zernio}."""
-    if getattr(err, "status", None) != 402:
+    if getattr(err, "status", None) != 402 or x_billing(err):
         return None
     body = getattr(err, "body", None)
     msg = str((body.get("error") or body.get("message") or "") if isinstance(body, dict) else (body or err))

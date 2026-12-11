@@ -22,9 +22,12 @@ from zernio import Zernio, ZernioError
 
 # Platforms this release publishes to. Facebook and Threads support is kept in
 # the code (RULES, settings, build_body) but switched off; add them back here.
-PLATFORMS = ("instagram", "linkedin", "tiktok", "snapchat", "facebook")
-# which post types each network takes; a post skips a network that can't show it
-FITS = {"instagram": ("reel", "single", "carousel"), "tiktok": ("reel", "single", "carousel"), "snapchat": ("reel", "single"), "facebook": ("reel", "single", "carousel", "text")}
+PLATFORMS = ("instagram", "linkedin", "tiktok", "snapchat", "facebook", "threads", "twitter", "youtube")
+# which post types each network takes; a post skips a network that can't show it ("twitter" = X; YouTube = one video)
+FITS = {"instagram": ("reel", "single", "carousel"), "tiktok": ("reel", "single", "carousel"), "snapchat": ("reel", "single"), "facebook": ("reel", "single", "carousel", "text"),
+        "threads": ("reel", "single", "carousel", "text"), "twitter": ("reel", "single", "carousel", "text"), "youtube": ("reel",)}
+X_REPLY = ("", "following", "mentionedUsers", "subscribers", "verified")
+YT_VISIBILITY = ("public", "unlisted", "private")
 LI_KINDS = ("post", "poll", "repost")
 POLL_DURATIONS = ("ONE_DAY", "THREE_DAYS", "SEVEN_DAYS", "FOURTEEN_DAYS")
 TIKTOK_PRIVACY = ("PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "SELF_ONLY")
@@ -268,6 +271,8 @@ def _fmts(p: dict) -> dict:
             base = p.get("type") or "single"
         s = (p.get("settings") or {}).get(pf) or {}
         psd = {"contentType": s.get("format") if pf in ("facebook", "instagram") else s.get("contentType")}
+        if pf == "youtube":
+            psd["isShort"] = is_short(p)
         if pf == "linkedin" and s.get("kind") in ("poll", "repost"):
             psd["poll" if s["kind"] == "poll" else "reshareUrl"] = True
         out[pf] = formats.fmt_of(pf, base, psd, bool(s.get("trial")))
@@ -282,7 +287,31 @@ SETTABLE = {
                "videoMadeWithAi": bool, "draft": bool, "consent": bool},
     "snapchat": {"contentType": str},
     "facebook": {"format": str, "title": str, "firstComment": str, "draft": bool, "pageId": str},
+    "threads": {"topic_tag": str, "firstComment": str},
+    "twitter": {"replySettings": str, "madeWithAi": bool},
+    "youtube": {"title": str, "visibility": str, "madeForKids": bool, "containsSyntheticMedia": bool, "categoryId": str,
+                "firstComment": str, "notifySubscribers": bool, "tags": list},
 }
+
+
+def is_short(plan: dict) -> bool:
+    """Will YouTube show this video as a Short? Vertical or square, and up to 3 minutes (YouTube decides; no flag exists)."""
+    vids = [m for m in plan.get("media") or [] if m.get("kind") == "video"]
+    if len(vids) != 1 or not vids[0].get("verified"):
+        return False
+    v = vids[0]
+    return (v.get("aspect") or 9) <= 1.02 and 0 < (v.get("duration") or 0) <= checks.RULES["youtube"]["short_max"]
+
+
+def x_length(text: str) -> int:
+    """How X counts a post: a link is 23 whatever its length, an emoji is 2."""
+    n = 0
+    for part in re.split(r"(https?://\S+)", text or ""):
+        if re.match(r"https?://", part):
+            n += 23
+        else:
+            n += sum(2 if ord(ch) >= 0x1F000 or 0x2600 <= ord(ch) <= 0x27BF else 1 for ch in part)
+    return n
 
 
 def accounts_for(plan: dict, platform: str) -> list[str]:
@@ -428,6 +457,20 @@ def set_setting(plan: dict, path: str, raw: str, via: str = "chat", make_current
         raise ValueError("format is feed, reel or story.")
     if plat == "snapchat" and key == "contentType" and val not in ("story", "saved_story", "spotlight"):
         raise ValueError("contentType is story, saved_story or spotlight.")
+    if plat == "twitter" and key == "replySettings" and val not in X_REPLY:
+        raise ValueError("replySettings is empty (everyone), following, mentionedUsers, subscribers or verified.")
+    if plat == "youtube" and key == "visibility" and val not in YT_VISIBILITY:
+        raise ValueError("visibility is public, unlisted or private.")
+    if plat == "youtube" and key == "title" and len(val) > checks.RULES["youtube"]["title_max"]:
+        raise ValueError("A YouTube title is up to 100 characters.")
+    if plat == "youtube" and key == "tags":
+        val = [str(x).strip().lstrip("#")[:100] for x in val if str(x).strip()]
+        if sum(len(x) for x in val) > 500:
+            raise ValueError("YouTube tags are up to 500 characters together.")
+    if plat == "threads" and key == "topic_tag":
+        val = val.strip().lstrip("#")
+        if len(val) > 50 or "." in val or "&" in val:
+            raise ValueError("A Threads topic is up to 50 characters, without . or &.")
     if plat == "linkedin" and key == "kind" and val not in LI_KINDS:
         raise ValueError("kind is post, poll or repost.")
     if plat == "linkedin" and key == "poll" and val is not None:     # kept while typing; checks flag what's missing
@@ -542,7 +585,11 @@ def analyze(folder: str, platforms: list[str] | None = None, connected: list[str
             },
             "facebook": {"firstComment": "", "format": "reel" if ptype == "reel" else "feed", "title": "", "draft": False,
                          "pageId": cfg.get("facebook", {}).get("page_id", "")},
-            "threads": {"topic_tag": cfg.get("threads", {}).get("topic_tag", "")},
+            "threads": {"topic_tag": cfg.get("threads", {}).get("topic_tag", ""), "firstComment": ""},
+            "twitter": {"replySettings": "", "madeWithAi": False},
+            "youtube": {"title": "", "visibility": cfg.get("youtube", {}).get("visibility", "public"), "madeForKids": False,
+                        "containsSyntheticMedia": bool(cfg.get("label_ai_generated")), "categoryId": cfg.get("youtube", {}).get("category_id", ""),
+                        "firstComment": "", "notifySubscribers": True, "tags": []},
             "linkedin": {"firstComment": "", "documentTitle": "", "organizationUrn": cfg.get("linkedin", {}).get("organization_urn")},
             "tiktok": {"privacyLevel": cfg.get("tiktok", {}).get("privacy_level", ""), "allowComment": True, "allowDuet": True, "allowStitch": True,
                        "commercialContentType": "none", "videoMadeWithAi": bool(cfg.get("label_ai_generated")), "draft": False, "consentFor": ""},
@@ -616,7 +663,8 @@ def _matches_slot(at_iso: str, bt: dict) -> bool:
     return any(s["day"] == d and s["hour"] == dt.hour for s in (bt.get("slots") or [])[:3])
 
 
-NET_NAMES = {"instagram": "Instagram", "linkedin": "LinkedIn", "facebook": "Facebook", "tiktok": "TikTok", "snapchat": "Snapchat", "threads": "Threads"}
+NET_NAMES = {"instagram": "Instagram", "linkedin": "LinkedIn", "facebook": "Facebook", "tiktok": "TikTok", "snapchat": "Snapchat", "threads": "Threads",
+             "twitter": "X", "youtube": "YouTube"}
 FOLLOW_WORDS = re.compile(r"follow|تابع|فولو", re.I)
 
 
@@ -640,7 +688,7 @@ def _gift_checks(plan: dict, p: str) -> list[dict]:
         return [{"id": "gift.ok", "platform": p, "status": "pass", "msg": f"The caption tells people how to get the gift ('{kw}' → DM)."}]
     out = []
     link = str(dm.get("link") or "").strip()
-    if link and p in ("linkedin", "facebook", "threads") and link not in cap:
+    if link and p in ("linkedin", "facebook", "threads", "twitter") and link not in cap:
         out.append({"id": "gift.link_missing", "platform": p, "status": "warn",
                     "msg": f"No DM gift on {NET_NAMES.get(p, p)}: give the gift directly. Add the link to the caption (after the value): {link}"})
     ask_re = re.compile(r"(comment|reply|type|write|dm|علق|علّق|اكتب|كومنت|كمنت|ارسل|أرسل)[^\n]{0,30}" + re.escape(kw), re.I)
@@ -699,8 +747,43 @@ def _extra_checks(plan: dict, p: str) -> list[dict]:
             out.append({"id": "media.carousel_aspect", "platform": p, "status": "warn", "msg": "Carousel items have different shapes; Instagram crops all to the first item's ratio."})
     if p == "threads":
         tags = checks.hashtags(plan["captions"].get(p, ""))
-        if tags and not plan["settings"]["threads"].get("topic_tag"):
+        if tags and not (plan["settings"].get("threads") or {}).get("topic_tag"):
             out.append({"id": "threads.topic", "platform": p, "status": "info", "msg": f"Threads uses one topic tag; suggest topic_tag = {tags[0]}."})
+        if pt == "carousel" and "video" in kinds and len(pm) > checks.RULES["threads"]["mixed_max"]:
+            out.append({"id": "threads.mixed", "platform": p, "status": "fail", "msg": f"Threads takes up to 10 items when a video is among them ({len(pm)} now)."})
+        for m in pm:
+            if m.get("kind") == "video" and (m.get("duration") or 0) > checks.RULES["threads"]["reel_duration"][1]:
+                out.append({"id": "threads.video_long", "platform": p, "status": "fail", "msg": f"{m['file']}: Threads videos are up to 5 minutes ({int(m['duration'])}s now)."})
+    if p == "twitter":
+        r = checks.RULES["twitter"]
+        cap = plan["captions"].get(p, "")
+        n, link = x_length(cap), bool(re.search(r"https?://", cap))
+        if n > r["free_max"]:
+            out.append({"id": "twitter.length", "platform": p, "status": "warn",
+                        "msg": f"{n} characters as X counts them (a link is 23, an emoji 2). X posts it only if the account has X Premium; a free account stops at 280."})
+        out.append({"id": "twitter.cost", "platform": p, "status": "warn" if link else "info", "link": bool(link),
+                    "msg": (f"X charges for every post through Zernio: about ${r['cost_link']:.2f} for this one because it has a link"
+                            if link else f"X charges for every post through Zernio: about ${r['cost_post']:.3f} for this one")
+                           + " (taken from your Zernio balance; with no balance Zernio refuses the post)."})
+        vids, gifs = [m for m in pm if m.get("kind") == "video"], [m for m in pm if str(m.get("file", "")).lower().endswith(".gif")]
+        if (vids or gifs) and len(pm) > 1:
+            out.append({"id": "twitter.mixed", "platform": p, "status": "fail", "msg": "X takes up to 20 photos, or one GIF, or one video: not a mix."})
+    if p == "youtube":
+        r = checks.RULES["youtube"]
+        ys = plan["settings"].get("youtube") or {}
+        first = (plan["captions"].get(p, "").strip().split("\n") or [""])[0]
+        if not ys.get("title") and len(first) > r["title_max"]:
+            out.append({"id": "youtube.title", "platform": p, "status": "warn",
+                        "msg": f"YouTube's title is the first line, cut at 100 characters ({len(first)} now). Set a title in Network settings → YouTube."})
+        if not ys.get("title") and not first:
+            out.append({"id": "youtube.title", "platform": p, "status": "fail", "msg": "YouTube needs a title: write a first line, or set one in Network settings → YouTube."})
+        out.append({"id": "youtube.short", "platform": p, "status": "info", "short": bool(is_short(plan)),
+                    "msg": "Goes out as a Short (vertical or square, up to 3 minutes)." if is_short(plan)
+                    else "Goes out as a regular YouTube video (a Short is vertical or square and up to 3 minutes)."})
+        if ys.get("madeForKids"):
+            out.append({"id": "youtube.kids", "platform": p, "status": "warn", "msg": "Made for kids is ON: YouTube turns comments off on this video for good."})
+        if (ys.get("visibility") or "public") != "public":
+            out.append({"id": "youtube.visibility", "platform": p, "status": "info", "msg": f"Visibility is {ys['visibility']}: it will not show to the public."})
     if p == "tiktok":
         s = plan["settings"].get("tiktok") or {}
         if not s.get("privacyLevel"):
@@ -866,6 +949,28 @@ def build_body(plan: dict, z: Zernio, dry: bool = False, make_current: bool = Tr
         elif p == "threads":
             if s.get("topic_tag"):
                 psd["topic_tag"] = s["topic_tag"].lstrip("#")[:50]
+            if s.get("firstComment"):
+                psd["firstComment"] = s["firstComment"][:500]
+            if cfg.get("label_ai_generated"):
+                psd["isAiGenerated"] = True
+        elif p == "twitter":
+            if s.get("replySettings"):
+                psd["replySettings"] = s["replySettings"]
+            if s.get("madeWithAi"):
+                psd["madeWithAi"] = True
+        elif p == "youtube":
+            first = (plan["captions"].get(p, default).strip().split("\n") or [""])[0]
+            psd["title"] = (s.get("title") or first)[:100]
+            psd["visibility"] = s.get("visibility") or "public"
+            psd["madeForKids"] = bool(s.get("madeForKids"))
+            if s.get("containsSyntheticMedia"):
+                psd["containsSyntheticMedia"] = True
+            if s.get("categoryId"):
+                psd["categoryId"] = str(s["categoryId"])
+            if s.get("firstComment"):
+                psd["firstComment"] = s["firstComment"][:10000]
+            if s.get("notifySubscribers") is False:
+                psd["notifySubscribers"] = False
         elif p == "tiktok":
             ok = s.get("consentFor") == content_hash(plan, "tiktok")
             psd.update({"privacyLevel": s.get("privacyLevel"), "allowComment": bool(s.get("allowComment", True)),
@@ -910,6 +1015,9 @@ def build_body(plan: dict, z: Zernio, dry: bool = False, make_current: bool = Tr
             platforms.append({**entry, "accountId": acc})
 
     body = {"content": default, "mediaItems": items, "platforms": platforms}
+    yt_tags = (plan["settings"].get("youtube") or {}).get("tags") if "youtube" in plan["platforms"] else None
+    if yt_tags:                                    # YouTube keywords are a top-level list on the post
+        body["tags"] = list(yt_tags)
     sched = plan.get("schedule", {})
     if sched.get("at"):
         body["scheduledFor"] = sched["at"]

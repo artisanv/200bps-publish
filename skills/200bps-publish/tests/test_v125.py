@@ -285,7 +285,7 @@ class Browser(DashboardBase):
         num = lambda s: s.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
         for v in rep["views"]:
             tag, td, ld, pk = v["tag"], v["today"], v["ld"], v["pk"]
-            self.assertEqual((td["view"], td["firstTab"], td["days"], td["quick"]), ("today", "today", 7, 7), f"{tag}: Pro: 7 days, every tool: {td}")
+            self.assertEqual((td["view"], td["firstTab"], td["days"], td["quick"]), ("today", "today", 7, 12), f"{tag}: Pro: 7 days, every tool (5 more since 2026-12-12: People, weekly report, why it worked, hooks, series): {td}")
             self.assertIn("failed", td["needs"], tag); self.assertIn("draft", td["needs"], tag)
             self.assertIn("gaps", td["needs"], f"{tag}: Pro says when the week has free days")
             self.assertGreaterEqual(td["nums"], 4, f"{tag}: Pro shows your numbers")

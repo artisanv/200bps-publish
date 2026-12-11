@@ -96,3 +96,15 @@ Base URL: `https://zernio.com/api/v1`. Auth header: `Authorization: Bearer sk_�
     answered outside Zernio (27 on a thread whose newest messages are all outgoing).
 - **DM thread list order:** `GET /inbox/conversations` is newest first by `updatedTime` (verified on 50 rows).
 
+
+## Threads, X and YouTube (added 2026-12-12; docs read 2026-12-11)
+- Platform names: `threads`, `twitter` (X), `youtube`. Connect: `GET /connect/{platform}?profileId=…` like the others.
+  X answers 402 `{reason: "twitter_passthrough"}` until the Zernio account has a payment method (X is billed per call);
+  `POST /posts` answers 402 `insufficient_balance` when the balance is empty. `lib/accounts.py → x_billing()` tells these
+  apart from the account limit, so nothing is remembered as "2 of 2 accounts".
+- `platformSpecificData` sent: Threads `topic_tag`, `firstComment`; X `replySettings`
+  (`following | mentionedUsers | subscribers | verified`; left out = everyone), `madeWithAi`; YouTube `title`, `visibility`
+  (`public | unlisted | private`), `madeForKids`, `containsSyntheticMedia`, `categoryId`, `firstComment`,
+  `notifySubscribers`. YouTube search keywords go in the post's top-level `tags` array (500 characters together).
+- Nothing new is read for People, Offers, Why it worked, the Hook library, the Series planner or the Weekly report: they are
+  built from what the dashboard already holds (`.bps/cache.json`, the gift logs kept in `.bps/zcache`).

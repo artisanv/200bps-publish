@@ -22,6 +22,9 @@ TIPS = {
     "facebook": "Conversational, the point in the first line, a question to invite comments, 0-3 hashtags.",
     "tiktok": "Short and punchy (the video does the talking), a hook line, 3-5 relevant hashtags.",
     "snapchat": "Very short: a Saved story title is up to 45 characters, Spotlight up to 160. Stories show no caption.",
+    "threads": "Conversational, up to 500 characters, the point first, a question to start replies, one topic (a single hashtag).",
+    "twitter": "X: one sharp idea in up to 280 characters (a link counts 23, an emoji 2), no hashtag wall (0-2), a link only if it is needed (a post with a link costs more).",
+    "youtube": "The first line is the video TITLE (up to 100 characters, the search words first). Then a short description: what the viewer gets, 2-3 hashtags at the end. Links in a Short's description are not clickable.",
 }
 
 
@@ -40,7 +43,7 @@ def _gift_tip(plan: dict, p: str) -> str:
         return (f" GIFT (Instagram only): end with a clear call to action: {'follow us first, then ' if g['followGate'] else ''}"
                 f"comment '{g['keyword']}' and the link comes in your DM{' (the follow is checked inside the DM)' if g['followGate'] else ''}.")
     no_kw = f" NO DM GIFT here: never ask people to comment '{g['keyword']}' or promise a DM (comment-bait lines lose reach)."
-    if p in ("linkedin", "facebook", "threads"):
+    if p in ("linkedin", "facebook", "threads", "twitter"):
         link = g["link"] or "<the gift link>"
         return (no_kw + f" Give the gift directly: after the value, type the link in the caption ('🎁 Free: {link}'), then a"
                 f" 'Follow me for more like this' line and a real question to invite comments. Plain URL in the text, no link preview card.")

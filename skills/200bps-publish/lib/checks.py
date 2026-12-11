@@ -37,9 +37,32 @@ RULES = {
         "caption_max": 500,
         "hashtags_max": 1,                     # one topic tag per post (topic_tag)
         "hook_chars": 500,
-        "carousel_max": 10,
+        "carousel_max": 20,                    # 20 images; 10 items when a video is among them (docs, read 2026-12-11)
+        "mixed_max": 10,
+        "reel_duration": (0, 300),             # video up to 5 minutes
         "links_clickable": True,
-        "source": "docs.zernio.com/platforms/threads",
+        "source": "docs.zernio.com/platforms/threads (read 2026-12-11)",
+    },
+    "twitter": {                               # X. Zernio's platform name is "twitter"
+        "caption_max": 25000,                  # X Premium; a free account is cut at free_max (a warning, see plan.py)
+        "free_max": 280,                       # a link counts as 23, an emoji as 2
+        "hashtags_max": 2,                     # X Help Center: "no more than 2 hashtags per post" (advice, so a warning)
+        "hashtags_soft": True,
+        "hook_chars": 280,
+        "carousel_max": 20,                    # 20 images, or 1 GIF, or 1 video
+        "links_clickable": True,
+        "cost_post": 0.015, "cost_link": 0.20, # USD per post, charged by X through Zernio (docs.zernio.com/pricing/social)
+        "source": "docs.zernio.com/platforms/twitter and /pricing/social (read 2026-12-11); help.x.com/en/using-x/how-to-use-hashtags",
+    },
+    "youtube": {
+        "caption_max": 5000,                   # the description
+        "title_max": 100,
+        "hashtags_max": 60,                    # YouTube Help: over 60 hashtags and every hashtag is ignored
+        "hook_chars": 100,                     # the title: the first line unless one is set
+        "carousel_max": 1,                     # exactly one video
+        "short_max": 180,                      # a vertical or square video up to 3 minutes is a Short
+        "links_clickable": False,              # links in a Short's description are not clickable
+        "source": "docs.zernio.com/platforms/youtube (read 2026-12-11); support.google.com/youtube/answer/6390658",
     },
     "tiktok": {
         "caption_max": 2200,                   # video caption; photo titles are cut at 90 (full text goes in description)
@@ -130,7 +153,7 @@ def check_caption(text: str, platform: str, cfg: dict) -> list[dict]:
     tags = hashtags(text)
     lowered = [_norm(t) for t in tags]
     dupes = sorted({t for t in lowered if lowered.count(t) > 1})
-    add("hashtags.count", "pass" if len(tags) <= r["hashtags_max"] else "fail",
+    add("hashtags.count", "pass" if len(tags) <= r["hashtags_max"] else ("warn" if r.get("hashtags_soft") else "fail"),
         f"{len(tags)} hashtags (max {r['hashtags_max']}).", value=tags, limit=r["hashtags_max"],
         fix=None if len(tags) <= r["hashtags_max"] else
         (f"Keep {r['hashtags_max']}: remove the rest, or add caption.{platform}.txt with a {platform} version."))

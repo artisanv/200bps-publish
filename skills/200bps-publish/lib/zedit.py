@@ -108,7 +108,8 @@ def edit_caption(post_id: str, text: str, typed: str) -> dict:
 # ---------------- networks on/off for one post ----------------
 # What each network can show (same rule as plan.FITS; LinkedIn shows everything)
 FITS = {"instagram": ("reel", "single", "carousel"), "tiktok": ("reel", "single", "carousel"),
-        "snapchat": ("reel", "single"), "facebook": ("reel", "single", "carousel", "text")}
+        "snapchat": ("reel", "single"), "facebook": ("reel", "single", "carousel", "text"),
+        "threads": ("reel", "single", "carousel", "text"), "twitter": ("reel", "single", "carousel", "text"), "youtube": ("reel",)}
 NO_UNPUBLISH = {"instagram", "tiktok", "snapchat"}
 
 

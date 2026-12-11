@@ -85,6 +85,7 @@ def _public_config(cfg: dict) -> dict:
         out["uiMode"] = "pro"
     out["connectable"] = list(acct.CONNECTABLE)
     out["comingSoon"] = list(acct.COMING_SOON)
+    out["connectNotes"] = dict(acct.CONNECT_NOTES)
     lim = acct.known_limit()
     out["accountLimit"] = {"max": lim.get("max"), "at": lim.get("at")} if lim else None
     return out
@@ -108,6 +109,21 @@ def _trial_due() -> list:
     try:
         import trial
         return trial.due()
+    except Exception:
+        return []
+
+_FAN = {"k": None, "v": []}
+
+def _fan_alerts() -> list:
+    """Top fans whose comment waits for a reply (worked out again only when the kept data or the marks change)."""
+    try:
+        d = state_dir()
+        k = tuple((d / f).stat().st_mtime_ns if (d / f).exists() else 0 for f in ("cache.json", "inbox.json", "people.json"))
+        if _FAN["k"] != k:
+            import people
+            _FAN["v"] = people.alerts()[:5]
+            _FAN["k"] = tuple((d / f).stat().st_mtime_ns if (d / f).exists() else 0 for f in ("cache.json", "inbox.json", "people.json"))
+        return _FAN["v"]
     except Exception:
         return []
 
@@ -203,6 +219,13 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 f = newpost._source((q.get("p") or [""])[0])
             except ValueError:
+                return self._send(404, b"not found", "text/plain")
+            return self._send_file(f)
+        if u.path == "/report":                    # a weekly report made here (.bps/reports only)
+            import weekly
+            name = Path((q.get("f") or [""])[0]).name
+            f = weekly.reports_dir() / name
+            if not name.startswith("week-") or f.suffix not in (".pdf", ".html") or not f.is_file():
                 return self._send(404, b"not found", "text/plain")
             return self._send_file(f)
         if u.path == "/img":
@@ -339,11 +362,97 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 if op == "csv":
                     d = people.build()
                     show = str(data.get("show") or "all")
+                    sort = str(data.get("sort") or "active")
                     rows = people.pick(d, show if show in people.SHOWS else "all", str(data.get("post") or ""), str(data.get("q") or ""),
-                                       "new" if data.get("sort") == "new" else "active")
+                                       sort if sort in people.SORTS else "active")
                     return self._json({"ok": True, "csv": people.csv_text(rows, d["posts"]), "rows": len(rows),
                                        "name": time.strftime("people-%Y-%m-%d.csv")})
+                if op == "person":                # one person, every event the dashboard holds
+                    d = people.build(full=True)
+                    one = people.person(str(data.get("key") or ""), d)
+                    if not one:
+                        raise ValueError("That person is not in the list any more. Press Read again.")
+                    touched = {x["id"] for x in one["posts"]}
+                    return self._json({"ok": True, "person": one, "posts": [x for x in d["posts"] if x["id"] in touched]})
+                if op == "mark":                  # the user's own marks: star, note, tags, customer (local only)
+                    kw = {k: data[k] for k in ("star", "note", "tags", "customer", "value") if k in data}
+                    return self._json({"ok": True, "mark": people.mark(str(data.get("key") or ""), **kw)})
+                if op == "thanks":                # top fans and how each can be thanked today
+                    return self._json({"ok": True, "fans": people.thanks()})
+                if op == "thanks_ask":            # PIX drafts the thank-yous; the user sends each one
+                    keys = {str(k) for k in data.get("keys") or []}
+                    fans = [f for f in people.thanks() if f["via"] != "none" and (not keys or f["key"] in keys)]
+                    if not fans:
+                        raise ValueError("None of them can be reached today: Instagram lets you message a person only after they write to you, and a public reply needs a comment.")
+                    n = hitl.add_note("Draft a short thank-you for each of my top fans (I will send them myself).",
+                                      {"type": "fan_thanks", "fans": fans, "tone": str(data.get("tone") or "")[:300]})
+                    return self._json({"ok": True, "note": n.get("id"), "count": len(fans)})
                 raise ValueError("Unknown people action.")
+            if path == "/api/offers":           # what each DM gift brought: views → asked → got → follows → clicked → customers
+                import offers
+                with jobs.job("people", "Counting what each gift brought", estimate=10, step="Gift lists"):
+                    return self._json({"ok": True, **offers.build(fresh=bool(data.get("fresh")))})
+            if path == "/api/insight":          # Why it worked: the best posts against the weakest
+                import insight
+                op = data.get("op") or "why"
+                w = insight.why(platform=str(data.get("platform") or "") or None)
+                if op == "why":
+                    return self._json({"ok": True, **w})
+                if op == "ask":                   # PIX explains the facts in plain words; nothing is changed
+                    if not w["enough"]:
+                        raise ValueError(f"Not enough posts with views yet ({w['n']} of {w['min']}).")
+                    n = hitl.add_note("Why did my best posts work? Explain it from these facts and tell me what to repeat.",
+                                      {"type": "why_worked", "platform": w["platform"], "k": w.get("k"), "median": w["median"],
+                                       "facts": w["facts"], "top": w["top"], "bottom": w["bottom"]})
+                    return self._json({"ok": True, "note": n.get("id")})
+                raise ValueError("Unknown insight action.")
+            if path == "/api/hooks":            # Hook library: the user's own first lines, best first
+                import hooks
+                op = data.get("op") or "list"
+                if op == "keep":
+                    hooks.keep(str(data.get("text") or ""), str(data.get("src") or "me"), str(data.get("from") or "") or None)
+                elif op == "drop":
+                    hooks.drop(str(data.get("id") or ""))
+                elif op == "ask":                 # PIX writes new hooks in the style of one that worked
+                    base = " ".join(str(data.get("text") or "").split())[:200]
+                    lib = hooks.library(limit=8)
+                    n = hitl.add_note(("Write 5 new first lines like this one: " + base) if base else "Write 5 new first lines in the style of my best ones.",
+                                      {"type": "hook_ideas", "like": base, "best": [{k: h.get(k) for k in ("text", "platform", "views", "lift")} for h in lib["hooks"]],
+                                       "topic": str(data.get("topic") or "")[:300]})
+                    return self._json({"ok": True, "note": n.get("id")})
+                elif op != "list":
+                    raise ValueError("Unknown hooks action.")
+                return self._json({"ok": True, **hooks.library(platform=str(data.get("platform") or "") or None)})
+            if path == "/api/series":           # Series planner: one idea as a run of posts with dates (a plan, never a schedule)
+                import series
+                op = data.get("op") or "list"
+                if op == "slots":
+                    return self._json({"ok": True, "slots": series.slots(int(data.get("count") or 5), str(data.get("start") or ""),
+                                                                           int(data.get("every") or 2), int(data.get("hour") or 20))})
+                if op == "ask":
+                    idea = " ".join(str(data.get("idea") or "").split())[:600]
+                    if len(idea) < 4:
+                        raise ValueError("Write the idea first: one line is enough.")
+                    sl = series.slots(int(data.get("count") or 5), str(data.get("start") or ""), int(data.get("every") or 2), int(data.get("hour") or 20))
+                    n = hitl.add_note("Plan a series of " + str(len(sl)) + " posts from this idea: " + idea,
+                                      {"type": "series_plan", "idea": idea, "count": len(sl), "slots": sl,
+                                       "format": str(data.get("format") or "")[:30]})
+                    return self._json({"ok": True, "note": n.get("id"), "slots": sl})
+                if op == "part":
+                    series.set_part(str(data.get("id") or ""), int(data.get("n") or 0), str(data.get("status") or ""))
+                elif op == "drop":
+                    series.drop(str(data.get("id") or ""))
+                elif op != "list":
+                    raise ValueError("Unknown series action.")
+                return self._json({"ok": True, "series": series.list_series()})
+            if path == "/api/weekly":           # the week on one page (HTML, and a PDF when a browser is installed)
+                import weekly
+                lang = "ar" if data.get("lang") == "ar" else "en"
+                with jobs.job("people", "Making your weekly report", estimate=8, step="Numbers"):
+                    r = weekly.make(lang)
+                return self._json({"ok": True, "name": r["name"], "html": "/report?f=" + r["name"] + ".html",
+                                   "pdf": ("/report?f=" + r["name"] + ".pdf") if r["pdf"] else None, "note": r["note"],
+                                   "file": r["pdf"] or r["html"], "data": r["data"]})
             if path == "/api/chat":
                 op = str(data.get("op", ""))
                 if op == "seen":
@@ -702,6 +811,8 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 r = z.connect_url(plat, pid)         # redirect not accepted: use Zernio's default finish page
                 back = None
         except ZernioError as e:
+            if acct.x_billing(e):                    # X is paid per post: Zernio wants a payment method first
+                return {"ok": False, "code": "x_billing", "platform": plat, "error": acct.CONNECT_NOTES["twitter"]}
             lim = acct.limit_hit(e)                  # Zernio's own account limit (402): say so plainly
             if lim is None:
                 raise
@@ -1045,6 +1156,7 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
             "incoming": plans.incoming_list(),
             "notes": hitl.notes(unread_only=False)[-5:],
             "trialDue": _trial_due(),
+            "fanAlerts": _fan_alerts(),
             "update": _update(),
         }
         if visit:

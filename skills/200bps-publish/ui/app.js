@@ -300,6 +300,51 @@
       ldProfile: "Profile", ldPartial: "Only part of a very long gift list was read.", ldMore: "Show {n} more",
       ldFunnel: "{a} asked → {b} got it → {c} opened the link → {d} follow you", ldInbox: "Sent from the Inbox",
       // People: everyone who left a trace (Instagram names no one who only looked)
+      ppFans: "⭐ Top fans", ppWaiting: "🔔 Waiting", ppQuiet: "😴 Went quiet", ppCust: "💰 Customers", ppSortScore: "Highest fan score first",
+      ppScoreTip: "Fan score {n} of 100", ppStar: "Star this person", ppUnstar: "Remove the star", ppChipQuiet: "Quiet for {n} days", ppChipAlert: "Waits for your reply", ppChipCust: "Customer", ppChipFan: "Top fan",
+      ppPage: "Open their page", ppThank: "Thank top fans", ppOffers: "Offers", ppAlertToast: "⭐ @{u}, one of your top fans, is waiting for your reply",
+      pnScore: "Fan score", pnWhy: "Why this score", pnWhy_comments: "Comments", pnWhy_replies: "Replies", pnWhy_posts: "More than one post", pnWhy_gift: "Gift", pnWhy_clicked: "Opened the link", pnWhy_follows: "Follows you", pnWhy_dm: "DM thread", pnWhy_mentions: "Mentions",
+      pnAway: "been away: ×{f}", pnScoreNote: "Points for what they did, lowered when they have been away. It is not Instagram's number and not a prediction.",
+      pnMarks: "Your notes (they stay on this computer)", pnTags: "Tags", pnTagsPh: "client, friend, lead (comma between)", pnNote: "Note", pnNotePh: "Anything to remember about them",
+      pnCustomer: "💰 This person became a customer", pnValue: "They paid (optional)", pnSave: "Save", pnSaved: "Saved", pnHistory: "Everything they did ({n})", pnPosts: "Posts they touched",
+      pnSeen: "First seen {a} · last seen {b}", pnChat: "Open the chat", pnReply: "Reply", pnSource: "Came through", pnNoEvents: "Nothing in the dashboard's window right now. First and last seen are remembered.",
+      tkTitle: "Thank your top fans", tkHint: "PIX drafts a short thank-you for each one. Nothing is sent: every draft waits for your own Send.",
+      tkVia_dm: "✉ A draft in their chat", tkVia_comment: "💬 A draft reply under their last comment (public)", tkVia_none: "Can't be reached today: Instagram lets you message a person only after they write to you",
+      tkTone: "Anything PIX should mention? (optional)", tkTonePh: "e.g. thank them for sharing the last Reel", tkAsk: "✨ Ask PIX to draft", tkAsked: "PIX is drafting {n} thank-yous. They will wait in Messages and in the Inbox for your Send.",
+      tkNone: "No top fans yet. Star someone in People, or wait for a few more interactions.",
+      ofTitle: "Offers: what each gift brought", ofHint: "Views are the post's own number. Asked, got it and opened the link come from Zernio's log of the gift. Follow is counted only where it is known. Customers and money are your own marks on a person: no app can see a sale that happens outside Instagram.",
+      ofViews: "Views", ofAsked: "Asked", ofGot: "Got it", ofFollows: "Follow", ofClicked: "Opened link", ofCust: "Customers", ofValue: "paid", ofNone: "No DM gifts yet. Add one to a post and its steps show here.",
+      ofSources: "Which post brought them", ofSourcesHint: "Each person is counted under the first post they ever touched.", ofSrcPeople: "{n} people", ofSrcPeople1: "1 person", ofSrcLeads1: "1 asked for a gift", ofSrcCust1: "1 customer", ofSrcLeads: "{n} asked for a gift", ofSrcCust: "{n} customers", ofNoTrack: "link not tracked",
+      ofTotals: "{a} asked · {b} got it · {c} opened the link · {d} customers", ofMark: "To mark a customer: People → open a person → 💰", ofNoViews: "views not kept",
+      gtTitle: "Growth tools", gtWhy: "Why it worked", gtWeekly: "Weekly report", gtHooks: "Hook library", gtSeries: "Series planner",
+      whHint: "Your top {k} posts against your bottom {k} on {net}, by views. A pattern in a few posts, not proof.", whNotEnough: "Not enough posts with views to compare yet: {n} of {m}.",
+      whNoFacts: "No clear difference between your best and weakest posts in what can be measured (type, first line, length, hashtags, day, hour, gift).",
+      whTop: "Best", whBottom: "Weakest", whAsk: "✨ Ask PIX to explain", whAsked: "PIX is reading the facts. The answer comes in the chat.", whMedian: "Your middle post gets {n} views.", whFacts: "What differs",
+      wf_question: "A question in the first line: {a}% of the best, {b}% of the weakest", wf_number: "A number in the first line: {a}% of the best, {b}% of the weakest", wf_emoji: "An emoji in the first line: {a}% of the best, {b}% of the weakest",
+      wf_gift: "A DM gift on the post: {a}% of the best, {b}% of the weakest", wf_hookLen: "First line length: {a} characters in the best, {b} in the weakest", wf_capLen: "Caption length: {a} characters in the best, {b} in the weakest",
+      wf_hashtags: "Hashtags: {a} in the best, {b} in the weakest", wf_kind: "Type: the best are mostly {a}, the weakest mostly {b}", wf_weekday: "Day: the best went out mostly on {a}, the weakest on {b}", wf_hour: "Hour: the best went out mostly at {a}, the weakest at {b}",
+      hkHint: "Your own first lines, best first. “+80%” means views against your middle post on that network. One post is one result, not a rule.", hkCopy: "Copy", hkCopied: "Copied", hkKeep: "Keep", hkKeptOk: "Kept",
+      hkUse: "New post with it", hkLike: "✨ 5 like this", hkAsked: "PIX is writing 5 hooks. They land under Kept hooks.", hkMine: "Kept hooks", hkAddPh: "Add a hook of your own", hkAddBtn: "Add", hkNone: "No published posts with views yet.",
+      hkSrc_pix: "from PIX", hkSrc_me: "yours", hkSrc_post: "from a post", hkUses: "used {n}×", hkViews: "{n} views", hkDrop: "Remove", hkVs: "vs your usual", hkNoKept: "Nothing kept yet. Press Keep on a line, or add your own.",
+      srBest: "one of your best hours", srHint: "One idea, several posts, each with a suggested day and hour (★ = one of your own best hours; without enough results it is a plain 8 PM). It is a plan: nothing is scheduled until you make each post and type go.", srIdea: "The idea", srIdeaPh: "e.g. 5 mistakes beginners make with AI agents",
+      srCount: "Posts", srEvery: "Rhythm", srEvery1: "Every day", srEvery2: "Every 2 days", srEvery3: "Every 3 days", srEvery7: "Once a week", srStart: "From", srAsk: "✨ Ask PIX to plan it",
+      srAsked: "PIX is planning {n} posts. The series appears here when it is ready.", srNone: "No series yet. Write an idea above.", srPart: "Part {n}", srStartPost: "＋ Start this post",
+      srSt_todo: "To do", srSt_drafted: "Drafted", srSt_posted: "Posted", srSt_skipped: "Skipped", srDrop: "Delete this series", srSure: "Click again to delete", srYours: "Your series",
+      wkHint: "The last 7 days on one page: followers, posts, views, people, next week, and what your best posts share. Made on this computer from what the dashboard already has.",
+      wkMake: "Make this week's report", wkMaking: "Making it…", wkPdf: "Open the PDF ↗", wkHtml: "Open the page ↗", wkNoPdf: "No PDF this time: {why}", wkSaved: "Saved on this computer: {f}", wkLang: "Language",
+      tdyFans1: "A top fan is waiting for your reply", tdyFansN: "{n} top fans are waiting for your reply", tdyFansOpen: "See who",
+      nsThTopic: "Topic (one tag)", nsThTopicPh: "e.g. AI", nsThHint: "Threads shows one topic per post. Up to 500 characters; text-only posts are fine.",
+      nsX: "X (Twitter)", nsXReply: "Who can reply", nsXR_all: "Everyone", nsXR_following: "People you follow", nsXR_mentioned: "Only people you mention", nsXR_verified: "Verified accounts", nsXR_subscribers: "Subscribers",
+      nsXAi: "The photo or video was made with AI", nsXCost: "X charges for every post through Zernio: about $0.015, or $0.20 when the post has a link.",
+      nsXCostPost: "X charges for every post through Zernio: about $0.015 for this one, from your Zernio balance. With no balance Zernio refuses the post.",
+      nsXCostLink: "X charges for every post through Zernio: about $0.20 for this one because it has a link, from your Zernio balance. Without the link it is about $0.015.",
+      nsYtShort: "Goes out as a Short (vertical or square, up to 3 minutes).", nsYtLong: "Goes out as a regular YouTube video (a Short is vertical or square and up to 3 minutes).",
+      nsYtTitle: "Title (up to 100 characters)", nsYtTitlePh: "Empty = the first line of the caption", nsYtVis: "Who can see it", nsYtV_public: "Public", nsYtV_unlisted: "Unlisted (link only)", nsYtV_private: "Private",
+      nsYtTags: "Search tags (comma between)", nsYtTagsPh: "ai, claude code, tutorial", nsYtKids: "Made for kids", nsYtKidsHint: "YouTube then turns comments off for good.", nsYtAi: "Looks real but was made or changed with AI", nsYtNotify: "Notify subscribers",
+      accNote_threads: "Connects through your Instagram sign-in. Needs an Instagram Business or Creator account.",
+      accNote_twitter: "X is paid per post: X charges through Zernio about $0.015 for a post and $0.20 for a post with a link, taken from your Zernio balance. Zernio needs a payment method on your account before X can be connected.",
+      accNote_youtube: "One video per post. A vertical or square video up to 3 minutes goes out as a Short.",
+      accXTitle: "X costs money per post", accXGo: "I understand, connect X", accXRefused: "Zernio refused: add a payment method or balance in Zernio first, then try again.",
       ppTab: "People", ppReading: "Reading who interacts with you…",
       ppNote: "Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. This is everyone who did something you can see: a comment, a reply, a gift request, a DM thread or a mention, with the posts they did it on. It stays on this computer.",
       ppFunnel: "{a} people · {b} comments · {c} on 2+ posts · {d} follow you",
@@ -593,6 +638,51 @@
       ldFolYes: "يتابعك", ldFolNo: "ما يتابعك", ldFolUnknown: "المتابعة مو معروفة", ldClickYes: "فتح الرابط", ldTimes: "{n} مرات",
       ldProfile: "البروفايل", ldPartial: "انقرا جزء بس من قائمة هدية طويلة وايد.", ldMore: "اعرض {n} زيادة",
       ldFunnel: "{a} طلبوا ← {b} وصلتهم ← {c} فتحوا الرابط ← {d} يتابعونك", ldInbox: "انرسلت من الوارد",
+      ppFans: "⭐ أهم المتابعين", ppWaiting: "🔔 ينطرون", ppQuiet: "😴 اختفوا", ppCust: "💰 العملاء", ppSortScore: "الأعلى بدرجة التفاعل أول",
+      ppScoreTip: "درجة التفاعل {n} من 100", ppStar: "حط نجمة على هالشخص", ppUnstar: "شيل النجمة", ppChipQuiet: "ساكت من {n} يوم", ppChipAlert: "ينطر ردّك", ppChipCust: "عميل", ppChipFan: "من أهم المتابعين",
+      ppPage: "افتح صفحته", ppThank: "اشكر أهم المتابعين", ppOffers: "العروض", ppAlertToast: "⭐ @{u} من أهم متابعينك ينطر ردّك",
+      pnScore: "درجة التفاعل", pnWhy: "ليش هالدرجة", pnWhy_comments: "تعليقات", pnWhy_replies: "ردود", pnWhy_posts: "أكثر من بوست", pnWhy_gift: "هدية", pnWhy_clicked: "فتح الرابط", pnWhy_follows: "يتابعك", pnWhy_dm: "محادثة بالخاص", pnWhy_mentions: "منشن",
+      pnAway: "غايب: ×{f}", pnScoreNote: "نقاط على اللي سوّاه، وتقل إذا غاب. مو رقم من انستقرام ومو توقع.",
+      pnMarks: "ملاحظاتك (تبقى على هالجهاز)", pnTags: "وسوم", pnTagsPh: "عميل، صديق، مهتم (فاصلة بينهم)", pnNote: "ملاحظة", pnNotePh: "أي شي تبي تتذكره عنه",
+      pnCustomer: "💰 هالشخص صار عميل", pnValue: "دفع (اختياري)", pnSave: "حفظ", pnSaved: "انحفظ", pnHistory: "كل اللي سوّاه ({n})", pnPosts: "البوستات اللي تفاعل وياها",
+      pnSeen: "أول مرة {a} · آخر مرة {b}", pnChat: "افتح المحادثة", pnReply: "رد", pnSource: "ياي من", pnNoEvents: "ما في شي بنافذة الداشبورد الحين. أول وآخر مرة محفوظين.",
+      tkTitle: "اشكر أهم متابعينك", tkHint: "PIX يكتب مسودة شكر قصيرة لكل واحد. ما ينرسل شي: كل مسودة تنطر ضغطة الإرسال منك.",
+      tkVia_dm: "✉ مسودة بمحادثته", tkVia_comment: "💬 مسودة رد تحت آخر تعليق له (علني)", tkVia_none: "ما ينوصل له اليوم: انستقرام يسمح تراسل الشخص بس بعد ما يكتب لك",
+      tkTone: "شي تبي PIX يذكره؟ (اختياري)", tkTonePh: "مثلاً: اشكرهم على مشاركة آخر ريل", tkAsk: "✨ خل PIX يكتب المسودات", tkAsked: "PIX يكتب {n} مسودة شكر. تلقاها بالرسايل وبالوارد تنطر إرسالك.",
+      tkNone: "ما في أهم متابعين للحين. حط نجمة على أحد بالمتفاعلين، أو انطر تفاعل أكثر.",
+      ofTitle: "العروض: شنو جابت كل هدية", ofHint: "المشاهدات رقم البوست نفسه. طلبوا، وصلتهم وفتحوا الرابط من سجل الهدية بـZernio. المتابعة تنحسب بس لما تنعرف. العملاء والمبالغ علاماتك أنت على الشخص: ولا تطبيق يشوف بيعة صارت برا انستقرام.",
+      ofViews: "مشاهدات", ofAsked: "طلبوا", ofGot: "وصلتهم", ofFollows: "يتابعون", ofClicked: "فتحوا الرابط", ofCust: "عملاء", ofValue: "دفعوا", ofNone: "ما في هدايا بالخاص للحين. حط هدية على بوست وتطلع خطواتها هني.",
+      ofSources: "أي بوست جابهم", ofSourcesHint: "كل شخص ينحسب على أول بوست تفاعل وياه.", ofSrcPeople: "{n} شخص", ofSrcPeople1: "شخص واحد", ofSrcLeads1: "واحد طلب هدية", ofSrcCust1: "عميل واحد", ofSrcLeads: "{n} طلبوا هدية", ofSrcCust: "{n} عميل", ofNoTrack: "الرابط مو متتبّع",
+      ofTotals: "{a} طلبوا · {b} وصلتهم · {c} فتحوا الرابط · {d} عملاء", ofMark: "عشان تعلّم عميل: المتفاعلين ← افتح الشخص ← 💰", ofNoViews: "المشاهدات مو محفوظة",
+      gtTitle: "أدوات النمو", gtWhy: "ليش نجح", gtWeekly: "تقرير الأسبوع", gtHooks: "مكتبة الهوكات", gtSeries: "مخطط السلسلة",
+      whHint: "أحسن {k} بوستات مقابل أضعف {k} على {net}، بالمشاهدات. نمط بكم بوست، مو إثبات.", whNotEnough: "البوستات اللي لها مشاهدات قليلة للمقارنة: {n} من {m}.",
+      whNoFacts: "ما في فرق واضح بين أحسن وأضعف بوستاتك باللي ينقاس (النوع، أول سطر، الطول، الهاشتاقات، اليوم، الساعة، الهدية).",
+      whTop: "الأحسن", whBottom: "الأضعف", whAsk: "✨ خل PIX يشرح", whAsked: "PIX يقرا الأرقام. الجواب يوصلك بالمحادثة.", whMedian: "بوستك الوسطي ياخذ {n} مشاهدة.", whFacts: "شنو يختلف",
+      wf_question: "سؤال بأول سطر: {a}% من الأحسن، {b}% من الأضعف", wf_number: "رقم بأول سطر: {a}% من الأحسن، {b}% من الأضعف", wf_emoji: "إيموجي بأول سطر: {a}% من الأحسن، {b}% من الأضعف",
+      wf_gift: "هدية بالخاص على البوست: {a}% من الأحسن، {b}% من الأضعف", wf_hookLen: "طول أول سطر: {a} حرف بالأحسن، {b} بالأضعف", wf_capLen: "طول الكابشن: {a} حرف بالأحسن، {b} بالأضعف",
+      wf_hashtags: "الهاشتاقات: {a} بالأحسن، {b} بالأضعف", wf_kind: "النوع: الأحسن أغلبها {a}، والأضعف أغلبها {b}", wf_weekday: "اليوم: الأحسن أغلبها انتشرت {a}، والأضعف {b}", wf_hour: "الساعة: الأحسن أغلبها الساعة {a}، والأضعف {b}",
+      hkHint: "أول سطر من بوستاتك، الأحسن أول. «+80%» يعني المشاهدات مقابل بوستك الوسطي على نفس الشبكة. بوست واحد نتيجة وحدة، مو قاعدة.", hkCopy: "انسخ", hkCopied: "انتسخ", hkKeep: "احفظه", hkKeptOk: "محفوظ",
+      hkUse: "بوست يديد فيه", hkLike: "✨ 5 مثله", hkAsked: "PIX يكتب 5 هوكات. تلقاها تحت الهوكات المحفوظة.", hkMine: "الهوكات المحفوظة", hkAddPh: "ضيف هوك من عندك", hkAddBtn: "ضيف", hkNone: "ما في بوستات منشورة لها مشاهدات للحين.",
+      hkSrc_pix: "من PIX", hkSrc_me: "من عندك", hkSrc_post: "من بوست", hkUses: "انستخدم {n}×", hkViews: "{n} مشاهدة", hkDrop: "شيله", hkVs: "عن المعتاد", hkNoKept: "ما في شي محفوظ. اضغط احفظه على أي سطر، أو ضيف من عندك.",
+      srBest: "من أحسن ساعاتك", srHint: "فكرة وحدة، كم بوست، كل واحد بيوم وساعة مقترحة (★ = من أحسن ساعاتك؛ وإذا النتايج ما تكفي تكون 8 المسا عادي). هذي خطة: ما ينجدول شي لين تسوي كل بوست وتكتب go.", srIdea: "الفكرة", srIdeaPh: "مثلاً: 5 أخطاء يسويها المبتدئ مع الـ AI agents",
+      srCount: "كم بوست", srEvery: "الإيقاع", srEvery1: "كل يوم", srEvery2: "كل يومين", srEvery3: "كل 3 أيام", srEvery7: "مرة بالأسبوع", srStart: "من", srAsk: "✨ خل PIX يخططها",
+      srAsked: "PIX يخطط {n} بوستات. السلسلة تطلع هني أول ما تجهز.", srNone: "ما في سلسلة للحين. اكتب فكرة فوق.", srPart: "الجزء {n}", srStartPost: "＋ ابدأ هالبوست",
+      srSt_todo: "باقي", srSt_drafted: "انكتب", srSt_posted: "انتشر", srSt_skipped: "تخطيته", srDrop: "امسح هالسلسلة", srSure: "اضغط مرة ثانية للمسح", srYours: "سلاسلك",
+      wkHint: "آخر 7 أيام بصفحة وحدة: المتابعين، البوستات، المشاهدات، الناس، الأسبوع الجاي، وشنو يجمع أحسن بوستاتك. ينسوى على هالجهاز من اللي عند الداشبورد.",
+      wkMake: "سوّ تقرير هالأسبوع", wkMaking: "قاعد أسويه…", wkPdf: "افتح الـPDF ↗", wkHtml: "افتح الصفحة ↗", wkNoPdf: "ما طلع PDF هالمرة: {why}", wkSaved: "انحفظ على هالجهاز: {f}", wkLang: "اللغة",
+      tdyFans1: "واحد من أهم متابعينك ينطر ردّك", tdyFansN: "{n} من أهم متابعينك ينطرون ردّك", tdyFansOpen: "شوف منو",
+      nsThTopic: "الموضوع (وسم واحد)", nsThTopicPh: "مثلاً: AI", nsThHint: "Threads يعرض موضوع واحد لكل بوست. لين 500 حرف، وبوست نص بس عادي.",
+      nsX: "X (تويتر)", nsXReply: "منو يقدر يرد", nsXR_all: "الكل", nsXR_following: "اللي تتابعهم", nsXR_mentioned: "بس اللي تسوي لهم منشن", nsXR_verified: "الحسابات الموثقة", nsXR_subscribers: "المشتركين",
+      nsXAi: "الصورة أو الفيديو مسوّى بالذكاء الاصطناعي", nsXCost: "X ياخذ فلوس على كل بوست عن طريق Zernio: تقريباً $0.015، أو $0.20 إذا البوست فيه رابط.",
+      nsXCostPost: "X ياخذ فلوس على كل بوست عن طريق Zernio: تقريباً $0.015 لهالبوست، من رصيدك بـZernio. وإذا ما في رصيد Zernio يرفض البوست.",
+      nsXCostLink: "X ياخذ فلوس على كل بوست عن طريق Zernio: تقريباً $0.20 لهالبوست لأن فيه رابط، من رصيدك بـZernio. وبدون الرابط تقريباً $0.015.",
+      nsYtShort: "ينتشر كـShort (طولي أو مربع، لين 3 دقايق).", nsYtLong: "ينتشر كفيديو يوتيوب عادي (الـShort لازم طولي أو مربع ولين 3 دقايق).",
+      nsYtTitle: "العنوان (لين 100 حرف)", nsYtTitlePh: "فاضي = أول سطر من الكابشن", nsYtVis: "منو يشوفه", nsYtV_public: "عام", nsYtV_unlisted: "غير مدرج (بالرابط بس)", nsYtV_private: "خاص",
+      nsYtTags: "كلمات البحث (فاصلة بينهم)", nsYtTagsPh: "ai, claude code, شرح", nsYtKids: "مخصص للأطفال", nsYtKidsHint: "يوتيوب وقتها يسكّر التعليقات نهائياً.", nsYtAi: "يبين حقيقي بس مسوّى أو معدّل بالذكاء الاصطناعي", nsYtNotify: "نبّه المشتركين",
+      accNote_threads: "يتوصل عن طريق تسجيل دخول انستقرام. يبيله حساب انستقرام Business أو Creator.",
+      accNote_twitter: "X بفلوس على كل بوست: ياخذ عن طريق Zernio تقريباً $0.015 للبوست و$0.20 للبوست اللي فيه رابط، من رصيدك بـZernio. ولازم يكون عندك طريقة دفع بـZernio قبل لا يتوصل X.",
+      accNote_youtube: "فيديو واحد لكل بوست. الفيديو الطولي أو المربع لين 3 دقايق ينتشر كـShort.",
+      accXTitle: "X بفلوس على كل بوست", accXGo: "فاهم، وصّل X", accXRefused: "Zernio رفض: ضيف طريقة دفع أو رصيد بـZernio أول، وبعدين جرب مرة ثانية.",
       ppTab: "المتفاعلين", ppReading: "أقرا منو يتفاعل وياك…",
       ppNote: "انستقرام ما يعطي أي تطبيق أسماء اللي بس يشوفون حسابك أو بوستاتك: لا أسماء ولا ID، بس عدد المشاهدات. هني كل واحد سوّى شي تقدر تشوفه: تعليق، رد، طلب هدية، محادثة بالخاص أو منشن، ومع البوستات اللي تفاعل وياها. كل شي يبقى على جهازك.",
       ppFunnel: "{a} شخص · {b} تعليق · {c} على بوستين أو أكثر · {d} يتابعونك",
@@ -2526,6 +2616,7 @@
     applyLang(); applyToggles(); renderHeader(); renderConnect(); renderNewPost(); renderKeys(); renderPosts(); renderJourney(); renderChanges(); renderPost(); renderCover(); renderGrowth(); renderCalendar(); renderInbox(); renderIdeas(); renderSystem(); renderQuestion(); renderTrialDue(); renderUpdate();
     if (typeof renderGuide === "function" && !$("#drawer").hidden) renderGuide();
     if (typeof renderIbxMode === "function") renderIbxMode();
+    if (typeof fanWatch === "function") { fanWatch(); wireGrowthTools(); }
     if (typeof applyMode === "function") { applyMode(); renderToday(); renderHeroNote(); }
   }
 
@@ -2599,7 +2690,7 @@
   }
   function showModal(key, build) {
     const wrap = $("#modal"), body = $("#modalBody");
-    wrap.querySelector(".modal").classList.toggle("wide", key === "batch" || key === "zpost" || key === "gift" || key === "trials");
+    wrap.querySelector(".modal").classList.toggle("wide", ["batch", "zpost", "gift", "trials", "person", "offers", "why", "hooks", "series"].includes(key));
     body.innerHTML = "";
     build(body);
     modal.open = key;
@@ -4444,7 +4535,7 @@
   const igReel = (p) => (p.platforms || []).includes("instagram") && ((p.types || {}).instagram || p.type) === "reel";
   const igStory = (p) => ((p.settings || {}).instagram || {}).format === "story";
   const igCanStory = (p) => (p.platforms || []).includes("instagram") && ["reel", "single", "carousel"].includes((p.types || {}).instagram || p.type);
-  function hasNetSettings(p) { return igReel(p) || igCanStory(p) || (p.platforms || []).some((x) => ["tiktok", "snapchat", "facebook", "linkedin"].includes(x)); }
+  function hasNetSettings(p) { return igReel(p) || igCanStory(p) || (p.platforms || []).some((x) => ["tiktok", "snapchat", "facebook", "linkedin", "threads", "twitter", "youtube"].includes(x)); }
   // Instagram: a normal post (photo, carousel, Reel) or a Story (24 hours, the photo or video only)
   function igFormatCard(p, set) {
     const story = igStory(p);
@@ -4568,6 +4659,42 @@
         fmt !== "story" ? el("label", { class: "check-row" }, draft, el("span", {}, t("nsFbDraft"))) : null,
         pageSel ? el("div", { class: "field" }, el("label", { class: "label" }, t("nsPage")), pageSel) : null));
       if (!pages) { state.fbPages = { loading: true }; fetch("/api/facebook-pages", { cache: "no-store" }).then((r) => r.json()).then((j) => { state.fbPages = j; if (redraw) redraw(); }).catch(() => { state.fbPages = { ok: false }; }); }
+    }
+    const nsText = (path, label, val, max, ph) => { const i = el("input", { type: "text", value: val || "", maxlength: String(max), placeholder: ph || "", dir: "auto" });
+      i.addEventListener("change", () => set(path, i.value)); return el("div", { class: "field" }, el("label", { class: "label" }, label), i); };
+    const nsTog = (path, label, on, hint) => { const c = el("input", { type: "checkbox" }); c.checked = !!on; c.addEventListener("change", () => set(path, c.checked));
+      return el("label", { class: "check-row" }, c, el("span", {}, label, hint ? el("small", { class: "hint" }, " " + hint) : null)); };
+    if (plats.includes("threads")) {
+      const s = (p.settings || {}).threads || {};
+      box.append(el("div", { class: "ns-card ns-threads" }, el("h3", {}, "@ · Threads"),
+        nsText("threads.topic_tag", t("nsThTopic"), s.topic_tag, 50, t("nsThTopicPh")),
+        nsText("threads.firstComment", t("nsFirst"), s.firstComment, 500),
+        el("p", { class: "hint" }, t("nsThHint"))));
+    }
+    if (plats.includes("twitter")) {
+      const s = (p.settings || {}).twitter || {};
+      const cost = (p.checks || []).find((c) => c.id === "twitter.cost");
+      box.append(el("div", { class: "ns-card ns-x" }, el("h3", {}, "X · " + t("nsX")),
+        el("label", { class: "label" }, t("nsXReply")),
+        seg([["", t("nsXR_all")], ["following", t("nsXR_following")], ["mentionedUsers", t("nsXR_mentioned")], ["verified", t("nsXR_verified")], ["subscribers", t("nsXR_subscribers")]], s.replySettings || "", (v) => set("twitter.replySettings", v)),
+        nsTog("twitter.madeWithAi", t("nsXAi"), s.madeWithAi),
+        el("p", { class: "hint ns-x-cost" }, "💵 " + t(cost && cost.link ? "nsXCostLink" : cost ? "nsXCostPost" : "nsXCost"))));
+    }
+    if (plats.includes("youtube")) {
+      const s = (p.settings || {}).youtube || {};
+      const short = (p.checks || []).find((c) => c.id === "youtube.short");
+      const tags = el("input", { type: "text", value: (s.tags || []).join(", "), placeholder: t("nsYtTagsPh"), dir: "auto", maxlength: "520" });
+      tags.addEventListener("change", () => set("youtube.tags", tags.value.split(/[,،]/).map((x) => x.trim()).filter(Boolean)));
+      box.append(el("div", { class: "ns-card ns-yt" }, el("h3", {}, "YT · YouTube"),
+        short ? el("p", { class: "hint ns-yt-short" }, "▶ " + t(short.short ? "nsYtShort" : "nsYtLong")) : null,
+        nsText("youtube.title", t("nsYtTitle"), s.title, 100, t("nsYtTitlePh")),
+        el("label", { class: "label" }, t("nsYtVis")),
+        seg([["public", t("nsYtV_public")], ["unlisted", t("nsYtV_unlisted")], ["private", t("nsYtV_private")]], s.visibility || "public", (v) => set("youtube.visibility", v)),
+        el("div", { class: "field" }, el("label", { class: "label" }, t("nsYtTags")), tags),
+        nsText("youtube.firstComment", t("nsFirst"), s.firstComment, 10000),
+        nsTog("youtube.madeForKids", t("nsYtKids"), s.madeForKids, t("nsYtKidsHint")),
+        nsTog("youtube.containsSyntheticMedia", t("nsYtAi"), s.containsSyntheticMedia),
+        nsTog("youtube.notifySubscribers", t("nsYtNotify"), s.notifySubscribers !== false)));
     }
     const sk = p.skipped_reasons || {};
     if (Object.keys(sk).length) box.append(el("p", { class: "hint" }, t("nsSkipped") + ": " + Object.values(sk).join(" · ")));
@@ -4703,7 +4830,8 @@
   // Turn networks (and accounts) on or off for one post.
   // Not published yet: switches, saved with the typed word "edit" (a local draft: no word).
   // Already published on a network: "Remove from …" (typed "remove"), where the network allows it.
-  const NET_FITS = { instagram: ["reel", "single", "carousel"], tiktok: ["reel", "single", "carousel"], snapchat: ["reel", "single"], facebook: ["reel", "single", "carousel", "text"] };
+  const NET_FITS = { instagram: ["reel", "single", "carousel"], tiktok: ["reel", "single", "carousel"], snapchat: ["reel", "single"], facebook: ["reel", "single", "carousel", "text"],
+    threads: ["reel", "single", "carousel", "text"], twitter: ["reel", "single", "carousel", "text"], youtube: ["reel"] };
   const NO_UNPUBLISH = ["instagram", "tiktok", "snapchat"];
   function postKind(r) {
     const k = r.kind || "";
@@ -5253,9 +5381,10 @@
     const accounts = (state.z && state.z.accounts) || [];
     conn.forEach((p) => {
       const mine = accounts.filter((a) => a.platform === p);
-      const row = el("div", { class: "acc-row" }, el("span", { class: "net-big n-" + p }, NET[p] || p), el("div", { class: "acc-main" }, el("b", {}, NET_NAME[p] || p),
+      const row = el("div", { class: "acc-row", "data-net": p }, el("span", { class: "net-big n-" + p }, NET[p] || p), el("div", { class: "acc-main" }, el("b", {}, NET_NAME[p] || p),
         mine.length ? el("span", {}, mine.map((a) => "@" + (a.username || "") + (a.needsReconnection || a.active === false ? " · " + t("reconnect") : "")).join(", "))
-                    : el("span", { class: "hint" }, t("accNotConnected"))));
+                    : el("span", { class: "hint" }, t("accNotConnected")),
+        I18N.en["accNote_" + p] ? el("small", { class: "hint acc-note" }, t("accNote_" + p)) : null));
       const needs = mine.some((a) => a.needsReconnection || a.active === false);
       row.append(el("button", { class: "btn" + (!mine.length || needs ? " on" : ""), type: "button", onclick: () => startConnect(p) },
         !mine.length ? t("accConnect") : needs ? t("accReconnect") : "+ " + t("accAddAnother")));
@@ -5299,16 +5428,29 @@
     };
     modal.open ? closeModal(() => showModal("acclimit", build)) : showModal("acclimit", build);
   }
+  function showXCost(refused) {
+    const build = (body) => {
+      put(body, el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, t("accKicker")), el("h2", { id: "mTitle" }, t("accXTitle")),
+        el("p", { class: "x-cost-p" }, t("accNote_twitter")), refused ? el("p", { class: "err" }, t("accXRefused")) : null,
+        el("div", { class: "actions" },
+          el("a", { class: "btn" + (refused ? " on" : ""), href: "https://zernio.com", target: "_blank", rel: "noopener" }, t("accLimOpen")),
+          el("button", { class: "btn x-cost-go" + (refused ? "" : " on"), type: "button", onclick: () => startConnect("twitter", true) }, refused ? t("accLimRetry") : t("accXGo")),
+          el("button", { class: "btn", type: "button", onclick: () => closeModal(renderQuestion) }, t("close"))));
+    };
+    modal.open ? closeModal(() => showModal("xcost", build)) : showModal("xcost", build);
+  }
   async function startConnect(platform, retry) {
     const accounts = (state.z && state.z.accounts) || [];
     const fix = accounts.some((a) => a.platform === platform && (a.needsReconnection || a.active === false));
     const lim = accLimit();
     if (lim && !retry && !fix) return showAccLimit(platform, { max: lim.max, used: accounts.length });   // known: say why first
+    if (platform === "twitter" && !retry && !fix) return showXCost();                                      // X costs money per post: say so before connecting
     const win = window.open("about:blank", "_blank");            // open now (inside the click) so it isn't blocked
     let r;
     try { r = await post("/api/connect", { platform }); }
     catch (e) {
       if (win) win.close();
+      if (e.data && e.data.code === "x_billing") return showXCost(true);
       if (e.data && e.data.code === "account_limit") {
         if (state.data && state.data.config) state.data.config.accountLimit = { max: e.data.max, at: Date.now() / 1000 };
         return showAccLimit(platform, e.data);
@@ -6532,6 +6674,7 @@
     Object.assign(NP, { items: [], name: "post-" + today, caption: "", busy: "", err: "", pick: null, fs: null, step: 1, folder: null, sig: "", when: null });
     (preset && preset.images || []).forEach((g) => NP.items.push({ image: g.id, name: g.prompt.slice(0, 40), kind: "image" }));
     if (preset && preset.pick) NP.pick = preset.pick;
+    if (preset && preset.caption) NP.caption = String(preset.caption);
     const build = (body) => drawNewPost(body);
     if (modal.open && modal.open !== "np") closeModal(() => showModal("np", build));
     else { modal.open = null; showModal("np", build); }
@@ -6707,7 +6850,7 @@
         ul.append(el("li", { class: c.status },
           el("span", { class: "tag " + c.status }, c.status.toUpperCase()),
           el("div", {}, el("b", {}, c.msg), c.fix ? el("div", { class: "hint" }, c.fix) : null, el("small", { class: "label" }, c.platform || "")),
-          /^(tiktok|snapchat)\./.test(c.id) ? el("span", { class: "hint" }, "↓ " + t("nsTitle"))
+          /^(tiktok|snapchat|youtube|twitter|threads)\./.test(c.id) ? el("span", { class: "hint" }, "↓ " + t("nsTitle"))
           : busy ? el("span", { class: "hint pulse" }, t("npFixing"))
             : el("button", { class: "btn sm", type: "button", onclick: async (e) => {
               e.target.disabled = true;
@@ -7011,6 +7154,12 @@
       ["Inbox", [
         "<b>🎯 Leads</b> (the fourth switch at the top of the Inbox, or Ctrl+K → leads): everyone who asked for one of your DM gifts, newest first: the gift reached them or not, whether they follow you (yes only when Instagram or Zernio said so) and whether they opened the link (Zernio's tracked link button). Filter All · Got the gift · Opened the link · Follow you · Not yet, pick one gift, or search a name or word. <b>⬇ Download CSV</b> saves exactly what you see as a spreadsheet (Arabic names show correctly in Excel). <b>↻ Read again</b> asks Zernio now. It all stays on this computer.",
         "<b>👥 People: who is watching you</b> (the fifth switch at the top of the Inbox, or Ctrl+K → people). Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. So this lists everyone who did something you can see: commented, replied in a thread, asked for a gift, has a DM thread with you or mentioned you. Each row: @username, name, <b>Instagram ID</b> (⧉ copies it; it stays the same when they change their username), what they did, whether they follow you (only when known) and small pictures of the posts they touched (×n = how many times). Click a row for every comment and gift request with its post and time. <b>👁 What people watch</b> on top shows each post's views next to how many of those viewers you know by name; click a post to list them. Filter All · On 2+ posts · New this week · Follow you · In your DMs · Asked for a gift, sort by most active or latest, search a name, ID or word, and <b>⬇ Download CSV</b>. Opening it asks Zernio nothing new; <b>↻ Read again</b> refreshes first. It all stays on this computer.",
+        "<b>⭐ Top fans, the fan score and went quiet</b> (Inbox → 👥 People): every person gets a <b>fan score</b> from 0 to 100, a plain sum of what they did: comments, replies, more than one post, a gift, opening the gift link, following you, a DM thread, mentions; it goes down when they have been away (14, 30, 90 days). Click a person's 👤 to see exactly where the points came from. It is not Instagram's number and not a prediction. <b>⭐ Top fans</b> = your 10 highest (score 30+) and everyone you starred with ☆. <b>😴 Went quiet</b> = people who mattered and did nothing for 30 days. <b>🔔 Waiting</b> = a top fan whose comment still waits for your reply: it also shows on <b>Today</b> and as a quiet notice once, so you can answer them first. Sort by fan score; the CSV has the same columns.",
+        "<b>👤 A person's page</b> (People → 👤 on a row): their whole history with you in one window: every comment, reply, gift request, DM thread and mention with its post and time, first and last seen (kept even after old comments leave the dashboard), the post that brought them, and their score with its reasons. Add your own <b>tags</b> and a <b>note</b>, star them, or tick <b>💰 became a customer</b> with the amount. Notes, tags and marks stay on this computer and are never sent anywhere. ↩ Reply opens their waiting comment; ✉ opens the chat.",
+        "<b>💌 Thank your top fans</b> (People → 💌): pick the fans, add what PIX should mention, and PIX writes a short personal thank-you for each one: in the DM chat when Instagram still allows a message (they wrote in the last 7 days), else as a reply under their last comment. <b>Nothing is sent</b>: every draft waits in its place for your own Send. A fan nobody can reach (no open chat, no comment) is shown and skipped.",
+        "<b>💰 Offers: what each gift brought</b> (People → 💰, or Leads): one row per DM gift: the post's views → asked → got it → follow → opened the link → customers, with the rate of each step. <b>Which post brought them</b> counts each person under the first post they ever touched. Views, asked, got and opened come from Instagram and Zernio; <b>customers and money are your own marks</b> on a person's page, because no app can see a sale that happens outside Instagram.",
+        "<b>Growth tools</b> (the row at the top of Growth, Today in Pro, or Ctrl+K): <b>🔍 Why it worked</b> compares your best posts with your weakest on one network (needs 8 posts with views; Stories and posts younger than 48 hours are left out) and lists only clear differences: a question or a number in the first line, emoji, a gift, length, hashtags, type, day and hour. It is a pattern in a few posts, not proof; <b>Ask PIX to explain</b> turns it into advice. <b>📄 Weekly report</b> makes one page (PDF and web page, Arabic or English) of the last 7 days: followers, posts, views, engagement, people, the best post, next week. It is made on this computer and saved in <code>.bps/reports</code>. <b>🪝 Hook library</b>: your own first lines, best first, with how each did against your middle post; ☆ Keep one, ⧉ Copy, start a new post with it, or ask PIX for 5 like it. <b>🧩 Series planner</b>: one idea → 3 to 7 posts with a title, hook, points and a suggested day and hour (★ = one of your own best hours; without enough results it is a plain 8 PM). It is a plan: nothing is scheduled until you make each post and type go.",
+        "<b>Threads, X and YouTube</b> (Settings → Accounts, or Ctrl+K → connect): three more networks, posted through Zernio like the others. <b>Threads</b>: text, photos, carousels (up to 20) and videos up to 5 minutes, 500 characters, one topic tag; connects through your Instagram sign-in. <b>X</b>: text, up to 20 photos or one video; over 280 characters needs X Premium (a link counts as 23, an emoji as 2); you choose who can reply. <b>X is paid per post</b>: about $0.015, or $0.20 with a link, from your Zernio balance, and Zernio wants a payment method before X connects; the dashboard says so before you connect and on every post. <b>YouTube</b>: one video per post; vertical or square up to 3 minutes goes out as a <b>Short</b>. Set the title (100 characters; empty = your first line), public / unlisted / private, search tags, a first comment, and <b>made for kids</b> (YouTube then turns comments off for good). Their settings are in Network settings on the post; a network a post can't go to is skipped with the reason.",
         "<b>Comments waiting:</b> each comment shows the post it's on (click to open it) and that post's gift. Filter Waiting · Handled · All, or by label. The list shows 40 at a time; <b>Show 40 more</b> under it brings the rest.",
         "<b>↳ Replies inside a thread</b> show as their own items: when someone answers under a comment (for example after you replied to them), it appears here with <b>Reply to @name</b> and the comment it answers. Hover or click that line to read the whole comment. Reply, send a gift, label, hide or delete it like any comment. <b>Every comment</b> of a post is read; a post with more than 2,000 shows its newest 2,000 and says so.",
         "<b>Reply</b> answers publicly under the comment. <b>Send gift</b> sends the post's gift (or any message) privately: one per comment, within 7 days. The link goes in the text; a link button is optional, because Instagram may refuse buttons to non-followers and a refused try uses up the message.",
@@ -7190,6 +7339,12 @@
       ["الرسائل", [
         "<b>🎯 المهتمين</b> (رابع زر فوق بالرسائل، أو Ctrl+K ← leads): كل اللي طلبوا وحدة من هداياك بالخاص، الأحدث أول: وصلتهم الهدية أو لا، إذا يتابعونك (نعم بس إذا انستقرام أو Zernio قالوا) وإذا فتحوا الرابط (زر الرابط اللي يتتبعه Zernio). فلتر الكل · وصلتهم الهدية · فتحوا الرابط · يتابعونك · للحين لا، اختار هدية وحدة، أو دوّر اسم أو كلمة. <b>⬇ نزّل CSV</b> يحفظ اللي تشوفه بالضبط كجدول (الأسماء العربية تطلع صح بالإكسل). <b>↻ اقرا من جديد</b> يسأل Zernio الحين. كل شي يبقى على جهازك.",
         "<b>👥 المتفاعلين: منو يراقبك</b> (خامس زر فوق بالوارد، أو Ctrl+K ← people). انستقرام ما يعطي أي تطبيق أسماء اللي بس يشوفون حسابك أو بوستاتك: لا أسماء ولا ID، بس عدد المشاهدات. فهني كل واحد سوّى شي تقدر تشوفه: علّق، رد داخل نقاش، طلب هدية، عنده محادثة بالخاص وياك أو سوّى لك منشن. كل صف: اليوزر، الاسم، <b>ID انستقرام</b> (⧉ ينسخه؛ يبقى نفسه لو غيّر اليوزر)، شنو سوّى، إذا يتابعك (بس لما ينعرف)، وصور صغيرة للبوستات اللي تفاعل وياها (×n = كم مرة). اضغط الصف وتشوف كل تعليق وطلب هدية مع بوسته ووقته. <b>👁 شنو يشوفون الناس</b> فوق يعرض مشاهدات كل بوست وجنبها كم واحد منهم تعرفه بالاسم؛ اضغط بوست وتطلع أسماءهم. فلتر الكل · على بوستين أو أكثر · جداد هالأسبوع · يتابعونك · بالخاص · طلبوا هدية، رتّب بالأكثر تفاعل أو الأحدث، دوّر اسم أو ID أو كلمة، و<b>⬇ نزّل CSV</b>. فتحها ما يسأل Zernio شي يديد؛ <b>↻ اقرا من جديد</b> يحدّث أول. كل شي يبقى على جهازك.",
+        "<b>⭐ أهم المتابعين، درجة التفاعل، واللي غابوا</b> (الوارد ← 👥 المتفاعلين): كل شخص له <b>درجة تفاعل</b> من 0 إلى 100، مجموع بسيط للي سوّاه: تعليقات، ردود، أكثر من بوست، هدية، فتح رابط الهدية، يتابعك، محادثة بالخاص، منشن؛ وتنزل إذا غاب (14، 30، 90 يوم). اضغط 👤 على الشخص وتشوف النقاط من وين بالضبط. مو رقم من انستقرام ومو توقع. <b>⭐ أهم المتابعين</b> = أعلى 10 (درجة 30 وفوق) وكل من حطيت له نجمة ☆. <b>😴 غابوا</b> = ناس كانوا مهمين وما سوّوا شي من 30 يوم. <b>🔔 ينطرون</b> = واحد من أهم متابعينك وتعليقه لسا ينطر ردّك: يطلع بعد في <b>اليوم</b> وكتنبيه هادي مرة وحدة، عشان ترد عليه أول. رتّب بدرجة التفاعل؛ والـCSV فيه نفس الأعمدة.",
+        "<b>👤 صفحة الشخص</b> (المتفاعلين ← 👤 على الصف): كل تاريخه وياك بنافذة وحدة: كل تعليق ورد وطلب هدية ومحادثة ومنشن مع بوسته ووقته، أول وآخر مرة شفته (تبقى حتى لو التعليقات القديمة طلعت من الداشبورد)، البوست اللي يابه، ودرجته مع أسبابها. ضيف <b>وسوم</b> و<b>ملاحظة</b> من عندك، حط له نجمة، أو علّم <b>💰 صار عميل</b> مع المبلغ. الملاحظات والوسوم والعلامات تبقى على جهازك وما تنرسل لأي مكان. ↩ رد يفتح تعليقه اللي ينطر؛ ✉ يفتح المحادثة.",
+        "<b>💌 اشكر أهم متابعينك</b> (المتفاعلين ← 💌): اختار المتابعين، اكتب شنو تبي PIX يذكر، و PIX يكتب شكر قصير وشخصي لكل واحد: بمحادثة الخاص إذا انستقرام لسا يسمح برسالة (كتب لك بآخر 7 أيام)، وإلا كرد تحت آخر تعليق له. <b>ما ينرسل شي</b>: كل مسودة تنطر بمكانها لين أنت تضغط إرسال. المتابع اللي محد يقدر يوصله (لا محادثة مفتوحة ولا تعليق) يبين وينتخطى.",
+        "<b>💰 العروض: شنو جابت كل هدية</b> (المتفاعلين ← 💰، أو المهتمين): صف لكل هدية بالخاص: مشاهدات البوست ← طلبوا ← وصلتهم ← يتابعون ← فتحوا الرابط ← عملاء، مع نسبة كل خطوة. <b>أي بوست يابهم</b> يحسب كل شخص تحت أول بوست تفاعل وياه. المشاهدات والطلبات والوصول والفتح من انستقرام و Zernio؛ <b>العملاء والمبالغ علاماتك أنت</b> بصفحة الشخص، لأن ولا تطبيق يشوف بيعة صارت برا انستقرام.",
+        "<b>أدوات النمو</b> (الصف اللي فوق بتبويب النمو، اليوم بوضع احترافي، أو Ctrl+K): <b>🔍 ليش نجح</b> يقارن أحسن بوستاتك بأضعفها على شبكة وحدة (يبيله 8 بوستات لها مشاهدات؛ الستوريات والبوستات اللي عمرها أقل من 48 ساعة ما تنحسب) ويعرض بس الفروق الواضحة: سؤال أو رقم بأول سطر، إيموجي، هدية، الطول، الهاشتاقات، النوع، اليوم والساعة. هذا نمط بكم بوست، مو إثبات؛ <b>خل PIX يشرح</b> يحوله لنصيحة. <b>📄 تقرير الأسبوع</b> يسوي صفحة وحدة (PDF وصفحة ويب، عربي أو إنجليزي) لآخر 7 أيام: المتابعين، البوستات، المشاهدات، التفاعل، الناس، أحسن بوست، الأسبوع الجاي. ينسوى على جهازك وينحفظ في <code>.bps/reports</code>. <b>🪝 مكتبة الهوكات</b>: أول سطر من بوستاتك، الأحسن أول، وشلون سوّى كل واحد مقابل بوستك الوسطي؛ ☆ احفظه، ⧉ انسخه، ابدا بوست يديد فيه، أو خل PIX يكتب 5 مثله. <b>🧩 مخطط السلسلة</b>: فكرة وحدة ← من 3 إلى 7 بوستات، كل واحد بعنوان وهوك ونقاط ويوم وساعة مقترحة (★ = من أحسن ساعاتك؛ وإذا النتايج ما تكفي تكون 8 المسا عادي). هذي خطة: ما ينجدول شي لين تسوي كل بوست وتكتب go.",
+        "<b>Threads و X و YouTube</b> (الإعدادات ← الحسابات، أو Ctrl+K ← connect): ثلاث شبكات زيادة، تنشر عن طريق Zernio مثل الباقي. <b>Threads</b>: نص، صور، كاروسيل (لين 20) وفيديو لين 5 دقايق، 500 حرف، وسم موضوع واحد؛ يتوصل عن طريق تسجيل دخول انستقرام. <b>X</b>: نص، لين 20 صورة أو فيديو واحد؛ أكثر من 280 حرف يبيله X Premium (الرابط ينحسب 23 والإيموجي 2)؛ وأنت تختار منو يقدر يرد. <b>X بفلوس على كل بوست</b>: تقريباً $0.015، أو $0.20 إذا فيه رابط، من رصيدك بـZernio، و Zernio يبي طريقة دفع قبل لا يتوصل X؛ الداشبورد يقولها قبل التوصيل وعلى كل بوست. <b>YouTube</b>: فيديو واحد لكل بوست؛ الطولي أو المربع لين 3 دقايق ينتشر كـ<b>Short</b>. حدد العنوان (100 حرف؛ فاضي = أول سطر)، عام / غير مدرج / خاص، كلمات البحث، أول تعليق، و<b>مخصص للأطفال</b> (يوتيوب وقتها يسكّر التعليقات نهائياً). إعداداتهم في إعدادات الشبكات على البوست؛ والشبكة اللي البوست ما يروح لها تنتخطى مع السبب.",
         "<b>تعليقات تنتظر:</b> كل تعليق يوريك البوست اللي عليه (اضغط عشان تفتحه) وهدية البوست. فلتر تنتظر · انتهت · الكل، أو حسب التصنيف. القائمة تعرض 40 كل مرة؛ و<b>اعرض 40 بعد</b> تحتها يطلّع الباقي.",
         "<b>↳ الردود داخل التعليق</b> تطلع كعناصر بروحها: لما أحد يرد تحت تعليق (مثلاً بعد ما رديت عليه)، يطلع هني وعليه <b>ردّ على @name</b> والتعليق اللي رد عليه. مرّر الماوس على هالسطر أو اضغط عليه عشان تقرا التعليق كامل. رد عليه، أرسل له هدية، صنّفه، اخفه أو احذفه مثل أي تعليق. و<b>كل تعليقات</b> البوست تنقرا؛ والبوست اللي عليه أكثر من 2,000 يعرض أحدث 2,000 ويقول لك.",
         "<b>رد</b> يجاوب علناً تحت التعليق. <b>أرسل الهدية</b> يرسل هدية البوست (أو أي رسالة) بالخاص: وحدة لكل تعليق، خلال 7 أيام. الرابط ينحط في النص؛ والزر اختياري، لأن Instagram ممكن يرفض الأزرار للي ما يتابعونك والمحاولة المرفوضة تستهلك الرسالة.",
@@ -7275,7 +7430,7 @@
       { k: "batch", label: t("bBtn"), hint: "Plan", run: () => openBatch() },
       { k: "trial reels instagram viral non-followers test", label: "🧪 " + t("trTitle"), hint: "Instagram", run: () => openTrials(), show: isPro() },
       { k: "guide", label: t("guideTitle"), hint: "?", run: () => openGuide() },
-      { k: "instagram trial reel linkedin poll repost tiktok snapchat facebook network settings", label: t("nsTitle"), hint: "Instagram Trial Reel · LinkedIn poll/repost · TikTok · Snapchat · Facebook", run: openNetSettings, show: !!(p && hasNetSettings(p)) },
+      { k: "instagram trial reel linkedin poll repost tiktok snapchat facebook threads x twitter youtube shorts title visibility network settings", label: t("nsTitle"), hint: "Instagram Trial Reel · LinkedIn poll/repost · TikTok · Snapchat · Facebook · Threads · X · YouTube", run: openNetSettings, show: !!(p && hasNetSettings(p)) },
       { k: "activity notes results bell", label: t("actTitle"), hint: t("actHint"), run: () => setTimeout(() => toggleAct(true), 50) },
       { k: "cancel", label: t("cPickTitle"), hint: "Posts", run: () => openCancelChooser() },
       { k: "rewrite every network fit caption each platform versions", label: "✨ " + t("rwAsk"), hint: t("rwHintShort"), run: () => { const pp = state.data.plan; (pp && pp.rewrite && ["ready", "partial"].includes(pp.rewrite.status)) ? openRewrite() : rwApi({ op: "ask" }).then(() => { toast(t("rwSent")); lastSig = ""; load(false); }).catch((e) => toast(e.message)); }, show: rwEligible(p) },
@@ -7284,6 +7439,14 @@
       { k: "growth", label: t("tabGrowth"), hint: "tab", run: () => go("growth") },
       { k: "inbox", label: t("tabInbox"), hint: "tab", run: () => go("inbox") },
       { k: "people who watches views stalk fans audience instagram id interacted commenters", label: "👥 " + t("ppTab"), hint: t("tabInbox"), run: () => openPeople() },
+      { k: "top fans score best followers starred vip", label: t("ppFans"), hint: "👥 " + t("ppTab"), run: () => { PP.show = "fans"; openPeople(""); } },
+      { k: "went quiet inactive lost fans stopped interacting", label: t("ppQuiet"), hint: "👥 " + t("ppTab"), run: () => { PP.show = "quiet"; openPeople(""); } },
+      { k: "thank you thanks top fans dm draft message appreciate", label: "💌 " + t("ppThank"), hint: "👥 " + t("ppTab"), run: () => openThanks() },
+      { k: "offers funnel sales customers money revenue clicks signup conversion gift tracker", label: "💰 " + t("ofTitle"), hint: "👥 " + t("ppTab"), run: () => openOffers() },
+      { k: "why it worked best posts analysis insight compare top bottom", label: "🔍 " + t("gtWhy"), hint: t("tabGrowth"), run: () => openWhy() },
+      { k: "weekly report pdf week summary numbers", label: "📄 " + t("gtWeekly"), hint: t("tabGrowth"), run: () => openWeekly() },
+      { k: "hook library hooks first lines best openers reuse", label: "🪝 " + t("gtHooks"), hint: t("tabGrowth"), run: () => openHooks() },
+      { k: "series planner plan sequence parts multi post idea", label: "🧩 " + t("gtSeries"), hint: t("tabGrowth"), run: () => openSeries() },
       { k: "leads gift people csv export followers clicked", label: "🎯 " + t("ldTab"), hint: t("tabInbox"), run: () => openLeads() },
       { k: "point fix element pick target show pix", label: "🎯 " + t("tdyPoint"), hint: t("pkTitle"), run: () => setTimeout(pkPick, 80) },
       { k: "simple pro mode dashboard advanced", label: t("modeLabel") + ": " + t(isPro() ? "modeSimple" : "modePro"), hint: t("tdyModeHint"), run: () => setMode(isPro() ? "simple" : "pro") },
@@ -7293,7 +7456,7 @@
       { k: "time12", label: t("cClock"), hint: "12h / 24h", run: () => setH12(!state.h12) },
       { k: "lang", label: t("cLang"), hint: "EN / ع", run: () => $("#langBtn").click() },
       { k: "settings", label: t("settings"), hint: "", run: openDrawer },
-      { k: "connect", label: t("accTitle"), hint: "Instagram · LinkedIn", run: openConnectChooser },
+      { k: "connect account threads x twitter youtube", label: t("accTitle"), hint: "Instagram · LinkedIn · Facebook · TikTok · Snapchat · Threads · X · YouTube", run: openConnectChooser },
       { k: "keys", label: t("keysTitle"), hint: "Zernio", run: () => { openDrawer(); setTimeout(() => $(".keys-card").scrollIntoView(), 300); } },
       { k: "about", label: t("tabAbout"), hint: "200BPS.ai", run: () => { openDrawer(); setTimeout(() => $(".drawer-about").scrollIntoView(), 300); } },
     ];
@@ -8235,6 +8398,10 @@
     }
     if (DM.unread) needs.push({ k: "messages", icon: "✉", title: plural(DM.unread, "tdyMsgs1", "tdyMsgsN"), sub: t("tdyMsgsSub"),
       act: [t("tdyOpenMsgs"), () => { DM.mode = "messages"; try { localStorage.setItem("bps.ibxMode", "messages"); } catch (e) {} go("inbox"); renderIbxMode(); dmLoad(true); }] });
+    const fa = d.fanAlerts || [];
+    if (fa.length) needs.push({ k: "fans", icon: "⭐", title: plural(fa.length, "tdyFans1", "tdyFansN"),
+      sub: "@" + (fa[0].username || fa[0].name || "?") + (fa[0].text ? ": “" + fa[0].text.slice(0, 70) + "”" : ""),
+      act: [t("tdyFansOpen"), () => { PP.show = "waiting"; PP.q = ""; openPeople(""); ppLoad(false); }] });
     const due = isPro() ? (d.trialDue || []) : [];          // Trial Reels are a Pro tool
     if (due.length) needs.push({ k: "trials", icon: "🧪", title: plural(due.length, "tdyTrials1", "tdyTrialsN"), sub: t("tdyTrialsSub"),
       act: [t("tdyReview"), () => { const c = $("#trialDue"); if (c && !c.hidden) c.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); else openTrials(); }] });
@@ -8373,7 +8540,9 @@
     const q = (label, fn, cls) => el("button", { class: "btn tdy-q " + (cls || ""), type: "button", onclick: fn }, label);
     const qs = pro
       ? [q("＋ " + t("tdyNew"), () => openNewPost(), "on"), q("▦ " + t("tdyBatch"), () => openBatch()), q("🖼 " + t("tdyImage"), () => openImage()),
-         q("🧪 " + t("trTitle"), () => openTrials()), q("🎯 " + t("ldTab"), () => openLeads()), q("💬 " + t("tdyNote"), () => openChat()), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point")]
+         q("🧪 " + t("trTitle"), () => openTrials()), q("🎯 " + t("ldTab"), () => openLeads()), q("👥 " + t("ppTab"), () => openPeople()),
+         q("📄 " + t("gtWeekly"), () => openWeekly()), q("🔍 " + t("gtWhy"), () => openWhy()), q("🪝 " + t("gtHooks"), () => openHooks()), q("🧩 " + t("gtSeries"), () => openSeries()),
+         q("💬 " + t("tdyNote"), () => openChat()), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point")]
       : [q("＋ " + t("tdyNew"), () => openNewPost(), "on big"), q("💬 " + t("tdyNote"), () => openChat(), "big"), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point big")];
     host.append(el("div", { class: "card tdy-quick" + (pro ? "" : " simple") }, el("header", {}, el("h2", {}, t("tdyQuick"))), el("div", { class: "tdy-qrow" }, qs)));
     if (!pro) host.append(el("p", { class: "tdy-prohint" }, t("tdyProHint") + " ",
@@ -8480,12 +8649,16 @@
     go("inbox"); renderIbxMode(); if (!PP.data) ppLoad(false);
   }
   const ppN = (key, n) => n === 1 ? t(key + "1") : t(key).replace("{n}", fmt(n));
-  const ppIs = (p, k) => k === "all" || (k === "repeat" && p.repeat) || (k === "new" && p.new) || (k === "follows" && p.follows === true) || (k === "dm" && !!p.dm) || (k === "gift" && p.gifts > 0);
+  const ppIs = (p, k) => k === "all" || (k === "repeat" && p.repeat) || (k === "new" && p.new) || (k === "follows" && p.follows === true) || (k === "dm" && !!p.dm) || (k === "gift" && p.gifts > 0)
+    || (k === "fans" && p.fan) || (k === "waiting" && p.alert) || (k === "quiet" && p.quiet) || (k === "customers" && !!p.customer);
   function ppRows() {
     const q = PP.q.trim().toLowerCase().replace(/^@/, "");
     const rows = ((PP.data || {}).people || []).filter((p) => (!PP.post || p.posts.some((x) => x.id === PP.post)) && ppIs(p, PP.show)
-      && (!q || (p.username || "").toLowerCase().includes(q) || (p.name || "").toLowerCase().includes(q) || String(p.id || "").includes(q) || p.events.some((e) => (e.text || "").toLowerCase().includes(q))));
-    return PP.sort === "new" ? rows.slice().sort((a, b) => String(b.last || "").localeCompare(String(a.last || ""))) : rows;
+      && (!q || (p.username || "").toLowerCase().includes(q) || (p.name || "").toLowerCase().includes(q) || String(p.id || "").includes(q)
+        || (p.note || "").toLowerCase().includes(q) || (p.tags || []).some((x) => x.toLowerCase().includes(q)) || p.events.some((e) => (e.text || "").toLowerCase().includes(q))));
+    if (PP.sort === "new") return rows.slice().sort((a, b) => String(b.last || "").localeCompare(String(a.last || "")));
+    if (PP.sort === "score" || ["fans", "waiting", "quiet"].includes(PP.show)) return rows.slice().sort((a, b) => (b.score || 0) - (a.score || 0) || (b.actions || 0) - (a.actions || 0));
+    return rows;
   }
   async function ppCsv() {
     try {
@@ -8512,6 +8685,8 @@
       el("h2", {}, "👥 " + t("ppTab")),
       el("span", { class: "label ld-when" }, PP.busy ? t("ppReading") : PP.at ? t("ldReadAt").replace("{t}", ago(PP.at / 1000)) : ""),
       el("button", { class: "btn sm pp-read", type: "button", disabled: PP.busy ? "" : null, onclick: () => ppLoad(true) }, "↻ " + t("ldRead")),
+      el("button", { class: "btn sm pp-thank", type: "button", disabled: !all.length ? "" : null, onclick: () => openThanks() }, "💌 " + t("ppThank")),
+      el("button", { class: "btn sm pp-offers", type: "button", onclick: () => openOffers() }, "💰 " + t("ppOffers")),
       el("button", { class: "btn sm on pp-csv", type: "button", disabled: !all.length ? "" : null, onclick: ppCsv }, "⬇ " + t("ldCsv"))));
     if (tot.people) host.append(el("p", { class: "ld-funnel pp-funnel", dir: "auto" }, t("ppFunnel").replace("{a}", fmt(tot.people)).replace("{b}", fmt(tot.comments)).replace("{c}", fmt(tot.repeat)).replace("{d}", fmt(tot.follows))));
     host.append(el("p", { class: "hint ld-note pp-note" }, t("ppNote")));
@@ -8534,13 +8709,14 @@
     const psel = el("select", { class: "ld-gift pp-postsel", "aria-label": t("ppAllPosts") }, el("option", { value: "" }, t("ppAllPosts")),
       posts.filter((x) => x.people).map((x) => { const o = el("option", { value: x.id }, (x.line || x.id).slice(0, 60) + " · " + x.people); if (x.id === PP.post) o.selected = true; return o; }));
     psel.addEventListener("change", () => { PP.post = psel.value; PP.shown = 60; renderPeople(); });
-    const ssel = el("select", { class: "ld-gift pp-sort", "aria-label": t("ppSortActive") }, [["active", "ppSortActive"], ["new", "ppSortNew"]].map(([k, key]) => { const o = el("option", { value: k }, t(key)); if (k === PP.sort) o.selected = true; return o; }));
+    const ssel = el("select", { class: "ld-gift pp-sort", "aria-label": t("ppSortActive") }, [["active", "ppSortActive"], ["new", "ppSortNew"], ["score", "ppSortScore"]].map(([k, key]) => { const o = el("option", { value: k }, t(key)); if (k === PP.sort) o.selected = true; return o; }));
     ssel.addEventListener("change", () => { PP.sort = ssel.value; drawList(); });
     const qin = el("input", { type: "search", class: "ld-q pp-q", placeholder: t("ppSearch"), value: PP.q, dir: "auto" });
     const list = el("div", { class: "ld-list pp-list", role: "list" });
     qin.addEventListener("input", () => { PP.q = qin.value; PP.shown = 60; drawList(); });
     host.append(el("div", { class: "ld-tools pp-tools" },
-      el("div", { class: "seg ld-seg pp-seg", role: "group" }, [["all", "ppAll"], ["repeat", "ppRepeat"], ["new", "ppNew"], ["follows", "ppFollows"], ["dm", "ppDm"], ["gift", "ppGift"]].map(([k, key]) =>
+      el("div", { class: "seg ld-seg pp-seg", role: "group" }, [["all", "ppAll"], ["fans", "ppFans"], ["waiting", "ppWaiting"], ["quiet", "ppQuiet"], ["repeat", "ppRepeat"], ["new", "ppNew"], ["follows", "ppFollows"], ["dm", "ppDm"], ["gift", "ppGift"], ["customers", "ppCust"]]
+        .filter(([k]) => !["waiting", "customers"].includes(k) || PP.show === k || pool.some((p) => ppIs(p, k))).map(([k, key]) =>
         el("button", { class: "btn sm pp-f" + (PP.show === k ? " on" : ""), type: "button", "data-f": k, "aria-pressed": String(PP.show === k), onclick: () => { PP.show = k; PP.shown = 60; renderPeople(); } },
           t(key) + " · " + fmt(pool.filter((p) => ppIs(p, k)).length)))),
       psel, ssel, qin), list);
@@ -8554,8 +8730,8 @@
       const r = el("div", { class: "pp-row" + (open ? " open" : ""), role: "listitem", "data-key": p.key },
         el("span", { class: "ld-av", "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·"),
         el("span", { class: "ld-main pp-main" },
-          el("span", { class: "ld-top" }, el("b", { dir: "auto" }, "@" + user), p.name ? el("span", { class: "pp-name", dir: "auto" }, p.name) : null,
-            el("small", {}, p.last ? ibxTime(p.last) : "")),
+          el("span", { class: "ld-top" }, el("b", { dir: "auto" }, (p.star ? "★ " : "") + "@" + user), p.name ? el("span", { class: "pp-name", dir: "auto" }, p.name) : null,
+            xScore(p), el("small", {}, p.last ? ibxTime(p.last) : "")),
           p.id ? el("span", { class: "pp-idline" }, el("span", { class: "pp-idk" }, "ID"), el("code", { class: "pp-id", dir: "ltr" }, String(p.id)),
             el("button", { class: "pp-copy", type: "button", title: t("ppCopy"), "aria-label": t("ppCopy"), onclick: (e) => { e.stopPropagation(); ppCopyId(p.id, e.currentTarget); } }, "⧉")) : null,
           el("span", { class: "ld-chips" },
@@ -8566,9 +8742,17 @@
             p.dm ? chip("", "✉ " + t("ppChipDm")) : null,
             p.mentions ? chip("", "@ " + ppN("ppChipM", p.mentions)) : null,
             p.follows === true ? chip("fol-yes", "✓ " + t("ldFolYes")) : p.follows === false ? chip("fol-no", t("ldFolNo")) : null,
-            p.new ? chip("pp-new", t("ppChipNew")) : null),
+            p.new ? chip("pp-new", t("ppChipNew")) : null,
+            p.alert ? chip("pp-alert", "🔔 " + t("ppChipAlert")) : null,
+            p.fan && !p.star ? chip("pp-fan", "⭐ " + t("ppChipFan")) : null,
+            p.quiet ? chip("pp-quiet", "😴 " + t("ppChipQuiet").replace("{n}", fmt(Math.floor((Date.now() - Date.parse(p.last)) / 86400000)))) : null,
+            p.customer ? chip("pp-cust", "💰 " + t("ppChipCust")) : null,
+            (p.tags || []).slice(0, 3).map((x) => chip("pp-tag", "#" + x)),
+            p.note ? chip("pp-noted", "✎") : null),
           p.nposts ? el("span", { class: "pp-ths" }, ...ths, el("span", { class: "pp-on" }, p.nposts === 1 ? t("ppOnPost1") : t("ppOnPosts").replace("{n}", fmt(p.nposts)))) : null),
         el("span", { class: "pp-side" },
+          el("button", { class: "btn sm pp-star" + (p.star ? " on" : ""), type: "button", "aria-pressed": String(!!p.star), title: t(p.star ? "ppUnstar" : "ppStar"), "aria-label": t(p.star ? "ppUnstar" : "ppStar"), onclick: (e) => { e.stopPropagation(); ppStarToggle(p); } }, p.star ? "★" : "☆"),
+          el("button", { class: "btn sm pp-page", type: "button", title: t("ppPage"), onclick: (e) => { e.stopPropagation(); openPerson(p.key); } }, "👤", el("span", { class: "pp-page-t" }, " " + t("ppPage"))),
           p.username && p.platform === "instagram" ? el("a", { class: "btn sm ld-prof", href: "https://www.instagram.com/" + encodeURIComponent(p.username) + "/", target: "_blank", rel: "noopener", onclick: (e) => e.stopPropagation() }, t("ldProfile") + " ↗") : null,
           el("button", { class: "btn sm pp-open", type: "button", "aria-expanded": String(open), title: t("ppDetails"), "aria-label": t("ppDetails"), onclick: (e) => { e.stopPropagation(); PP.open = open ? "" : p.key; drawList(); } }, open ? "▴" : "▾")));
       r.addEventListener("click", (e) => { if (e.target.closest("a, button, code")) return; PP.open = open ? "" : p.key; drawList(); });
@@ -8593,6 +8777,335 @@
       if (rows.length > PP.shown) list.append(el("button", { class: "btn sm ld-more pp-more", type: "button", onclick: () => { PP.shown += 120; drawList(); } }, t("ldMore").replace("{n}", fmt(rows.length - PP.shown))));
     }
     drawList();
+  }
+
+  /* ---------- 1.25.1: top fans, a person's page, offers, growth tools ----------
+     All of it reads what the dashboard already holds. Marks (star, note, tags, customer) are the user's own and stay local.
+     Anything PIX writes here is a draft or a plan: nothing is sent or scheduled by these windows. */
+  function xWin(key, draw) {
+    const build = (body) => {
+      const redraw = () => { if (modal.open !== key) return; const k = body.scrollTop; body.innerHTML = ""; draw(body, redraw); body.scrollTop = k; };
+      draw(body, redraw);
+    };
+    modal.open ? closeModal(() => showModal(key, build)) : showModal(key, build);
+  }
+  const xHead = (kicker, title, hint) => [el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, kicker), el("h2", { id: "mTitle" }, title), hint ? el("p", { class: "hint x-hint" }, hint) : null];
+  const xClose = () => el("button", { class: "btn x-close", type: "button", onclick: () => closeModal(renderQuestion) }, t("close"));
+  function xCopyText(text, btn) {
+    const done = () => { toast("⧉ " + t("hkCopied")); if (btn) { btn.classList.add("ok"); setTimeout(() => btn.classList.remove("ok"), 1200); } };
+    try { navigator.clipboard.writeText(String(text)).then(done, () => {}); }
+    catch (e) { const ta = el("textarea", { style: "position:fixed;opacity:0" }, String(text)); document.body.append(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e2) {} ta.remove(); }
+  }
+  const xDay = (iso) => { try { return new Date(iso).toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
+  const xWhen = (iso) => { try { return new Date(iso).toLocaleString(loc(), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: state.h12 }); } catch (e) { return ""; } };
+  const xNet = (p) => (typeof NET_NAME !== "undefined" && NET_NAME[p]) || p || "";
+  const xScore = (p, big) => el("span", { class: "pp-score" + (big ? " big" : "") + (p.score >= 40 ? " hi" : p.score >= 20 ? " mid" : ""), title: t("ppScoreTip").replace("{n}", p.score), "aria-label": t("ppScoreTip").replace("{n}", p.score) }, String(p.score));
+
+  // a top fan's comment that waits: say it once (a quiet notice), and keep it on Today until it is answered
+  function fanWatch() {
+    const fa = (state.data && state.data.fanAlerts) || [];
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem("bps.fanSeen") || "null"); } catch (e) {}
+    const ids = fa.map((a) => String(a.comment));
+    if (Array.isArray(seen)) fa.filter((a) => !seen.includes(String(a.comment))).slice(0, 2).forEach((a) => toast(t("ppAlertToast").replace("{u}", a.username || a.name || "?")));
+    if (!Array.isArray(seen) || ids.some((i) => !seen.includes(i))) { try { localStorage.setItem("bps.fanSeen", JSON.stringify([...new Set([...(seen || []), ...ids])].slice(-200))); } catch (e) {} }
+  }
+  function ppOpenComment(id) {
+    const z = state.z || {}, c = (z.comments || []).find((x) => String(x.id) === String(id));
+    if (!c) { toast(t("ldNoMatch")); return; }
+    const go2 = () => ixOpen({ kind: "comment", c, po: (z.commentPosts || {})[c.postId] || {} });
+    modal.open ? closeModal(go2) : go2();
+  }
+  async function ppStarToggle(p) {
+    try { await quietApi("/api/people", { op: "mark", key: p.key, star: !p.star }); p.star = !p.star; ppLoad(false); }
+    catch (e) { toast(e.message); }
+  }
+
+  /* ----- one person: everything they did, the score and why, your notes ----- */
+  async function openPerson(key) {
+    let r;
+    try { r = await quietApi("/api/people", { op: "person", key }); } catch (e) { toast(e.message); return; }
+    const p = r.person, byId = {}; (r.posts || []).forEach((x) => { byId[x.id] = x; });
+    const st = { tags: (p.tags || []).join(", "), note: p.note || "", customer: !!p.customer, value: p.customer && p.customer.value != null ? String(p.customer.value) : "" };
+    const evIcon = { comment: "💬", reply: "↩", gift: "🎁", mention: "@" };
+    xWin("person", (body, redraw) => {
+      const user = p.username || p.name || "?";
+      const err = el("div", { class: "err", role: "alert" });
+      const tags = el("input", { type: "text", class: "pn-tags", value: st.tags, placeholder: t("pnTagsPh"), dir: "auto", maxlength: "220" });
+      const note = el("textarea", { class: "pn-note", rows: 3, dir: "auto", maxlength: "2000", placeholder: t("pnNotePh") }); note.value = st.note;
+      const cust = el("input", { type: "checkbox", class: "pn-cust" }); cust.checked = st.customer;
+      const val = el("input", { type: "number", class: "pn-value", min: "0", step: "any", inputmode: "decimal", value: st.value, placeholder: "0", dir: "ltr" });
+      const valRow = el("label", { class: "pn-valrow" }, el("span", {}, t("pnValue")), val); valRow.hidden = !st.customer;
+      tags.addEventListener("input", () => { st.tags = tags.value; }); note.addEventListener("input", () => { st.note = note.value; });
+      val.addEventListener("input", () => { st.value = val.value; });
+      cust.addEventListener("change", () => { st.customer = cust.checked; valRow.hidden = !st.customer; });
+      const saveBtn = el("button", { class: "btn on pn-save", type: "button", onclick: async () => {
+        err.textContent = ""; saveBtn.disabled = true;
+        try {
+          const body2 = { op: "mark", key: p.key, note: st.note, tags: st.tags.split(/[,،]/).map((x) => x.trim()).filter(Boolean), customer: st.customer };
+          if (st.customer) body2.value = st.value;
+          const m = (await quietApi("/api/people", body2)).mark || {};
+          p.tags = m.tags || []; p.note = m.note || ""; p.customer = m.customer || null; st.tags = p.tags.join(", ");
+          toast("✓ " + t("pnSaved")); if (PP.data) ppLoad(false); redraw();
+        } catch (e) { err.textContent = e.message; saveBtn.disabled = false; }
+      } }, t("pnSave"));
+      const star = el("button", { class: "btn sm pp-star" + (p.star ? " on" : ""), type: "button", "aria-pressed": String(!!p.star), title: t(p.star ? "ppUnstar" : "ppStar"), "aria-label": t(p.star ? "ppUnstar" : "ppStar"),
+        onclick: async () => { await ppStarToggle(p); redraw(); } }, p.star ? "★" : "☆");
+      const why = Object.keys(p.why || {});
+      const src = p.source && byId[p.source];
+      put(body, el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, "👥 " + t("ppTab")),
+        el("div", { class: "pn-head" },
+          el("span", { class: "ld-av pn-av", "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·"),
+          el("div", { class: "pn-who" },
+            el("h2", { id: "mTitle", dir: "auto" }, "@" + user, " ", star),
+            p.name ? el("div", { class: "pp-name", dir: "auto" }, p.name) : null,
+            p.id ? el("span", { class: "pp-idline" }, el("span", { class: "pp-idk" }, "ID"), el("code", { class: "pp-id", dir: "ltr" }, String(p.id)),
+              el("button", { class: "pp-copy", type: "button", title: t("ppCopy"), "aria-label": t("ppCopy"), onclick: (e) => ppCopyId(p.id, e.currentTarget) }, "⧉")) : null),
+          el("div", { class: "pn-scorebox" }, xScore(p, true), el("small", {}, t("pnScore")))),
+        el("div", { class: "ld-chips pn-flags" },
+          p.fan ? el("span", { class: "ld-chip pp-fan" }, "⭐ " + t("ppChipFan")) : null,
+          p.alert ? el("span", { class: "ld-chip pp-alert" }, "🔔 " + t("ppChipAlert")) : null,
+          p.quiet ? el("span", { class: "ld-chip pp-quiet" }, "😴 " + t("ppChipQuiet").replace("{n}", fmt(Math.floor((Date.now() - Date.parse(p.last)) / 86400000)))) : null,
+          p.customer ? el("span", { class: "ld-chip pp-cust" }, "💰 " + t("ppChipCust")) : null,
+          p.follows === true ? el("span", { class: "ld-chip fol-yes" }, "✓ " + t("ldFolYes")) : p.follows === false ? el("span", { class: "ld-chip fol-no" }, t("ldFolNo")) : null,
+          (p.tags || []).map((x) => el("span", { class: "ld-chip pp-tag", dir: "auto" }, "#" + x))),
+        p.first ? el("p", { class: "hint pn-seen" }, t("pnSeen").replace("{a}", xDay(p.first)).replace("{b}", xDay(p.last)),
+          src ? [" · ", t("pnSource"), ": ", el("bdi", {}, "«" + (src.line || "—").slice(0, 50) + "»")] : null) : null,
+        el("div", { class: "actions pn-acts" },
+          p.username && p.platform === "instagram" ? el("a", { class: "btn sm", href: "https://www.instagram.com/" + encodeURIComponent(p.username) + "/", target: "_blank", rel: "noopener" }, t("ldProfile") + " ↗") : null,
+          p.dm && p.dm.thread ? el("button", { class: "btn sm pn-chat", type: "button", onclick: () => closeModal(() => ixOpen({ kind: "message", m: { id: p.dm.thread, accountId: p.dm.account, name: p.name || user, username: p.username } })) }, "✉ " + t("pnChat")) : null),
+        el("section", { class: "pn-box pn-why" }, el("div", { class: "label" }, t("pnWhy")),
+          el("div", { class: "ld-chips" }, why.map((k) => el("span", { class: "ld-chip" }, t("pnWhy_" + k) + " ", el("bdi", {}, "+" + p.why[k]))),
+            p.away < 1 ? el("span", { class: "ld-chip pp-quiet" }, t("pnAway").replace("{f}", String(p.away))) : null),
+          el("p", { class: "hint" }, t("pnScoreNote"))),
+        el("section", { class: "pn-box pn-marks" }, el("div", { class: "label" }, t("pnMarks")),
+          el("label", { class: "pn-f" }, el("span", {}, t("pnTags")), tags),
+          el("label", { class: "pn-f" }, el("span", {}, t("pnNote")), note),
+          el("label", { class: "pn-check" }, cust, el("span", {}, t("pnCustomer"))), valRow, err,
+          el("div", { class: "actions" }, saveBtn)),
+        p.posts.length ? el("section", { class: "pn-box" }, el("div", { class: "label" }, t("pnPosts")),
+          el("div", { class: "pp-ths pn-ths" }, p.posts.slice(0, 12).map((x) => { const po = byId[x.id] || {};
+            return el("a", { class: "pp-th", href: po.url || "#", target: "_blank", rel: "noopener", title: (po.line || "") + (x.n > 1 ? " ×" + x.n : "") },
+              po.thumb ? ppImg(po.thumb, "") : el("span", { class: "none" }, "▢"), x.n > 1 ? el("i", {}, "×" + x.n) : null); }))) : null,
+        el("section", { class: "pn-box pn-hist" }, el("div", { class: "label" }, t("pnHistory").replace("{n}", fmt(p.events.length + (p.dm ? 1 : 0)))),
+          !p.events.length && !p.dm ? el("p", { class: "hint" }, t("pnNoEvents")) : null,
+          p.events.map((e) => { const po = byId[e.post] || {}, waits = e.id && (p.waiting || []).includes(e.id);
+            return el("div", { class: "pp-ev" + (waits ? " waits" : "") }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, evIcon[e.kind] || "·"),
+              el("span", { class: "pp-ev-m" },
+                el("span", { class: "pp-ev-t" }, e.text ? ["“", el("bdi", {}, e.text), "”"] : t("ppEv_" + e.kind)),
+                el("small", {}, t("ppEv_" + e.kind), po.line ? [" · ", el("bdi", {}, po.line.slice(0, 60))] : null, e.at ? " · " + ibxTime(e.at) : "")),
+              waits ? el("button", { class: "btn sm on pn-reply", type: "button", onclick: () => ppOpenComment(e.id) }, "↩ " + t("pnReply"))
+                : e.url || po.url ? el("a", { class: "btn sm", href: e.url || po.url, target: "_blank", rel: "noopener" }, "↗") : null); }),
+          p.dm ? el("div", { class: "pp-ev" }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, "✉"),
+            el("span", { class: "pp-ev-m" }, el("span", { class: "pp-ev-t" }, t("ppEvDm").replace("{t}", p.dm.at ? ibxTime(p.dm.at) : "—")))) : null),
+        el("div", { class: "actions" }, xClose()));
+    });
+  }
+
+  /* ----- thank the top fans: PIX drafts, the user sends ----- */
+  async function openThanks() {
+    let fans;
+    try { fans = (await quietApi("/api/people", { op: "thanks" })).fans || []; } catch (e) { toast(e.message); return; }
+    const pick = {}; fans.forEach((f) => { pick[f.key] = f.via !== "none"; });
+    const st = { tone: "", busy: false };
+    xWin("thanks", (body, redraw) => {
+      const err = el("div", { class: "err", role: "alert" });
+      const n = () => fans.filter((f) => pick[f.key] && f.via !== "none").length;
+      const tone = el("input", { type: "text", class: "tk-tone", value: st.tone, placeholder: t("tkTonePh"), dir: "auto", maxlength: "300" });
+      tone.addEventListener("input", () => { st.tone = tone.value; });
+      const ask = el("button", { class: "btn on tk-ask", type: "button", disabled: !n() || st.busy ? "" : null, onclick: async () => {
+        st.busy = true; ask.disabled = true; err.textContent = "";
+        try { const r = await quietApi("/api/people", { op: "thanks_ask", keys: fans.filter((f) => pick[f.key]).map((f) => f.key), tone: st.tone });
+          closeModal(renderQuestion); toast("💌 " + t("tkAsked").replace("{n}", r.count)); }
+        catch (e) { st.busy = false; ask.disabled = false; err.textContent = e.message; }
+      } }, t("tkAsk"));
+      put(body, xHead("👥 " + t("ppTab"), "💌 " + t("tkTitle"), t("tkHint")),
+        !fans.length ? el("p", { class: "empty" }, t("tkNone")) : el("div", { class: "tk-list", role: "list" }, fans.map((f) => {
+          const cb = el("input", { type: "checkbox" }); cb.checked = !!pick[f.key]; cb.disabled = f.via === "none";
+          cb.addEventListener("change", () => { pick[f.key] = cb.checked; ask.disabled = !n() || st.busy; });
+          return el("label", { class: "tk-row" + (f.via === "none" ? " off" : ""), role: "listitem", "data-via": f.via }, cb, xScore(f),
+            el("span", { class: "tk-main" }, el("b", { dir: "auto" }, (f.star ? "★ " : "") + "@" + (f.username || f.name || "?")),
+              el("small", {}, t("tkVia_" + f.via)),
+              f.lastWords && f.via === "comment" ? el("small", { class: "tk-words", dir: "auto" }, "“" + f.lastWords.slice(0, 90) + "”") : null)); })),
+        fans.length ? el("div", { class: "field" }, el("label", { class: "label" }, t("tkTone")), tone) : null, err,
+        el("div", { class: "actions" }, xClose(), fans.length ? ask : null));
+    });
+  }
+
+  /* ----- offers: what each gift brought, and which post brought each person ----- */
+  async function openOffers() {
+    let d;
+    try { d = await quietApi("/api/offers", {}); } catch (e) { toast(e.message); return; }
+    xWin("offers", (body) => {
+      const tot = d.totals || {};
+      const step = (label, n, pct, cls) => el("div", { class: "of-step " + (cls || "") }, el("b", {}, n == null ? "–" : fmt(n)), el("span", {}, label), pct != null ? el("small", {}, el("bdi", {}, (pct === 0 && n > 0 ? "<1" : pct) + "%")) : null);
+      put(body, xHead("🎁 " + t("ldTab"), "💰 " + t("ofTitle"), t("ofHint")),
+        d.offers.length ? el("p", { class: "ld-funnel of-totals", dir: "auto" }, t("ofTotals").replace("{a}", fmt(tot.asked)).replace("{b}", fmt(tot.got)).replace("{c}", fmt(tot.clicked)).replace("{d}", fmt(tot.customers))
+          + (tot.value ? " · " + fmt(tot.value) + " " + t("ofValue") : "")) : null,
+        !d.offers.length ? el("p", { class: "empty" }, t("ofNone")) : el("div", { class: "of-list" }, d.offers.map((o) => {
+          const r = o.rates || {};
+          return el("article", { class: "of-row", "data-gift": o.id },
+            el("header", { class: "of-h" }, o.thumb ? ppImg(o.thumb, "of-im") : el("span", { class: "of-im none" }, "🎁"),
+              el("div", { class: "of-t" }, el("b", { dir: "auto" }, o.line || o.name || "—"), el("small", { dir: "auto" }, o.name && o.line ? o.name.slice(0, 80) : "", o.active ? "" : " · " + t("off"))),
+              o.url ? el("a", { class: "btn sm", href: o.url, target: "_blank", rel: "noopener" }, "↗") : null),
+            el("div", { class: "of-steps" },
+              step(t("ofViews"), o.views, null, o.views == null ? "na" : ""), step(t("ofAsked"), o.asked, r.asked), step(t("ofGot"), o.got, r.got),
+              step(t("ofFollows"), o.follows, r.follows), step(t("ofClicked"), o.clicked, o.tracked ? r.clicked : null, o.tracked ? "" : "na"),
+              step(t("ofCust"), o.customers, o.customers ? r.customers : null, "cust")),
+            el("small", { class: "of-foot" }, [o.views == null ? t("ofNoViews") : "", o.tracked ? "" : t("ofNoTrack"), o.value ? fmt(o.value) + " " + t("ofValue") : ""].filter(Boolean).join(" · ")));
+        })),
+        d.offers.length ? el("p", { class: "hint of-mark" }, t("ofMark")) : null,
+        (d.sources || []).length ? el("section", { class: "pn-box of-src" }, el("div", { class: "label" }, t("ofSources")), el("p", { class: "hint" }, t("ofSourcesHint")),
+          d.sources.slice(0, 8).map((s) => el("div", { class: "of-srow" }, el("span", { class: "of-sline", dir: "auto" }, s.line || "—"),
+            el("span", { class: "ld-chips" }, el("span", { class: "ld-chip" }, t(s.people === 1 ? "ofSrcPeople1" : "ofSrcPeople").replace("{n}", fmt(s.people))),
+              s.leads ? el("span", { class: "ld-chip st-gated" }, t(s.leads === 1 ? "ofSrcLeads1" : "ofSrcLeads").replace("{n}", fmt(s.leads))) : null,
+              s.customers ? el("span", { class: "ld-chip pp-cust" }, t(s.customers === 1 ? "ofSrcCust1" : "ofSrcCust").replace("{n}", fmt(s.customers))) : null)))) : null,
+        el("div", { class: "actions" }, xClose()));
+    });
+  }
+
+  /* ----- why it worked: the best posts against the weakest, facts only ----- */
+  const whFact = (f) => {
+    let a = f.top, b = f.bottom;
+    const dn = (i) => new Date(2023, 0, 1 + (Number(i) % 7)).toLocaleDateString(loc(), { weekday: "long" });      // 1 Jan 2023 was a Sunday
+    if (f.key === "weekday") { a = dn(a); b = dn(b); }
+    else if (f.key === "hour") { const h = (x) => tdyTime(new Date(2023, 0, 1, Number(x), 0).toISOString()); a = h(a); b = h(b); }
+    else if (f.key === "kind") { const k = (x) => I18N.en["kind_" + x] ? t("kind_" + x) : x === "trial" ? "Trial Reel" : String(x); a = k(a); b = k(b); }
+    return t("wf_" + f.key).replace("{a}", a).replace("{b}", b);
+  };
+  async function openWhy(platform) {
+    let d;
+    try { d = await quietApi("/api/insight", { op: "why", platform: platform || "" }); } catch (e) { toast(e.message); return; }
+    xWin("why", (body) => {
+      const err = el("div", { class: "err", role: "alert" });
+      const col = (label, rows, cls) => el("div", { class: "wh-col " + cls }, el("div", { class: "label" }, label),
+        rows.map((x) => el("a", { class: "wh-post", href: x.url || "#", target: "_blank", rel: "noopener" }, el("span", { class: "wh-line", dir: "auto" }, x.line || "—"), el("small", {}, "👁 ", el("bdi", {}, fmt(x.views))))));
+      const ask = el("button", { class: "btn on wh-ask", type: "button", onclick: async () => {
+        ask.disabled = true;
+        try { await quietApi("/api/insight", { op: "ask", platform: d.platform }); closeModal(renderQuestion); toast("🔍 " + t("whAsked")); }
+        catch (e) { ask.disabled = false; err.textContent = e.message; }
+      } }, t("whAsk"));
+      put(body, xHead(t("gtTitle"), "🔍 " + t("gtWhy"), d.enough ? t("whHint").replace(/\{k\}/g, d.k).replace("{net}", xNet(d.platform)) : null),
+        (d.platforms || []).length > 1 ? el("div", { class: "seg wh-nets", role: "group" }, d.platforms.map((p) =>
+          el("button", { class: "btn sm" + (p === d.platform ? " on" : ""), type: "button", "aria-pressed": String(p === d.platform), onclick: () => openWhy(p) }, xNet(p)))) : null,
+        !d.enough ? el("p", { class: "empty wh-none" }, t("whNotEnough").replace("{n}", fmt(d.n)).replace("{m}", d.min))
+          : [el("section", { class: "pn-box wh-facts" }, el("div", { class: "label" }, t("whFacts")),
+              d.facts.length ? el("ul", { class: "wh-list" }, d.facts.map((f) => el("li", { "data-fact": f.key }, whFact(f)))) : el("p", { class: "hint" }, t("whNoFacts")),
+              el("p", { class: "hint" }, t("whMedian").replace("{n}", fmt(d.median)))),
+            el("div", { class: "wh-cols" }, col("▲ " + t("whTop"), d.top, "top"), col("▼ " + t("whBottom"), d.bottom, "bot"))],
+        err, el("div", { class: "actions" }, xClose(), d.enough ? ask : null));
+    });
+  }
+
+  /* ----- hook library: the user's own first lines, best first ----- */
+  async function openHooks(platform) {
+    const HK = { d: null, add: "", plat: platform || "" };
+    const load = async (body2) => { HK.d = await quietApi("/api/hooks", Object.assign({ platform: HK.plat }, body2 || { op: "list" })); };
+    try { await load(); } catch (e) { toast(e.message); return; }
+    if (!HK.plat && (HK.d.platforms || []).length > 1) { HK.plat = HK.d.platforms.includes("instagram") ? "instagram" : HK.d.platforms[0]; try { await load(); } catch (e) {} }
+    xWin("hooks", (body, redraw) => {
+      const d = HK.d, err = el("div", { class: "err", role: "alert" });
+      const act = async (b) => { err.textContent = ""; try { await load(b); redraw(); } catch (e) { err.textContent = e.message; } };
+      const use = (text) => closeModal(() => openNewPost({ caption: text + "\n\n" }));
+      const like = async (text, btn) => { btn.disabled = true; try { await quietApi("/api/hooks", { op: "ask", text }); toast("🪝 " + t("hkAsked")); } catch (e) { btn.disabled = false; err.textContent = e.message; } };
+      const add = el("input", { type: "text", class: "hk-add", value: HK.add, placeholder: t("hkAddPh"), dir: "auto", maxlength: "200" });
+      add.addEventListener("input", () => { HK.add = add.value; });
+      const addGo = () => { const v = HK.add.trim(); if (!v) return; HK.add = ""; act({ op: "keep", text: v, src: "me" }); };
+      add.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addGo(); } });
+      const row = (text, meta, btns, attrs) => el("div", Object.assign({ class: "hk-row", role: "listitem" }, attrs || {}), el("div", { class: "hk-main" }, el("b", { class: "hk-text", dir: "auto" }, text), meta), el("div", { class: "hk-btns" }, btns));
+      put(body, xHead(t("gtTitle"), "🪝 " + t("gtHooks"), t("hkHint")),
+        (d.platforms || []).length > 1 ? el("div", { class: "seg hk-nets", role: "group" }, d.platforms.map((p) =>
+          el("button", { class: "btn sm" + (p === HK.plat ? " on" : ""), type: "button", "aria-pressed": String(p === HK.plat), onclick: () => { HK.plat = p; act({ op: "list" }); } }, xNet(p)))) : null,
+        !d.hooks.length ? el("p", { class: "empty" }, t("hkNone")) : el("div", { class: "hk-list", role: "list" }, d.hooks.map((h) =>
+          row(h.text, el("small", { class: "hk-meta" },
+              h.lift != null ? el("span", { class: "ld-chip " + (h.lift > 0 ? "st-sent" : "") }, el("bdi", {}, (h.lift > 0 ? "+" : "") + h.lift + "%"), " " + t("hkVs")) : null,
+              " ", t("hkViews").replace("{n}", fmt(h.views)), h.uses > 1 ? " · " + t("hkUses").replace("{n}", h.uses) : "", h.at ? " · " + xDay(h.at) : ""),
+            [el("button", { class: "btn sm hk-copy", type: "button", onclick: (e) => xCopyText(h.text, e.currentTarget) }, "⧉ " + t("hkCopy")),
+             el("button", { class: "btn sm hk-keep" + (h.kept ? " on" : ""), type: "button", disabled: h.kept ? "" : null, onclick: () => act({ op: "keep", text: h.text, src: "post", from: h.url || "" }) }, h.kept ? "★ " + t("hkKeptOk") : "☆ " + t("hkKeep")),
+             el("button", { class: "btn sm hk-use", type: "button", onclick: () => use(h.text) }, "＋ " + t("hkUse")),
+             el("button", { class: "btn sm hk-like", type: "button", onclick: (e) => like(h.text, e.currentTarget) }, t("hkLike"))]))),
+        el("section", { class: "pn-box hk-kept" }, el("div", { class: "label" }, t("hkMine") + (d.kept.length ? " · " + d.kept.length : "")),
+          el("div", { class: "hk-addrow" }, add, el("button", { class: "btn sm on hk-addbtn", type: "button", onclick: addGo }, t("hkAddBtn"))),
+          !d.kept.length ? el("p", { class: "hint" }, t("hkNoKept")) : el("div", { class: "hk-list", role: "list" }, d.kept.map((k) =>
+            row(k.text, el("small", { class: "hk-meta" }, t("hkSrc_" + (k.src || "me")), k.note ? " · " + k.note : ""),
+              [el("button", { class: "btn sm", type: "button", onclick: (e) => xCopyText(k.text, e.currentTarget) }, "⧉ " + t("hkCopy")),
+               el("button", { class: "btn sm", type: "button", onclick: () => use(k.text) }, "＋ " + t("hkUse")),
+               el("button", { class: "btn sm hk-drop", type: "button", title: t("hkDrop"), "aria-label": t("hkDrop"), onclick: () => act({ op: "drop", id: k.id }) }, "✕")], { "data-kept": k.id })))),
+        err, el("div", { class: "actions" }, xClose()));
+    });
+  }
+
+  /* ----- series planner: one idea as a run of posts (a plan; nothing is scheduled) ----- */
+  async function openSeries() {
+    const SR = { list: [], idea: "", count: 5, every: 2, start: "", busy: false, sure: "" };
+    try { SR.list = (await quietApi("/api/series", { op: "list" })).series || []; } catch (e) { toast(e.message); return; }
+    xWin("series", (body, redraw) => {
+      const err = el("div", { class: "err", role: "alert" });
+      const idea = el("textarea", { class: "sr-idea", rows: 2, dir: "auto", maxlength: "600", placeholder: t("srIdeaPh") }); idea.value = SR.idea;
+      idea.addEventListener("input", () => { SR.idea = idea.value; ask.disabled = SR.idea.trim().length < 4 || SR.busy; });
+      const sel = (cls, opts, cur, on) => { const s = el("select", { class: cls }, opts.map(([v, label]) => { const o = el("option", { value: v }, label); if (String(v) === String(cur)) o.selected = true; return o; })); s.addEventListener("change", () => on(s.value)); return s; };
+      const start = el("input", { type: "date", class: "sr-start", value: SR.start, min: new Date().toISOString().slice(0, 10) });
+      start.addEventListener("change", () => { SR.start = start.value; });
+      const ask = el("button", { class: "btn on sr-ask", type: "button", disabled: SR.idea.trim().length < 4 || SR.busy ? "" : null, onclick: async () => {
+        SR.busy = true; ask.disabled = true; err.textContent = "";
+        try { const r = await quietApi("/api/series", { op: "ask", idea: SR.idea, count: SR.count, every: SR.every, start: SR.start });
+          toast("🧩 " + t("srAsked").replace("{n}", (r.slots || []).length)); SR.idea = ""; SR.busy = false; redraw(); }
+        catch (e) { SR.busy = false; ask.disabled = false; err.textContent = e.message; }
+      } }, t("srAsk"));
+      const act = async (b) => { err.textContent = ""; try { SR.list = (await quietApi("/api/series", b)).series || []; redraw(); } catch (e) { err.textContent = e.message; } };
+      put(body, xHead(t("gtTitle"), "🧩 " + t("gtSeries"), t("srHint")),
+        el("section", { class: "pn-box sr-form" },
+          el("label", { class: "pn-f" }, el("span", {}, t("srIdea")), idea),
+          el("div", { class: "sr-opts" },
+            el("label", {}, el("span", {}, t("srCount")), sel("sr-count", [3, 4, 5, 6, 7].map((n) => [n, String(n)]), SR.count, (v) => { SR.count = Number(v); })),
+            el("label", {}, el("span", {}, t("srEvery")), sel("sr-every", [[1, t("srEvery1")], [2, t("srEvery2")], [3, t("srEvery3")], [7, t("srEvery7")]], SR.every, (v) => { SR.every = Number(v); })),
+            el("label", {}, el("span", {}, t("srStart")), start)),
+          err, el("div", { class: "actions" }, ask)),
+        el("div", { class: "label sr-yours" }, t("srYours")),
+        !SR.list.length ? el("p", { class: "empty" }, t("srNone")) : SR.list.map((s) =>
+          el("article", { class: "sr-one", "data-series": s.id },
+            el("header", { class: "sr-h" }, el("b", { dir: "auto" }, s.title),
+              el("button", { class: "btn sm sr-drop", type: "button", onclick: () => { if (SR.sure === s.id) { SR.sure = ""; act({ op: "drop", id: s.id }); } else { SR.sure = s.id; redraw(); } } }, SR.sure === s.id ? t("srSure") : "✕ " + t("srDrop"))),
+            (s.parts || []).map((p) => el("div", { class: "sr-part st-" + p.status, "data-n": p.n },
+              el("div", { class: "sr-pm" },
+                el("small", { class: "sr-when" }, t("srPart").replace("{n}", p.n), p.at ? " · " + xWhen(p.at) : "", p.at && p.basis === "data" ? " · ★ " + t("srBest") : "", p.format ? " · " + p.format : ""),
+                el("b", { dir: "auto" }, p.title || p.hook),
+                p.hook && p.title ? el("span", { class: "sr-hook", dir: "auto" }, "“" + p.hook + "”") : null,
+                (p.outline || []).length ? el("ul", { class: "sr-ol", dir: "auto" }, p.outline.map((x) => el("li", {}, x))) : null,
+                p.cta ? el("small", { class: "sr-cta", dir: "auto" }, "→ " + p.cta) : null),
+              el("div", { class: "sr-pb" },
+                sel("sr-status", ["todo", "drafted", "posted", "skipped"].map((k) => [k, t("srSt_" + k)]), p.status, (v) => act({ op: "part", id: s.id, n: p.n, status: v })),
+                el("button", { class: "btn sm sr-go", type: "button", onclick: () => { quietApi("/api/series", { op: "part", id: s.id, n: p.n, status: "drafted" }).catch(() => {});
+                  closeModal(() => openNewPost({ caption: [p.hook || p.title, (p.outline || []).join("\n"), p.cta].filter(Boolean).join("\n\n") })); } }, t("srStartPost"))))))),
+        el("div", { class: "actions" }, xClose()));
+    });
+  }
+
+  /* ----- weekly report: the week on one page (HTML, and a PDF when a browser is installed) ----- */
+  function openWeekly() {
+    const WK = { lang: state.lang === "ar" ? "ar" : "en", busy: false, r: null, err: "" };
+    xWin("weekly", (body, redraw) => {
+      const make = el("button", { class: "btn on wk-make", type: "button", disabled: WK.busy ? "" : null, onclick: async () => {
+        WK.busy = true; WK.err = ""; WK.r = null; redraw();
+        try { WK.r = await quietApi("/api/weekly", { lang: WK.lang }); } catch (e) { WK.err = e.message; }
+        WK.busy = false; redraw();
+      } }, WK.busy ? t("wkMaking") : "📄 " + t("wkMake"));
+      const r = WK.r;
+      put(body, xHead(t("gtTitle"), "📄 " + t("gtWeekly"), t("wkHint")),
+        el("div", { class: "field" }, el("label", { class: "label" }, t("wkLang")),
+          el("div", { class: "seg wk-lang", role: "group" }, [["en", "English"], ["ar", "العربية"]].map(([k, label]) =>
+            el("button", { class: "btn sm" + (WK.lang === k ? " on" : ""), type: "button", "aria-pressed": String(WK.lang === k), onclick: () => { WK.lang = k; redraw(); } }, label)))),
+        WK.err ? el("p", { class: "err" }, WK.err) : null,
+        r ? el("section", { class: "pn-box wk-done" },
+          el("div", { class: "actions" }, r.pdf ? el("a", { class: "btn on wk-pdf", href: r.pdf, target: "_blank", rel: "noopener" }, t("wkPdf")) : null,
+            el("a", { class: "btn wk-html" + (r.pdf ? "" : " on"), href: r.html, target: "_blank", rel: "noopener" }, t("wkHtml"))),
+          r.note ? el("p", { class: "hint" }, t("wkNoPdf").replace("{why}", r.note)) : null,
+          el("p", { class: "hint wk-file" }, t("wkSaved").replace("{f}", ""), el("bdi", { dir: "ltr" }, r.file || ""))) : null,
+        el("div", { class: "actions" }, xClose(), make));
+    });
+  }
+  function wireGrowthTools() {
+    [["#gtWhy", () => openWhy()], ["#gtWeekly", openWeekly], ["#gtHooks", () => openHooks()], ["#gtSeries", openSeries]].forEach(([s, fn]) => { const b = $(s); if (b && !b._w) { b._w = 1; b.addEventListener("click", fn); } });
   }
 
   /* ---------- v1.25: point and fix ----------
@@ -9097,6 +9610,25 @@
       ldCsv: ["Download CSV", "Saves the people you see now (filter, gift and search) as a spreadsheet: username, profile link, status, follows, opened the link, gifts, words, first and last time. Arabic names show correctly in Excel."],
       ldRead: ["Read again", "Asks Zernio for every gift list again now. Lists that didn't change aren't read again, so it's quick."],
       ldRow: ["One person", "Their status, whether they follow you and opened the link, the words they commented and which gifts. Profile ↗ opens them on Instagram."],
+      ppScore: ["Fan score", "0 to 100: points for what this person did (comments, replies, more than one post, a gift, opening the link, following, a DM thread, mentions), lowered when they have been away. Open their page to see the reasons. Not Instagram's number, not a prediction."],
+      ppStar: ["Star this person", "A starred person always counts as a top fan: you hear when their comment waits, and they are offered in Thank top fans. The star stays on this computer."],
+      ppFans: ["Top fans", "Your 10 highest fan scores (30 or more) and everyone you starred."],
+      ppQuiet: ["Went quiet", "People who mattered (2+ actions, a follow, or your star) and did nothing you can see for 30 days. A good list for a friendly reply or a new post on what they liked."],
+      ppWaitF: ["Waiting for your reply", "Top fans whose comment still waits in your Inbox. Answer these first."],
+      ppCustF: ["Customers", "People you marked as customers on their page. No app can see a sale, so this is your own list."],
+      ppThank: ["Thank top fans", "PIX drafts a short personal thank-you for each fan you pick: in the DM chat when Instagram still allows it, else under their last comment. Nothing is sent; you press Send on each one."],
+      ppOffers: ["Offers", "What each DM gift brought, step by step: views, asked, got it, follow, opened the link, customers. And which post brought each person first."],
+      ppPage: ["Person's page", "Everything this person did with its post and time, their score and why, and your own tags, note, star and customer mark."],
+      pnCust: ["Became a customer", "Your own mark, with the amount if you like. It feeds Offers. It stays on this computer."],
+      gtWhy: ["Why it worked", "Your best posts against your weakest on one network, and only the clear differences between them. Needs 8 posts with views. A pattern, not proof."],
+      gtWeekly: ["Weekly report", "One page of the last 7 days as a PDF, in Arabic or English: followers, posts, views, engagement, people, the best post and next week. Made on this computer."],
+      gtHooks: ["Hook library", "Your own first lines, best first, each against your middle post. Keep the good ones, copy one, start a post with it, or ask PIX for 5 like it."],
+      gtSeries: ["Series planner", "One idea becomes 3 to 7 posts with hooks, points and suggested days (★ = one of your own best hours). A plan only: nothing is scheduled."],
+      tdyFans: ["A top fan is waiting", "One of your top fans (high fan score, or starred) commented and has no reply yet. Replying to them first keeps your best people close."],
+      nsThreads: ["Threads", "One topic tag per post (no # needed) and an optional first comment. Up to 500 characters."],
+      nsX: ["X (Twitter)", "Who can reply, and the AI label. X charges for every post through Zernio: about $0.015, or $0.20 when the post has a link."],
+      nsYt: ["YouTube", "Title (empty = your first line), who can see it, search tags, first comment. A vertical or square video up to 3 minutes is a Short. Made for kids turns comments off for good."],
+      accNote: ["About this network", "What to know before connecting: how it connects, what it takes, and what it costs."],
       ppTab: ["People", "Everyone who left a trace on your account: comments, replies, gift requests, DM threads and mentions, with their Instagram ID and the posts they touched. Instagram names no one who only looked."],
       ppWatch: ["What people watch", "Each post's own views (a count from Instagram) next to how many of those viewers you know by name, because they interacted. Click a post to list them; click again for everyone."],
       ppSeg: ["Who to show", "All · On 2+ posts (they came back) · New this week (first seen in the last 7 days) · Follow you (only when Instagram or Zernio said so) · In your DMs (a DM thread exists) · Asked for a gift."],
@@ -9352,6 +9884,25 @@
       ldCsv: ["نزّل CSV", "يحفظ الناس اللي تشوفهم الحين (الفلتر والهدية والبحث) كجدول: اليوزر، رابط البروفايل، الحالة، يتابع، فتح الرابط، الهدايا، الكلمات، أول وآخر مرة. الأسماء العربية تطلع صح بالإكسل."],
       ldRead: ["اقرا من جديد", "يطلب من Zernio كل قوائم الهدايا الحين. القوائم اللي ما تغيّرت ما تنقرا مرة ثانية، فيخلص بسرعة."],
       ldRow: ["شخص واحد", "حالته، إذا يتابعك وفتح الرابط، الكلمات اللي علّق فيها وأي هدايا. «البروفايل ↗» يفتحه بانستقرام."],
+      ppScore: ["درجة التفاعل", "من 0 إلى 100: نقاط على اللي سوّاه هالشخص (تعليقات، ردود، أكثر من بوست، هدية، فتح الرابط، المتابعة، محادثة بالخاص، منشن)، وتنزل إذا غاب. افتح صفحته وتشوف الأسباب. مو رقم من انستقرام ومو توقع."],
+      ppStar: ["حط نجمة لهالشخص", "اللي عليه نجمة ينحسب دايماً من أهم المتابعين: تدري لما تعليقه ينطر، وينعرض عليك في اشكر أهم المتابعين. النجمة تبقى على جهازك."],
+      ppFans: ["أهم المتابعين", "أعلى 10 بدرجة التفاعل (30 وفوق) وكل من حطيت له نجمة."],
+      ppQuiet: ["غابوا", "ناس كانوا مهمين (تفاعلين وأكثر، متابعة، أو نجمتك) وما سوّوا شي تشوفه من 30 يوم. قائمة زينة لرد ودّي أو بوست يديد عن اللي عجبهم."],
+      ppWaitF: ["ينطرون ردّك", "أهم المتابعين اللي تعليقهم لسا ينطر بالوارد. رد عليهم أول."],
+      ppCustF: ["العملاء", "الناس اللي علّمتهم كعملاء بصفحتهم. ولا تطبيق يشوف البيع، فهذي قائمتك أنت."],
+      ppThank: ["اشكر أهم المتابعين", "PIX يكتب مسودة شكر قصيرة وشخصية لكل متابع تختاره: بمحادثة الخاص إذا انستقرام لسا يسمح، وإلا تحت آخر تعليق له. ما ينرسل شي؛ أنت تضغط إرسال على كل وحدة."],
+      ppOffers: ["العروض", "شنو جابت كل هدية بالخاص، خطوة خطوة: مشاهدات، طلبوا، وصلتهم، يتابعون، فتحوا الرابط، عملاء. وأي بوست ياب كل شخص أول مرة."],
+      ppPage: ["صفحة الشخص", "كل شي سوّاه هالشخص مع بوسته ووقته، درجته وليش، ووسومك وملاحظتك ونجمتك وعلامة العميل."],
+      pnCust: ["صار عميل", "علامتك أنت، ومعاها المبلغ إذا تبي. تغذي العروض. تبقى على جهازك."],
+      gtWhy: ["ليش نجح", "أحسن بوستاتك مقابل أضعفها على شبكة وحدة، وبس الفروق الواضحة بينهم. يبيله 8 بوستات لها مشاهدات. نمط، مو إثبات."],
+      gtWeekly: ["تقرير الأسبوع", "صفحة وحدة لآخر 7 أيام كـPDF، عربي أو إنجليزي: المتابعين، البوستات، المشاهدات، التفاعل، الناس، أحسن بوست والأسبوع الجاي. ينسوى على جهازك."],
+      gtHooks: ["مكتبة الهوكات", "أول سطر من بوستاتك، الأحسن أول، كل واحد مقابل بوستك الوسطي. احفظ الزين، انسخه، ابدا بوست فيه، أو خل PIX يكتب 5 مثله."],
+      gtSeries: ["مخطط السلسلة", "فكرة وحدة تصير من 3 إلى 7 بوستات بهوكات ونقاط وأيام مقترحة (★ = من أحسن ساعاتك). خطة بس: ما ينجدول شي."],
+      tdyFans: ["واحد من أهم متابعينك ينطر", "واحد من أهم متابعينك (درجة عالية، أو عليه نجمة) علّق وما انرد عليه للحين. الرد عليهم أول يخلي أحسن ناسك قريبين."],
+      nsThreads: ["Threads", "وسم موضوع واحد لكل بوست (بدون #) وأول تعليق اختياري. لين 500 حرف."],
+      nsX: ["X (تويتر)", "منو يقدر يرد، وعلامة الذكاء الاصطناعي. X ياخذ فلوس على كل بوست عن طريق Zernio: تقريباً $0.015، أو $0.20 إذا البوست فيه رابط."],
+      nsYt: ["YouTube", "العنوان (فاضي = أول سطر)، منو يشوفه، كلمات البحث، أول تعليق. الفيديو الطولي أو المربع لين 3 دقايق يصير Short. مخصص للأطفال يسكّر التعليقات نهائياً."],
+      accNote: ["عن هالشبكة", "اللي لازم تعرفه قبل التوصيل: شلون تتوصل، شنو تاخذ، وكم تكلف."],
       ppTab: ["المتفاعلين", "كل واحد ترك أثر بحسابك: تعليقات، ردود، طلبات هدايا، محادثات بالخاص ومنشن، ومعاه الـ ID مال انستقرام والبوستات اللي تفاعل وياها. انستقرام ما يعطي اسم أي أحد بس شاف."],
       ppWatch: ["شنو يشوفون الناس", "مشاهدات كل بوست (عدد من انستقرام) وجنبه كم واحد من اللي شافوه تعرفه بالاسم لأنه تفاعل. اضغط بوست وتطلع أسماءهم؛ اضغطه مرة ثانية للكل."],
       ppSeg: ["منو تعرض", "الكل · على بوستين أو أكثر (رجعوا لك) · جداد هالأسبوع (أول مرة بآخر 7 أيام) · يتابعونك (بس إذا انستقرام أو Zernio قالوا) · بالخاص (فيه محادثة) · طلبوا هدية."],
@@ -9368,6 +9919,9 @@
   // where each tip applies (first match wins, most specific first)
   const HELP_MAP = [
     ["#heroFold, .hero-mini, #heroNote", "hfFold"], [".tdy-nums", "tdyNums"], [".tdy-best", "tdyBest"], [".tdy-free", "tdyFree"], [".tdy-prohint", "tdyProHint"], [".tab[data-view=today]", "tabToday"], [".tdy-needs", "tdyNeeds"], [".tdy-plan", "tdyPlan"], [".tdy-up", "tdyUp"], [".tdy-point", "pkPoint"], [".tdy-quick", "tdyQuick"], [".tdy-mode, .mode-pref", "tdyMode"],
+    [".pp-score, .pn-scorebox", "ppScore"], [".pp-star", "ppStar"], [".pp-f[data-f=fans]", "ppFans"], [".pp-f[data-f=quiet]", "ppQuiet"], [".pp-f[data-f=waiting]", "ppWaitF"], [".pp-f[data-f=customers]", "ppCustF"],
+    [".pp-thank", "ppThank"], [".pp-offers", "ppOffers"], [".pp-page", "ppPage"], [".pn-cust", "pnCust"], ["#gtWhy", "gtWhy"], ["#gtWeekly", "gtWeekly"], ["#gtHooks", "gtHooks"], ["#gtSeries", "gtSeries"],
+    [".tdy-need[data-k=fans]", "tdyFans"], [".ns-threads", "nsThreads"], [".ns-x", "nsX"], [".ns-yt", "nsYt"], [".acc-note", "accNote"],
     [".pp-tab", "ppTab"], [".pp-watch", "ppWatch"], [".pp-seg", "ppSeg"], [".pp-idline", "ppId"], [".pp-csv", "ppCsv"], [".pp-read", "ppRead"], [".pp-row", "ppRow"], [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
     [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
     [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"], [".dm-dot", "dmDot"],

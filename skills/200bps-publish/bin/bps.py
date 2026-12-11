@@ -185,10 +185,30 @@ def main() -> None:
     ldp.add_argument("--gift", default=""); ldp.add_argument("--q", default=""); ldp.add_argument("--csv", default="", help="save the rows as a CSV file")
     ldp.add_argument("--limit", type=int, default=50)
     ppp = sub.add_parser("people", help="everyone who left a trace (comment, reply, gift, DM, mention): who, their Instagram id, which posts")
-    ppp.add_argument("--fresh", action="store_true"); ppp.add_argument("--show", default="all", choices=["all", "repeat", "new", "follows", "dm", "gift"])
+    ppp.add_argument("--fresh", action="store_true"); ppp.add_argument("--show", default="all", choices=["all", "fans", "waiting", "quiet", "repeat", "new", "follows", "dm", "gift", "starred", "customers"])
     ppp.add_argument("--post", default="", help="only who touched this post (its id on the network)"); ppp.add_argument("--q", default="")
-    ppp.add_argument("--sort", default="active", choices=["active", "new"]); ppp.add_argument("--csv", default="", help="save the rows as a CSV file")
+    ppp.add_argument("--sort", default="active", choices=["active", "new", "score"]); ppp.add_argument("--csv", default="", help="save the rows as a CSV file")
     ppp.add_argument("--limit", type=int, default=50)
+    pn = sub.add_parser("person", help="one person: everything they did, and your marks (star, note, tags, customer)")
+    pn.add_argument("--key", required=True, help="their Instagram id, or @username"); pn.add_argument("--star", action="store_true"); pn.add_argument("--unstar", action="store_true")
+    pn.add_argument("--note", default=None); pn.add_argument("--tags", default=None, help="comma-separated; an empty string clears them")
+    pn.add_argument("--customer", action="store_true"); pn.add_argument("--not-customer", dest="not_customer", action="store_true")
+    pn.add_argument("--value", default=None, help="what they paid (a number), with --customer")
+    fnp = sub.add_parser("fans", help="top fans: alerts (a top fan waits for a reply) or thanks (who can be thanked today, and how)")
+    fnp.add_argument("action", nargs="?", default="alerts", choices=["alerts", "thanks"])
+    sub.add_parser("offers", help="what each DM gift brought: views, asked, got, follows, opened the link, customers")
+    whp = sub.add_parser("why", help="what your best posts share that your weakest don't (your own results)"); whp.add_argument("--platform", default="")
+    hkp = sub.add_parser("hooks", help="hook library: your first lines, best first; keep, add (PIX), drop")
+    hkp.add_argument("action", nargs="?", default="list", choices=["list", "add", "keep", "drop"]); hkp.add_argument("--text", default="")
+    hkp.add_argument("--file", default="", help="add: a JSON list of hooks"); hkp.add_argument("--id", default=""); hkp.add_argument("--note", default="")
+    hkp.add_argument("--platform", default=""); hkp.add_argument("--limit", type=int, default=20)
+    srp = sub.add_parser("series", help="series planner: list, slots (days and hours), save (PIX's plan), part (mark one), drop")
+    srp.add_argument("action", nargs="?", default="list", choices=["list", "slots", "save", "part", "drop"]); srp.add_argument("--file", default="")
+    srp.add_argument("--id", default=""); srp.add_argument("--n", type=int, default=0); srp.add_argument("--status", default="drafted")
+    srp.add_argument("--count", type=int, default=5); srp.add_argument("--start", default=""); srp.add_argument("--every", type=int, default=2)
+    srp.add_argument("--hour", type=int, default=20); srp.add_argument("--idea", default="")
+    wkp = sub.add_parser("weekly", help="the last 7 days on one page (HTML + PDF in .bps/reports)")
+    wkp.add_argument("--lang", default="", choices=["", "en", "ar"]); wkp.add_argument("--no-pdf", dest="no_pdf", action="store_true")
     mdp = sub.add_parser("mode", help="dashboard mode: simple (everyday tools) or pro (everything)")
     mdp.add_argument("mode", nargs="?", default="", choices=["", "simple", "pro"])
     stp = sub.add_parser("story"); stp.add_argument("action", choices=["options", "post", "list"]); stp.add_argument("--post", default="")
@@ -411,6 +431,76 @@ def run(args) -> None:
                   "posts": [{k: x.get(k) for k in ("id", "line", "url", "views", "people", "actions")} for x in data["posts"][:20]],
                   "people": [{k: v for k, v in p.items() if k not in ("events", "key")} | {"lastWords": [e["text"] for e in p["events"][:3] if e.get("text")]}
                              for p in rows[:max(0, args.limit)]]})
+    elif c == "person":                        # one person's page; marks are the user's own and stay local
+        import people
+        kw = {}
+        if args.star or args.unstar:
+            kw["star"] = bool(args.star)
+        if args.note is not None:
+            kw["note"] = args.note
+        if args.tags is not None:
+            kw["tags"] = [t for t in args.tags.split(",") if t.strip()]
+        if args.customer or args.not_customer:
+            kw["customer"] = bool(args.customer)
+        if args.value is not None:
+            kw["value"] = args.value
+        one = people.person(args.key)
+        if not one:
+            raise ValueError("No such person in the list. Try `people --q NAME` first.")
+        if kw:
+            people.mark(one["key"], **kw)
+            one = people.person(one["key"])
+        emit({"ok": True, "person": one})
+    elif c == "fans":                          # top fans: who waits for a reply, or how each can be thanked today
+        import people
+        if args.action == "thanks":
+            emit({"ok": True, "fans": people.thanks(),
+                  "note": "Draft only: `dms draft` for via=dm, `inbox draft` for via=comment. The user sends each one."})
+        else:
+            emit({"ok": True, "alerts": people.alerts()})
+    elif c == "offers":
+        import offers
+        emit({"ok": True, **offers.build(),
+              "note": "Customers and money are the user's own marks (person --customer --value); nothing is inferred from clicks."})
+    elif c == "why":
+        import insight
+        emit({"ok": True, **insight.why(platform=args.platform or None),
+              "note": "A pattern in the top and bottom posts, not proof. Quote n with every fact."})
+    elif c == "hooks":
+        import hooks
+        if args.action == "add":               # PIX's new hooks land in the library, marked as PIX's
+            items = json.loads(Path(args.file).read_text(encoding="utf-8")) if args.file else ([args.text] if args.text else [])
+            if not isinstance(items, list) or not items:
+                raise ValueError("Give --file with a JSON list of hooks, or --text.")
+            made = [hooks.keep(str(x.get("text") if isinstance(x, dict) else x), "pix", note=args.note) for x in items[:20]]
+            hitl.say(f"🪝 {len(made)} new hooks are in your Hook library.")
+            emit({"ok": True, "added": made})
+        elif args.action == "keep":
+            emit({"ok": True, "kept": hooks.keep(args.text, "me", note=args.note)})
+        elif args.action == "drop":
+            emit({"ok": hooks.drop(args.id)})
+        else:
+            emit({"ok": True, **hooks.library(platform=args.platform or None, limit=args.limit)})
+    elif c == "series":
+        import series
+        if args.action == "slots":
+            emit({"ok": True, "slots": series.slots(args.count, args.start, args.every, args.hour)})
+        elif args.action == "save":            # the plan PIX wrote; nothing is scheduled by it
+            if not args.file:
+                raise ValueError("Give --file with the series as JSON: {title, idea, parts: [{title, hook, outline, cta, format, at}]}.")
+            sr = series.save(json.loads(Path(args.file).read_text(encoding="utf-8")), args.idea)
+            hitl.say(f"🧩 Your series “{sr['title']}” is ready: {len(sr['parts'])} posts with dates, in the Series planner.")
+            emit({"ok": True, "series": sr, "next": "The user sees it in Growth → Series planner. Nothing is scheduled."})
+        elif args.action == "part":
+            emit({"ok": True, "series": series.set_part(args.id, args.n, args.status)})
+        elif args.action == "drop":
+            emit({"ok": series.drop(args.id)})
+        else:
+            emit({"ok": True, "series": series.list_series()})
+    elif c == "weekly":
+        import weekly
+        r = weekly.make(args.lang or ("ar" if store.config().get("language") == "ar" else "en"), pdf=not args.no_pdf)
+        emit({"ok": True, "html": r["html"], "pdf": r["pdf"], "note": r["note"], "data": r["data"]})
     elif c == "mode":                          # Simple or Pro dashboard
         import uimode
         emit({"ok": True, "mode": uimode.set_mode(args.mode) if args.mode else uimode.get()})
@@ -630,11 +720,13 @@ def run(args) -> None:
         try:
             r = z.connect_url(plat, pid)
         except ZernioError as e:
+            if acct.x_billing(e):
+                raise ValueError(acct.CONNECT_NOTES["twitter"]) from None
             lim = acct.limit_hit(e)
             if lim is None:
                 raise
             raise ValueError(acct.limit_text(lim)) from None
-        emit({"ok": True, "platform": plat, "authUrl": r.get("authUrl"),
+        emit({"ok": True, "platform": plat, "authUrl": r.get("authUrl"), "note": acct.CONNECT_NOTES.get(plat),
               "next": "Give the user this link; they approve on the network's site. Then run doctor (the account is saved automatically)."})
     elif c == "update":
         import update

@@ -200,7 +200,7 @@ class Browser(DashboardBase):
             self.assertTrue(pp["more"], tag)
             self.assertIn("73", num(pp["funnel"]), f"{tag}: sara, omar, noura and 70 fans")
             self.assertEqual((pp["first"], pp["firstId"]), ("@sara.codes", "900111"), f"{tag}: the most active first, with the Instagram id")
-            self.assertEqual(len(pp["filters"]), 6, tag)
+            self.assertEqual([f for f in ("all", "fans", "quiet", "repeat", "new", "follows", "dm", "gift") if f not in pp["filterKeys"]], [], f"{tag}: {pp['filterKeys']}")
             self.assertEqual(pp["strip"], 3, f"{tag}: the posts with views or known people (A, B and the old gift post): {pp}")
             self.assertGreaterEqual(pp["thumbs"], 2, f"{tag}: the posts a person touched show as pictures")
             self.assertFalse(pp["junk"], f"{tag}: null/undefined on screen")

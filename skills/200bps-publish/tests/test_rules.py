@@ -31,7 +31,7 @@ class CaptionChecks(unittest.TestCase):
         self.assertTrue(ids(checks.check_caption(long, "snapchat", self.cfg), ("fail", "warn")))
 
     def test_arabic_and_emoji_dont_crash(self):
-        for net in ("instagram", "linkedin", "facebook", "tiktok", "snapchat"):
+        for net in ("instagram", "linkedin", "facebook", "tiktok", "snapchat", "threads", "twitter", "youtube"):
             checks.check_caption("‏مرحبا 👋🏽 «publish» ‎#الكويت\n\n؟", net, self.cfg)
             checks.check_caption("", net, self.cfg)
 

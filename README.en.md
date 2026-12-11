@@ -6,7 +6,7 @@
 
 **A free Claude Code plugin from [200BPS.ai](https://www.200bps.ai).** Point it at a folder with your caption and media.
 It checks everything, scores the post, finds your best time from **your own** data, fits the caption to each network,
-and publishes to **Instagram, LinkedIn, Facebook, TikTok and Snapchat** through [Zernio](https://zernio.com), but only
+and publishes to **Instagram, LinkedIn, Facebook, TikTok, Snapchat, Threads, X and YouTube** through [Zernio](https://zernio.com), but only
 after you type **go**. A live bilingual dashboard (English / Arabic) runs on your computer, with **PIX**, a 3D assistant
 you can talk to.
 
@@ -59,6 +59,14 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | **Today in Simple** (new in 1.25.1): what needs you, your days with posts, three big buttons. | **Today in Pro**: your numbers on top, an alert for free days, ★ the best hour on each free day, every tool. |
 | ![People](media/people-en.png) | ![People, one person opened](media/people-open-en.png) |
 | **👥 People** (new): everyone who left a trace, with their Instagram ID, and each post's views next to the viewers you know by name. | **One person opened**: every comment and gift request, with its post and time. Instagram names no one who only looked. |
+| ![Top fans](media/fans-en.png) | ![A person's page](media/person-en.png) |
+| **⭐ Top fans** (new, 12 Dec): a fan score for every person, your stars, who went quiet, and who waits for your reply. | **👤 A person's page**: their whole history, the score with its reasons, and your own tags, note and customer mark. |
+| ![Offers](media/offers-en.png) | ![Why it worked](media/why-en.png) |
+| **💰 Offers**: each gift step by step, from views to customers, and which post brought each person. | **🔍 Why it worked**: your best posts against your weakest, only the clear differences. |
+| ![Hook library](media/hooks-en.png) | ![Weekly report](media/weekly-en.png) |
+| **🪝 Hook library**: your own first lines, best first. Keep, copy, or ask PIX for 5 like it. | **📄 Weekly report**: your week on one page, as a PDF in Arabic or English. |
+| ![Series planner](media/series-en.png) | ![Threads, X and YouTube](media/networks-en.png) |
+| **🧩 Series planner**: one idea, several posts with hooks and suggested days. A plan; nothing is scheduled. | **Threads, X and YouTube**: three more networks, each with its own settings. X says what a post costs. |
 | ![Dashboard](media/dashboard.png) | ![Arabic](media/dashboard-ar.png) |
 | **The dashboard**: a self-drawing growth curve, a live strip of your real numbers, PIX in the corner. | **Arabic**, right to left, all the way. |
 | ![PIX moods](media/pix-moods-1.png) | ![PIX moods](media/pix-moods-2.png) |
@@ -70,6 +78,12 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 ## New in v1.25.1 (9 Dec 2026)
 
+- **⭐ Top fans, the fan score and "went quiet" (added 12 Dec).** In **Inbox → People** every person now has a **fan score** from 0 to 100: a plain sum of what they did (comments, replies, more than one post, a gift, opening the link, following, a DM thread, mentions), lowered when they have been away. **⭐ Top fans** = your 10 highest plus everyone you star with ☆. **😴 Went quiet** = people who mattered and did nothing for 30 days. **🔔 Waiting** = a top fan whose comment still waits: it also shows on **Today** and as one quiet notice, so you answer your best people first. The score is not Instagram's number and not a prediction; the person's page shows where every point came from.
+- **👤 A person's page, with your own notes.** 👤 on any row: everything they did with its post and time, first and last seen, the post that brought them, the score and its reasons. Add **tags**, a **note**, a star, or **💰 became a customer** with the amount. All of it stays on this computer.
+- **💌 Thank your top fans.** Pick the fans and PIX drafts a short personal thank-you for each: in the DM chat when Instagram still allows a message, else under their last comment. **Nothing is sent**; you press Send on each one.
+- **💰 Offers: what each gift brought.** One row per DM gift: views → asked → got it → follow → opened the link → customers, with the rate of each step, and **which post brought each person** (the first post they touched). Customers and money are your own marks, because no app can see a sale that happens outside Instagram.
+- **🔍 Why it worked · 📄 Weekly report · 🪝 Hook library · 🧩 Series planner** (a new row at the top of **Growth**). *Why it worked* compares your best posts with your weakest and lists only the clear differences (needs 8 posts; a pattern, not proof). *Weekly report* makes one page of your last 7 days as a **PDF, in Arabic or English**, on this computer. *Hook library* ranks your own first lines against your middle post; keep, copy, start a post with one, or ask PIX for 5 like it. *Series planner* turns one idea into 3 to 7 posts with hooks, points and suggested days (★ = one of your own best hours); it is a plan, nothing is scheduled.
+- **Threads, X and YouTube.** Three more networks through Zernio. Threads: text, photos, carousels, video, one topic tag. X: text, photos or a video, who can reply; over 280 characters needs X Premium. YouTube: one video per post; vertical or square up to 3 minutes goes out as a **Short**, with title, visibility, tags and first comment. **X is paid per post** (X charges through Zernio about $0.015, or $0.20 with a link, and Zernio wants a payment method first): the dashboard says so before you connect and on every post.
 - **👥 People: who is watching you (added 11 Dec).** Inbox → **People**. Instagram never tells any app who only looked at your profile or posts (no names, no IDs, only view counts), so this lists everyone who did something you can see: commented, replied, asked for a gift, has a DM thread with you or mentioned you. Each row: @username, name, **Instagram ID** (⧉ copies it), what they did, whether they follow you when that is known, and the posts they touched. **👁 What people watch** shows each post's views next to how many of those viewers you know by name; click a post to list them. Filter, search by name, ID or word, and **⬇ Download CSV**. It stays on your computer.
 - **Today differs in Simple and Pro.** **Simple** is calm: what needs you, only the days that have posts (the free days in one row of **＋** buttons), and three big buttons: New post, Note to PIX, Point at something. **Pro** adds **your numbers** on top (followers; reach, engagement and new follows for 7 days with the change; DM gifts sent and how many opened the link), an alert when 3 or more days this week are free, **★ the best hour** next to each free day from your own results, and every tool.
 
