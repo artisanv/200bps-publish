@@ -252,7 +252,7 @@ class Growth(Here):
         self.assertEqual((empty["followers"]["now"], empty["best"], empty["next"]), (None, None, []), "a number the dashboard doesn't have is left out, not guessed")
         self.assertIn("—", weekly.render(empty, "en"))
         r = weekly.make("ar", pdf=False, cache=cache, now=now)
-        self.assertTrue(Path(r["html"]).is_file() and Path(r["html"]).parent == self.ws / ".bps" / "reports", "it stays in the workspace")
+        self.assertTrue(Path(r["html"]).is_file() and Path(r["html"]).parent.resolve() == (Path(self.ws) / ".bps" / "reports").resolve(), "it stays in the workspace")   # resolve: Windows temp folders have a short and a long name
 
 
 class Networks(Here):
