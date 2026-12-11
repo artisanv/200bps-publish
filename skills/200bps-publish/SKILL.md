@@ -683,6 +683,21 @@ costs one request. From chat: `bps.py leads [--fresh] [--show all|got|clicked|fo
 link, name, status, follows, opened_link, gifts, words, first_seen, last_seen, times. The list is the user's private data:
 never send it to another service; save a CSV only where the user asks.
 
+## People (Inbox → 👥 People): "who is watching me?"
+
+Instagram never tells any app who only LOOKED at a profile or a post: no names, no ids, only counts (views, reach). When the
+user asks who is stalking / watching / viewing their account, say that plainly in one line (apps that claim otherwise are
+fake), then answer with what is real (`lib/people.py`, `/api/people`): one row per person who left a trace: comments and
+replies (the dashboard's own data), gifts asked for (the Leads list), a DM thread (who and when, never what was written), a
+mention. Each person: `id` (the Instagram id for this account; the same after a username change), `username`, `name`,
+`follows` (true/false only when Instagram or Zernio said so, else null: never guess), `comments`, `replies`, `gifts`, `got`,
+`clicked`, `mentions`, `dm {thread, at}`, `actions`, `posts [{id, n, last}]`, `first`, `last`, `new` (first seen in the last
+7 days), `repeat` (2+ posts). `posts` lists each post with its own `views` and `people` (viewers known by name): "what people
+watch"; a post without a number stays without one. Opening the list asks Zernio nothing new; `--fresh` (↻ Read again) does the
+light refresh first. From chat: `bps.py people [--fresh] [--show all|repeat|new|follows|dm|gift] [--post ID] [--q TEXT]
+[--sort active|new] [--csv FILE] [--limit 50]`. The CSV writes ids as `id:…` (a spreadsheet would round a 16-digit number).
+Like Leads, the list is the user's private data: never send it to another service; save a CSV only where the user asks.
+
 ## Inbox (dashboard)
 
 The Inbox lists comments waiting (posts published in the last 30 days: the 10 newest with comments plus the 5 busiest older ones),
@@ -718,7 +733,7 @@ who have messaged the account) it stays waiting and `cache.giftLog[commentId] = 
 
 ## Direct messages (Inbox → Messages)
 
-The Inbox has a **Comments | Messages | Interactions | Leads** switch. Messages lists the account's Instagram and Facebook DM
+The Inbox has a **Comments | Messages | Interactions | Leads | People** switch. Messages lists the account's Instagram and Facebook DM
 threads (name, last message, unread number; **Unread** filter), and a thread opens as a chat (`lib/dms.py`, `/api/dms`;
 read live from Zernio, nothing stored but PIX's drafts in `.bps/inbox.json → dmDrafts`).
 - **The unread number is the user's, not Zernio's.** Zernio's `unreadCount` counts every message a person sent since the

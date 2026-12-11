@@ -57,6 +57,8 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 |---|---|
 | ![Today in Simple](media/today-simple-en.png) | ![Today in Pro](media/today-pro-en.png) |
 | **Today in Simple** (new in 1.25.1): what needs you, your days with posts, three big buttons. | **Today in Pro**: your numbers on top, an alert for free days, ★ the best hour on each free day, every tool. |
+| ![People](media/people-en.png) | ![People, one person opened](media/people-open-en.png) |
+| **👥 People** (new): everyone who left a trace, with their Instagram ID, and each post's views next to the viewers you know by name. | **One person opened**: every comment and gift request, with its post and time. Instagram names no one who only looked. |
 | ![Dashboard](media/dashboard.png) | ![Arabic](media/dashboard-ar.png) |
 | **The dashboard**: a self-drawing growth curve, a live strip of your real numbers, PIX in the corner. | **Arabic**, right to left, all the way. |
 | ![PIX moods](media/pix-moods-1.png) | ![PIX moods](media/pix-moods-2.png) |
@@ -68,6 +70,7 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 ## New in v1.25.1 (9 Dec 2026)
 
+- **👥 People: who is watching you (added 11 Dec).** Inbox → **People**. Instagram never tells any app who only looked at your profile or posts (no names, no IDs, only view counts), so this lists everyone who did something you can see: commented, replied, asked for a gift, has a DM thread with you or mentioned you. Each row: @username, name, **Instagram ID** (⧉ copies it), what they did, whether they follow you when that is known, and the posts they touched. **👁 What people watch** shows each post's views next to how many of those viewers you know by name; click a post to list them. Filter, search by name, ID or word, and **⬇ Download CSV**. It stays on your computer.
 - **Today differs in Simple and Pro.** **Simple** is calm: what needs you, only the days that have posts (the free days in one row of **＋** buttons), and three big buttons: New post, Note to PIX, Point at something. **Pro** adds **your numbers** on top (followers; reach, engagement and new follows for 7 days with the change; DM gifts sent and how many opened the link), an alert when 3 or more days this week are free, **★ the best hour** next to each free day from your own results, and every tool.
 
 ## New in v1.25.0 (9 Dec 2026)

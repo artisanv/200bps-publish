@@ -356,10 +356,84 @@ async function v125() {
   console.log(JSON.stringify(report));
 }
 
+// mode "people": Inbox → People (who left a trace, their Instagram id, the posts they touched), English desktop
+// and Arabic phone: the list, the posts strip, filters, search by id, a row's details, copy the id, the CSV.
+async function people() {
+  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const report = { errors: [], views: [] };
+  const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
+  for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
+    const tag = `${w}px ${lang}`, first = !report.views.length, v = { tag };
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+    const sent = [];
+    p.on('request', (r) => { if (r.method() === 'POST' && /\/api\/people$/.test(r.url())) { try { sent.push({ path: 'people', body: JSON.parse(r.postData()) }); } catch (e) {} } });
+    await p.evaluateOnNewDocument((l, th) => { try { localStorage.setItem('bps.lang', l); localStorage.setItem('bps.theme', th); localStorage.setItem('bps.ibxMode', 'comments');
+      window.__copied = ''; const c = navigator.clipboard || {}; try { Object.defineProperty(navigator, 'clipboard', { value: { ...c, writeText: (x) => { window.__copied = String(x); return Promise.resolve(); } }, configurable: true }); } catch (e) {} } catch (e) {} }, lang, theme);
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+    const spill = () => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const names = () => p.evaluate(() => [...document.querySelectorAll('.pp-row .ld-top b')].map((x) => x.textContent));
+    await p.evaluate(() => document.querySelector('.tab[data-view=inbox]').click()); await wait(500);
+    await p.evaluate(() => document.querySelector('#ibxMode .pp-tab').click());
+    v.loaded = await until(p, () => document.querySelectorAll('.pp-row').length > 0, 15000);
+    await wait(400);
+    v.pp = await p.evaluate(() => ({ rows: document.querySelectorAll('.pp-row').length, funnel: (document.querySelector('.pp-funnel') || {}).textContent || '',
+      filters: [...document.querySelectorAll('.pp-f')].map((x) => x.textContent), first: (document.querySelector('.pp-row .ld-top b') || {}).textContent || '',
+      firstId: (document.querySelector('.pp-row .pp-id') || {}).textContent || '', strip: document.querySelectorAll('.pp-post').length,
+      thumbs: document.querySelectorAll('.pp-row:first-child .pp-th').length, more: !!document.querySelector('.pp-more'),
+      junk: /\b(null|undefined|NaN)\b/.test(document.querySelector('#ppView').innerText || ''),
+      hidden: document.querySelector('#ibxComments').hidden && document.querySelector('#dmView').hidden && document.querySelector('#ldView').hidden }));
+    v.pp.spill = await spill();
+    await p.screenshot({ path: `${out}/people_${lang}_${w}.png` });
+    // a post in the strip: who touched it, with the post's own views
+    await p.evaluate(() => document.querySelector('.pp-post[data-post=postB]').click()); await wait(300);
+    v.pp.onPostB = await names();
+    v.pp.postNote = await p.evaluate(() => (document.querySelector('.pp-postnote') || {}).textContent || '');
+    await p.evaluate(() => document.querySelector('.pp-post[data-post=postB]').click()); await wait(300);
+    v.pp.cleared = await p.evaluate(() => document.querySelectorAll('.pp-row').length);
+    await p.evaluate(() => document.querySelector('.pp-f[data-f=repeat]').click()); await wait(300);
+    v.pp.repeat = await names();
+    if (first) { await p.evaluate(() => document.querySelector('.pp-csv').click()); await wait(1200); }
+    await p.evaluate(() => document.querySelector('.pp-f[data-f=all]').click()); await wait(300);
+    await p.type('.pp-q', '900222'); await wait(300);
+    v.pp.byId = await names();
+    await p.evaluate(() => { const q = document.querySelector('.pp-q'); q.value = ''; q.dispatchEvent(new Event('input')); }); await wait(300);
+    // a row opens what they did
+    await p.evaluate(() => document.querySelector('.pp-row .pp-open').click()); await wait(300);
+    v.pp.events = await p.evaluate(() => document.querySelectorAll('.pp-row.open .pp-ev').length);
+    v.pp.detailInView = await p.evaluate(() => { const r = document.querySelector('.pp-detail').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; });
+    v.pp.spill = Math.max(v.pp.spill, await spill());
+    await p.screenshot({ path: `${out}/people_open_${lang}_${w}.png` });
+    if (first) { await p.evaluate(() => document.querySelector('.pp-row .pp-copy').click()); await wait(300); v.copied = await p.evaluate(() => window.__copied); }
+    v.pp.tip = await p.evaluate(() => { const n = document.querySelector('.pp-idline'); return !!n; });
+    if (first) {
+      // Simple keeps People; Ctrl+K → people opens it
+      await p.evaluate(() => document.querySelector('.tab[data-view=today]').click()); await wait(400);
+      const hasMode = await p.evaluate(() => document.querySelectorAll('.tdy-mode button').length >= 2);
+      if (hasMode) { await p.evaluate(() => document.querySelectorAll('.tdy-mode button')[0].click()); await until(p, () => document.documentElement.dataset.mode === 'simple', 5000); }
+      await p.evaluate(() => document.querySelector('.tab[data-view=inbox]').click()); await wait(400);
+      v.simpleTab = await p.evaluate(() => document.documentElement.dataset.mode === 'simple' && !!document.querySelector('.pp-tab') && getComputedStyle(document.querySelector('.pp-tab')).display !== 'none');
+      await p.evaluate(() => document.querySelector('.tab[data-view=today]').click()); await wait(300);
+      if (hasMode) { await p.evaluate(() => document.querySelectorAll('.tdy-mode button')[1].click()); await until(p, () => document.documentElement.dataset.mode === 'pro', 5000); }
+      await p.evaluate(() => document.querySelector('#ibxMode') && localStorage.setItem('bps.ibxMode', 'comments'));
+      await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(500);
+      await p.keyboard.type('people'); await wait(400); await p.keyboard.press('Enter'); await wait(800);
+      v.palette = await p.evaluate(() => (document.querySelector('.tab[aria-selected=true]') || {}).dataset.view === 'inbox' && !document.querySelector('#ppView').hidden ? 'people' : 'no');
+    }
+    v.sent = sent;
+    report.views.push(v);
+    await p.close();
+  }
+  await b.close();
+  console.log(JSON.stringify(report));
+}
+
 if (mode === 'replies') replies().catch(fail);
 else if (mode === 'v124') v124().catch(fail);
 else if (mode === 'v125') v125().catch(fail);
 else if (mode === 'sort') sortCheck().catch(fail);
+else if (mode === 'people') people().catch(fail);
 else (async () => {
   const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
   const report = { errors: [], tabs: [], overflow: [], chat: null };

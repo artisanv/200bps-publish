@@ -184,6 +184,11 @@ def main() -> None:
     ldp.add_argument("--fresh", action="store_true"); ldp.add_argument("--show", default="all", choices=["all", "got", "clicked", "follows", "waiting"])
     ldp.add_argument("--gift", default=""); ldp.add_argument("--q", default=""); ldp.add_argument("--csv", default="", help="save the rows as a CSV file")
     ldp.add_argument("--limit", type=int, default=50)
+    ppp = sub.add_parser("people", help="everyone who left a trace (comment, reply, gift, DM, mention): who, their Instagram id, which posts")
+    ppp.add_argument("--fresh", action="store_true"); ppp.add_argument("--show", default="all", choices=["all", "repeat", "new", "follows", "dm", "gift"])
+    ppp.add_argument("--post", default="", help="only who touched this post (its id on the network)"); ppp.add_argument("--q", default="")
+    ppp.add_argument("--sort", default="active", choices=["active", "new"]); ppp.add_argument("--csv", default="", help="save the rows as a CSV file")
+    ppp.add_argument("--limit", type=int, default=50)
     mdp = sub.add_parser("mode", help="dashboard mode: simple (everyday tools) or pro (everything)")
     mdp.add_argument("mode", nargs="?", default="", choices=["", "simple", "pro"])
     stp = sub.add_parser("story"); stp.add_argument("action", choices=["options", "post", "list"]); stp.add_argument("--post", default="")
@@ -391,6 +396,20 @@ def run(args) -> None:
         else:
             emit({"ok": True, "totals": data["totals"], "partial": data["partial"], "gifts": data["gifts"], "shown": len(rows),
                   "people": [{k: v for k, v in p.items() if k != "gifts"} | {"words": sorted({g["word"] for g in p["gifts"] if g["word"]})[:5]}
+                             for p in rows[:max(0, args.limit)]]})
+    elif c == "people":                        # Inbox → People: who left a trace on the account, and on which posts
+        import people
+        data = people.build(fresh=args.fresh)
+        rows = people.pick(data, args.show, args.post, args.q, args.sort)
+        if args.csv:
+            out = Path(args.csv).expanduser()
+            out.write_text(people.csv_text(rows, data["posts"]), encoding="utf-8")
+            emit({"ok": True, "saved": str(out), "rows": len(rows), "totals": data["totals"]})
+        else:
+            emit({"ok": True, "totals": data["totals"], "partial": data["partial"], "shown": len(rows),
+                  "note": "Instagram names no one who only looked; these are the people who did something you can see.",
+                  "posts": [{k: x.get(k) for k in ("id", "line", "url", "views", "people", "actions")} for x in data["posts"][:20]],
+                  "people": [{k: v for k, v in p.items() if k not in ("events", "key")} | {"lastWords": [e["text"] for e in p["events"][:3] if e.get("text")]}
                              for p in rows[:max(0, args.limit)]]})
     elif c == "mode":                          # Simple or Pro dashboard
         import uimode

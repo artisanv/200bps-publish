@@ -299,6 +299,19 @@
       ldFolYes: "Follows", ldFolNo: "Doesn't follow", ldFolUnknown: "Follow unknown", ldClickYes: "Opened the link", ldTimes: "{n} times",
       ldProfile: "Profile", ldPartial: "Only part of a very long gift list was read.", ldMore: "Show {n} more",
       ldFunnel: "{a} asked → {b} got it → {c} opened the link → {d} follow you", ldInbox: "Sent from the Inbox",
+      // People: everyone who left a trace (Instagram names no one who only looked)
+      ppTab: "People", ppReading: "Reading who interacts with you…",
+      ppNote: "Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. This is everyone who did something you can see: a comment, a reply, a gift request, a DM thread or a mention, with the posts they did it on. It stays on this computer.",
+      ppFunnel: "{a} people · {b} comments · {c} on 2+ posts · {d} follow you",
+      ppAll: "All", ppRepeat: "On 2+ posts", ppNew: "New this week", ppFollows: "Follow you", ppDm: "In your DMs", ppGift: "Asked for a gift",
+      ppWatch: "What people watch", ppWatchHint: "Views of each post, and how many of those viewers you know by name. Click a post to see them.",
+      ppSeen: "{n} views", ppKnown: "{n} known", ppAllPosts: "All posts", ppSortActive: "Most active", ppSortNew: "Latest first",
+      ppSearch: "Search a name, ID or word", ppPostNote: "This post has {v} views. Instagram names only the people who interacted: {n} below.",
+      ppPostNoteNoViews: "{n} people interacted with this post.", ppPostClear: "Show everyone",
+      ppCopy: "Copy the ID", ppCopied: "ID copied", ppChipC: "{n} comments", ppChipC1: "1 comment", ppChipR: "{n} replies", ppChipR1: "1 reply", ppChipM1: "1 mention", ppChipG: "Asked for a gift", ppChipGot: "Got the gift",
+      ppChipDm: "DM thread", ppChipM: "{n} mentions", ppChipNew: "New", ppOnPosts: "on {n} posts", ppOnPost1: "on 1 post",
+      ppDetails: "What they did", ppOlder: "+{n} older", ppNone: "No one has interacted yet. Comments, gift requests and DM threads show here after a refresh.",
+      ppEv_comment: "Commented", ppEv_reply: "Replied in a thread", ppEv_gift: "Asked for a gift", ppEv_mention: "Mentioned you", ppEvDm: "DM thread · last active {t}",
       pkTitle: "Point and fix", pkHint: "Drag a line from PIX to anything on the page (or click it now) and say what should change.",
       pkPick: "Click the thing you mean. Esc cancels.", pkAsk: "What should change here?", pkPh: "e.g. this number looks wrong · make this button clearer",
       pkSend: "Send to PIX", pkSent: "Sent to PIX with what you pointed at", pkAt: "You pointed at", pkDrag: "Drag from PIX to point at anything",
@@ -580,6 +593,18 @@
       ldFolYes: "يتابعك", ldFolNo: "ما يتابعك", ldFolUnknown: "المتابعة مو معروفة", ldClickYes: "فتح الرابط", ldTimes: "{n} مرات",
       ldProfile: "البروفايل", ldPartial: "انقرا جزء بس من قائمة هدية طويلة وايد.", ldMore: "اعرض {n} زيادة",
       ldFunnel: "{a} طلبوا ← {b} وصلتهم ← {c} فتحوا الرابط ← {d} يتابعونك", ldInbox: "انرسلت من الوارد",
+      ppTab: "المتفاعلين", ppReading: "أقرا منو يتفاعل وياك…",
+      ppNote: "انستقرام ما يعطي أي تطبيق أسماء اللي بس يشوفون حسابك أو بوستاتك: لا أسماء ولا ID، بس عدد المشاهدات. هني كل واحد سوّى شي تقدر تشوفه: تعليق، رد، طلب هدية، محادثة بالخاص أو منشن، ومع البوستات اللي تفاعل وياها. كل شي يبقى على جهازك.",
+      ppFunnel: "{a} شخص · {b} تعليق · {c} على بوستين أو أكثر · {d} يتابعونك",
+      ppAll: "الكل", ppRepeat: "على بوستين أو أكثر", ppNew: "جداد هالأسبوع", ppFollows: "يتابعونك", ppDm: "بالخاص", ppGift: "طلبوا هدية",
+      ppWatch: "شنو يشوفون الناس", ppWatchHint: "مشاهدات كل بوست، وكم واحد منهم تعرفه بالاسم. اضغط بوست وتشوفهم.",
+      ppSeen: "{n} مشاهدة", ppKnown: "{n} معروفين", ppAllPosts: "كل البوستات", ppSortActive: "الأكثر تفاعل", ppSortNew: "الأحدث أول",
+      ppSearch: "دوّر اسم أو رقم أو كلمة", ppPostNote: "هالبوست عليه {v} مشاهدة. انستقرام يعطي أسماء اللي تفاعلوا بس: {n} تحت.",
+      ppPostNoteNoViews: "{n} تفاعلوا ويا هالبوست.", ppPostClear: "اعرض الكل",
+      ppCopy: "انسخ الـ ID", ppCopied: "انتسخ الـ ID", ppChipC: "{n} تعليقات", ppChipC1: "تعليق واحد", ppChipR: "{n} ردود", ppChipR1: "رد واحد", ppChipM1: "منشن واحد", ppChipG: "طلب هدية", ppChipGot: "وصلته الهدية",
+      ppChipDm: "محادثة بالخاص", ppChipM: "{n} منشن", ppChipNew: "جديد", ppOnPosts: "على {n} بوستات", ppOnPost1: "على بوست واحد",
+      ppDetails: "شنو سوّى", ppOlder: "+{n} أقدم", ppNone: "محد تفاعل للحين. التعليقات وطلبات الهدايا ومحادثات الخاص تطلع هني بعد التحديث.",
+      ppEv_comment: "علّق", ppEv_reply: "رد داخل نقاش", ppEv_gift: "طلب هدية", ppEv_mention: "سوّى لك منشن", ppEvDm: "محادثة بالخاص · آخر نشاط {t}",
       pkTitle: "أشّر وصلّح", pkHint: "اسحب خط من PIX لأي شي بالصفحة (أو اضغط عليه الحين) وقول شنو لازم يتغيّر.",
       pkPick: "اضغط على الشي اللي تقصده. Esc يلغي.", pkAsk: "شنو تبي يتغيّر هني؟", pkPh: "مثلاً: هالرقم شكله غلط · خل هالزر أوضح",
       pkSend: "أرسل لـPIX", pkSent: "انرسل لـPIX مع الشي اللي أشّرت عليه", pkAt: "أشّرت على", pkDrag: "اسحب من PIX عشان تأشّر على أي شي",
@@ -621,7 +646,7 @@
 
   const TABS = ["today", "post", "posts", "plan", "growth", "inbox"];
   function setView(v) {
-    if (!TABS.includes(v)) v = { calendar: "plan", ideas: "growth", leads: "inbox" }[v] || "today";
+    if (!TABS.includes(v)) v = { calendar: "plan", ideas: "growth", leads: "inbox", people: "inbox" }[v] || "today";
     if (state.view && state.view !== v && window.PIX3D) window.PIX3D.lookAtEl(document.querySelector(`.tab[data-view="${v}"]`), 900);
     if (state.view && state.view !== v && !matchMedia("(prefers-reduced-motion: reduce)").matches) {   // the aperture cut
       const a = el("div", { class: "aperture", "aria-hidden": "true" }); document.body.append(a);
@@ -633,6 +658,7 @@
     document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === "view-" + v));
     if (v === "today" && typeof renderToday === "function") renderToday(true);
     if (v === "inbox" && DM.mode === "leads" && !LD.data && !LD.busy) ldLoad(false);
+    if (v === "inbox" && DM.mode === "people" && !PP.data && !PP.busy) ppLoad(false);
   }
 
   /* ---------- rings ---------- */
@@ -6984,6 +7010,7 @@
         "<b>Idea bank tools:</b> tick ideas (or Select all) to <b>Delete</b> them (Undo brings them back) or save them as a readable document (.md) or a backup (.json) wherever you choose. <b>Add an idea</b> writes your own; <b>Load ideas from a file</b> brings a backup back; <b>Clear all</b> empties the bank (with Undo)."]],
       ["Inbox", [
         "<b>🎯 Leads</b> (the fourth switch at the top of the Inbox, or Ctrl+K → leads): everyone who asked for one of your DM gifts, newest first: the gift reached them or not, whether they follow you (yes only when Instagram or Zernio said so) and whether they opened the link (Zernio's tracked link button). Filter All · Got the gift · Opened the link · Follow you · Not yet, pick one gift, or search a name or word. <b>⬇ Download CSV</b> saves exactly what you see as a spreadsheet (Arabic names show correctly in Excel). <b>↻ Read again</b> asks Zernio now. It all stays on this computer.",
+        "<b>👥 People: who is watching you</b> (the fifth switch at the top of the Inbox, or Ctrl+K → people). Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. So this lists everyone who did something you can see: commented, replied in a thread, asked for a gift, has a DM thread with you or mentioned you. Each row: @username, name, <b>Instagram ID</b> (⧉ copies it; it stays the same when they change their username), what they did, whether they follow you (only when known) and small pictures of the posts they touched (×n = how many times). Click a row for every comment and gift request with its post and time. <b>👁 What people watch</b> on top shows each post's views next to how many of those viewers you know by name; click a post to list them. Filter All · On 2+ posts · New this week · Follow you · In your DMs · Asked for a gift, sort by most active or latest, search a name, ID or word, and <b>⬇ Download CSV</b>. Opening it asks Zernio nothing new; <b>↻ Read again</b> refreshes first. It all stays on this computer.",
         "<b>Comments waiting:</b> each comment shows the post it's on (click to open it) and that post's gift. Filter Waiting · Handled · All, or by label. The list shows 40 at a time; <b>Show 40 more</b> under it brings the rest.",
         "<b>↳ Replies inside a thread</b> show as their own items: when someone answers under a comment (for example after you replied to them), it appears here with <b>Reply to @name</b> and the comment it answers. Hover or click that line to read the whole comment. Reply, send a gift, label, hide or delete it like any comment. <b>Every comment</b> of a post is read; a post with more than 2,000 shows its newest 2,000 and says so.",
         "<b>Reply</b> answers publicly under the comment. <b>Send gift</b> sends the post's gift (or any message) privately: one per comment, within 7 days. The link goes in the text; a link button is optional, because Instagram may refuse buttons to non-followers and a refused try uses up the message.",
@@ -7162,6 +7189,7 @@
         "<b>أدوات بنك الأفكار:</b> علّم على الأفكار (أو اختار الكل) عشان <b>تحذفها</b> («تراجع» يرجعها) أو تحفظها كمستند مقروء (‎.md‎) أو نسخة احتياطية (‎.json‎) وين ما تبي. <b>أضف فكرة</b> تكتب فكرتك؛ <b>حمّل أفكار من ملف</b> يرجّع نسخة؛ <b>امسح الكل</b> يفضي البنك (مع تراجع)."]],
       ["الرسائل", [
         "<b>🎯 المهتمين</b> (رابع زر فوق بالرسائل، أو Ctrl+K ← leads): كل اللي طلبوا وحدة من هداياك بالخاص، الأحدث أول: وصلتهم الهدية أو لا، إذا يتابعونك (نعم بس إذا انستقرام أو Zernio قالوا) وإذا فتحوا الرابط (زر الرابط اللي يتتبعه Zernio). فلتر الكل · وصلتهم الهدية · فتحوا الرابط · يتابعونك · للحين لا، اختار هدية وحدة، أو دوّر اسم أو كلمة. <b>⬇ نزّل CSV</b> يحفظ اللي تشوفه بالضبط كجدول (الأسماء العربية تطلع صح بالإكسل). <b>↻ اقرا من جديد</b> يسأل Zernio الحين. كل شي يبقى على جهازك.",
+        "<b>👥 المتفاعلين: منو يراقبك</b> (خامس زر فوق بالوارد، أو Ctrl+K ← people). انستقرام ما يعطي أي تطبيق أسماء اللي بس يشوفون حسابك أو بوستاتك: لا أسماء ولا ID، بس عدد المشاهدات. فهني كل واحد سوّى شي تقدر تشوفه: علّق، رد داخل نقاش، طلب هدية، عنده محادثة بالخاص وياك أو سوّى لك منشن. كل صف: اليوزر، الاسم، <b>ID انستقرام</b> (⧉ ينسخه؛ يبقى نفسه لو غيّر اليوزر)، شنو سوّى، إذا يتابعك (بس لما ينعرف)، وصور صغيرة للبوستات اللي تفاعل وياها (×n = كم مرة). اضغط الصف وتشوف كل تعليق وطلب هدية مع بوسته ووقته. <b>👁 شنو يشوفون الناس</b> فوق يعرض مشاهدات كل بوست وجنبها كم واحد منهم تعرفه بالاسم؛ اضغط بوست وتطلع أسماءهم. فلتر الكل · على بوستين أو أكثر · جداد هالأسبوع · يتابعونك · بالخاص · طلبوا هدية، رتّب بالأكثر تفاعل أو الأحدث، دوّر اسم أو ID أو كلمة، و<b>⬇ نزّل CSV</b>. فتحها ما يسأل Zernio شي يديد؛ <b>↻ اقرا من جديد</b> يحدّث أول. كل شي يبقى على جهازك.",
         "<b>تعليقات تنتظر:</b> كل تعليق يوريك البوست اللي عليه (اضغط عشان تفتحه) وهدية البوست. فلتر تنتظر · انتهت · الكل، أو حسب التصنيف. القائمة تعرض 40 كل مرة؛ و<b>اعرض 40 بعد</b> تحتها يطلّع الباقي.",
         "<b>↳ الردود داخل التعليق</b> تطلع كعناصر بروحها: لما أحد يرد تحت تعليق (مثلاً بعد ما رديت عليه)، يطلع هني وعليه <b>ردّ على @name</b> والتعليق اللي رد عليه. مرّر الماوس على هالسطر أو اضغط عليه عشان تقرا التعليق كامل. رد عليه، أرسل له هدية، صنّفه، اخفه أو احذفه مثل أي تعليق. و<b>كل تعليقات</b> البوست تنقرا؛ والبوست اللي عليه أكثر من 2,000 يعرض أحدث 2,000 ويقول لك.",
         "<b>رد</b> يجاوب علناً تحت التعليق. <b>أرسل الهدية</b> يرسل هدية البوست (أو أي رسالة) بالخاص: وحدة لكل تعليق، خلال 7 أيام. الرابط ينحط في النص؛ والزر اختياري، لأن Instagram ممكن يرفض الأزرار للي ما يتابعونك والمحاولة المرفوضة تستهلك الرسالة.",
@@ -7255,6 +7283,7 @@
       { k: "recycle repost best posts again evergreen", label: "♻ " + t("rcOpen"), hint: "Growth", run: () => openRecycle(), show: isPro() },
       { k: "growth", label: t("tabGrowth"), hint: "tab", run: () => go("growth") },
       { k: "inbox", label: t("tabInbox"), hint: "tab", run: () => go("inbox") },
+      { k: "people who watches views stalk fans audience instagram id interacted commenters", label: "👥 " + t("ppTab"), hint: t("tabInbox"), run: () => openPeople() },
       { k: "leads gift people csv export followers clicked", label: "🎯 " + t("ldTab"), hint: t("tabInbox"), run: () => openLeads() },
       { k: "point fix element pick target show pix", label: "🎯 " + t("tdyPoint"), hint: t("pkTitle"), run: () => setTimeout(pkPick, 80) },
       { k: "simple pro mode dashboard advanced", label: t("modeLabel") + ": " + t(isPro() ? "modeSimple" : "modePro"), hint: t("tdyModeHint"), run: () => setMode(isPro() ? "simple" : "pro") },
@@ -7710,7 +7739,7 @@
   /* ---------- Inbox → Messages: read DM threads and reply ---------- */
   // Reading is quiet (nothing is marked read, no "Seen"); a reply goes out only when you press Send.
   const DM = { mode: "comments", threads: [], next: null, unread: null, only: false, cur: null, data: null, busy: false, listAt: 0, chatAt: 0, err: "" };
-  try { const m = localStorage.getItem("bps.ibxMode"); DM.mode = ["messages", "activity", "leads"].includes(m) ? m : "comments"; } catch (e) {}
+  try { const m = localStorage.getItem("bps.ibxMode"); DM.mode = ["messages", "activity", "leads", "people"].includes(m) ? m : "comments"; } catch (e) {}
   const quietApi = async (path, body) => {      // an action of the user's own that sends nothing to PIX
     const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-BPS-Token": TOKEN }, body: JSON.stringify(body) });
     let j = {}; try { j = await r.json(); } catch (e) {}
@@ -7730,16 +7759,19 @@
   function renderIbxMode() {
     const host = $("#ibxMode"); if (!host) return;
     host.innerHTML = "";
-    const pick = (m) => { DM.mode = m; try { localStorage.setItem("bps.ibxMode", m); } catch (e) {} renderIbxMode(); if (m === "messages") dmLoad(true); if (m === "activity") { IX.base = null; ixLoad(false); } if (m === "leads" && !LD.data) ldLoad(false); };
+    const pick = (m) => { DM.mode = m; try { localStorage.setItem("bps.ibxMode", m); } catch (e) {} renderIbxMode(); if (m === "messages") dmLoad(true); if (m === "activity") { IX.base = null; ixLoad(false); } if (m === "leads" && !LD.data) ldLoad(false); if (m === "people" && !PP.data) ppLoad(false); };
     host.append(el("div", { class: "seg ibx-mode-seg", role: "group" },
       el("button", { class: "btn" + (DM.mode === "comments" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "comments"), onclick: () => pick("comments") }, "💬 " + t("dmTabC")),
       el("button", { class: "btn dm-tab" + (DM.mode === "messages" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "messages"), onclick: () => pick("messages") },
         "✉ " + t("dmTabM"), DM.unread ? el("span", { class: "dm-badge" }, String(DM.unread)) : null),
       el("button", { class: "btn ix-tab" + (DM.mode === "activity" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "activity"), onclick: () => pick("activity") }, "⚡ " + t("ixTab")),
-      el("button", { class: "btn ld-tab" + (DM.mode === "leads" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "leads"), onclick: () => pick("leads") }, "🎯 " + t("ldTab"))));
+      el("button", { class: "btn ld-tab" + (DM.mode === "leads" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "leads"), onclick: () => pick("leads") }, "🎯 " + t("ldTab")),
+      el("button", { class: "btn pp-tab" + (DM.mode === "people" ? " on" : ""), type: "button", "aria-pressed": String(DM.mode === "people"), onclick: () => pick("people") }, "👥 " + t("ppTab"))));
     $("#dmView").hidden = DM.mode !== "messages";
     $("#ixView").hidden = DM.mode !== "activity";
     $("#ldView").hidden = DM.mode !== "leads";
+    $("#ppView").hidden = DM.mode !== "people";
+    if (DM.mode === "people") { if (!PP.data && !PP.busy && !PP.err) { if (state.view === "inbox") ppLoad(false); } else renderPeople(); }
     if (DM.mode === "leads") { if (!LD.data && !LD.busy && !LD.err) { if (state.view === "inbox") ldLoad(false); } else renderLeads(); }
     $("#ibxComments").hidden = DM.mode !== "comments";
     if (DM.mode === "messages") { renderDmList(); renderDmChat(); }
@@ -8430,6 +8462,139 @@
     drawList();
   }
 
+  /* ---------- Inbox → People: everyone who left a trace, and on which posts ----------
+     Instagram names no one who only looked. So: one row per person who commented, replied, asked for a gift,
+     has a DM thread or mentioned you, with their Instagram id and the posts they touched; and per post, its
+     own views next to how many of those viewers are known by name. */
+  const PP = { data: null, busy: false, err: "", show: "all", post: "", q: "", sort: "active", shown: 60, at: 0, open: "" };
+  async function ppLoad(fresh) {
+    if (PP.busy) return;
+    PP.busy = true; PP.err = ""; renderPeople();
+    try { PP.data = await quietApi("/api/people", { op: "list", fresh: !!fresh }); PP.at = Date.now(); }
+    catch (e) { PP.err = e.message; }
+    PP.busy = false; renderPeople();
+  }
+  function openPeople(post) {
+    DM.mode = "people"; if (post !== undefined) PP.post = post || "";
+    try { localStorage.setItem("bps.ibxMode", "people"); } catch (e) {}
+    go("inbox"); renderIbxMode(); if (!PP.data) ppLoad(false);
+  }
+  const ppN = (key, n) => n === 1 ? t(key + "1") : t(key).replace("{n}", fmt(n));
+  const ppIs = (p, k) => k === "all" || (k === "repeat" && p.repeat) || (k === "new" && p.new) || (k === "follows" && p.follows === true) || (k === "dm" && !!p.dm) || (k === "gift" && p.gifts > 0);
+  function ppRows() {
+    const q = PP.q.trim().toLowerCase().replace(/^@/, "");
+    const rows = ((PP.data || {}).people || []).filter((p) => (!PP.post || p.posts.some((x) => x.id === PP.post)) && ppIs(p, PP.show)
+      && (!q || (p.username || "").toLowerCase().includes(q) || (p.name || "").toLowerCase().includes(q) || String(p.id || "").includes(q) || p.events.some((e) => (e.text || "").toLowerCase().includes(q))));
+    return PP.sort === "new" ? rows.slice().sort((a, b) => String(b.last || "").localeCompare(String(a.last || ""))) : rows;
+  }
+  async function ppCsv() {
+    try {
+      const r = await quietApi("/api/people", { op: "csv", show: PP.show, post: PP.post, q: PP.q, sort: PP.sort });
+      const a = el("a", { href: URL.createObjectURL(new Blob([r.csv], { type: "text/csv;charset=utf-8" })), download: r.name });
+      document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      toast("⬇ " + t("ldCsvDone").replace("{n}", r.rows).replace("{f}", r.name));
+    } catch (e) { toast(e.message); }
+  }
+  function ppCopyId(id, btn) {
+    const done = () => { toast("⧉ " + t("ppCopied")); if (btn) { btn.classList.add("ok"); setTimeout(() => btn.classList.remove("ok"), 1200); } };
+    try { navigator.clipboard.writeText(String(id)).then(done, () => {}); }
+    catch (e) { const ta = el("textarea", { style: "position:fixed;opacity:0" }, String(id)); document.body.append(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e2) {} ta.remove(); }
+  }
+  const ppImg = (src, cls) => { const im = el("img", { class: cls, src, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }); im.addEventListener("error", () => im.classList.add("gone")); return im; };
+  function renderPeople() {
+    const host = $("#ppView"); if (!host || DM.mode !== "people") return;
+    host.innerHTML = "";
+    const d = PP.data || {}, tot = d.totals || {}, all = d.people || [], posts = d.posts || [];
+    const byId = {}; posts.forEach((x) => { byId[x.id] = x; });
+    if (PP.post && !byId[PP.post]) PP.post = "";
+    const pool = all.filter((p) => !PP.post || p.posts.some((x) => x.id === PP.post));
+    host.append(el("header", { class: "ld-bar pp-bar" },
+      el("h2", {}, "👥 " + t("ppTab")),
+      el("span", { class: "label ld-when" }, PP.busy ? t("ppReading") : PP.at ? t("ldReadAt").replace("{t}", ago(PP.at / 1000)) : ""),
+      el("button", { class: "btn sm pp-read", type: "button", disabled: PP.busy ? "" : null, onclick: () => ppLoad(true) }, "↻ " + t("ldRead")),
+      el("button", { class: "btn sm on pp-csv", type: "button", disabled: !all.length ? "" : null, onclick: ppCsv }, "⬇ " + t("ldCsv"))));
+    if (tot.people) host.append(el("p", { class: "ld-funnel pp-funnel", dir: "auto" }, t("ppFunnel").replace("{a}", fmt(tot.people)).replace("{b}", fmt(tot.comments)).replace("{c}", fmt(tot.repeat)).replace("{d}", fmt(tot.follows))));
+    host.append(el("p", { class: "hint ld-note pp-note" }, t("ppNote")));
+    if (PP.err) host.append(el("p", { class: "err" }, PP.err));
+    // what people watch: each post's own views next to the viewers known by name
+    const seen = posts.filter((x) => x.views || x.people).slice(0, 10);
+    if (seen.length) host.append(el("section", { class: "pp-watch" },
+      el("div", { class: "pp-watch-h" }, el("b", {}, "👁 " + t("ppWatch")), el("span", { class: "hint" }, t("ppWatchHint"))),
+      el("div", { class: "pp-posts", role: "group" }, seen.map((x) =>
+        el("button", { class: "pp-post" + (PP.post === x.id ? " on" : ""), type: "button", "data-post": x.id, "aria-pressed": String(PP.post === x.id), title: x.line || "",
+          onclick: () => { PP.post = PP.post === x.id ? "" : x.id; PP.shown = 60; renderPeople(); } },
+          x.thumb ? ppImg(x.thumb, "pp-post-im") : el("span", { class: "pp-post-im none" }, "▢"),
+          el("span", { class: "pp-post-t", dir: "auto" }, x.line || "—"),
+          el("span", { class: "pp-post-n" }, x.views ? el("span", { class: "pp-v" }, "👁 ", el("bdi", {}, fmt(x.views))) : null, el("span", { class: "pp-k" }, "👥 ", el("bdi", {}, fmt(x.people)))))))));
+    if (PP.post) { const x = byId[PP.post];
+      host.append(el("p", { class: "pp-postnote", dir: "auto" }, el("bdi", { class: "pp-postline" }, "«" + (x.line || "—").slice(0, 70) + "»"), " ",
+        (x.views ? t("ppPostNote").replace("{v}", fmt(x.views)) : t("ppPostNoteNoViews")).replace("{n}", fmt(x.people)),
+        x.url ? el("a", { class: "btn sm", href: x.url, target: "_blank", rel: "noopener" }, t("ibxOpenPost") + " ↗") : null,
+        el("button", { class: "btn sm pp-clear", type: "button", onclick: () => { PP.post = ""; renderPeople(); } }, "✕ " + t("ppPostClear")))); }
+    const psel = el("select", { class: "ld-gift pp-postsel", "aria-label": t("ppAllPosts") }, el("option", { value: "" }, t("ppAllPosts")),
+      posts.filter((x) => x.people).map((x) => { const o = el("option", { value: x.id }, (x.line || x.id).slice(0, 60) + " · " + x.people); if (x.id === PP.post) o.selected = true; return o; }));
+    psel.addEventListener("change", () => { PP.post = psel.value; PP.shown = 60; renderPeople(); });
+    const ssel = el("select", { class: "ld-gift pp-sort", "aria-label": t("ppSortActive") }, [["active", "ppSortActive"], ["new", "ppSortNew"]].map(([k, key]) => { const o = el("option", { value: k }, t(key)); if (k === PP.sort) o.selected = true; return o; }));
+    ssel.addEventListener("change", () => { PP.sort = ssel.value; drawList(); });
+    const qin = el("input", { type: "search", class: "ld-q pp-q", placeholder: t("ppSearch"), value: PP.q, dir: "auto" });
+    const list = el("div", { class: "ld-list pp-list", role: "list" });
+    qin.addEventListener("input", () => { PP.q = qin.value; PP.shown = 60; drawList(); });
+    host.append(el("div", { class: "ld-tools pp-tools" },
+      el("div", { class: "seg ld-seg pp-seg", role: "group" }, [["all", "ppAll"], ["repeat", "ppRepeat"], ["new", "ppNew"], ["follows", "ppFollows"], ["dm", "ppDm"], ["gift", "ppGift"]].map(([k, key]) =>
+        el("button", { class: "btn sm pp-f" + (PP.show === k ? " on" : ""), type: "button", "data-f": k, "aria-pressed": String(PP.show === k), onclick: () => { PP.show = k; PP.shown = 60; renderPeople(); } },
+          t(key) + " · " + fmt(pool.filter((p) => ppIs(p, k)).length)))),
+      psel, ssel, qin), list);
+    const evIcon = { comment: "💬", reply: "↩", gift: "🎁", mention: "@" };
+    function row(p) {
+      const user = p.username || p.name || "?", open = PP.open === p.key;
+      const chip = (cls, ...kids) => el("span", { class: "ld-chip " + cls }, ...kids);
+      const ths = p.posts.slice(0, 4).map((x) => { const po = byId[x.id] || {};
+        return el("a", { class: "pp-th", href: po.url || "#", target: "_blank", rel: "noopener", title: (po.line || "") + (x.n > 1 ? " ×" + x.n : ""), onclick: (e) => e.stopPropagation() },
+          po.thumb ? ppImg(po.thumb, "") : el("span", { class: "none" }, "▢"), x.n > 1 ? el("i", {}, "×" + x.n) : null); });
+      const r = el("div", { class: "pp-row" + (open ? " open" : ""), role: "listitem", "data-key": p.key },
+        el("span", { class: "ld-av", "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·"),
+        el("span", { class: "ld-main pp-main" },
+          el("span", { class: "ld-top" }, el("b", { dir: "auto" }, "@" + user), p.name ? el("span", { class: "pp-name", dir: "auto" }, p.name) : null,
+            el("small", {}, p.last ? ibxTime(p.last) : "")),
+          p.id ? el("span", { class: "pp-idline" }, el("span", { class: "pp-idk" }, "ID"), el("code", { class: "pp-id", dir: "ltr" }, String(p.id)),
+            el("button", { class: "pp-copy", type: "button", title: t("ppCopy"), "aria-label": t("ppCopy"), onclick: (e) => { e.stopPropagation(); ppCopyId(p.id, e.currentTarget); } }, "⧉")) : null,
+          el("span", { class: "ld-chips" },
+            p.comments ? chip("", "💬 " + ppN("ppChipC", p.comments)) : null,
+            p.replies ? chip("", "↩ " + ppN("ppChipR", p.replies)) : null,
+            p.gifts ? chip(p.got ? "st-sent" : "st-gated", "🎁 " + t(p.got ? "ppChipGot" : "ppChipG")) : null,
+            p.clicked ? chip("clk", "🔗 " + t("ldClickYes")) : null,
+            p.dm ? chip("", "✉ " + t("ppChipDm")) : null,
+            p.mentions ? chip("", "@ " + ppN("ppChipM", p.mentions)) : null,
+            p.follows === true ? chip("fol-yes", "✓ " + t("ldFolYes")) : p.follows === false ? chip("fol-no", t("ldFolNo")) : null,
+            p.new ? chip("pp-new", t("ppChipNew")) : null),
+          p.nposts ? el("span", { class: "pp-ths" }, ...ths, el("span", { class: "pp-on" }, p.nposts === 1 ? t("ppOnPost1") : t("ppOnPosts").replace("{n}", fmt(p.nposts)))) : null),
+        el("span", { class: "pp-side" },
+          p.username && p.platform === "instagram" ? el("a", { class: "btn sm ld-prof", href: "https://www.instagram.com/" + encodeURIComponent(p.username) + "/", target: "_blank", rel: "noopener", onclick: (e) => e.stopPropagation() }, t("ldProfile") + " ↗") : null,
+          el("button", { class: "btn sm pp-open", type: "button", "aria-expanded": String(open), title: t("ppDetails"), "aria-label": t("ppDetails"), onclick: (e) => { e.stopPropagation(); PP.open = open ? "" : p.key; drawList(); } }, open ? "▴" : "▾")));
+      r.addEventListener("click", (e) => { if (e.target.closest("a, button, code")) return; PP.open = open ? "" : p.key; drawList(); });
+      if (open) r.append(el("div", { class: "pp-detail" },
+        el("div", { class: "label kicker" }, t("ppDetails")),
+        p.events.map((e) => { const po = byId[e.post] || {};
+          return el("div", { class: "pp-ev" }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, evIcon[e.kind] || "·"),
+            el("span", { class: "pp-ev-m" },
+              el("span", { class: "pp-ev-t" }, e.text ? ["“", el("bdi", {}, e.text), "”"] : t("ppEv_" + e.kind)),
+              el("small", {}, t("ppEv_" + e.kind), po.line ? [" · ", el("bdi", {}, po.line.slice(0, 60))] : null, e.at ? " · " + ibxTime(e.at) : "")),
+            e.url || po.url ? el("a", { class: "btn sm", href: e.url || po.url, target: "_blank", rel: "noopener" }, "↗") : null); }),
+        p.dm ? el("div", { class: "pp-ev" }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, "✉"),
+          el("span", { class: "pp-ev-m" }, el("span", { class: "pp-ev-t" }, t("ppEvDm").replace("{t}", p.dm.at ? ibxTime(p.dm.at) : "—")))) : null,
+        p.more ? el("p", { class: "hint" }, t("ppOlder").replace("{n}", fmt(p.more))) : null));
+      return r;
+    }
+    function drawList() {
+      list.innerHTML = "";
+      const rows = ppRows();
+      if (!rows.length) { list.append(el("p", { class: "empty" + (PP.busy ? " pulse" : "") }, PP.busy ? t("ppReading") : all.length ? t("ldNoMatch") : t("ppNone"))); return; }
+      rows.slice(0, PP.shown).forEach((p) => list.append(row(p)));
+      if (rows.length > PP.shown) list.append(el("button", { class: "btn sm ld-more pp-more", type: "button", onclick: () => { PP.shown += 120; drawList(); } }, t("ldMore").replace("{n}", fmt(rows.length - PP.shown))));
+    }
+    drawList();
+  }
+
   /* ---------- v1.25: point and fix ----------
      Drag a line from PIX (bottom corner) onto anything on the page, like connecting two nodes, or press
      "Point at something" and click it. A small box opens by that thing: say what should change, and the note
@@ -8932,6 +9097,13 @@
       ldCsv: ["Download CSV", "Saves the people you see now (filter, gift and search) as a spreadsheet: username, profile link, status, follows, opened the link, gifts, words, first and last time. Arabic names show correctly in Excel."],
       ldRead: ["Read again", "Asks Zernio for every gift list again now. Lists that didn't change aren't read again, so it's quick."],
       ldRow: ["One person", "Their status, whether they follow you and opened the link, the words they commented and which gifts. Profile ↗ opens them on Instagram."],
+      ppTab: ["People", "Everyone who left a trace on your account: comments, replies, gift requests, DM threads and mentions, with their Instagram ID and the posts they touched. Instagram names no one who only looked."],
+      ppWatch: ["What people watch", "Each post's own views (a count from Instagram) next to how many of those viewers you know by name, because they interacted. Click a post to list them; click again for everyone."],
+      ppSeg: ["Who to show", "All · On 2+ posts (they came back) · New this week (first seen in the last 7 days) · Follow you (only when Instagram or Zernio said so) · In your DMs (a DM thread exists) · Asked for a gift."],
+      ppRow: ["One person", "Their @username, name and Instagram ID, what they did (comments, replies, gift, DM thread, mentions), whether they follow you when that is known, and the posts they touched (×n = how many times). Click the row for each thing they did."],
+      ppId: ["Instagram ID", "The ID Instagram gives your account for this person. It stays the same when they change their username, so you can always recognise them. ⧉ copies it."],
+      ppRead: ["Read again", "Does the light refresh (posts, new comments, gift lists), then rebuilds the list. Opening the list asks Zernio nothing new."],
+      ppCsv: ["Download CSV", "Saves exactly the rows you see as a spreadsheet: username, profile link, name, Instagram ID, follows, counts, first and last seen, post links. It stays on this computer."],
       pkDock: ["PIX", "Click (or press N) to write to PIX. Drag from PIX to anything on the page to point at it: a line follows your mouse, let go on the thing you mean and say what should change."],
       pkPoint: ["Point at something", "Click it, then click anything on the page (Esc cancels). A small box opens by it: write what should change and PIX gets your note together with exactly what you pointed at."],
       pkBox: ["Point and fix", "Your note goes to PIX with what you pointed at: its label, card, tab and where it is on the page, so you don't have to describe it."],
@@ -9180,6 +9352,13 @@
       ldCsv: ["نزّل CSV", "يحفظ الناس اللي تشوفهم الحين (الفلتر والهدية والبحث) كجدول: اليوزر، رابط البروفايل، الحالة، يتابع، فتح الرابط، الهدايا، الكلمات، أول وآخر مرة. الأسماء العربية تطلع صح بالإكسل."],
       ldRead: ["اقرا من جديد", "يطلب من Zernio كل قوائم الهدايا الحين. القوائم اللي ما تغيّرت ما تنقرا مرة ثانية، فيخلص بسرعة."],
       ldRow: ["شخص واحد", "حالته، إذا يتابعك وفتح الرابط، الكلمات اللي علّق فيها وأي هدايا. «البروفايل ↗» يفتحه بانستقرام."],
+      ppTab: ["المتفاعلين", "كل واحد ترك أثر بحسابك: تعليقات، ردود، طلبات هدايا، محادثات بالخاص ومنشن، ومعاه الـ ID مال انستقرام والبوستات اللي تفاعل وياها. انستقرام ما يعطي اسم أي أحد بس شاف."],
+      ppWatch: ["شنو يشوفون الناس", "مشاهدات كل بوست (عدد من انستقرام) وجنبه كم واحد من اللي شافوه تعرفه بالاسم لأنه تفاعل. اضغط بوست وتطلع أسماءهم؛ اضغطه مرة ثانية للكل."],
+      ppSeg: ["منو تعرض", "الكل · على بوستين أو أكثر (رجعوا لك) · جداد هالأسبوع (أول مرة بآخر 7 أيام) · يتابعونك (بس إذا انستقرام أو Zernio قالوا) · بالخاص (فيه محادثة) · طلبوا هدية."],
+      ppRow: ["شخص واحد", "اليوزر، الاسم والـ ID مال انستقرام، شنو سوّى (تعليقات، ردود، هدية، محادثة بالخاص، منشن)، إذا يتابعك لما ينعرف، والبوستات اللي تفاعل وياها (×n = كم مرة). اضغط الصف وتشوف كل شي سوّاه."],
+      ppId: ["ID انستقرام", "الرقم اللي يعطيه انستقرام لحسابك عن هالشخص. يبقى نفسه حتى لو غيّر اليوزر، فتعرفه دايم. ⧉ ينسخه."],
+      ppRead: ["اقرا من جديد", "يسوي التحديث الخفيف (البوستات، التعليقات اليديدة، قوائم الهدايا) وبعدها يرتب القائمة. فتح القائمة ما يسأل Zernio شي يديد."],
+      ppCsv: ["نزّل CSV", "يحفظ الصفوف اللي تشوفها بالضبط كجدول: اليوزر، رابط البروفايل، الاسم، ID انستقرام، المتابعة، الأعداد، أول وآخر ظهور، وروابط البوستات. يبقى على جهازك."],
       pkDock: ["PIX", "اضغط (أو N) عشان تكتب لـPIX. واسحب من PIX لأي شي بالصفحة عشان تأشّر عليه: خط يلحق الماوس، فكّه على الشي اللي تقصده وقول شنو لازم يتغيّر."],
       pkPoint: ["أشّر على شي", "اضغطه، وبعدين اضغط أي شي بالصفحة (Esc يلغي). يطلع مربع صغير جنبه: اكتب شنو لازم يتغيّر، ويوصل PIX رسالتك مع الشي اللي أشّرت عليه بالضبط."],
       pkBox: ["أشّر وصلّح", "رسالتك توصل PIX مع الشي اللي أشّرت عليه: اسمه، الكارت، التبويب، ومكانه بالصفحة، فما تحتاج توصفه."],
@@ -9189,7 +9368,7 @@
   // where each tip applies (first match wins, most specific first)
   const HELP_MAP = [
     ["#heroFold, .hero-mini, #heroNote", "hfFold"], [".tdy-nums", "tdyNums"], [".tdy-best", "tdyBest"], [".tdy-free", "tdyFree"], [".tdy-prohint", "tdyProHint"], [".tab[data-view=today]", "tabToday"], [".tdy-needs", "tdyNeeds"], [".tdy-plan", "tdyPlan"], [".tdy-up", "tdyUp"], [".tdy-point", "pkPoint"], [".tdy-quick", "tdyQuick"], [".tdy-mode, .mode-pref", "tdyMode"],
-    [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
+    [".pp-tab", "ppTab"], [".pp-watch", "ppWatch"], [".pp-seg", "ppSeg"], [".pp-idline", "ppId"], [".pp-csv", "ppCsv"], [".pp-read", "ppRead"], [".pp-row", "ppRow"], [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
     [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
     [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"], [".dm-dot", "dmDot"],
     [".zview-profile", "pfTab"], [".pf-refresh", "pfRefresh"], [".pf-tile", "pfTile"], [".pp-send", "ppSend"], [".pp-like, .pp-like-post", "ppLike"], [".ix-tab", "ixTab"], [".ix-check", "ixCheck"],

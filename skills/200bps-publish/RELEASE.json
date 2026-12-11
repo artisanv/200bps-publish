@@ -1,8 +1,8 @@
 {
  "version": "1.25.1",
- "build": "2026-12-09T20:10Z",
- "date": "2026-12-09",
- "notes": "Today differs in Simple (calm) and Pro (your numbers, best hour per free day, every tool)",
- "notes_ar": "«اليوم» يختلف بين البسيط (هادي) والاحترافي (أرقامك، أحسن ساعة لكل يوم فاضي، وكل الأدوات)",
+ "build": "2026-12-11T20:16Z",
+ "date": "2026-12-11",
+ "notes": "New: Inbox → People. Everyone who left a trace on your account, with their Instagram ID and the posts they touched",
+ "notes_ar": "جديد: الرسائل ← المتفاعلين. كل واحد ترك أثر بحسابك، مع ID انستقرام والبوستات اللي تفاعل وياها",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.1"
 }

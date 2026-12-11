@@ -329,6 +329,21 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                     return self._json({"ok": True, "csv": leads.csv_text(rows), "rows": len(rows),
                                        "name": time.strftime("leads-%Y-%m-%d.csv")})
                 raise ValueError("Unknown leads action.")
+            if path == "/api/people":           # Inbox → People: everyone who left a trace, with the posts they touched
+                import people
+                op = data.get("op") or "list"
+                if op == "list":
+                    with jobs.job("people", "Reading who interacts with you", estimate=20, step="Comments"):
+                        out = people.build(fresh=bool(data.get("fresh")))
+                    return self._json({"ok": True, **out})
+                if op == "csv":
+                    d = people.build()
+                    show = str(data.get("show") or "all")
+                    rows = people.pick(d, show if show in people.SHOWS else "all", str(data.get("post") or ""), str(data.get("q") or ""),
+                                       "new" if data.get("sort") == "new" else "active")
+                    return self._json({"ok": True, "csv": people.csv_text(rows, d["posts"]), "rows": len(rows),
+                                       "name": time.strftime("people-%Y-%m-%d.csv")})
+                raise ValueError("Unknown people action.")
             if path == "/api/chat":
                 op = str(data.get("op", ""))
                 if op == "seen":
