@@ -497,6 +497,8 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 p = plans.load()
                 key = f"{cid}:{plat}"
                 open_ = (p or {}).get("fixRequests", {}).get(key)
+                if open_ and open_.get("status") == "rewrite" and ((p or {}).get("rewrite") or {}).get("status") not in ("ready", "partial"):
+                    open_ = None                                 # those versions were used or dropped: Fix asks again
                 if open_ and time.time() - open_.get("ts", 0) < 6 * 3600 and not hitl.note_over(open_):
                     q = hitl.get(open_["questionId"]) if open_.get("questionId") else None
                     if not q or q.get("status") == "pending" or open_.get("status") == "requested":

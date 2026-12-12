@@ -112,6 +112,15 @@ def save(plan: dict, versions: dict, note: str = "", via: str = "claude", checks
     for k in list(fr):
         if k.split(":")[0] in (checks_fixed or []):
             fr[k] = {"status": "rewrite", "ts": int(time.time())}
+    # versions saved before anyone pressed Fix (PIX fixing ahead): link the checks they answer too,
+    # or the Fix button would send a second request for work that is already waiting
+    nets = {r["platform"] for r in rows}
+    for c in plan.get("checks") or []:
+        if c.get("id") in (checks_fixed or []) and c.get("platform") in nets and c.get("status") != "pass":
+            fr[f"{c['id']}:{c['platform']}"] = {"status": "rewrite", "ts": int(time.time())}
+    for r in rows:
+        for cid in r["fixed"]:
+            fr[f"{cid}:{r['platform']}"] = {"status": "rewrite", "ts": int(time.time())}
     plans.save(plan, record=False)
     return plan["rewrite"]
 

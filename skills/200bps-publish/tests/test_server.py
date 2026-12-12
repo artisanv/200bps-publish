@@ -183,6 +183,30 @@ class Dashboard(DashboardBase):
         self.assertTrue(a.get("perNetwork"), a)
         self.assertEqual(sorted(a["platforms"]), ["instagram", "linkedin"])
 
+    def test_versions_saved_ahead_answer_the_fix_button(self):
+        """2026-12-12: PIX saved one caption per network for a check before the user pressed Fix. Fix then sent a second
+        request for work that was already waiting. And after versions were dropped, Fix was refused for six hours."""
+        d = self.post_folder("ahead", "Claude Code ينشر لك على خمس منصات 🚀\n\nسطر ثاني قصير.\n\n#ClaudeCode #AI")
+        pid = self.bps("analyze", str(d), "--platforms", "instagram,linkedin")["id"]
+        plan = lambda: json.loads((self.ws / ".bps" / "plans" / (pid + ".json")).read_text(encoding="utf-8"))
+        self.assertIn("engage.ending", [c["id"] for c in plan()["checks"] if c["status"] != "pass"])
+        v = self.ws / "v.json"
+        better = "Claude Code ينشر لك على خمس منصات 🚀\n\nسطر ثاني قصير.\n\nشنو أول بوست بتجهزه؟ 👇\n\n#ClaudeCode #AI"
+        v.write_text(json.dumps({"instagram": better, "linkedin": better}, ensure_ascii=False), encoding="utf-8")
+        self.bps("rewrite", "--plan", pid, "--file", str(v), "--check", "engage.ending")
+        fr = plan()["fixRequests"]
+        self.assertEqual(fr.get("engage.ending:instagram", {}).get("status"), "rewrite", fr)
+        self.assertEqual(fr.get("engage.ending:linkedin", {}).get("status"), "rewrite", fr)
+        before = len(self._notes())
+        code, r = self.post("/api/fixrequest", {"check": "engage.ending", "platform": "instagram", "msg": "Ending has no question."})
+        self.assertEqual((code, r.get("duplicate"), r.get("status")), (200, True, "rewrite"), r)
+        self.assertEqual(len(self._notes()), before)                       # no second request
+        code, r = self.post("/api/rewrite", {"op": "drop"})                 # the user says no to the versions
+        self.assertEqual(code, 200, r)
+        code, r = self.post("/api/fixrequest", {"check": "engage.ending", "platform": "instagram", "msg": "Ending has no question."})
+        self.assertEqual(code, 200, r)
+        self.assertTrue(r.get("queued"), r)                                # Fix asks again at once
+
     def test_assign_without_a_folder_says_what_to_do(self):
         code, r = self.post("/api/slot", {"day": 3, "hour": 19, "action": "assign", "folder": "  "})
         self.assertEqual(code, 400, r)
