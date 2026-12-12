@@ -30,8 +30,15 @@ def _pptr() -> str | None:
 
 
 def _chrome() -> str | None:
-    for c in (os.environ.get("CHROME", ""), "google-chrome-stable", "google-chrome", "chromium", "chromium-browser",
-              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"):
+    for c in (os.environ.get("CHROME", ""), os.environ.get("BPS_BROWSER", ""),
+              "google-chrome-stable", "google-chrome", "chromium", "chromium-browser", "chrome", "microsoft-edge", "msedge",
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+              "/Applications/Chromium.app/Contents/MacOS/Chromium",
+              "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+              r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+              r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+              r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+              r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"):
         if c and (shutil.which(c) or Path(c).exists()):
             return shutil.which(c) or c
     return None

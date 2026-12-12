@@ -14,7 +14,7 @@ jobs:
   selftest:
     name: ${{ matrix.os }} · Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -32,7 +32,37 @@ jobs:
       - name: Time-zone data (Windows' Python has none; the plugin's Readiness check offers the same)
         if: runner.os == 'Windows'
         run: python -m pip install tzdata
+      # Nothing is skipped here: the browser checks need Node, puppeteer-core and Chrome (already on these machines),
+      # the Reel check needs ffmpeg. --strict fails the run if a single check was skipped.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: puppeteer-core (drives the Chrome that is already on the machine; downloads no browser)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pptr" && cd "$RUNNER_TEMP/pptr"
+          npm init -y >/dev/null && npm install --no-audit --no-fund puppeteer-core@25.15.0
+          mkdir -p "$RUNNER_TEMP/ui-shots"
+          echo "BPS_PUPPETEER=$(node -e "console.log(require('path').join(process.cwd(), 'node_modules', 'puppeteer-core'))")" >> "$GITHUB_ENV"
+      - name: ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: ffmpeg (Mac)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
       - name: Readiness check
         run: python skills/200bps-publish/bin/bps.py doctor --offline || true
-      - name: Self-test
-        run: python skills/200bps-publish/bin/bps.py selftest -v
+      - name: Self-test (every check, none skipped)
+        run: python skills/200bps-publish/bin/bps.py selftest -v --strict
+        env:
+          BPS_UI_SHOTS: ${{ runner.temp }}/ui-shots
+      - name: Keep the browser pictures when a check fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-shots-${{ matrix.os }}-${{ matrix.python }}
+          path: ${{ runner.temp }}/ui-shots
+          if-no-files-found: ignore

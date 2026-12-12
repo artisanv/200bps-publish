@@ -69,6 +69,8 @@ actions still need the user's own yes / typed go).
 - `bps.py selftest [--quick]` runs the offline self-tests: the real CLI, server and page against a fake Zernio in a
   throwaway folder. It never touches the user's workspace, keys or Zernio account. Run it after changing this
   plugin and before a release, and report the result in one line.
+  `--strict` fails the run when any check was skipped (Chrome, Node + puppeteer-core or ffmpeg missing); GitHub runs
+  it that way on Windows, Mac and Linux, so the browser and Reel checks are proven on all three.
 - A running dashboard restarts itself when the plugin's Python code changes, once nothing is in progress, on the
   same address; open pages reload. No manual restart after an update.
 - **New version notice:** once a day the dashboard reads `RELEASE.json` on GitHub (a plain GET; nothing about the user is

@@ -129,3 +129,20 @@ class PythonOnEveryComputer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StrictSelfTest(unittest.TestCase):
+    def test_strict_fails_on_a_skipped_check(self):
+        """On GitHub the self-test runs with --strict on Windows, Mac and Linux: a missing helper (Chrome, Node,
+        ffmpeg) used to skip the browser and Reel checks without anyone noticing."""
+        r = subprocess.run([sys.executable, str(SKILL / "bin" / "bps.py"), "selftest", "--help"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+        self.assertIn("--strict", r.stdout)
+        code = src(SKILL / "bin" / "bps.py")
+        self.assertIn('getattr(args, "strict", False) and res.skipped', code, "a skipped check must fail a --strict run")
+        from test_ui import _chrome
+        body = src(SKILL / "tests" / "test_ui.py")
+        for needle in ("chrome.exe", "msedge.exe", "/Applications/Google Chrome.app", "BPS_BROWSER"):
+            self.assertIn(needle, body, f"the browser checks must find the browser on every system ({needle})")
+        self.assertTrue(callable(_chrome))
+

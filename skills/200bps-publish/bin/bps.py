@@ -166,6 +166,7 @@ def main() -> None:
     sub.add_parser("version")
     stt = sub.add_parser("selftest", help="run the offline self-tests (fake Zernio, throwaway workspace; never touches your account)")
     stt.add_argument("--quick", action="store_true", help="skip the browser check"); stt.add_argument("-v", action="store_true")
+    stt.add_argument("--strict", action="store_true", help="fail when any check was skipped (a helper such as Chrome, Node or ffmpeg is missing)")
     sub.add_parser("jobs")
     rw = sub.add_parser("rewrite"); rw.add_argument("--file", required=True); rw.add_argument("--note", default=""); rw.add_argument("--check", action="append", default=[])
     ab = sub.add_parser("abtest"); ab.add_argument("action", choices=["hook", "start", "list", "results"])
@@ -814,9 +815,10 @@ def run_selftest(args) -> None:
     buf = io.StringIO()
     res = unittest.TextTestRunner(stream=buf if not args.v else sys.stderr, verbosity=2 if args.v else 1).run(suite)
     fails = [f"{t.id()}: {str(e).strip().splitlines()[-1][:300]}" for t, e in res.failures + res.errors]
-    emit({"ok": res.wasSuccessful(), "ran": res.testsRun, "failed": len(res.failures) + len(res.errors),
+    strict_miss = bool(getattr(args, "strict", False) and res.skipped)
+    emit({"ok": res.wasSuccessful() and not strict_miss, "ran": res.testsRun, "failed": len(res.failures) + len(res.errors),
           "skipped": [f"{t.id().split('.')[-2]}: {why}" for t, why in res.skipped], "problems": fails})
-    if not res.wasSuccessful():
+    if not res.wasSuccessful() or (getattr(args, "strict", False) and res.skipped):
         sys.exit(1)
 
 
