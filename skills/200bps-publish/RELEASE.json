@@ -1,8 +1,8 @@
 {
  "version": "1.25.1",
- "build": "2026-12-12T09:28Z",
+ "build": "2026-12-12T10:20Z",
  "date": "2026-12-12",
- "notes": "Fixed: the Fix button now opens caption versions PIX prepared ahead, and asks again at once after you drop a set. Also new this week: top fans, Offers, weekly report, Hook library, Series planner, Threads, X and YouTube.",
- "notes_ar": "تصليح: زر Fix صار يفتح نسخ الكابشن اللي جهّزها PIX من قبل، ويطلب من جديد على طول إذا رفضت النسخ. والجديد هالأسبوع: أهم المتابعين، العروض، تقرير الأسبوع، مكتبة الهوكات، مخطط السلسلة، و Threads و X و YouTube.",
+ "notes": "Fixed: the Fix button now opens caption versions PIX prepared ahead, and a note's new status no longer shows late on Windows. Also new this week: top fans, Offers, weekly report, Hook library, Series planner, Threads, X and YouTube.",
+ "notes_ar": "تصليح: زر Fix صار يفتح نسخ الكابشن اللي جهّزها PIX من قبل، وحالة الملاحظة ما عادت تتأخر على ويندوز. والجديد هالأسبوع: أهم المتابعين، العروض، تقرير الأسبوع، مكتبة الهوكات، مخطط السلسلة، و Threads و X و YouTube.",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.1"
 }

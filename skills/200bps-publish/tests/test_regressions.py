@@ -692,6 +692,27 @@ class JobsNeverLoop(Workspace):
         for k in ('wait = j.state === "waiting"', "jobsWaitStep", "(run || wait) && j.stoppable"):
             self.assertIn(k, js)
 
+    def test_35b_a_rewrite_in_the_same_clock_tick_is_read_again(self):
+        """2026-12-12: on Windows a note file rewritten with the same size inside one clock tick kept its old rows (the kept copy
+        was matched by time and size only), so a note's new status could go unseen. Seen as a failed GitHub run of test 35."""
+        hitl = fresh("hitl")
+        p = self.ws / ".bps" / "same-tick.jsonl"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text('{"id": "a", "v": 1}\n', encoding="utf-8")
+        st = p.stat()
+        self.assertEqual(hitl._read_rows(p)[0][0]["v"], 1)                 # kept now
+        rows, raw = hitl._read_rows(p)
+        rows[0]["v"] = 2                                                   # same size
+        hitl._write_rows(p, rows, raw)
+        os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))                   # and the very same time
+        self.assertEqual(p.stat().st_size, st.st_size)
+        self.assertEqual(hitl._read_rows(p)[0][0]["v"], 2)
+        tmp = p.with_suffix(".other")                                      # another program replaces it: same size, same time
+        tmp.write_text('{"id": "a", "v": 3}\n', encoding="utf-8")
+        os.replace(tmp, p)
+        os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))
+        self.assertEqual(hitl._read_rows(p)[0][0]["v"], 3)
+
     def test_36_fix_can_be_pressed_again_after_its_note_ended(self):
         hitl = fresh("hitl")
         n = hitl.add_note("Fix 'hook.length'", {"type": "fix_request", "check": "hook.length"})

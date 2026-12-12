@@ -465,7 +465,7 @@ posts/agent-anatomy/
 ### ✅ فحص ذاتي
 
 ```bash
-python3 <skill>/bin/bps.py selftest           # 164 فحص، تقريباً 8 دقايق
+python3 <skill>/bin/bps.py selftest           # 165 فحص، تقريباً 8 دقايق
 python3 <skill>/bin/bps.py selftest --quick   # بدون فحوصات المتصفح
 python3 <skill>/bin/bps.py selftest --strict  # يفشل إذا تخطّى أي فحص (ناقص Chrome أو Node أو ffmpeg)
 ```

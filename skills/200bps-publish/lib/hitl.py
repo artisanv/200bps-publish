@@ -132,7 +132,7 @@ def _locked(name: str):
             oslock.unlock(f)
 
 
-_ROWS: dict = {}        # path -> (mtime_ns, size, rows, raw): these files are read every second or two, parsed once per change
+_ROWS: dict = {}        # path -> (mtime_ns, size, file id, rows, raw): these files are read every second or two, parsed once per change
 
 
 def _read_rows(p) -> tuple[list, list]:
@@ -143,8 +143,9 @@ def _read_rows(p) -> tuple[list, list]:
     except OSError:
         return [], []
     hit = _ROWS.get(str(p))
-    if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
-        return [dict(r) if r is not None else None for r in hit[2]], list(hit[3])     # copies: callers change rows in place
+    # the file id too: a rewrite of the same size inside one clock tick (Windows ticks are coarse) is a new file, never the kept rows
+    if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size and hit[2] == getattr(st, "st_ino", 0):
+        return [dict(r) if r is not None else None for r in hit[3]], list(hit[4])     # copies: callers change rows in place
     raw = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     rows = []
     for l in raw:
@@ -152,7 +153,7 @@ def _read_rows(p) -> tuple[list, list]:
             rows.append(json.loads(l))
         except json.JSONDecodeError:
             rows.append(None)
-    _ROWS[str(p)] = (st.st_mtime_ns, st.st_size, [dict(r) if r is not None else None for r in rows], list(raw))
+    _ROWS[str(p)] = (st.st_mtime_ns, st.st_size, getattr(st, "st_ino", 0), [dict(r) if r is not None else None for r in rows], list(raw))
     return rows, raw
 
 
@@ -161,6 +162,7 @@ def _write_rows(p, rows: list, raw: list) -> None:
     tmp = p.with_suffix(p.suffix + ".tmp")
     tmp.write_text("".join(l + "\n" for l in lines), encoding="utf-8")
     os.replace(tmp, p)
+    _ROWS.pop(str(p), None)          # what this program just wrote is read again, whatever the clock says
 
 
 def _append(p, row: dict, lock: str) -> None:
