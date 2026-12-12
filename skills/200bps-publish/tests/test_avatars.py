@@ -111,7 +111,8 @@ class Avatars(Here):
         self.assertEqual((d["pictures"]["on"], d["pictures"]["have"], d["pictures"]["shown"]), (True, 1, 1))
         self.assertNotIn("cdninstagram", json.dumps(d), "the page gets the saved copy, never the network's link")
         f = self.av.file("900111")
-        self.assertTrue(f and f.read_bytes() == JPEG and f.parent == self.ws / ".bps" / "avatars")
+        self.assertTrue(f and f.read_bytes() == JPEG)
+        self.assertEqual(f.parent.resolve(), (self.ws / ".bps" / "avatars").resolve(), "saved inside the workspace")   # a temp folder has two names on Windows and Mac
         self.assertIsNone(self.av.file("../../config"), "only a person's own saved picture")
         self.assertIsNone(self.av.file("900222"))
         # the same day: nothing is asked again; Leads carry the picture too
