@@ -324,7 +324,7 @@ def run(args) -> None:
             pl["schedule"] = {"mode": "best", "at": bt["next_at"]}
         else:
             from datetime import datetime
-            datetime.fromisoformat(args.when)
+            datetime.fromisoformat(args.when.replace("Z", "+00:00"))     # Python 3.9/3.10 refuse a trailing Z
             pl["schedule"] = {"mode": "at", "at": args.when}
         plans.recheck(pl); plans.save(pl); emit({"ok": True, "schedule": pl["schedule"]})
     elif c == "ready":
@@ -687,7 +687,7 @@ def run(args) -> None:
         emit(suggest.resolve(res["suggestion"]["id"], q, res["suggestion"]["plan"]))
     elif c == "reschedule":
         from datetime import datetime
-        datetime.fromisoformat(args.at)
+        datetime.fromisoformat(args.at.replace("Z", "+00:00"))
         if not args.confirm:
             raise PermissionError("Rescheduling a live post needs --confirm (the user asked for it in the dashboard or chat).")
         res = Zernio().update_post(args.post, {"scheduledFor": args.at, "timezone": store.config().get("timezone", "UTC")})

@@ -146,3 +146,24 @@ class StrictSelfTest(unittest.TestCase):
             self.assertIn(needle, body, f"the browser checks must find the browser on every system ({needle})")
         self.assertTrue(callable(_chrome))
 
+
+class TimesEndingInZ(unittest.TestCase):
+    """Python 3.9 and 3.10 refuse '2030-01-04T10:00:00Z' in datetime.fromisoformat (3.11+ take it), so
+    `bps.py schedule …Z` failed there. Found by the GitHub run on Windows with Python 3.9."""
+
+    def test_every_time_reader_takes_a_trailing_z(self):
+        ok = ('replace("Z", "+00:00")', "[:16]")
+        known = {"batch.py": ["datetime.fromisoformat(at) <"]}          # `at` comes out of to_iso(), never with a Z
+        bad = []
+        for p in CODE:
+            for n, line in enumerate(src(p).splitlines(), 1):
+                if "datetime.fromisoformat(" in line and not any(x in line for x in ok) \
+                        and not any(k in line for k in known.get(p.name, [])):
+                    bad.append(f"{p.name}:{n}: {line.strip()[:90]}")
+        self.assertEqual(bad, [], "a time from the user or Zernio may end in Z:\n" + "\n".join(bad))
+
+    def test_the_way_it_is_read_works_on_this_python(self):
+        from datetime import datetime, timezone
+        d = datetime.fromisoformat("2030-01-04T10:00:00Z".replace("Z", "+00:00"))
+        self.assertEqual(d, datetime(2030, 1, 4, 10, tzinfo=timezone.utc))
+

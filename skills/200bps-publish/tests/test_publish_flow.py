@@ -111,3 +111,17 @@ class ConcurrentPublish(Workspace):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TimeEndingInZ(Workspace):
+    """`bps.py schedule 2030-01-07T10:00:00Z` was refused on Python 3.9 and 3.10 ("Invalid isoformat string")."""
+
+    def test_schedule_takes_a_utc_time_with_z(self):
+        d = self.post_folder("z-time", CAPTION)
+        self.bps("analyze", str(d), "--platforms", "instagram")
+        out = self.bps("schedule", "2030-01-07T10:00:00Z")
+        self.assertEqual(out["schedule"], {"mode": "at", "at": "2030-01-07T10:00:00Z"})
+        self.bps("ready")
+        self.bps("publish", "--confirm")
+        self.assertEqual(self.fz.sent("POST", "/posts")[-1]["body"]["scheduledFor"], "2030-01-07T10:00:00Z")
+

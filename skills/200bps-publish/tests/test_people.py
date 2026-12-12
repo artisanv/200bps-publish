@@ -217,4 +217,4 @@ class Browser(DashboardBase):
         self.assertEqual(v["copied"], "900111", "⧉ copies the id")
         self.assertTrue(any(x["body"].get("op") == "csv" and x["body"].get("show") == "repeat" for x in v["sent"]), f"Download CSV asks for the rows on screen: {v['sent']}")
         self.assertTrue(v["simpleTab"], "Simple keeps People")
-        self.assertEqual(v["palette"], "people", "Ctrl+K → people opens it")
+        self.assertEqual(v["palette"], "people", f"Ctrl+K → people opens it ({v.get('paletteWhy', '')})")

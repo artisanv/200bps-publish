@@ -656,7 +656,7 @@ def recheck(plan: dict) -> dict:
 
 def _matches_slot(at_iso: str, bt: dict) -> bool:
     try:
-        dt = datetime.fromisoformat(at_iso).astimezone(ZoneInfo(bt.get("tz") or "UTC"))
+        dt = datetime.fromisoformat(str(at_iso).replace("Z", "+00:00")).astimezone(ZoneInfo(bt.get("tz") or "UTC"))
     except ValueError:
         return False
     d = (dt.weekday() + 1) % 7

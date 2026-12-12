@@ -530,9 +530,15 @@ async function people() {
       await p.evaluate(() => document.querySelector('.tab[data-view=today]').click()); await wait(300);
       if (hasMode) { await p.evaluate(() => document.querySelectorAll('.tdy-mode button')[1].click()); await until(p, () => document.documentElement.dataset.mode === 'pro', 5000); }
       await p.evaluate(() => document.querySelector('#ibxMode') && localStorage.setItem('bps.ibxMode', 'comments'));
-      await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(500);
-      await p.keyboard.type('people'); await wait(400); await p.keyboard.press('Enter'); await wait(800);
-      v.palette = await p.evaluate(() => (document.querySelector('.tab[aria-selected=true]') || {}).dataset.view === 'inbox' && !document.querySelector('#ppView').hidden ? 'people' : 'no');
+      // wait for each step instead of a fixed pause: a slow machine (GitHub's Linux runner) needed longer than 0.8 s
+      await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control');
+      const palOpen = await until(p, () => !document.querySelector('#palette').hidden && document.activeElement === document.querySelector('#paletteInput'), 5000);
+      await p.keyboard.type('people');
+      const palList = await until(p, () => document.querySelector('#paletteInput').value === 'people' && document.querySelectorAll('#paletteList li').length > 0, 5000);
+      await wait(200); await p.keyboard.press('Enter');
+      const palDone = await until(p, () => (document.querySelector('.tab[aria-selected=true]') || {}).dataset.view === 'inbox' && !document.querySelector('#ppView').hidden, 10000);
+      v.palette = palDone ? 'people' : 'no';
+      if (!palDone) v.paletteWhy = await p.evaluate((o, l) => `opened=${o} list=${l} view=${(document.querySelector('.tab[aria-selected=true]') || {}).dataset.view} ppHidden=${document.querySelector('#ppView').hidden} palHidden=${document.querySelector('#palette').hidden} items=${[...document.querySelectorAll('#paletteList li')].slice(0, 3).map((x) => x.textContent).join(' | ')}`, palOpen, palList);
     }
     v.sent = sent;
     report.views.push(v);
