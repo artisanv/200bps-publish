@@ -37,8 +37,8 @@ NOTE_STALL = 30 * 60    # a note Claude took and never finished, with Claude Cod
 # Seconds a job of each kind may run. Past it the job is closed and its work stops at the next step.
 # Publishing, batch scheduling and sends have no limit here: cutting one halfway would be worse than waiting,
 # and each of their network calls already gives up by itself.
-LIMITS = {"sync": 300, "keytest": 60, "unpack": 600, "upload": 1800, "newpost": 600, "image": 1800, "leads": 300, "people": 300}
-BACKGROUND = {"sync", "quiet"}   # nobody is waiting on these: they run behind the user's clicks, at low priority
+LIMITS = {"sync": 300, "keytest": 60, "unpack": 600, "upload": 1800, "newpost": 600, "image": 1800, "leads": 300, "people": 300, "avatars": 600}
+BACKGROUND = {"sync", "quiet", "avatars"}   # nobody is waiting on these: they run behind the user's clicks, at low priority
 NOTE_QUIET = 5 * 60     # a note with no news from Claude for this long stops spinning: it shows as waiting
 BOOT = uuid.uuid4().hex[:10]     # one per run of this process: a dashboard that restarts itself keeps its pid
 _LOCK = threading.RLock()
@@ -169,7 +169,7 @@ def progress(jid: str | None, done: int | None = None, pct: float | None = None,
     _update(jid, **f)
 
 
-STOPPABLE = {"image", "sync", "keytest", "unpack", "claude", "upload", "newpost"}   # never publishing or batch: half-done would be worse
+STOPPABLE = {"image", "sync", "keytest", "unpack", "claude", "upload", "newpost", "avatars"}   # never publishing or batch: half-done would be worse
 
 
 def stop(jid: str) -> dict:

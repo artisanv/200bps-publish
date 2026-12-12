@@ -2632,6 +2632,7 @@ main > .view, .view > *, #netDash > *, #growthAll > * { min-width: 0; }
 .ld-row:hover { background: var(--bps-slate); }
 .ld-av { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--bps-slate); font: 700 14px var(--bps-font-mono); }
 .ld-row:hover .ld-av { background: var(--bps-panel); }
+img.ld-av.ld-pic { display: block; object-fit: cover; background: var(--bps-slate); }      /* a saved profile picture in place of the letter */
 .ld-main { display: grid; gap: 3px; min-width: 0; }
 .ld-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .ld-top b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }

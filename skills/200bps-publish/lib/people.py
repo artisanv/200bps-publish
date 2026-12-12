@@ -352,6 +352,14 @@ def build(fresh: bool = False, cache: dict | None = None, now: float | None = No
             write_json(state_dir() / "people.json", st)
         except OSError:
             pass
+    try:                                           # the saved profile picture, where Instagram shares one (people who messaged you)
+        import avatars
+        pics, pictures = avatars.have(), avatars.status()
+    except Exception:
+        pics, pictures = {}, {"on": False, "reading": False, "have": 0}
+    for p in out:
+        p["picture"] = pics.get(str(p["id"])) if p.get("id") else None
+    pictures["shown"] = sum(bool(p["picture"]) for p in out)
     ranked = sorted(out, key=lambda x: (x["score"], x["actions"], _ts(x.get("last"))), reverse=True)
     top = {x["key"] for x in ranked[:TOP_FANS] if x["score"] >= FAN_MIN}
     for p in out:
@@ -366,7 +374,8 @@ def build(fresh: bool = False, cache: dict | None = None, now: float | None = No
               "fans": sum(p["fan"] for p in out), "quiet": sum(p["quiet"] for p in out), "starred": sum(p["star"] for p in out),
               "customers": sum(bool(p["customer"]) for p in out), "alerts": sum(p["alert"] for p in out)}
     jobs.here(done=4)
-    return {"people": out, "posts": plist, "totals": totals, "partial": bool(ld.get("partial")), "at": int(now), "notes": notes[:3]}
+    return {"people": out, "posts": plist, "totals": totals, "partial": bool(ld.get("partial")), "at": int(now), "notes": notes[:3],
+            "pictures": pictures}
 
 
 SHOWS = ("all", "fans", "waiting", "quiet", "repeat", "new", "follows", "dm", "gift", "starred", "customers")

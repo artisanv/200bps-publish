@@ -58,7 +58,7 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Today in Simple](media/today-simple-en.png) | ![Today in Pro](media/today-pro-en.png) |
 | **Today in Simple** (new in 1.25.1): what needs you, your days with posts, three big buttons. | **Today in Pro**: your numbers on top, an alert for free days, ★ the best hour on each free day, every tool. |
 | ![People](media/people-en.png) | ![People, one person opened](media/people-open-en.png) |
-| **👥 People** (new): everyone who left a trace, with their Instagram ID, and each post's views next to the viewers you know by name. | **One person opened**: every comment and gift request, with its post and time. Instagram names no one who only looked. |
+| **👥 People** (new): everyone who left a trace, with their Instagram ID and their **profile picture** where Instagram shares one (new, 12 Dec), and each post's views next to the viewers you know by name. | **One person opened**: every comment and gift request, with its post and time. Instagram names no one who only looked. |
 | ![Top fans](media/fans-en.png) | ![A person's page](media/person-en.png) |
 | **⭐ Top fans** (new, 12 Dec): a fan score for every person, your stars, who went quiet, and who waits for your reply. | **👤 A person's page**: their whole history, the score with its reasons, and your own tags, note and customer mark. |
 | ![Offers](media/offers-en.png) | ![Why it worked](media/why-en.png) |
@@ -78,6 +78,7 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 ## New in v1.25.1 (9 Dec 2026)
 
+- **🖼 Profile pictures in People and Leads (added 12 Dec).** Inbox → **People**, a person's page and **Leads** now show each person's profile picture, the way Messages does. Instagram gives an app a picture **only for people who messaged you** (Meta's rule), so someone who only commented or asked for a gift keeps the round letter; a line in People says how many you have. LinkedIn and Facebook commenters come with their picture. Pictures are read once a day in the background and **saved on your computer** (`.bps/avatars`), because Instagram's own links stop working after a few days; nothing goes to any other service. Your switch: Settings → Preferences → **Show profile pictures**, or `bps.py people --pictures now|on|off|clear`.
 - **⭐ Top fans, the fan score and "went quiet" (added 12 Dec).** In **Inbox → People** every person now has a **fan score** from 0 to 100: a plain sum of what they did (comments, replies, more than one post, a gift, opening the link, following, a DM thread, mentions), lowered when they have been away. **⭐ Top fans** = your 10 highest plus everyone you star with ☆. **😴 Went quiet** = people who mattered and did nothing for 30 days. **🔔 Waiting** = a top fan whose comment still waits: it also shows on **Today** and as one quiet notice, so you answer your best people first. The score is not Instagram's number and not a prediction; the person's page shows where every point came from.
 - **👤 A person's page, with your own notes.** 👤 on any row: everything they did with its post and time, first and last seen, the post that brought them, the score and its reasons. Add **tags**, a **note**, a star, or **💰 became a customer** with the amount. All of it stays on this computer.
 - **💌 Thank your top fans.** Pick the fans and PIX drafts a short personal thank-you for each: in the DM chat when Instagram still allows a message, else under their last comment. **Nothing is sent**; you press Send on each one.
@@ -421,7 +422,7 @@ Other things you can ask for:
 ## Self-test
 
 ```bash
-python3 <skill>/bin/bps.py selftest           # 165 checks, about 8 minutes
+python3 <skill>/bin/bps.py selftest           # 172 checks, about 8 minutes
 python3 <skill>/bin/bps.py selftest --quick   # skip the browser checks
 python3 <skill>/bin/bps.py selftest --strict  # fail if any check was skipped (Chrome, Node or ffmpeg missing)
 ```

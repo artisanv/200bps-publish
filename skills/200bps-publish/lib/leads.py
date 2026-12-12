@@ -184,6 +184,13 @@ def build(fresh: bool = False, cache: dict | None = None) -> dict:
     out.sort(key=lambda x: x.get("last") or "", reverse=True)
     totals = {"people": len(out), "got": sum(p["got"] for p in out), "clicked": sum(p["clicked"] for p in out),
               "follows": sum(p["follows"] is True for p in out), "waiting": sum(not p["got"] for p in out)}
+    try:                                           # the saved profile picture, where Instagram shares one
+        import avatars
+        pics = avatars.have()
+    except Exception:
+        pics = {}
+    for p in out:
+        p["picture"] = pics.get(str(p.get("id"))) if p.get("id") else None
     return {"people": out, "gifts": gifts, "totals": totals, "partial": partial, "at": int(time.time())}
 
 

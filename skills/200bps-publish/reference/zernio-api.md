@@ -69,6 +69,11 @@ Base URL: `https://zernio.com/api/v1`. Auth header: `Authorization: Bearer sk_�
 - **DM threads:** `GET /inbox/conversations?limit=&cursor=&unread=true` → `{data: [{id, accountId, accountUsername, platform,
   participantId, participantName, participantUsername, participantPicture, lastMessage, updatedTime, unreadCount, url}],
   pagination: {hasMore, nextCursor}}`. `GET /inbox/unread-count` → `{data: {unreadConversations, capped}}`.
+  `participantPicture` (and `instagramProfile {isFollower, isFollowing, followerCount, isVerified, fetchedAt}`) come only for
+  threads where Instagram shared the person's profile, i.e. the person wrote to the account: about 1 thread in 5 on a gift-heavy
+  account (verified 2026-12-12: 147 of 803; the thread's own page `GET /inbox/conversations/{id}` adds nothing). The picture is a
+  `cdninstagram.com` link whose `oe=` value is its end time in hex seconds (0-5 days ahead), so `lib/avatars.py` saves a copy.
+  Instagram comments carry no picture for other people (`from.picture` is set on the owner's own replies only); LinkedIn's do.
 - **Messages of a thread:** `GET /inbox/conversations/{id}/messages?accountId=&limit=&sortOrder=desc` → `{messages: [{id,
   message, direction: incoming|outgoing, createdAt, attachments[], isStoryMention, noRenderableContent, isDeleted,
   deliveryStatus, sentVia}], pagination}`. Reading marks nothing as read.

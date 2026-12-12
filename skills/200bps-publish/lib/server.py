@@ -78,6 +78,7 @@ def _public_config(cfg: dict) -> dict:
                            "remind": ig.get("trial_remind", True) is not False}
     import accounts as acct
     out["updatesCheck"] = (cfg.get("updates") or {}).get("check", True) is not False
+    out["peoplePictures"] = (cfg.get("people") or {}).get("pictures", True) is not False
     try:
         import uimode
         out["uiMode"] = uimode.get()
@@ -228,6 +229,20 @@ class Handler(BaseHTTPRequestHandler):
             if not name.startswith("week-") or f.suffix not in (".pdf", ".html") or not f.is_file():
                 return self._send(404, b"not found", "text/plain")
             return self._send_file(f)
+        if u.path == "/avatar":                    # a person's saved profile picture (.bps/avatars only)
+            import avatars
+            f = avatars.file((q.get("k") or [""])[0])
+            if not f:
+                return self._send(404, b"not found", "text/plain")
+            body = f.read_bytes()                  # small, and its address changes when the picture does: the browser may keep it
+            self.send_response(200)
+            self.send_header("Content-Type", {".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}[f.suffix])
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "private, max-age=86400")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.end_headers()
+            return self.wfile.write(body)
         if u.path == "/img":
             import images
             try:
@@ -358,7 +373,19 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 if op == "list":
                     with jobs.job("people", "Reading who interacts with you", estimate=20, step="Comments"):
                         out = people.build(fresh=bool(data.get("fresh")))
+                    try:                            # profile pictures: once a day, behind everything, never waited for
+                        import avatars
+                        if avatars.refresh(force=bool(data.get("fresh"))):
+                            out["pictures"]["reading"] = True
+                    except Exception:
+                        pass
                     return self._json({"ok": True, **out})
+                if op == "pics":                    # the page asks this while pictures are being read: cheap, no list build
+                    import avatars
+                    return self._json({"ok": True, "pictures": avatars.status(), "pics": avatars.have()})
+                if op == "pictures":                # Settings → Preferences: show profile pictures or not
+                    import avatars
+                    return self._json({"ok": True, "pictures": avatars.set_enabled(bool(data.get("on")))})
                 if op == "csv":
                     d = people.build()
                     show = str(data.get("show") or "all")

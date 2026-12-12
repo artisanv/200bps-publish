@@ -190,6 +190,8 @@ def main() -> None:
     ppp.add_argument("--post", default="", help="only who touched this post (its id on the network)"); ppp.add_argument("--q", default="")
     ppp.add_argument("--sort", default="active", choices=["active", "new", "score"]); ppp.add_argument("--csv", default="", help="save the rows as a CSV file")
     ppp.add_argument("--limit", type=int, default=50)
+    ppp.add_argument("--pictures", default="", choices=["", "now", "on", "off", "clear"],
+                     help="profile pictures kept on this computer: read them now, switch them on or off, or delete them")
     pn = sub.add_parser("person", help="one person: everything they did, and your marks (star, note, tags, customer)")
     pn.add_argument("--key", required=True, help="their Instagram id, or @username"); pn.add_argument("--star", action="store_true"); pn.add_argument("--unstar", action="store_true")
     pn.add_argument("--note", default=None); pn.add_argument("--tags", default=None, help="comma-separated; an empty string clears them")
@@ -418,6 +420,17 @@ def run(args) -> None:
             emit({"ok": True, "totals": data["totals"], "partial": data["partial"], "gifts": data["gifts"], "shown": len(rows),
                   "people": [{k: v for k, v in p.items() if k != "gifts"} | {"words": sorted({g["word"] for g in p["gifts"] if g["word"]})[:5]}
                              for p in rows[:max(0, args.limit)]]})
+    elif c == "people" and args.pictures:      # profile pictures (only people who messaged the account have one)
+        import avatars
+        import jobs
+        how = args.pictures
+        if how == "now":
+            with jobs.job("avatars", "Reading profile pictures", estimate=30, step="DM threads"):
+                res = avatars.read(force=True)
+        else:
+            res = avatars.clear() if how == "clear" else avatars.set_enabled(how == "on")
+        emit({"ok": True, "pictures": res,
+              "note": "Instagram shares a picture only for people who messaged the account. Saved in .bps/avatars on this computer."})
     elif c == "people":                        # Inbox → People: who left a trace on the account, and on which posts
         import people
         data = people.build(fresh=args.fresh)

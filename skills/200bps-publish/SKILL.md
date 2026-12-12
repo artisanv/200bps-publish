@@ -701,10 +701,22 @@ mention. Each person: `id` (the Instagram id for this account; the same after a 
 `follows` (true/false only when Instagram or Zernio said so, else null: never guess), `comments`, `replies`, `gifts`, `got`,
 `clicked`, `mentions`, `dm {thread, at}`, `actions`, `posts [{id, n, last}]`, `first`, `last`, `new` (first seen in the last
 7 days), `repeat` (2+ posts). `posts` lists each post with its own `views` and `people` (viewers known by name): "what people
-watch"; a post without a number stays without one. Opening the list asks Zernio nothing new; `--fresh` (↻ Read again) does the
+watch"; a post without a number stays without one. Opening the list asks Zernio nothing new (pictures: once a day, in the background); `--fresh` (↻ Read again) does the
 light refresh first. From chat: `bps.py people [--fresh] [--show all|repeat|new|follows|dm|gift] [--post ID] [--q TEXT]
 [--sort active|new] [--csv FILE] [--limit 50]`. The CSV writes ids as `id:…` (a spreadsheet would round a 16-digit number).
 Like Leads, the list is the user's private data: never send it to another service; save a CSV only where the user asks.
+
+**Profile pictures** (People, a person's page, Leads; `lib/avatars.py`). Instagram gives an app a person's picture **only when
+that person has messaged the account** (Meta's rule), and that link stops working after a few days; a person who only commented
+or asked for a gift comes without one. So: once a day, in the background (job kind `avatars`, stoppable, one request per 50 DM
+threads), the thread list is read for `participantPicture`, and each picture is saved in `.bps/avatars/` and served by the
+dashboard itself (`/avatar?k=<id>`); LinkedIn and Facebook commenters' pictures come from the kept comments. Everyone else shows
+the first letter. Each person has `picture` (the local address, or null) and the list has `pictures {on, reading, have, shown}`.
+Only the networks' own picture servers are asked (https, `cdninstagram.com`, `fbcdn.net`, `fbsbx.com`, `licdn.com`; no redirects)
+and only a real JPEG/PNG/WebP under 1 MB is kept. `bps.py people --pictures now|on|off|clear`; Settings → Preferences → Show profile
+pictures (`people.pictures` in config). When the user asks "why does this person have no picture": Instagram shares it only
+after they message the account; never promise a picture for a commenter, and never fetch one from anywhere else (no scraping
+of profile pages). The pictures are the user's private data like the list: never sent to another service.
 
 **Top fans, the fan score, went quiet** (same list, 1.25.1). Every person also has `score` (0-100) with `why` (the points per
 reason: comments ≤5×4, replies ≤4×3, more than one post ≤3×8, a gift 6 +4 when it arrived, opened the link 14, follows 10, a DM

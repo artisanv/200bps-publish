@@ -96,6 +96,17 @@ def keep(kind: str, key: str, fetch, tag=None, forced: bool = False):
     return v
 
 
+def each(kind: str):
+    """Every kept answer of one kind, whatever its key (reading only: nothing is asked, nothing is counted)."""
+    d = _dir()
+    if not d.is_dir():
+        return
+    for f in sorted(d.glob(f"{kind}-*.json")):
+        hit = read_json(f)
+        if isinstance(hit, dict) and "v" in hit:
+            yield hit["v"]
+
+
 def drop(kind: str | None = None, key: str | None = None) -> int:
     """Forget kept answers: one (kind + key), a whole kind, or everything. Returns how many."""
     d, n = _dir(), 0

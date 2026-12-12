@@ -548,11 +548,73 @@ async function people() {
   console.log(JSON.stringify(report));
 }
 
+// mode "avatars": profile pictures in People, a person's page and Leads (saved pictures; the letter when there is none)
+async function avatars() {
+  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const report = { errors: [], views: [] };
+  const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
+  for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
+    const tag = `${w}px ${lang}`, first = !report.views.length, v = { tag };
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+    await p.evaluateOnNewDocument((l, th) => { try { localStorage.setItem('bps.lang', l); localStorage.setItem('bps.theme', th); localStorage.setItem('bps.ibxMode', 'comments'); } catch (e) {} }, lang, theme);
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+    const row = (name) => p.evaluate((n) => { const r = [...document.querySelectorAll('.pp-row')].find((x) => (x.querySelector('.ld-top b') || {}).textContent === '@' + n); if (!r) return null;
+      const a = r.querySelector('.ld-av'); if (a.tagName !== 'IMG') return a.textContent;
+      return { img: true, drawn: a.complete && a.naturalWidth > 0, round: getComputedStyle(a).borderRadius === '50%', size: Math.round(a.getBoundingClientRect().width) }; }, name);
+    const openPeople = async () => { await p.evaluate(() => document.querySelector('.tab[data-view=inbox]').click()); await wait(400);
+      await p.evaluate(() => document.querySelector('#ibxMode .pp-tab').click()); await until(p, () => document.querySelectorAll('.pp-row').length > 0, 15000); };
+    await openPeople();
+    // pictures load as their row comes into view: bring each row in, then wait until it drew or fell back to the letter
+    for (const n of ['omar_dev', 'sara.codes']) {
+      await p.evaluate((n) => { const r = [...document.querySelectorAll('.pp-row')].find((x) => (x.querySelector('.ld-top b') || {}).textContent === '@' + n); if (r) r.scrollIntoView({ block: 'center' }); }, n);
+      await until(p, (n) => { const r = [...document.querySelectorAll('.pp-row')].find((x) => (x.querySelector('.ld-top b') || {}).textContent === '@' + n); const a = r && r.querySelector('.ld-av'); return a && (a.tagName !== 'IMG' || (a.complete && a.naturalWidth > 0)); }, 8000, n);
+    }
+    await wait(400);
+    v.sara = await row('sara.codes'); v.omar = await row('omar_dev'); v.noura = await row('noura_kw');
+    v.pics = await p.evaluate(() => document.querySelectorAll('.pp-row img.ld-pic').length);
+    v.tip = await p.evaluate(() => { const i = document.querySelector('.pp-row img.ld-pic'); return !!i && i.matches('.ld-pic'); });
+    v.spill = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    await p.screenshot({ path: `${out}/avatars_${lang}_${w}.png` });
+    // the person's page: the same picture, bigger
+    await p.evaluate(() => { const r = [...document.querySelectorAll('.pp-row')].find((x) => x.querySelector('img.ld-pic')); r.querySelector('.pp-page').click(); });
+    await until(p, () => !!document.querySelector('.pn-head .pn-av'), 8000); await wait(400);
+    v.person = await p.evaluate(() => { const a = document.querySelector('.pn-head .pn-av'); return a ? { img: a.tagName === 'IMG', size: Math.round(a.getBoundingClientRect().width) } : {}; });
+    await p.screenshot({ path: `${out}/avatars_person_${lang}_${w}.png` });
+    await p.keyboard.press('Escape'); await wait(400);
+    // Leads: the gift list shows it too
+    await p.evaluate(() => document.querySelector('#ibxMode .ld-tab').click());
+    await until(p, () => document.querySelectorAll('.ld-row').length > 0, 15000); await wait(500);
+    v.leads = await p.evaluate(() => { const i = document.querySelector('#ldView .ld-row img.ld-pic'); return !!i && i.complete && i.naturalWidth > 0; });
+    v.spill = Math.max(v.spill, await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));
+    if (first) {
+      // Settings → Preferences: off = letters only
+      const pref = () => p.evaluate(() => document.querySelector('#ppPicBtn').textContent.toLowerCase());
+      v.prefOn = await pref();
+      await p.evaluate(() => document.querySelector('#ppPicBtn').click());
+      await until(p, () => document.querySelector('#ppPicBtn').textContent.toLowerCase() === 'off', 8000);
+      v.prefOff = await pref();
+      await openPeople(); await wait(500);
+      v.offPics = await p.evaluate(() => document.querySelectorAll('.pp-row img.ld-pic').length);
+      v.offLetter = await row('sara.codes');
+      await p.evaluate(() => document.querySelector('#ppPicBtn').click());
+      v.backOn = await until(p, () => document.querySelector('#ppPicBtn').textContent.toLowerCase() === 'on', 8000);
+      await openPeople(); await until(p, () => !!document.querySelector('.pp-row img.ld-pic'), 8000);
+    }
+    report.views.push(v);
+    await p.close();
+  }
+  await b.close();
+  console.log(JSON.stringify(report));
+}
+
 if (mode === 'replies') replies().catch(fail);
 else if (mode === 'v124') v124().catch(fail);
 else if (mode === 'v125') v125().catch(fail);
 else if (mode === 'sort') sortCheck().catch(fail);
 else if (mode === 'people') people().catch(fail);
+else if (mode === 'avatars') avatars().catch(fail);
 else if (mode === 'extras') extras().catch(fail);
 else (async () => {
   const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });

@@ -241,7 +241,7 @@
       goalEdit: "Change goal", goalPh: "e.g. 1000", goalQuick: "Quick picks", goalSaved: "Goal updated", goalBad: "Enter a number above your current followers.",
       goalTitle: "Your follower goal", goalNeed: "Connect Zernio to track progress.",
       bBtn: "Batch schedule", bKicker: "Batch schedule", bS1: "Pick posts", bS2: "Set times", bS3: "Go",
-      upTitle: "A new version of 200bps Publish is out: {v}", upHow: "In Claude Code, type:", upZip: "Download the new zip and unzip it into .claude/skills/ (replace the old folder).", upZipBtn: "Download ↗", upNotes: "What's new ↗", upLater: "Later", upCopy: "Copy", upCopied: "Copied", upPref: "Check once a day for a new version of 200bps Publish", upNow: "Check for updates now", upNone: "You have the newest version ({v}).", upOff: "Update check is off (Settings → Preferences).", upFail: "Couldn't reach GitHub. Try again later.", upAuto: "Tip: turn on auto-update once and you'll never see this: /plugin → Marketplaces → your 200bps marketplace → Enable auto-update.", upYours: "You have {v}.",
+      upTitle: "A new version of 200bps Publish is out: {v}", upHow: "In Claude Code, type:", upZip: "Download the new zip and unzip it into .claude/skills/ (replace the old folder).", upZipBtn: "Download ↗", upNotes: "What's new ↗", upLater: "Later", upCopy: "Copy", upCopied: "Copied", upPref: "Check once a day for a new version of 200bps Publish", ppPicPref: "Show profile pictures in People and Leads", ppPicNote: "Profile pictures: {n} of {m}. Instagram shares one only for people who messaged you; everyone else shows their first letter.", ppPicReading: "Reading new pictures…", jk_avatars: "Reading profile pictures", upNow: "Check for updates now", upNone: "You have the newest version ({v}).", upOff: "Update check is off (Settings → Preferences).", upFail: "Couldn't reach GitHub. Try again later.", upAuto: "Tip: turn on auto-update once and you'll never see this: /plugin → Marketplaces → your 200bps marketplace → Enable auto-update.", upYours: "You have {v}.",
       inTitle: "Incoming posts", inHint: "Posts other apps (like Content OS) sent here, in the order they arrived. Open one to review it; nothing goes out until you type go.", inNew: "New", inOpenNow: "Open now", inSeen: "Seen", inSched: "✓ Scheduled", inFix: "Fix first", inNoTime: "no time yet", inOpen: "Open", inNext: "Next post →", inPrev: "‹ Previous", inNextShort: "Next ›", inAll: "Schedule all ({n})", inClearDone: "Clear scheduled", inClear: "Take it off this list (the post stays in Posts)", inEmpty: "Nothing waiting.", inArrived: "📥 {from} sent {n} posts. The newest is open; the others wait in 📥 Incoming.", inArrived1: "📥 {from} sent a post. It's open now.", inStrip: "📥 From {from} · post {k} of {n}", inList: "All incoming", inSkipped: "{n} can't join yet (no time, a time that has passed, or something to fix). Open each to finish it.", inNextNone: "No other post is waiting.", inFromApp: "another app", bBasisKept: "the time it came with",
       bPickTitle: "Which posts should go out?", bPickHint: "Every folder in this workspace that has a caption. Tick the ones to schedule.",
       bAllNew: "Select all new", bNone: "Clear", bSel: "{n} selected", bNext2: "Next: set times", bNext3: "Next: review",
@@ -581,7 +581,7 @@
       goalEdit: "غيّر الهدف", goalPh: "مثلاً 1000", goalQuick: "اختيارات سريعة", goalSaved: "انحدّث الهدف", goalBad: "اكتب رقم أكبر من عدد متابعينك الحين.",
       goalTitle: "هدف المتابعين", goalNeed: "اربط Zernio عشان نتابع التقدم.",
       bBtn: "جدولة مجموعة", bKicker: "جدولة مجموعة", bS1: "اختار البوستات", bS2: "حدد الأوقات", bS3: "نشر",
-      upTitle: "طلعت نسخة جديدة من 200bps Publish: {v}", upHow: "في Claude Code اكتب:", upZip: "نزّل الـ zip الجديد وفكّه داخل .claude/skills/ (بدل المجلد القديم).", upZipBtn: "نزّله ↗", upNotes: "شنو الجديد ↗", upLater: "بعدين", upCopy: "انسخ", upCopied: "انسخ ✓", upPref: "دوّر مرة باليوم على نسخة جديدة من 200bps Publish", upNow: "دوّر على تحديث الحين", upNone: "عندك آخر نسخة ({v}).", upOff: "البحث عن تحديث مطفي (الإعدادات ← التفضيلات).", upFail: "ما قدرت أوصل GitHub. جرّب بعدين.", upAuto: "نصيحة: شغّل التحديث التلقائي مرة وحدة وما بتشوف هالرسالة: /plugin ← Marketplaces ← 200bps ← Enable auto-update.", upYours: "عندك {v}.",
+      upTitle: "طلعت نسخة جديدة من 200bps Publish: {v}", upHow: "في Claude Code اكتب:", upZip: "نزّل الـ zip الجديد وفكّه داخل .claude/skills/ (بدل المجلد القديم).", upZipBtn: "نزّله ↗", upNotes: "شنو الجديد ↗", upLater: "بعدين", upCopy: "انسخ", upCopied: "انسخ ✓", upPref: "دوّر مرة باليوم على نسخة جديدة من 200bps Publish", ppPicPref: "ورّني صور البروفايل في المتفاعلين والمهتمين", ppPicNote: "صور البروفايل: {n} من {m}. انستقرام يعطي الصورة بس للي راسلوك بالخاص؛ والباقي يطلع أول حرف من اسمهم.", ppPicReading: "قاعد أقرا الصور الجديدة…", jk_avatars: "قراءة صور البروفايل", upNow: "دوّر على تحديث الحين", upNone: "عندك آخر نسخة ({v}).", upOff: "البحث عن تحديث مطفي (الإعدادات ← التفضيلات).", upFail: "ما قدرت أوصل GitHub. جرّب بعدين.", upAuto: "نصيحة: شغّل التحديث التلقائي مرة وحدة وما بتشوف هالرسالة: /plugin ← Marketplaces ← 200bps ← Enable auto-update.", upYours: "عندك {v}.",
       inTitle: "البوستات الواصلة", inHint: "بوستات وصلتك من برامج ثانية (مثل Content OS)، بترتيب وصولها. افتح أي واحد وراجعه؛ ما ينشر شي إلا لما تكتب go.", inNew: "جديد", inOpenNow: "مفتوح الحين", inSeen: "شفته", inSched: "✓ مجدول", inFix: "يبي تصليح", inNoTime: "بدون وقت", inOpen: "افتح", inNext: "البوست اللي بعده ←", inPrev: "→ السابق", inNextShort: "التالي ←", inAll: "جدول الكل ({n})", inClearDone: "شيل المجدولة", inClear: "شيله من هالقائمة (البوست يبقى في البوستات)", inEmpty: "ما في شي ينتظر.", inArrived: "📥 {from} أرسل {n} بوستات. آخر واحد مفتوح، والباقي ينتظرك في 📥 الواصلة.", inArrived1: "📥 {from} أرسل بوست، مفتوح الحين.", inStrip: "📥 من {from} · بوست {k} من {n}", inList: "كل الواصلة", inSkipped: "{n} ما يقدر يدخل للحين (بدون وقت، أو وقته فات، أو فيه شي يبي تصليح). افتح كل واحد وكمّله.", inNextNone: "ما في بوست ثاني ينتظر.", inFromApp: "برنامج ثاني", bBasisKept: "الوقت اللي وصل فيه",
       bPickTitle: "أي بوستات تبي تنزل؟", bPickHint: "كل مجلد في هالمساحة فيه كابشن. علّم على اللي تبي تجدوله.",
       bAllNew: "اختار كل الجديد", bNone: "مسح", bSel: "{n} مختار", bNext2: "التالي: الأوقات", bNext3: "التالي: المراجعة",
@@ -7153,7 +7153,8 @@
         "<b>Idea bank tools:</b> tick ideas (or Select all) to <b>Delete</b> them (Undo brings them back) or save them as a readable document (.md) or a backup (.json) wherever you choose. <b>Add an idea</b> writes your own; <b>Load ideas from a file</b> brings a backup back; <b>Clear all</b> empties the bank (with Undo)."]],
       ["Inbox", [
         "<b>🎯 Leads</b> (the fourth switch at the top of the Inbox, or Ctrl+K → leads): everyone who asked for one of your DM gifts, newest first: the gift reached them or not, whether they follow you (yes only when Instagram or Zernio said so) and whether they opened the link (Zernio's tracked link button). Filter All · Got the gift · Opened the link · Follow you · Not yet, pick one gift, or search a name or word. <b>⬇ Download CSV</b> saves exactly what you see as a spreadsheet (Arabic names show correctly in Excel). <b>↻ Read again</b> asks Zernio now. It all stays on this computer.",
-        "<b>👥 People: who is watching you</b> (the fifth switch at the top of the Inbox, or Ctrl+K → people). Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. So this lists everyone who did something you can see: commented, replied in a thread, asked for a gift, has a DM thread with you or mentioned you. Each row: @username, name, <b>Instagram ID</b> (⧉ copies it; it stays the same when they change their username), what they did, whether they follow you (only when known) and small pictures of the posts they touched (×n = how many times). Click a row for every comment and gift request with its post and time. <b>👁 What people watch</b> on top shows each post's views next to how many of those viewers you know by name; click a post to list them. Filter All · On 2+ posts · New this week · Follow you · In your DMs · Asked for a gift, sort by most active or latest, search a name, ID or word, and <b>⬇ Download CSV</b>. Opening it asks Zernio nothing new; <b>↻ Read again</b> refreshes first. It all stays on this computer.",
+        "<b>👥 People: who is watching you</b> (the fifth switch at the top of the Inbox, or Ctrl+K → people). Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. So this lists everyone who did something you can see: commented, replied in a thread, asked for a gift, has a DM thread with you or mentioned you. Each row: @username, name, <b>Instagram ID</b> (⧉ copies it; it stays the same when they change their username), what they did, whether they follow you (only when known) and small pictures of the posts they touched (×n = how many times). Click a row for every comment and gift request with its post and time. <b>👁 What people watch</b> on top shows each post's views next to how many of those viewers you know by name; click a post to list them. Filter All · On 2+ posts · New this week · Follow you · In your DMs · Asked for a gift, sort by most active or latest, search a name, ID or word, and <b>⬇ Download CSV</b>. Opening it asks Zernio nothing new (profile pictures are read once a day, in the background); <b>↻ Read again</b> refreshes first. It all stays on this computer.",
+        "<b>🖼 Profile pictures</b> in People, a person's page and Leads. Instagram gives an app a person's picture <b>only when that person has messaged you</b> (Meta's rule): someone who only commented or asked for a gift comes without one, so they keep the round letter. LinkedIn and Facebook do send a commenter's picture. The pictures are read once a day in the background (one request per 50 DM threads; a line under the note says how many you have), and each one is <b>saved on this computer</b> (.bps/avatars), because Instagram's own picture links stop working after a few days. Nothing about these people goes to any other service. A new picture shows up by itself while the list is open; <b>↻ Read again</b> also looks for new ones. Settings → Preferences → <b>Show profile pictures</b> switches it off (letters only, nothing is read). In chat: <code>bps.py people --pictures now|on|off|clear</code>.",
         "<b>⭐ Top fans, the fan score and went quiet</b> (Inbox → 👥 People): every person gets a <b>fan score</b> from 0 to 100, a plain sum of what they did: comments, replies, more than one post, a gift, opening the gift link, following you, a DM thread, mentions; it goes down when they have been away (14, 30, 90 days). Click a person's 👤 to see exactly where the points came from. It is not Instagram's number and not a prediction. <b>⭐ Top fans</b> = your 10 highest (score 30+) and everyone you starred with ☆. <b>😴 Went quiet</b> = people who mattered and did nothing for 30 days. <b>🔔 Waiting</b> = a top fan whose comment still waits for your reply: it also shows on <b>Today</b> and as a quiet notice once, so you can answer them first. Sort by fan score; the CSV has the same columns.",
         "<b>👤 A person's page</b> (People → 👤 on a row): their whole history with you in one window: every comment, reply, gift request, DM thread and mention with its post and time, first and last seen (kept even after old comments leave the dashboard), the post that brought them, and their score with its reasons. Add your own <b>tags</b> and a <b>note</b>, star them, or tick <b>💰 became a customer</b> with the amount. Notes, tags and marks stay on this computer and are never sent anywhere. ↩ Reply opens their waiting comment; ✉ opens the chat.",
         "<b>💌 Thank your top fans</b> (People → 💌): pick the fans, add what PIX should mention, and PIX writes a short personal thank-you for each one: in the DM chat when Instagram still allows a message (they wrote in the last 7 days), else as a reply under their last comment. <b>Nothing is sent</b>: every draft waits in its place for your own Send. A fan nobody can reach (no open chat, no comment) is shown and skipped.",
@@ -7339,6 +7340,7 @@
       ["الرسائل", [
         "<b>🎯 المهتمين</b> (رابع زر فوق بالرسائل، أو Ctrl+K ← leads): كل اللي طلبوا وحدة من هداياك بالخاص، الأحدث أول: وصلتهم الهدية أو لا، إذا يتابعونك (نعم بس إذا انستقرام أو Zernio قالوا) وإذا فتحوا الرابط (زر الرابط اللي يتتبعه Zernio). فلتر الكل · وصلتهم الهدية · فتحوا الرابط · يتابعونك · للحين لا، اختار هدية وحدة، أو دوّر اسم أو كلمة. <b>⬇ نزّل CSV</b> يحفظ اللي تشوفه بالضبط كجدول (الأسماء العربية تطلع صح بالإكسل). <b>↻ اقرا من جديد</b> يسأل Zernio الحين. كل شي يبقى على جهازك.",
         "<b>👥 المتفاعلين: منو يراقبك</b> (خامس زر فوق بالوارد، أو Ctrl+K ← people). انستقرام ما يعطي أي تطبيق أسماء اللي بس يشوفون حسابك أو بوستاتك: لا أسماء ولا ID، بس عدد المشاهدات. فهني كل واحد سوّى شي تقدر تشوفه: علّق، رد داخل نقاش، طلب هدية، عنده محادثة بالخاص وياك أو سوّى لك منشن. كل صف: اليوزر، الاسم، <b>ID انستقرام</b> (⧉ ينسخه؛ يبقى نفسه لو غيّر اليوزر)، شنو سوّى، إذا يتابعك (بس لما ينعرف)، وصور صغيرة للبوستات اللي تفاعل وياها (×n = كم مرة). اضغط الصف وتشوف كل تعليق وطلب هدية مع بوسته ووقته. <b>👁 شنو يشوفون الناس</b> فوق يعرض مشاهدات كل بوست وجنبها كم واحد منهم تعرفه بالاسم؛ اضغط بوست وتطلع أسماءهم. فلتر الكل · على بوستين أو أكثر · جداد هالأسبوع · يتابعونك · بالخاص · طلبوا هدية، رتّب بالأكثر تفاعل أو الأحدث، دوّر اسم أو ID أو كلمة، و<b>⬇ نزّل CSV</b>. فتحها ما يسأل Zernio شي يديد؛ <b>↻ اقرا من جديد</b> يحدّث أول. كل شي يبقى على جهازك.",
+        "<b>🖼 صور البروفايل</b> في المتفاعلين وصفحة الشخص والمهتمين. انستقرام يعطي التطبيق صورة الشخص <b>بس إذا راسلك بالخاص</b> (قاعدة Meta): اللي بس علّق أو طلب هدية يوصل بدون صورة، فيبقى له الحرف الدائري. لينكدإن وفيسبوك يرسلون صورة المعلّق. الصور تنقرا مرة باليوم بالخلفية (طلب واحد لكل 50 محادثة؛ وسطر تحت الملاحظة يقولك كم صورة عندك)، وكل صورة <b>تنحفظ على جهازك</b> (.bps/avatars)، لأن روابط صور انستقرام توقف بعد كم يوم. ولا شي عن هالناس يروح لأي خدمة ثانية. الصورة الجديدة تطلع بروحها والقائمة مفتوحة؛ و<b>↻ اقرا من جديد</b> يدوّر على الجديد بعد. الإعدادات ← التفضيلات ← <b>ورّني صور البروفايل</b> يطفيها (حروف بس، وما ينقرا شي). من الشات: <code>bps.py people --pictures now|on|off|clear</code>.",
         "<b>⭐ أهم المتابعين، درجة التفاعل، واللي غابوا</b> (الوارد ← 👥 المتفاعلين): كل شخص له <b>درجة تفاعل</b> من 0 إلى 100، مجموع بسيط للي سوّاه: تعليقات، ردود، أكثر من بوست، هدية، فتح رابط الهدية، يتابعك، محادثة بالخاص، منشن؛ وتنزل إذا غاب (14، 30، 90 يوم). اضغط 👤 على الشخص وتشوف النقاط من وين بالضبط. مو رقم من انستقرام ومو توقع. <b>⭐ أهم المتابعين</b> = أعلى 10 (درجة 30 وفوق) وكل من حطيت له نجمة ☆. <b>😴 غابوا</b> = ناس كانوا مهمين وما سوّوا شي من 30 يوم. <b>🔔 ينطرون</b> = واحد من أهم متابعينك وتعليقه لسا ينطر ردّك: يطلع بعد في <b>اليوم</b> وكتنبيه هادي مرة وحدة، عشان ترد عليه أول. رتّب بدرجة التفاعل؛ والـCSV فيه نفس الأعمدة.",
         "<b>👤 صفحة الشخص</b> (المتفاعلين ← 👤 على الصف): كل تاريخه وياك بنافذة وحدة: كل تعليق ورد وطلب هدية ومحادثة ومنشن مع بوسته ووقته، أول وآخر مرة شفته (تبقى حتى لو التعليقات القديمة طلعت من الداشبورد)، البوست اللي يابه، ودرجته مع أسبابها. ضيف <b>وسوم</b> و<b>ملاحظة</b> من عندك، حط له نجمة، أو علّم <b>💰 صار عميل</b> مع المبلغ. الملاحظات والوسوم والعلامات تبقى على جهازك وما تنرسل لأي مكان. ↩ رد يفتح تعليقه اللي ينطر؛ ✉ يفتح المحادثة.",
         "<b>💌 اشكر أهم متابعينك</b> (المتفاعلين ← 💌): اختار المتابعين، اكتب شنو تبي PIX يذكر، و PIX يكتب شكر قصير وشخصي لكل واحد: بمحادثة الخاص إذا انستقرام لسا يسمح برسالة (كتب لك بآخر 7 أيام)، وإلا كرد تحت آخر تعليق له. <b>ما ينرسل شي</b>: كل مسودة تنطر بمكانها لين أنت تضغط إرسال. المتابع اللي محد يقدر يوصله (لا محادثة مفتوحة ولا تعليق) يبين وينتخطى.",
@@ -7695,6 +7697,9 @@
     const upOn = ((state.data || {}).config || {}).updatesCheck !== false;
     $("#upPrefBtn").textContent = upOn ? t("on") : t("off");
     $("#upPrefBtn").classList.toggle("on", upOn);
+    const picOn = ((state.data || {}).config || {}).peoplePictures !== false;
+    $("#ppPicBtn").textContent = picOn ? t("on") : t("off");
+    $("#ppPicBtn").classList.toggle("on", picOn);
   }
   async function saveTrialPref(body) {
     try {
@@ -7711,6 +7716,10 @@
   $("#upPrefBtn").addEventListener("click", async () => {
     const on = (((state.data || {}).config || {}).updatesCheck === false);
     try { await post("/api/update", { op: "check", on }); lastSig = ""; load(false); } catch (e) { toast(e.message); }
+  });
+  $("#ppPicBtn").addEventListener("click", async () => {
+    const on = (((state.data || {}).config || {}).peoplePictures === false);
+    try { await post("/api/people", { op: "pictures", on }); PP.data = null; LD.data = null; lastSig = ""; load(false); } catch (e) { toast(e.message); }
   });
   $("#trialRemBtn").addEventListener("click", async () => { await saveTrialPref({ remind: (((state.data || {}).config || {}).reelDefaults || {}).remind === false }); lastSig = ""; load(false); });
 
@@ -8613,7 +8622,7 @@
         const names = [...new Set(p.gifts.map((g) => g.name || t("ldInbox")))];
         const user = p.username || p.name || "?";
         list.append(el("div", { class: "ld-row", role: "listitem" },
-          el("span", { class: "ld-av", "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·"),
+          ppAvatar(p),
           el("span", { class: "ld-main" },
             el("span", { class: "ld-top" }, el("b", { dir: "auto" }, "@" + user), p.count > 1 ? el("span", { class: "ld-times mono" }, t("ldTimes").replace("{n}", p.count)) : null,
               el("small", {}, p.last ? ibxTime(p.last) : "")),
@@ -8635,13 +8644,38 @@
      Instagram names no one who only looked. So: one row per person who commented, replied, asked for a gift,
      has a DM thread or mentioned you, with their Instagram id and the posts they touched; and per post, its
      own views next to how many of those viewers are known by name. */
-  const PP = { data: null, busy: false, err: "", show: "all", post: "", q: "", sort: "active", shown: 60, at: 0, open: "" };
+  // A person's picture: the copy saved on this computer (only people who messaged the account have one), else the first letter.
+  function ppAvatar(p, cls) {
+    const user = (p && (p.username || p.name)) || "?", c = "ld-av" + (cls ? " " + cls : "");
+    const letter = () => el("span", { class: c, "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·");
+    if (!p || !/^\/avatar\?/.test(String(p.picture || ""))) return letter();
+    return el("img", { class: c + " ld-pic", src: p.picture, alt: "", loading: "lazy", onerror: (e) => e.target.replaceWith(letter()) });
+  }
+  const PP = { data: null, busy: false, err: "", show: "all", post: "", q: "", sort: "active", shown: 60, at: 0, open: "", picT: 0 };
+  // Pictures are read once a day behind everything: while that runs, ask (cheaply) and fill them in as they arrive.
+  function ppPicsWatch() {
+    clearTimeout(PP.picT);
+    if (!PP.data || !(PP.data.pictures || {}).reading) return;
+    PP.picT = setTimeout(async () => {
+      try {
+        const r = await quietApi("/api/people", { op: "pics" });
+        if (!PP.data) return;
+        let changed = !r.pictures || !r.pictures.reading;      // the read ended: the "reading" words go
+
+        for (const p of PP.data.people || []) { const u = p.id ? (r.pics || {})[String(p.id)] || null : null; if (u !== (p.picture || null)) { p.picture = u; changed = true; } }
+        if (LD.data) for (const p of LD.data.people || []) if (p.id) p.picture = (r.pics || {})[String(p.id)] || null;
+        PP.data.pictures = Object.assign({}, PP.data.pictures, r.pictures, { shown: (PP.data.people || []).filter((p) => p.picture).length });
+        if (changed && DM.mode === "people" && state.view === "inbox" && !PP.busy) renderPeople();
+      } catch (e) {}
+      ppPicsWatch();
+    }, 3000);
+  }
   async function ppLoad(fresh) {
     if (PP.busy) return;
     PP.busy = true; PP.err = ""; renderPeople();
     try { PP.data = await quietApi("/api/people", { op: "list", fresh: !!fresh }); PP.at = Date.now(); }
     catch (e) { PP.err = e.message; }
-    PP.busy = false; renderPeople();
+    PP.busy = false; renderPeople(); ppPicsWatch();
   }
   function openPeople(post) {
     DM.mode = "people"; if (post !== undefined) PP.post = post || "";
@@ -8690,6 +8724,9 @@
       el("button", { class: "btn sm on pp-csv", type: "button", disabled: !all.length ? "" : null, onclick: ppCsv }, "⬇ " + t("ldCsv"))));
     if (tot.people) host.append(el("p", { class: "ld-funnel pp-funnel", dir: "auto" }, t("ppFunnel").replace("{a}", fmt(tot.people)).replace("{b}", fmt(tot.comments)).replace("{c}", fmt(tot.repeat)).replace("{d}", fmt(tot.follows))));
     host.append(el("p", { class: "hint ld-note pp-note" }, t("ppNote")));
+    const pc = (d && d.pictures) || null;
+    if (pc && pc.on && d.people && d.people.length) host.append(el("p", { class: "hint ld-note pp-picnote" },
+      "🖼 " + t("ppPicNote").replace("{n}", fmt(pc.shown || 0)).replace("{m}", fmt(d.people.length)) + (pc.reading ? " " + t("ppPicReading") : "")));
     if (PP.err) host.append(el("p", { class: "err" }, PP.err));
     // what people watch: each post's own views next to the viewers known by name
     const seen = posts.filter((x) => x.views || x.people).slice(0, 10);
@@ -8728,7 +8765,7 @@
         return el("a", { class: "pp-th", href: po.url || "#", target: "_blank", rel: "noopener", title: (po.line || "") + (x.n > 1 ? " ×" + x.n : ""), onclick: (e) => e.stopPropagation() },
           po.thumb ? ppImg(po.thumb, "") : el("span", { class: "none" }, "▢"), x.n > 1 ? el("i", {}, "×" + x.n) : null); });
       const r = el("div", { class: "pp-row" + (open ? " open" : ""), role: "listitem", "data-key": p.key },
-        el("span", { class: "ld-av", "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·"),
+        ppAvatar(p),
         el("span", { class: "ld-main pp-main" },
           el("span", { class: "ld-top" }, el("b", { dir: "auto" }, (p.star ? "★ " : "") + "@" + user), p.name ? el("span", { class: "pp-name", dir: "auto" }, p.name) : null,
             xScore(p), el("small", {}, p.last ? ibxTime(p.last) : "")),
@@ -8855,7 +8892,7 @@
       const src = p.source && byId[p.source];
       put(body, el("div", { class: "label kicker", style: "color:var(--accent-ink)" }, "👥 " + t("ppTab")),
         el("div", { class: "pn-head" },
-          el("span", { class: "ld-av pn-av", "aria-hidden": "true" }, user.replace(/^[._]+/, "").slice(0, 1).toUpperCase() || "·"),
+          ppAvatar(p, "pn-av"),
           el("div", { class: "pn-who" },
             el("h2", { id: "mTitle", dir: "auto" }, "@" + user, " ", star),
             p.name ? el("div", { class: "pp-name", dir: "auto" }, p.name) : null,
@@ -9552,6 +9589,8 @@
       bell: ["Activity", "Every note and request you sent PIX, with where it is (waiting, working, done, couldn't) and the result. The number counts new results."],
       updateBanner: ["A new version is out", "200bps Publish checks GitHub once a day (nothing about you is sent). When a newer version is out, this card shows the exact command for your install: copy it into Claude Code, then /reload-plugins. Later hides it until the next version. Turn the check off in Settings → Preferences."],
       upPref: ["Check for a new version", "On: once a day the dashboard reads the small release file on GitHub and tells you when a newer 200bps Publish is out. Off: it never asks. Ctrl+K → Check for updates now asks right away."],
+      ppPic: ["Profile picture", "Instagram shares a picture only for people who messaged you; everyone else shows their first letter. Pictures are saved on this computer and read again once a day, in the background."],
+      ppPicPref: ["Profile pictures", "On: People, a person's page and Leads show the profile picture of everyone Instagram shares one for (people who messaged you). They are read once a day in the background and saved on this computer (.bps/avatars). Off: letters only, and nothing is read."],
       inBox: ["Incoming posts", "Posts other apps (Content OS) sent here, in the order they arrived, each marked New, Open now, Seen or Scheduled. Open any to review it, Next post to go through them, Schedule all to send them at their own times with one typed go. The number counts the ones not scheduled yet."],
       inStrip: ["Incoming post", "This post came from another app. ‹ Previous and Next › switch between the posts that arrived; All incoming opens the list."],
       inAllBtn: ["Schedule all", "Opens the Go step of Batch schedule with every incoming post that has a time, at that time. You check the list and type go once. Posts with no time (or something to fix) wait: open them first."],
@@ -9826,6 +9865,8 @@
       bell: ["النشاط", "كل ملاحظة وطلب أرسلته لـPIX، وين وصل (ينتظر، يشتغل، خلصت، ما قدر) والنتيجة. الرقم يعد النتايج الجديدة."],
       updateBanner: ["طلعت نسخة جديدة", "200bps Publish يشيّك على GitHub مرة باليوم (وما ينرسل شي عنك). لما تطلع نسخة أحدث، هالبطاقة تعطيك الأمر بالضبط حسب طريقة تثبيتك: انسخه في Claude Code وبعدها /reload-plugins. «بعدين» تخفيها لين النسخة اللي بعدها. تقدر تطفي الفحص من الإعدادات ← التفضيلات."],
       upPref: ["دوّر على نسخة جديدة", "شغّال: مرة باليوم اللوحة تقرا ملف صغير على GitHub وتقولك إذا طلعت نسخة أحدث. مطفي: ما تسأل أبد. Ctrl+K ← «دوّر على تحديث الحين» يسأل على طول."],
+      ppPic: ["صورة البروفايل", "انستقرام يعطي الصورة بس للي راسلوك بالخاص؛ الباقي يطلع أول حرف من اسمهم. الصور تنحفظ على جهازك وتنقرا مرة باليوم بالخلفية."],
+      ppPicPref: ["صور البروفايل", "شغّال: المتفاعلين وصفحة الشخص والمهتمين يعرضون صورة كل واحد انستقرام يعطي صورته (اللي راسلوك بالخاص). تنقرا مرة باليوم بالخلفية وتنحفظ على جهازك (.bps/avatars). مطفي: حروف بس، وما ينقرا شي."],
       inBox: ["البوستات الواصلة", "بوستات وصلتك من برامج ثانية (Content OS)، بترتيب وصولها، وكل واحد عليه: جديد، مفتوح الحين، شفته، أو مجدول. افتح أي واحد وراجعه، «البوست اللي بعده» تمشي عليهم واحد واحد، و«جدول الكل» يرسلهم كلهم بأوقاتهم بكتابة go مرة وحدة. الرقم يعد اللي ما انجدلوا للحين."],
       inStrip: ["بوست واصل", "هالبوست جاك من برنامج ثاني. «السابق» و«التالي» تنقلك بين البوستات اللي وصلت، و«كل الواصلة» تفتح القائمة."],
       inAllBtn: ["جدول الكل", "يفتح خطوة النشر في «جدولة مجموعة» بكل بوست واصل عنده وقت، على وقته. تراجع القائمة وتكتب go مرة وحدة. اللي بدون وقت (أو فيه شي يبي تصليح) ينتظر: افتحه أول."],
@@ -9922,7 +9963,7 @@
     [".pp-score, .pn-scorebox", "ppScore"], [".pp-star", "ppStar"], [".pp-f[data-f=fans]", "ppFans"], [".pp-f[data-f=quiet]", "ppQuiet"], [".pp-f[data-f=waiting]", "ppWaitF"], [".pp-f[data-f=customers]", "ppCustF"],
     [".pp-thank", "ppThank"], [".pp-offers", "ppOffers"], [".pp-page", "ppPage"], [".pn-cust", "pnCust"], ["#gtWhy", "gtWhy"], ["#gtWeekly", "gtWeekly"], ["#gtHooks", "gtHooks"], ["#gtSeries", "gtSeries"],
     [".tdy-need[data-k=fans]", "tdyFans"], [".ns-threads", "nsThreads"], [".ns-x", "nsX"], [".ns-yt", "nsYt"], [".acc-note", "accNote"],
-    [".pp-tab", "ppTab"], [".pp-watch", "ppWatch"], [".pp-seg", "ppSeg"], [".pp-idline", "ppId"], [".pp-csv", "ppCsv"], [".pp-read", "ppRead"], [".pp-row", "ppRow"], [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
+    [".pp-tab", "ppTab"], [".pp-watch", "ppWatch"], [".pp-seg", "ppSeg"], [".pp-idline", "ppId"], [".pp-csv", "ppCsv"], [".pp-read", "ppRead"], [".pp-row", "ppRow"], [".ld-pic, .pp-picnote", "ppPic"], [".pp-pic-pref", "ppPicPref"], [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
     [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
     [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"], [".dm-dot", "dmDot"],
     [".zview-profile", "pfTab"], [".pf-refresh", "pfRefresh"], [".pf-tile", "pfTile"], [".pp-send", "ppSend"], [".pp-like, .pp-like-post", "ppLike"], [".ix-tab", "ixTab"], [".ix-check", "ixCheck"],

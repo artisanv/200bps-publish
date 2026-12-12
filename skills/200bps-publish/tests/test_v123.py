@@ -81,7 +81,9 @@ class NothingLoops(Here):
 
     def test_58_every_job_has_a_time_limit_and_its_work_really_stops(self):
         jobs = fresh("jobs")
-        self.assertEqual(jobs.BACKGROUND, {"sync", "quiet"})      # "quiet" is not a job: a dozen small reads behind the clicks (jobs.behind)
+        # "quiet" is not a job: a dozen small reads behind the clicks (jobs.behind); "avatars" = the once-a-day profile pictures
+        self.assertEqual(jobs.BACKGROUND, {"sync", "quiet", "avatars"})
+        self.assertTrue(jobs.LIMITS["avatars"] and "avatars" in jobs.STOPPABLE, "the picture read has a time limit and a Stop")
         for kind in ("publish", "batch"):
             self.assertIsNone(jobs.limit_of({"kind": kind}), f"{kind} must never be cut halfway")
         jid = jobs.start("sync", "Refreshing from Zernio")
