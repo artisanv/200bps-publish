@@ -122,7 +122,7 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 ## New in v1.22.1 (5 Dec 2026)
 
-- **Works on Windows, Mac and Linux.** Fixed a crash when publishing on Windows, plus Arabic text, the dashboard's self-restart and time zones on Windows. The self-test now runs on real Windows, Mac and Linux machines at every change.
+- **Works on Windows, Mac and Linux.** Fixed a crash when publishing on Windows, plus Arabic text, the dashboard's self-restart and time zones on Windows. The self-test runs on real Windows, Mac and Linux machines at every change, every check included (the browser and Reel checks too; none skipped).
 - **Python 3 is checked first.** No Python 3? PIX tells you and offers to install it (Windows: winget, Mac: brew, Linux: apt). **Settings → Readiness** gives every missing helper (ffmpeg, Chrome, time-zone data) with the install command for your system. PIX installs only after your yes.
 
 ## New in v1.22.0 (5 Dec 2026)
@@ -421,8 +421,9 @@ Other things you can ask for:
 ## Self-test
 
 ```bash
-python3 <skill>/bin/bps.py selftest          # 79 checks, about a minute
-python3 <skill>/bin/bps.py selftest --quick  # skip the browser check
+python3 <skill>/bin/bps.py selftest           # 163 checks, about 8 minutes
+python3 <skill>/bin/bps.py selftest --quick   # skip the browser checks
+python3 <skill>/bin/bps.py selftest --strict  # fail if any check was skipped (Chrome, Node or ffmpeg missing)
 ```
 
 It runs the real plugin (CLI, dashboard server, dashboard page) against a **fake Zernio on your own computer**,

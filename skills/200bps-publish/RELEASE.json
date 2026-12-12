@@ -1,8 +1,8 @@
 {
  "version": "1.25.1",
- "build": "2026-12-11T21:45Z",
- "date": "2026-12-11",
- "notes": "Top fans and a fan score, a page per person, thank-you drafts, Offers (what each gift brought), Why it worked, weekly report PDF, Hook library, Series planner, plus Threads, X and YouTube.",
- "notes_ar": "أهم المتابعين ودرجة التفاعل، صفحة لكل شخص، مسودات شكر، العروض (شنو جابت كل هدية)، ليش نجح، تقرير الأسبوع PDF، مكتبة الهوكات، مخطط السلسلة، وزيادة Threads و X و YouTube.",
+ "build": "2026-12-12T04:00Z",
+ "date": "2026-12-12",
+ "notes": "Fixed: a time ending in Z was refused on Python 3.9 and 3.10. Every check now runs on Windows, Mac and Linux. Also new this week: top fans, Offers, weekly report, Hook library, Series planner, Threads, X and YouTube.",
+ "notes_ar": "تصليح: الوقت اللي ينتهي بحرف Z كان ينرفض على بايثون 3.9 و3.10. وكل الفحوصات صارت تشتغل على ويندوز وماك ولينكس. والجديد هالأسبوع: أهم المتابعين، العروض، تقرير الأسبوع، مكتبة الهوكات، مخطط السلسلة، و Threads و X و YouTube.",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.1"
 }

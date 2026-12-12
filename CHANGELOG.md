@@ -1,6 +1,9 @@
 # Changelog
 
 ## 1.25.1 (2026-12-09)
+- **Fixed on 2026-12-12 (still 1.25.1): a time ending in `Z` was refused on Python 3.9 and 3.10.** `bps.py schedule 2030-01-07T10:00:00Z` and `reschedule --at …Z` answered "Invalid isoformat string" there (Python 3.11 and newer were fine), and a best-time slot given that way was not recognised as one. All three now take it.
+- **Every check now runs on Windows, Mac and Linux at each push.** The browser checks (every tab, the Inbox, People, Today, the new windows; English and Arabic, desktop and phone) and the Reel check used to run only on the developer's Linux computer; GitHub skipped them because Chrome's driver and ffmpeg were not set up there. They are now, and `bps.py selftest --strict` fails the run when a single check is skipped. That first full run is what found the bug above.
+- Self-test: 163 checks (4 new: a `Z` time through schedule → publish, every time reader takes a `Z`, `--strict`).
 - **Twelve additions on 2026-12-12 (still 1.25.1).** Everything below reads what the dashboard already holds; nothing new is sent anywhere, and nothing is posted, messaged or scheduled by any of it.
   - **⭐ Top fans and the fan score (Inbox → People).** Every person has a score from 0 to 100: a plain sum of what they did (comments, replies, more than one post, a gift, opening the gift link, following, a DM thread, mentions), lowered when they have been away 14, 30 or 90 days. **Top fans** = the 10 highest (30 or more) plus everyone you star with ☆. Sort by score; the CSV has the new columns. It is not Instagram's number and not a prediction.
   - **🔔 Fan alerts.** When a top fan's comment still waits in your Inbox, Today shows "A top fan is waiting for your reply", People has a **Waiting** filter, and one quiet notice appears per person, so you answer your best people first.
