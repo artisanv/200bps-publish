@@ -49,7 +49,10 @@ def build(messages: bool = False, now: float | None = None, cache: dict | None =
         needs.append({"kind": "question", "count": 1, "text": (q.get("question") or "")[:200], "id": q.get("id")})
 
     zp = cache.get("zposts") or []
-    failed = [p for p in zp if p.get("status") in FAILED and (_ts(p.get("scheduledFor")) or _ts(p.get("createdAt"))) > now - 14 * 86400]
+    import handled                                  # failures the user marked as handled are no longer a to-do
+    done = handled.marks()
+    failed = [p for p in zp if p.get("status") in FAILED and p.get("id") not in done
+              and (_ts(p.get("scheduledFor")) or _ts(p.get("createdAt"))) > now - 14 * 86400]
     if failed:
         needs.append({"kind": "failed", "count": len(failed), "posts": [
             {"id": p["id"], "line": _line(p.get("caption")), "at": p.get("scheduledFor"),

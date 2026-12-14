@@ -338,8 +338,12 @@ def _claude() -> list[dict]:
               "assign": "Preparing a post", "reschedule": "Moving a post"}
     out, now = [], time.time()
     presence = hitl.presence()            # listening / working (busy between two watches) / closed
+    try:
+        hitl.heal()                       # a note answered with a question is the user's turn; one whose answer is finished is finished
+    except Exception:
+        pass
     for n in hitl.notes(unread_only=False):
-        if n.get("status") in ("done", "failed", "stopped") or (n.get("read") and n.get("status") != "working"):
+        if n.get("status") in ("done", "failed", "stopped", "asked") or (n.get("read") and n.get("status") != "working"):
             continue
         a = n.get("action") or {}
         typ = a.get("type") or "note"

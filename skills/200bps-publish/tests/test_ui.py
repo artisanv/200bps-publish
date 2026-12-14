@@ -203,7 +203,8 @@ class Browser(DashboardBase):
                     "platforms": [{"platform": "instagram", "status": status, "publishedAt": when if status == "published" else None}]}
         cache["zposts"] = [z("zA", "2026-01-01T09:00:00.000Z", "2026-03-01T09:00:00.000Z"),
                            z("zB", "2026-02-01T09:00:00.000Z", "2026-01-15T09:00:00.000Z", "published"),
-                           z("zC", "2026-01-15T09:00:00.000Z", "2026-02-01T09:00:00.000Z")]
+                           z("zC", "2026-01-15T09:00:00.000Z", "2026-02-01T09:00:00.000Z"),
+                           z("zF", "2025-12-01T09:00:00.000Z", "2025-12-15T09:00:00.000Z", "failed")]      # the oldest in both orders
         cache["_ts"] = time.time() + 3600
         cp.write_text(json.dumps(cache), encoding="utf-8")
         st = json.loads(self.get("/api/state")[1])
@@ -220,15 +221,23 @@ class Browser(DashboardBase):
         for v in rep["views"]:
             tag, ar = v["tag"], v["lang"] == "ar"
             self.assertEqual(v["label"], "رتّب حسب" if ar else "Sort by", tag)
-            self.assertEqual(v["postDesc"], lids[::-1] + ["zA", "zC", "zB"], f"{tag}: post date, newest first (a draft with no time on top)")
-            self.assertEqual(v["postAsc"], ["zB", "zC", "zA"] + lids, f"{tag}: post date, oldest first")
-            self.assertEqual(v["createdAsc"], ["zA", "zC", "zB"] + lids, f"{tag}: date created, oldest first")
-            self.assertEqual(v["createdDesc"], lids[::-1] + ["zB", "zC", "zA"], f"{tag}: date created, newest first")
+            self.assertEqual(v["postDesc"], lids[::-1] + ["zA", "zC", "zB", "zF"], f"{tag}: post date, newest first (a draft with no time on top)")
+            self.assertEqual(v["postAsc"], ["zF", "zB", "zC", "zA"] + lids, f"{tag}: post date, oldest first")
+            self.assertEqual(v["createdAsc"], ["zF", "zA", "zC", "zB"] + lids, f"{tag}: date created, oldest first")
+            self.assertEqual(v["createdDesc"], lids[::-1] + ["zB", "zC", "zA", "zF"], f"{tag}: date created, newest first")
             self.assertTrue(v["createdDates"] and all(x.startswith("انسوى" if ar else "Created") for x in v["createdDates"]), f"{tag}: {v['createdDates']}")
             self.assertIn("الأحدث أول" if ar else "Newest first", v["dirText"], tag)
             self.assertEqual(v["afterReload"], v["createdDesc"], f"{tag}: the choice is remembered")
             self.assertTrue(v["createdOn"], tag)
             self.assertEqual(v["spill"], 0, f"{tag}: the sort buttons fit the screen")
+            # 1.25.2 (2026-12-14: "I don't wanna see that there is a post that needs my attention, it's already been handled")
+            f, hd = v["failed"], v["handled"]
+            self.assertEqual((f["attn"], f["badge"], f["pressed"]), ("1", "فشل" if ar else "Failed", "false"), f"{tag}: {f}")
+            self.assertIn("خلّصته" if ar else "Mark as handled", f["btn"], tag)
+            self.assertTrue(v["handledOk"], f"{tag}: a handled failure still counts as needing attention: {hd}")
+            self.assertEqual((hd["attn"], hd["badge"], hd["pressed"]), ("0", "خلّصته" if ar else "Handled", "true"), f"{tag}: {hd}")
+            self.assertIn("رجّعه" if ar else "Needs attention again", hd["btn"], tag)
+            self.assertTrue(v["backOk"], f"{tag}: undo didn't put it back in Needs attention")
 
 
     def test_profile_and_interactions(self):

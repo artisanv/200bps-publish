@@ -133,6 +133,17 @@ async function sortCheck() {
     v.createdOn = await p.evaluate(() => document.querySelector('.zsort .zsort-created').classList.contains('on'));
     v.spill = await p.evaluate(() => { const vw = document.documentElement.clientWidth;
       return [...document.querySelectorAll('.zsort, .zsort *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > vw + 2 || r.left < -2); }).length; });
+    // 1.25.2: a failed post marked as handled stops counting as "needs attention" (a local mark), and can be put back
+    const until = async (fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
+    const zf = () => p.evaluate(() => { const r = document.querySelector('#zList [data-rid=zF]'); const a = document.querySelector('#zCounts .zcount.attention b');
+      return { attn: a ? a.textContent : null, badge: r ? (r.querySelector('.zrow-head .zbadge') || {}).textContent : null,
+        btn: r ? (r.querySelector('.handled-btn') || {}).textContent : null, pressed: r && r.querySelector('.handled-btn') ? r.querySelector('.handled-btn').getAttribute('aria-pressed') : null }; });
+    v.failed = await zf();
+    await click('#zList [data-rid=zF] .handled-btn');
+    v.handledOk = await until(() => (document.querySelector('#zCounts .zcount.attention b') || {}).textContent === '0', 8000);
+    v.handled = await zf();
+    await click('#zList [data-rid=zF] .handled-btn');
+    v.backOk = await until(() => (document.querySelector('#zCounts .zcount.attention b') || {}).textContent === '1', 8000);
     report.views.push(v);
     await p.close();
   }

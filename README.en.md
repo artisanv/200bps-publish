@@ -55,6 +55,8 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 | | |
 |---|---|
+| ![Waiting for your answer](media/notes-en.png) | ![Mark as handled](media/handled-en.png) |
+| **Notes finish by themselves** (new in 1.25.2): a note PIX answered with a question says "Waiting for your answer", and closes when your answer is done. | **✓ Mark as handled** (new in 1.25.2): a failed post you already dealt with leaves "Needs attention". Nothing changes in Zernio. |
 | ![Today in Simple](media/today-simple-en.png) | ![Today in Pro](media/today-pro-en.png) |
 | **Today in Simple** (new in 1.25.1): what needs you, your days with posts, three big buttons. | **Today in Pro**: your numbers on top, an alert for free days, ★ the best hour on each free day, every tool. |
 | ![People](media/people-en.png) | ![People, one person opened](media/people-open-en.png) |
@@ -75,6 +77,11 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | **Chat with PIX**: ask how anything works, or ask it to do things. Public actions still wait for your go. | **Heatmap verdict**: point at any hour: good, OK or weak, and for which format and network. |
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
+
+## New in v1.25.2 (14 Dec 2026)
+
+- **✓ Notes finish by themselves.** When PIX answered your note with a question and you answered it, the first note could stay "working" in **Background jobs** long after everything was done, until someone closed it by hand. Now a note PIX answered with a question shows **Waiting for your answer** (it is your turn, so it is not a running job), and when PIX finishes your answer the first note is finished with it, all the way up a chain of questions. Notes left open by an older version clear by themselves after the update.
+- **✓ Mark as handled, for a failed post you already dealt with.** A post that failed on one network stays "failed" in Zernio for good, also after you posted it again or decided to leave it. Open it (or its row in Posts → List) and press **✓ Mark as handled**: it stops showing as needing attention in Posts, Plan and Today, and shows as published when one network has it live. It is a mark on your computer only: nothing changes in Zernio, and **↩ Needs attention again** puts it back. From chat: `bps.py handled --post ID`.
 
 ## New in v1.25.1 (9 Dec 2026)
 
@@ -359,7 +366,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.25.1.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v1.25.2.zip -d .claude/skills/
 claude
 ```
 

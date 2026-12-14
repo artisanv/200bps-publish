@@ -70,7 +70,7 @@
       tabPosts: "Posts", zTitle: "Your Zernio account", zRefresh: "Refresh from Zernio", zRefreshing: "Refreshing…", zUpdated: "Updated from Zernio", synced: "synced",
       zAll: "All", zNotUploaded: "Not uploaded yet", zAttention: "Needs attention", zNone: "Nothing here.", reconnect: "Reconnect in Zernio",
       stLocal: "Not uploaded", stAwaiting: "Waiting for go", stDraft: "Draft in Zernio", stScheduled: "Scheduled", stPublishing: "Publishing", stPublished: "Published",
-      stPartial: "Partly published", stFailed: "Failed", stCancelled: "Cancelled", stPending: "Pending",
+      stPartial: "Partly published", stFailed: "Failed", stHandled: "Handled", zMarkHandled: "Mark as handled", zUnhandle: "Needs attention again", zHandledOk: "Marked as handled. It no longer shows as needing attention.", zUnhandledOk: "Back in Needs attention.", zHandledNote: "You marked this as handled. Only a mark on this computer: nothing changed in Zernio.", stCancelled: "Cancelled", stPending: "Pending",
       openPost: "Open", vPrev: "Previous", vNext: "Next", vFull: "Full screen", vOpenDoc: "Open the PDF", vNoMedia: "This media can't be shown here. Open the post to see it.", zContinue: "Continue this post", zOpenPlan: "Open plan", zAskFix: "Ask PIX to fix", zLocalHint: "local draft, only on this computer",
       zFromSkill: "sent by this skill", zFromZernio: "in your Zernio account",
       fixInProgress: "PIX is already working on this fix", fixInProgressHint: "You'll get a before/after to approve as soon as it's ready. No need to ask again.", ok: "OK",
@@ -169,7 +169,7 @@
       workingHint: "Claude Code is open and busy with a request. New requests are picked up as soon as it finishes.",
       claudeSays: "PIX says", chatReplyPh: "Type your answer…", chatAnswer: "Your answer", chatReplyOpt: "Reply (optional)", gotIt: "Got it", chatOpen: "Open chat",
       chatTitle: "Chat with PIX", chatHint: "Ask, give instructions, or answer PIX. Replies show up here and as a pop-up.", chatEmpty: "No messages yet. Write the first one below.",
-      chatYou: "You", chatSeen: "✓ PIX got it", chatWaiting: "Waiting for PIX…", chatWorking: "Working: {s}", chatWorkingNo: "Working on it…", chatDone: "✓ Done", chatFailed: "✗ Couldn't do it", chatHandled: "✓ Handled", chatResult: "Result", ntDone: "PIX finished", ntFailed: "PIX couldn't do it", ntView: "View", ntYour: "Your note", ntUpdated: "The dashboard is up to date.", actTitle: "Activity", actHint: "Your notes and requests to PIX, and what came of them.", actAll: "All", actOpen: "In progress", actDone: "Done", actFailed: "Couldn't", actEmpty: "Nothing here yet. Send PIX a note.", actNew: "new", actOpenChat: "Open in the chat",
+      chatYou: "You", chatSeen: "✓ PIX got it", chatWaiting: "Waiting for PIX…", chatWorking: "Working: {s}", chatWorkingNo: "Working on it…", chatDone: "✓ Done", chatFailed: "✗ Couldn't do it", chatHandled: "✓ Handled", chatAsked: "Waiting for your answer", chatResult: "Result", ntDone: "PIX finished", ntFailed: "PIX couldn't do it", ntView: "View", ntYour: "Your note", ntUpdated: "The dashboard is up to date.", actTitle: "Activity", actHint: "Your notes and requests to PIX, and what came of them.", actAll: "All", actOpen: "In progress", actDone: "Done", actFailed: "Couldn't", actEmpty: "Nothing here yet. Send PIX a note.", actNew: "new", actOpenChat: "Open in the chat",
       listeningHint: "Requests from this page reach PIX right away.", awayHint: "Claude Code isn't running. Your requests are saved and wait until you open Claude Code here and run /200bps-publish.",
       dayHint: "Click, double-click or right-click", dayPast: "Past day", dayPlan: "Plan this day", dayPublished: "Published", dayScheduled: "Scheduled",
       dayNothing: "Nothing was published this day.", getReport: "Get full report", pickTime: "Pick a time", anyHour: "Any hour…", pickHour: "Pick a time first.",
@@ -410,7 +410,7 @@
       tabPosts: "المنشورات", zTitle: "حسابك في Zernio", zRefresh: "تحديث من Zernio", zRefreshing: "قاعد يحدّث…", zUpdated: "انحدّث من Zernio", synced: "آخر تحديث",
       zAll: "الكل", zNotUploaded: "ما انرفع للحين", zAttention: "يحتاج انتباه", zNone: "ما في شي هني.", reconnect: "أعد الربط في Zernio",
       stLocal: "ما انرفع", stAwaiting: "ينتظر go", stDraft: "مسودة في Zernio", stScheduled: "مجدول", stPublishing: "قاعد ينشر", stPublished: "منشور",
-      stPartial: "منشور جزئياً", stFailed: "فشل", stCancelled: "ملغي", stPending: "بالانتظار",
+      stPartial: "منشور جزئياً", stFailed: "فشل", stHandled: "خلّصته", zMarkHandled: "علّمه: خلّصته", zUnhandle: "رجّعه لـ«يحتاج انتباه»", zHandledOk: "تعلّم إنك خلّصته. ما راح يطلع كـ«يحتاج انتباه».", zUnhandledOk: "رجع لـ«يحتاج انتباه».", zHandledNote: "علّمته إنك خلّصته. مجرد علامة على جهازك: ما تغيّر شي في Zernio.", stCancelled: "ملغي", stPending: "بالانتظار",
       openPost: "افتح", vPrev: "السابق", vNext: "التالي", vFull: "ملء الشاشة", vOpenDoc: "افتح الـPDF", vNoMedia: "ما نقدر نعرض هالملف هني. افتح البوست عشان تشوفه.", zContinue: "كمّل هالبوست", zOpenPlan: "افتح الخطة", zAskFix: "اطلب من PIX يصلحه", zLocalHint: "مسودة محلية، على هالجهاز بس",
       zFromSkill: "انرسل من السكل", zFromZernio: "في حسابك بـZernio",
       fixInProgress: "PIX قاعد يشتغل على هالتصحيح", fixInProgressHint: "بيوصلك قبل/بعد توافق عليه أول ما يجهز. لا تطلبه مرة ثانية.", ok: "تمام",
@@ -509,7 +509,7 @@
       workingHint: "Claude Code مفتوح ومشغول بطلب. الطلبات الجديدة يشوفها أول ما يخلص.",
       claudeSays: "PIX يقول", chatReplyPh: "اكتب ردك…", chatAnswer: "ردك", chatReplyOpt: "رد (اختياري)", gotIt: "تمام", chatOpen: "افتح المحادثة",
       chatTitle: "محادثة مع PIX", chatHint: "اسأل، عط تعليمات، أو رد على PIX. ردوده تطلع هني وكنافذة منبثقة.", chatEmpty: "ما فيه رسائل للحين. اكتب أول وحدة تحت.",
-      chatYou: "أنت", chatSeen: "✓ وصلت PIX", chatWaiting: "ينتظر PIX…", chatWorking: "قاعد يشتغل: {s}", chatWorkingNo: "قاعد يشتغل عليها…", chatDone: "✓ خلصت", chatFailed: "✗ ما قدر يسويها", chatHandled: "✓ انتهت", chatResult: "النتيجة", ntDone: "PIX خلّص", ntFailed: "PIX ما قدر يسويها", ntView: "شوف", ntYour: "ملاحظتك", ntUpdated: "اللوحة محدّثة.", actTitle: "النشاط", actHint: "ملاحظاتك وطلباتك لـPIX، وشنو صار فيها.", actAll: "الكل", actOpen: "قيد الشغل", actDone: "خلصت", actFailed: "ما قدر", actEmpty: "ما في شي للحين. أرسل ملاحظة لـPIX.", actNew: "جديد", actOpenChat: "افتح في المحادثة",
+      chatYou: "أنت", chatSeen: "✓ وصلت PIX", chatWaiting: "ينتظر PIX…", chatWorking: "قاعد يشتغل: {s}", chatWorkingNo: "قاعد يشتغل عليها…", chatDone: "✓ خلصت", chatFailed: "✗ ما قدر يسويها", chatHandled: "✓ انتهت", chatAsked: "ناطر ردّك", chatResult: "النتيجة", ntDone: "PIX خلّص", ntFailed: "PIX ما قدر يسويها", ntView: "شوف", ntYour: "ملاحظتك", ntUpdated: "اللوحة محدّثة.", actTitle: "النشاط", actHint: "ملاحظاتك وطلباتك لـPIX، وشنو صار فيها.", actAll: "الكل", actOpen: "قيد الشغل", actDone: "خلصت", actFailed: "ما قدر", actEmpty: "ما في شي للحين. أرسل ملاحظة لـPIX.", actNew: "جديد", actOpenChat: "افتح في المحادثة",
       listeningHint: "أي طلب من هالصفحة يوصل لـPIX فوراً.", awayHint: "Claude Code مو شغّال. طلباتك محفوظة وتنتظر لين تفتح Claude Code هني وتشغّل /200bps-publish.",
       dayHint: "اضغط، أو اضغط مرتين، أو كليك يمين", dayPast: "يوم سابق", dayPlan: "خطط لهاليوم", dayPublished: "منشور", dayScheduled: "مجدول",
       dayNothing: "ما انتشر شي هاليوم.", getReport: "التقرير الكامل", pickTime: "اختار الوقت", anyHour: "أي ساعة…", pickHour: "اختار الوقت أول.",
@@ -1969,7 +1969,7 @@
       });
       const evs = events[key] || [];
       evs.slice(0, 3).forEach((e) => {
-        const st = ZST[e.status] || ZST.draft;
+        const st = ZST[shownSt(e)] || ZST.draft;
         const net = (e.platforms || [])[0];
         const evEl = el("div", { class: "ev " + st.cls.replace("st-", "ev-") + (e.movable ? " movable" : "") + (isTrial(e.row || e) ? " is-trial" : ""), draggable: e.movable ? "true" : null,
           title: t(st.key) + " · " + (e.caption || "").split("\n")[0] },
@@ -2898,7 +2898,7 @@
     const st = m.status || (m.read ? "received" : "");
     const txt = st === "done" ? t("chatDone") : st === "failed" ? t("chatFailed") : st === "handled" ? t("chatHandled") : st === "stopped" ? "■ " + t("chatStopped")
       : st === "working" ? (m.step ? t("chatWorking").replace("{s}", m.step) : t("chatWorkingNo"))
-      : st === "received" ? t("chatSeen") : t("chatWaiting");
+      : st === "asked" ? t("chatAsked") : st === "received" ? t("chatSeen") : t("chatWaiting");
     return el("div", { class: "chat-state st-" + (st || "new") }, st === "working" ? el("i", { class: "spin", "aria-hidden": "true" }) : null, txt);
   }
   // a notice when Claude finishes one of your notes; the dashboard refreshes itself
@@ -2925,7 +2925,7 @@
     const before = state.noteSt;
     state.noteSt = now;
     if (!before) return;                                           // first load: no old news
-    const finished = thr.filter((m) => m.from === "you" && ["done", "failed"].includes(now[m.id]) && before[m.id] !== now[m.id]);
+    const finished = thr.filter((m) => m.from === "you" && !m.closedBy && ["done", "failed"].includes(now[m.id]) && before[m.id] !== now[m.id]);
     if (!finished.length) return;
     dockPose(finished.some((m) => now[m.id] === "done") ? "party" : "fail", 4000);
     finished.forEach((m) => {
@@ -2941,7 +2941,7 @@
   document.body.append(actPanel);
   const actSeen = () => { try { return +localStorage.getItem("bps.actSeen") || 0; } catch (e) { return 0; } };
   const actRows = () => (state.data && state.data.activity) || [];
-  const isOpenSt = (st) => ["waiting", "received", "working"].includes(st);
+  const isOpenSt = (st) => ["waiting", "received", "working", "asked"].includes(st);
   function renderBell() {
     const b = $("#bellBtn"); if (!b) return;
     const seenTs = actSeen();
@@ -4017,7 +4017,7 @@
   }
   function tgEvent(e) {
     const d = new Date(e.at), min = d.getHours() * 60 + d.getMinutes();
-    const st = ZST[e.status] || ZST.draft, net = (e.platforms || [])[0];
+    const st = ZST[shownSt(e)] || ZST.draft, net = (e.platforms || [])[0];
     const b = el("div", { class: "tg-ev ev " + st.cls.replace("st-", "ev-") + (e.movable ? " movable" : "") + (isTrial(e.row || e) ? " is-trial" : ""), style: `top:${min / 60 * HOUR_PX}px`,
       title: t(st.key) + " · " + (e.caption || "").split("\n")[0] + (e.movable ? "" : " · " + t("tgNoChange")), tabindex: "0", role: "button" },
       el("i", { class: "evdot", "aria-hidden": "true" }),
@@ -4720,7 +4720,24 @@
     partial: { cls: "st-warn", key: "stPartial" }, failed: { cls: "st-fail", key: "stFailed" }, cancelled: { cls: "st-draft", key: "stCancelled" },
     pending: { cls: "st-sched", key: "stPending" }, processing: { cls: "st-sched", key: "stPublishing" }, uploading: { cls: "st-sched", key: "stPublishing" },
   };
+  ZST.handled = { cls: "st-draft", key: "stHandled" };
   const badge = (st) => { const m = ZST[st] || { cls: "st-draft", key: st }; return el("span", { class: "zbadge " + m.cls }, t(m.key)); };
+  // A failed or partly published post the user marked as handled (a local mark, lib/handled.py): shown calm,
+  // as published when a network has it live, never as needing attention. What can be done with it still follows its real status.
+  const BAD_ST = ["failed", "partial"];
+  const shownSt = (r) => !r || !r.handled ? (r || {}).status : (r.platforms || []).some((p) => p.status === "published") ? "published" : "handled";
+  const shownPSt = (r, p) => r && r.handled && ["failed", "error"].includes(p.status) ? "handled" : p.status;
+  const needsAttn = (r) => !r.handled && (BAD_ST.includes(r.status) || (r.platforms || []).some((p) => p.status === "failed"));
+  async function markHandled(r, on) {
+    try {
+      await post("/api/zpost", { op: "handled", postId: r.id, on });
+      zTag = ""; lastZSig = ""; await loadZernio();
+      toast(t(on ? "zHandledOk" : "zUnhandledOk"));
+    } catch (e) { toast(e.message); }
+  }
+  const handledBtn = (r, after) => r.local || r.outside || !(r.handled || BAD_ST.includes(r.status)) ? null
+    : el("button", { class: "btn handled-btn", type: "button", "aria-pressed": String(!!r.handled),
+        onclick: () => { const go_ = () => markHandled(r, !r.handled); after ? after(go_) : go_(); } }, r.handled ? "↩ " + t("zUnhandle") : "✓ " + t("zMarkHandled"));
   function postRows() {
     const z = state.z || {}, zp = z.zposts || [];
     const local = ((state.data && state.data.plans) || []).filter((p) => !p.postId).map((p) => ({
@@ -4810,7 +4827,7 @@
     });
   }
   function netStack(r, opts = {}) {
-    const ps = r.platforms || [];
+    const ps = r.handled ? (r.platforms || []).map((p) => ({ ...p, status: shownPSt(r, p) })) : r.platforms || [];
     if (!ps.length) return null;
     const groups = netGroupsOf(ps);
     const mark = (st) => st === "published" ? "✓" : st === "failed" || st === "partial" ? "!" : "";
@@ -5218,13 +5235,14 @@
       const pollLeft = r.li && !(r.items || []).length && !r.media;     // a text poll/repost: the poll is the picture
       setTimeout(() => { const md = $("#modal .modal"); if (md) md.classList.add("wide"); });
       body.append(el("div", { class: "zdetail" }, pollLeft ? liPostedCard(r) : postViewer(r),
-        el("div", {}, el("div", { class: "zrow-head" }, badge(r.status), kindChip(r),
+        el("div", {}, el("div", { class: "zrow-head" }, badge(shownSt(r)), kindChip(r),
             el("span", { class: "label" }, r.local ? t("zLocalHint") : r.outside ? t("zOutside") : (r.fromSkill ? t("zFromSkill") : t("zFromZernio")))),
+          r.handled ? el("p", { class: "hint handled-note" }, "✓ " + t("zHandledNote")) : null,
           el("div", { class: "zfullcap", style: "unicode-bidi:plaintext" }, r.caption || "—"),
           r.li && !pollLeft ? liPostedCard(r) : null,
           (r.scheduledFor || (r.platforms || [])[0]) ? el("p", { class: "hint" }, r.scheduledFor ? t("scheduled") + " " + dt(r.scheduledFor) : "") : null)));
       const plats = el("div", { class: "zplats" });
-      (r.platforms || []).forEach((p) => plats.append(el("div", { class: "zplat" }, el("b", {}, p.platform), badge(p.status),
+      (r.platforms || []).forEach((p) => plats.append(el("div", { class: "zplat" }, el("b", {}, p.platform), badge(shownPSt(r, p)),
         p.account ? el("small", {}, "@" + p.account) : null, p.trial ? el("small", { class: "conf medium" }, t("trialShort")) : null,
         p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener" }, t("openPost") + " ↗") : null,
         p.error ? el("div", { class: "zerr" }, (p.errorCategory ? p.errorCategory + ": " : "") + p.error) : null)));
@@ -5240,8 +5258,9 @@
         acts.append(el("button", { class: "btn", type: "button", onclick: () => openReschedule({ ...r, at: r.scheduledFor, row: r }) }, "⇄ " + t("pdMove")));
         if (!r.local) acts.append(el("button", { class: "btn", type: "button", onclick: () => openEditCaption(r) }, "✎ " + t("pdEdit")));
       }
-      if (!r.local && ["failed", "partial"].includes(r.status)) acts.append(el("button", { class: "btn", type: "button",
+      if (!r.local && !r.handled && ["failed", "partial"].includes(r.status)) acts.append(el("button", { class: "btn", type: "button",
         onclick: () => closeModal(() => sendNote(`Post ${r.id} ${r.status} in Zernio. Explain the error and help me fix and retry it.`)) }, t("zAskFix")));
+      { const hb = handledBtn(r, (fn) => closeModal(fn)); if (hb) acts.append(hb); }
       if (r.planId) acts.append(el("button", { class: "btn on", type: "button", onclick: () => closeModal(async () => {
         try { await post("/api/plan", { op: "select", id: r.planId }); lastSig = ""; await load(false); go("post"); } catch (e) { toast(e.message); } }) }, r.local ? t("zContinue") : t("zOpenPlan")));
       if (!r.outside && (r.local || ZEDIT.includes(r.status) || ["published", "partial"].includes(r.status)))
@@ -5273,8 +5292,8 @@
       ["all", t("zAll"), () => true],
       ["local", t("zNotUploaded"), (r) => r.local],
       ["scheduled", t("stScheduled"), (r) => ["scheduled", "publishing"].includes(r.status)],
-      ["published", t("stPublished"), (r) => r.status === "published"],
-      ["attention", t("zAttention"), (r) => ["failed", "partial"].includes(r.status) || (r.platforms || []).some((p) => p.status === "failed")],
+      ["published", t("stPublished"), (r) => shownSt(r) === "published"],
+      ["attention", t("zAttention"), needsAttn],
       ["draft", t("stDraft"), (r) => ["draft", "cancelled"].includes(r.status)],
     ];
     const cnt = $("#zCounts"); cnt.innerHTML = "";
@@ -5330,13 +5349,13 @@
         const card = el("button", { class: "ztile" + (vid ? " has-vid" : ""), type: "button", title: (r.caption || "").split("\n")[0], "data-rid": r.id },
           thumbEl(r),
           vid ? el("span", { class: "ztile-play", "aria-hidden": "true" }, el("i")) : null,
-          el("span", { class: "ztile-badge" }, badge(r.status), isTrial(r) ? el("span", { class: "zbadge trial-chip" }, "🧪 " + t("trialShort")) : null),
+          el("span", { class: "ztile-badge" }, badge(shownSt(r)), isTrial(r) ? el("span", { class: "zbadge trial-chip" }, "🧪 " + t("trialShort")) : null),
           el("span", { class: "ztile-body" },
             el("span", { class: "zcap2", style: "unicode-bidi:plaintext" }, (r.caption || "").split("\n")[0] || "—"),
             el("span", { class: "ztile-meta" }, netStack(r),
               when ? el("span", { class: "ztile-when", title: when.full }, when.text) : null)));
         if (r.outside) card.classList.add("outside");
-        if ((r.platforms || []).some((p) => p.status === "failed")) card.classList.add("has-err");
+        if (!r.handled && (r.platforms || []).some((p) => p.status === "failed")) card.classList.add("has-err");
         card.addEventListener("click", () => openPostDetail(r, { play: vid }));
         list.append(card);
       });
@@ -5346,7 +5365,7 @@
       const when = shownWhen(r);
       const plats = el("div", { class: "zplats" });
       (r.platforms || []).forEach((p) => plats.append(el("div", { class: "zplat" },
-        el("b", {}, p.platform), badge(p.status),
+        el("b", {}, p.platform), badge(shownPSt(r, p)),
         p.account ? el("small", {}, "@" + p.account) : null,
         p.trial ? el("small", { class: "conf medium" }, t("trialShort")) : null,
         p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener" }, t("openPost") + " ↗") : null,
@@ -5354,10 +5373,11 @@
       const actions = el("div", { class: "row2" });
       if (r.planId) actions.append(el("button", { class: "btn" + (r.local ? " on" : ""), type: "button", onclick: async () => {
         try { await post("/api/plan", { op: "select", id: r.planId }); lastSig = ""; await load(false); go("post"); } catch (e) { toast(e.message); } } }, r.local ? t("zContinue") : t("zOpenPlan")));
-      if (!r.local && (r.status === "failed" || r.status === "partial")) actions.append(el("button", { class: "btn", type: "button",
+      if (!r.local && !r.handled && (r.status === "failed" || r.status === "partial")) actions.append(el("button", { class: "btn", type: "button",
         onclick: () => sendNote(`Post ${r.id} ${r.status} in Zernio. Explain the error and help me fix and retry it.`) }, t("zAskFix")));
+      { const hb = handledBtn(r); if (hb) actions.append(hb); }
       list.append(el("div", { class: "zrow card", "data-rid": r.id },
-        el("div", { class: "zrow-head" }, el("div", { class: "zrow-thumb" }, thumbEl(r)), badge(r.status), kindChip(r), isTrial(r) ? el("span", { class: "zbadge trial-chip" }, "🧪 " + t("trialShort")) : null,
+        el("div", { class: "zrow-head" }, el("div", { class: "zrow-thumb" }, thumbEl(r)), badge(shownSt(r)), kindChip(r), isTrial(r) ? el("span", { class: "zbadge trial-chip" }, "🧪 " + t("trialShort")) : null,
           el("span", { class: "label" }, r.local ? t("zLocalHint") : r.outside ? t("zOutside") : (r.fromSkill ? t("zFromSkill") : t("zFromZernio"))),
           netStack(r), when ? el("span", { class: "zwhen", title: when.full }, when.text) : null),
         el("div", { class: "zcap", style: "unicode-bidi:plaintext" }, (r.caption || "").split("\n")[0] || "—"),
@@ -7124,6 +7144,7 @@
         "<b>⇆ Networks…</b> (in a post's window, or right-click it in Plan): switch any network on or off. Type edit to save; at least one stays on.",
         "<b>Copy</b> in a post's window: paste it on another day in Plan.",
         "Failed post? \"Ask PIX to fix\". A draft? \"Continue this post\".",
+        "<b>✓ Mark as handled</b> (in a failed or partly published post's window, or its row in List): for a failure you already dealt with (you posted it again, or decided to leave it). It stops showing as needing attention in Posts, Plan and Today, and shows as published when one network has it live. Only a mark on this computer: nothing changes in Zernio. <b>↩ Needs attention again</b> puts it back.",
         "\"Refresh from Zernio\" reloads everything now (it also refreshes every 5 minutes).",
         "<b>👤 Profile</b> (the third view button, next to Grid and List): your account as people see it. Every post that is live on the network, newest first, with its likes, comments and views; posts made outside this app are there too. Pick the network at the top; your Stories that are live now sit above the grid; <b>Load more</b> goes further back. Click a post to open it: picture or video, caption, numbers, and its <b>comments as a conversation</b> (replies under their comment, yours marked). From there: <b>Reply</b> to a comment, write a <b>comment of your own</b>, <b>Hide</b> or <b>Delete</b> one (you type delete), and <b>♥ Like</b>. Everything you write is public and goes out only when you press the button. Likes: Instagram allows them only for accounts connected through Facebook Login; if yours isn't, a message says so once and the hearts hide. The page is read when you open it and kept 5 minutes; <b>↻ Read again</b> reads it now.",
         "<b>Fast refreshes (saved answers)</b>: the dashboard keeps what Zernio already told it and asks again only for what can have changed. Your posts, accounts and comment counts are always read fresh. A post's comments are read again when its comment count changes; your numbers (reach, best time, audience) every few minutes or hours, because they move slowly. So after you schedule, move or cancel a post, the page updates in a few seconds instead of a minute. <b>Refresh from Zernio</b> reads the numbers again right away. If Zernio fails to answer, the last good answer stays on screen. Everything kept is on this computer only.",
@@ -7183,6 +7204,7 @@
         "The <b>PIX is listening</b> light: green means your clicks reach Claude Code right away.",
         "<b>Note to PIX</b>: tell PIX anything (\"use frame 4\", \"shorter hook\"). Each note shows where PIX is: waiting → PIX got it → working (with the current step) → <b>done</b> or <b>couldn't do it</b>. PIX's answer appears right under your note.",
         "When PIX finishes a note, a <b>notice</b> slides in with the result and the dashboard refreshes itself, so you see the change without reloading.",
+        "When PIX answers your note with a question, the note shows <b>Waiting for your answer</b> (it is your turn, so it is not a running job). Once PIX finishes your answer, the first note is finished with it: nothing stays \"working\" after the work is done.",
         "The <b>Activity</b> bell (top bar) lists every note and request with its status and result; filter by In progress, Done or Couldn't. Its number counts new results.",
         "When PIX needs you, a pop-up asks. Answer there or in the chat; the first answer wins.",
         "<b>Background jobs</b> (the jobs meter in the top bar): nothing runs for ever. Every job has a time limit and stops by itself when it passes it (the row says <b>stops by itself in…</b>); publishing is never cut halfway. A refresh marked <b>background</b> waits whenever your own click needs Zernio, so the app stays fast. A note PIX hasn't picked up shows as <b>waiting</b>, not spinning. <b>■ Stop</b> really ends the work. In a background tab the page asks for news rarely, to leave your computer alone.",
@@ -7310,6 +7332,7 @@
         "<b>⇆ المنصات…</b> (من نافذة البوست، أو كلك يمين في الخطة): شغّل أو طفّ أي منصة. اكتب edit عشان تحفظ؛ ومنصة وحدة لازم تظل.",
         "<b>انسخ</b> من نافذة البوست: والصقه على يوم ثاني في الخطة.",
         "بوست فشل؟ «اطلب من PIX يصلحه». مسودة؟ «كمّل هالبوست».",
+        "<b>✓ علّمه: خلّصته</b> (في نافذة البوست اللي فشل أو انتشر جزئياً، أو صفّه في القائمة): لفشل خلّصت موضوعه (نشرته مرة ثانية، أو قررت تتركه). ما راح يطلع كـ«يحتاج انتباه» في المنشورات والخطة واليوم، ويبين كمنشور إذا شبكة وحدة نشرته. مجرد علامة على جهازك: ما يتغير شي في Zernio. و<b>↩ رجّعه لـ«يحتاج انتباه»</b> يرجّعه.",
         "«تحديث من Zernio» يجيب كل شي الحين (ويتحدث بروحه كل 5 دقايق).",
         "<b>👤 البروفايل</b> (زر العرض الثالث، عدال شبكة وقائمة): حسابك مثل ما يشوفونه الناس. كل بوست نازل على المنصة، الأحدث أول، مع اللايكات والتعليقات والمشاهدات؛ ومعاهم البوستات اللي نزلت من برّا هالتطبيق. اختار المنصة من فوق؛ وستورياتك النازلة الحين فوق الشبكة؛ و<b>حمّل بوستات أكثر</b> يرجع لورا. اضغط بوست عشان تفتحه: الصورة أو الفيديو، الكابشن، الأرقام، و<b>تعليقاته كمحادثة</b> (الردود تحت تعليقها، وردودك معلّمة). ومن هناك: <b>رد</b> على تعليق، اكتب <b>تعليق منك</b>، <b>اخفِ</b> أو <b>احذف</b> تعليق (تكتب delete)، و<b>♥ لايك</b>. كل اللي تكتبه عام وما ينزل إلا لما تضغط الزر. اللايكات: انستقرام يسمح فيها بس للحسابات المربوطة عن طريق Facebook Login؛ وإذا حسابك مو جذي، رسالة تقول لك مرة وحدة والقلوب تختفي. الصفحة تنقرا لما تفتحها وتنحفظ 5 دقايق؛ و<b>↻ اقرا مرة ثانية</b> يقراها الحين.",
         "<b>تحديث سريع (إجابات محفوظة)</b>: اللوحة تحتفظ باللي قاله Zernio وتسأل مرة ثانية بس عن اللي ممكن يتغيّر. بوستاتك وحساباتك وعدد التعليقات تنقرا جديدة دايماً. تعليقات البوست تنقرا مرة ثانية إذا تغيّر عددها؛ وأرقامك (الوصول، أفضل وقت، الجمهور) كل كم دقيقة أو ساعة لأنها تتغيّر ببطء. فبعد ما تجدول أو تنقل أو تلغي بوست، الصفحة تتحدث بثواني بدل دقيقة. و<b>تحديث من Zernio</b> يقرا الأرقام مرة ثانية فوراً. وإذا Zernio ما رد، آخر إجابة زينة تظل على الشاشة. وكل المحفوظ على هالجهاز بس.",
@@ -7369,6 +7392,7 @@
         "ضوء <b>PIX يسمعك</b>: الأخضر يعني ضغطاتك توصل Claude Code فوراً.",
         "<b>رسالة لـPIX</b>: قول له أي شي («استخدم اللقطة 4»، «قصّر الافتتاحية»). كل ملاحظة توريك وين وصل PIX: ينتظر ← وصلت PIX ← قاعد يشتغل (مع الخطوة) ← <b>خلصت</b> أو <b>ما قدر</b>. وجواب PIX يطلع تحت ملاحظتك على طول.",
         "لما PIX يخلّص ملاحظة، يطلع <b>تنبيه</b> فيه النتيجة واللوحة تتحدث بروحها، فتشوف التغيير بدون ما تعيد التحميل.",
+        "لما PIX يرد على ملاحظتك بسؤال، الملاحظة تبيّن <b>ناطر ردّك</b> (الدور عليك، فما تنحسب شغل قاعد يشتغل). وأول ما PIX يخلّص ردّك، الملاحظة الأولى تخلص معاه: ما يبقى شي «قاعد يشتغل» بعد ما خلص الشغل.",
         "جرس <b>النشاط</b> (فوق) يعرض كل ملاحظة وطلب مع حالته ونتيجته؛ فلتر حسب قيد الشغل أو خلصت أو ما قدر. والرقم يعد النتايج الجديدة.",
         "لما PIX يحتاجك، تطلع نافذة تسألك. جاوب فيها أو بالمحادثة؛ أول جواب يعتمد.",
         "<b>المهام بالخلفية</b> (عدّاد المهام فوق): ما في شي يشتغل للأبد. كل مهمة لها وقت محدد وتوقف بروحها إذا عدّته (السطر يقول <b>توقف بروحها بعد…</b>)؛ والنشر ما ينقطع بالنص أبداً. التحديث المكتوب عليه <b>بالخلفية</b> ينتظر كل ما ضغطتك تحتاج Zernio، فالتطبيق يظل سريع. والملاحظة اللي PIX ما أخذها تبين <b>تنتظر</b> مو تدور. <b>■ وقّف</b> يوقف الشغل فعلاً. وبتبويب بالخلفية الصفحة تسأل عن الجديد قليل، عشان تريّح جهازك.",
@@ -7589,13 +7613,13 @@
       if (evs.length) {
         const sec = el("div", { class: "slot-sec daylist" }, el("h3", {}, t("dayPosts").replace("{n}", evs.length)));
         evs.slice().sort((a, b) => Date.parse(a.at) - Date.parse(b.at)).forEach((e) => {
-          const r = e.row || e, st = ZST[e.status] || ZST.draft;
+          const r = e.row || e, st = ZST[shownSt(e)] || ZST.draft;
           const m = e.metrics || {};
           const btn = (label, fn, cls) => el("button", { class: "btn sm" + (cls ? " " + cls : ""), type: "button", onclick: fn }, label);
           sec.append(el("div", { class: "daycard " + st.cls + (isTrial(r) ? " is-trial" : "") },
             thumbEl(r),
             el("div", { class: "daycard-main" },
-              el("div", { class: "daycard-top" }, el("b", { class: "evtime" }, shortTime(e.at)), fmtChips(r), badge(e.status), netStack(r)),
+              el("div", { class: "daycard-top" }, el("b", { class: "evtime" }, shortTime(e.at)), fmtChips(r), badge(shownSt(e)), netStack(r)),
               el("div", { class: "daycard-cap", dir: "auto" }, (e.caption || "").split("\n")[0] || "—"),
               e.kind === "pub" && e.metrics ? el("div", { class: "label" }, `${t("reach")} ${fmt(m.reach)} · ${t("saves")} ${fmt(m.saves)} · ${t("shares")} ${fmt(m.shares)}`) : null,
               el("div", { class: "row2 daycard-acts" },
@@ -8391,7 +8415,7 @@
     const rows = postRows();
     if (d.question) needs.push({ k: "question", icon: "?", tone: "on", title: t("tdyQuestion"), sub: String(d.question.question || "").slice(0, 160),
       act: [t("tdyAnswer"), () => $("#decisionPill").click()] });
-    const failed = rows.filter((r) => ["failed", "partial"].includes(r.status) && (Date.parse(r.scheduledFor || r.createdAt || 0) || now) > now - 14 * 864e5);
+    const failed = rows.filter((r) => !r.handled && ["failed", "partial"].includes(r.status) && (Date.parse(r.scheduledFor || r.createdAt || 0) || now) > now - 14 * 864e5);
     if (failed.length) needs.push({ k: "failed", icon: "!", tone: "bad", title: plural(failed.length, "tdyFailed1", "tdyFailedN"), sub: t("tdyFailedSub"), posts: failed,
       act: [t("tdyOpen"), () => openPostDetail(failed[0])] });
     const drafts = rows.filter((r) => r.local && r.scheduledFor);
@@ -9446,6 +9470,7 @@
       zview: ["Grid or list", "Thumbnails or a compact list. Your choice is remembered."],
       zsort: ["Sort by date", "📅 Post date: when each post goes out (or went out). 🆕 Date created: when the post was made. ↓/↑ switches newest or oldest first. Each card then shows that date. Your choice is remembered."],
       ztile: ["Post", "Click for details, links and errors. Hover a video to preview it."],
+      zHandled: ["Mark as handled", "For a failure you already dealt with (posted it again, or decided to leave it). It stops showing as needing attention in Posts, Plan and Today. Only a mark on this computer: nothing changes in Zernio, and you can put it back."],
       connectAcc: ["Connect account", "Add Instagram or LinkedIn. You approve on the network's own site; your password never comes here."],
       account: ["Connected account", "Followers and connection status from Zernio."],
       calPrev: ["Previous month", ""], calNext: ["Next month", ""], calToday: ["Today", "Jump back to this month."],
@@ -9722,6 +9747,7 @@
       zview: ["شبكة أو قائمة", "صور مصغرة أو قائمة مختصرة. اختيارك ينحفظ."],
       zsort: ["رتّب حسب التاريخ", "📅 تاريخ النشر: متى ينزل كل بوست (أو متى نزل). 🆕 تاريخ الإنشاء: متى انسوى البوست. ↓/↑ يبدّل بين الأحدث أول والأقدم أول. وكل بوست يبين هالتاريخ. اختيارك ينحفظ."],
       ztile: ["بوست", "اضغط للتفاصيل والروابط والأخطاء. حط الماوس على الفيديو عشان تشوف معاينة."],
+      zHandled: ["علّمه: خلّصته", "لفشل خلّصت موضوعه (نشرته مرة ثانية، أو قررت تتركه). ما راح يطلع كـ«يحتاج انتباه» في المنشورات والخطة واليوم. مجرد علامة على جهازك: ما يتغير شي في Zernio، وتقدر ترجّعه."],
       connectAcc: ["اربط حساب", "أضف Instagram أو LinkedIn. توافق في موقع الشبكة نفسها؛ كلمة السر ما توصل هني."],
       account: ["حساب مربوط", "عدد المتابعين وحالة الربط من Zernio."],
       calPrev: ["الشهر السابق", ""], calNext: ["الشهر الجاي", ""], calToday: ["اليوم", "يرجعك لهالشهر."],
@@ -9980,7 +10006,7 @@
     [".bsteps", "bsteps"], [".bbrowse", "bbrowse"], [".bexpbtn, .bexp", "bexp"], [".bcard", "bcard"], [".bctl input[type=date]", "bstart"],
     [".brhythm, .bdays", "brhythm"], [".bmode, .bctl input[type=time]", "bmode"], [".bskip", "bskip"], [".bwhen", "bwhen"], [".bgrip, .bmove", "brow"],
     [".bgo, .bconfirm", "bgo"], [".bblocked", "bblocked"],
-    [".cancel-btn", "cancelBtn"], [".ztile, .zrow", "ztile"], [".zview", "zview"], [".zsort", "zsort"], ["#zFilter", "zfilter"], [".add-acc", "connectAcc"], ["#zAccounts .aud-z", "account"],
+    [".cancel-btn", "cancelBtn"], [".handled-btn", "zHandled"], [".ztile, .zrow", "ztile"], [".zview", "zview"], [".zsort", "zsort"], ["#zFilter", "zfilter"], [".add-acc", "connectAcc"], ["#zAccounts .aud-z", "account"],
     ["#zRefresh", "refresh"], ["#zBatch, #batchBtn", "batch"], ["#imgTop, #imgPreview", "image"], [".img-engine", "imgEngine"], [".img-newmodel", "imgNewModel"], [".img-modelcheck", "imgModelCheck"], [".img-cledit-btn", "clChange"], ["#ticker", "ticker"], [".post-to", "postTo"], [".ztile-play, .ztile.has-vid", "zplay"], [".ibx-ignore, .ibx-ignoreall", "ibxIgnore"], [".job-stop, .chat-stop", "jobStop"], [".chat-attach", "chatAttach"], [".heat-read", "heatRead"], [".pass-sum", "passSum"], ["#jobsPill, .jobs-panel", "jobs"], [".img-drop", "imgDrop"], [".img-model", "imgModel"],
     ["#listenPill", "listen"], ["#decisionPill", "decision"], ["#streakPill", "streak"], ["#noteTop, #noteTab", "note"], ["#cmdBtn", "search"],
     ["#drawerBtn", "menu"], [".topbar .brand", "brand"],

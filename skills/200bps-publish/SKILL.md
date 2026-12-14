@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok, Snapchat, Threads, X and YouTube through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.25.1
+version: 1.25.2
 ---
 
 # 200BPS Publish
@@ -460,6 +460,19 @@ python3 "$SKILL/bin/bps.py" cancel --draft PLAN_ID                    # a draft 
 - A local draft is moved to `.bps/trash`; the user's post folder is never touched.
 A `post_cancelled` request arrives through `watch`: confirm in one line.
 
+## A failed post the user already dealt with (Mark as handled)
+
+A post that failed, or went out on some networks only, keeps that status in Zernio for good, also after the
+user posted it again or decided to leave it. **✓ Mark as handled** (the post's window, or its row in Posts →
+List) stops it showing as needing attention: Posts and Plan show it calm (as published when one network has
+it live), Today and `bps.py today` leave it out. **↩ Needs attention again** puts it back.
+- It is a mark on this computer (`.bps/handled.json`, `lib/handled.py`). Nothing changes in Zernio, nothing is
+  published, retried or removed, and the failed network keeps its error text in the post's window.
+- From chat: `bps.py handled --post ZERNIO_POST_ID` (add `--undo` to put it back); `bps.py handled` lists them.
+- Use it when the user says a failure is dealt with ("it's already posted", "I don't want to see it"). First
+  say what failed and whether it is live elsewhere; never cancel or edit the post in Zernio to clear the mark
+  (cancelling a partly published post removes its record, and editing one is not needed for this).
+
 ## Step 3: dashboard
 
 ```bash
@@ -608,6 +621,17 @@ result text, so keep results short and concrete. A note marked read without
 done/failed shows as "Handled".
 A note that needs the user's decision first gets a normal `say --to … --expect`
 (or `--option`) question instead; finish it with done/failed after the answer.
+
+**Notes finish by themselves (1.25.2).** No note stays "working" after the work is done:
+- A question on a note (`say --to <note> --option/--expect`, no `--status`) marks it **asked**: it is the
+  user's turn, it shows "Waiting for your answer" and it is not a running job.
+- The user's answer arrives as a `reply` note. Finish **that** note with done/failed and the note the
+  question was about is finished with it, with the same result, all the way up a chain of questions
+  (`closedBy` says which note closed it). No need to close the first note by hand.
+- A plain answer to a note (`say --to <note> --text "…"`, no question, no status) is its result: the note is done.
+- The jobs meter puts right any note left open another way (`hitl.heal()`), so old ones clear on their own.
+So for every request: say what you're doing with `--status working` on long work, and finish the note you
+are answering. The rest follows.
 
 **Open a window ready for the user.** For anything public the user must finish (they type the word themselves), prepare it and send `bps.py say --text "…" --open '{"kind":"paste","post":"<Zernio id>","day":"YYYY-MM-DD","time":"HH:MM","nets":["instagram"]}'`: PIX's pop-up and chat get an **Open it** button that opens the Copy → Paste window filled in; the user checks it and types **go**. To show the user certain comments, label them (`inbox.label`) and send `--open '{"kind":"inbox","filter":"all","label":"🎁 Send gift"}'`: **Open it** shows the Inbox filtered to that label.
 

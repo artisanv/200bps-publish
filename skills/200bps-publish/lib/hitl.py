@@ -225,19 +225,102 @@ def note_status(nid: str, status: str, text: str = "") -> dict:
     if status not in STATUSES:
         raise ValueError("Status is received, working, done or failed.")
     p = state_dir() / "notes.jsonl"
+    msgs = {m["id"]: m for m in _messages()} if status in CLOSED else {}      # read before the notes lock: never two locks at once
     with _locked("notes"):
         rows, raw = _read_rows(p)
         hit = next((r for r in rows if r is not None and r.get("id") == nid), None)
         if not hit:
             raise ValueError(f"Unknown note: {nid}")
         hit["status"], hit["statusTs"] = status, int(time.time())
+        hit.pop("asked", None)
         if status == "working":
             hit["step"] = (text or "")[:300]
-        elif status in ("done", "failed"):
+        elif status in CLOSED:
             hit["result"] = (text or "")[:2000]
             hit.pop("step", None)
+            _close_above(rows, hit, msgs)
         _write_rows(p, rows, raw)
     return hit
+
+
+CLOSED = ("done", "failed")
+OVER = ("done", "failed", "stopped")
+
+
+def _close_above(rows: list, note: dict, msgs: dict) -> int:
+    """A finished note that was the user's answer to one of Claude's questions also finishes the note
+    that question was about, and so on up the chain. So the original request never stays "working"
+    after its follow-up was closed (it used to spin until someone closed it by hand)."""
+    by = {r["id"]: r for r in rows if r is not None}
+    n, cur, seen = 0, note, {note.get("id")}
+    while cur.get("status") in OVER:
+        a = cur.get("action") or {}
+        if a.get("type") != "reply":
+            break
+        up = by.get((msgs.get(a.get("to")) or {}).get("to") or "")
+        if not up or up["id"] in seen or up.get("status") in OVER:
+            break
+        seen.add(up["id"])
+        up.update(status=cur["status"], statusTs=int(time.time()), result=(cur.get("result") or "")[:2000], read=True, closedBy=cur["id"])
+        up.pop("step", None)
+        up.pop("asked", None)
+        cur, n = up, n + 1
+    return n
+
+
+def _note_asked(nid: str, mid: str) -> None:
+    """Claude answered a note with a question: it is the user's turn, so the note is "asked", not "working"."""
+    p = state_dir() / "notes.jsonl"
+    with _locked("notes"):
+        rows, raw = _read_rows(p)
+        hit = next((r for r in rows if r is not None and r.get("id") == nid), None)
+        if not hit or hit.get("status") in OVER:
+            return
+        hit.update(status="asked", statusTs=int(time.time()), asked=mid)
+        hit.pop("step", None)
+        _write_rows(p, rows, raw)
+
+
+def heal() -> int:
+    """Put right every note left open by mistake, whoever left it (an older version, or a reply sent
+    without a status): a note whose last message from Claude was a question is "asked" while the user
+    hasn't answered, and finished once the note carrying their answer is finished. Returns how many changed."""
+    asked: dict = {}
+    for m in _messages():
+        if m.get("to") and m.get("expect"):
+            asked[m["to"]] = m                        # the latest question about that note
+    if not asked:
+        return 0
+    p = state_dir() / "notes.jsonl"
+    changed = 0
+    with _locked("notes"):
+        rows, raw = _read_rows(p)
+        by = {r["id"]: r for r in rows if r is not None}
+        answer = {(r.get("action") or {}).get("to"): r for r in rows if r is not None and (r.get("action") or {}).get("type") == "reply"}
+        for _ in range(6):                            # a chain settles in a few passes
+            before = changed
+            for nid, q in asked.items():
+                n = by.get(nid)
+                if not n or n.get("status") in OVER:
+                    continue
+                if n.get("status") == "working" and (n.get("statusTs") or 0) > q["ts"]:
+                    continue                          # Claude went back to work on it after asking
+                rp = answer.get(q["id"])
+                if rp is not None and rp.get("status") in OVER:
+                    n.update(status=rp["status"], statusTs=int(time.time()), read=True, closedBy=rp["id"],
+                             result=(rp.get("result") or "")[:2000])
+                    n.pop("step", None)
+                    n.pop("asked", None)
+                    changed += 1
+                elif n.get("status") != "asked":
+                    n.update(status="asked", statusTs=int(time.time()), asked=q["id"])
+                    n.pop("step", None)
+                    changed += 1
+            if changed == before:
+                break
+        if changed:
+            _write_rows(p, rows, raw)
+    return changed
 
 
 def note_over(req: dict) -> bool:
@@ -259,6 +342,7 @@ def cancel_note(nid: str) -> dict:
             raise ValueError(f"Unknown note: {nid}")
         if hit.get("status") in ("done", "failed"):
             return hit
+        hit.pop("asked", None)
         hit.update(read=True, status="stopped", statusTs=int(time.time()), result="Stopped by you.")
         hit.pop("step", None)
         _write_rows(p, rows, raw)
@@ -316,7 +400,10 @@ def say(text: str, to: str = "", options: list | None = None, expect: bool = Fal
     """A message from Claude to the user (a reply to a note, a status, or a question that
     needs an answer). The dashboard pops it up; the user's reply comes back as a note.
     With status (and `to`), it also moves that note along: working shows the step
-    under the note without a pop-up; done / failed close it with this text."""
+    under the note without a pop-up; done / failed close it with this text.
+    Without a status, a note never stays open by mistake: a question (options / expect)
+    marks it "asked" (the user's turn), and a plain answer finishes it. Finishing the note
+    that carries the user's answer finishes the note the question was about too."""
     text = (text or "").strip()
     if not text:
         raise ValueError("Empty message.")
@@ -334,6 +421,16 @@ def say(text: str, to: str = "", options: list | None = None, expect: bool = Fal
     if status:
         m["status"] = status
     _append(_mpath(), m, "messages")
+    if to and not status:
+        try:
+            if m["expect"]:                            # a question: the user's turn, never a spinner
+                _note_asked(to, m["id"])
+            else:                                      # a plain answer to a note is its result: the note is finished
+                cur = next((r for r in notes(unread_only=False) if r.get("id") == to), None)
+                if cur and cur.get("status") not in OVER:
+                    note_status(to, "done", text)
+        except (OSError, ValueError):
+            pass
     return m
 
 
@@ -371,7 +468,7 @@ def thread(limit: int = 40) -> list[dict]:
     """The conversation, oldest first: your notes and Claude's messages."""
     mine = [{"id": n["id"], "ts": n["ts"], "from": "you", "text": n.get("text") or _describe(n.get("action") or {}),
              "read": n.get("read", False), "status": {"waiting": ""}.get(_shown_status(n), _shown_status(n)),
-             "statusTs": n.get("statusTs"), "step": n.get("step"), "result": n.get("result")}
+             "statusTs": n.get("statusTs"), "step": n.get("step"), "result": n.get("result"), "closedBy": n.get("closedBy")}
             for n in notes(unread_only=False)]
     theirs = [{**m, "from": "claude"} for m in _messages()]
     return sorted(mine + theirs, key=lambda r: r["ts"])[-limit:]
@@ -448,7 +545,7 @@ def watch(timeout: int = 3600, poll: float = 1.0) -> list[dict]:
             items = notes(unread_only=True)
         except (OSError, ValueError):     # never stop listening over one bad read
             items = []
-        items = [n for n in items if n.get("status") != "stopped"]
+        items = [n for n in items if n.get("status") not in OVER]      # stopped, or finished with its follow-up
         if items:
             hand(items)
             return items

@@ -1,8 +1,8 @@
 {
- "version": "1.25.1",
- "build": "2026-12-12T11:07Z",
- "date": "2026-12-12",
- "notes": "New: profile pictures in People, a person's page and Leads, for everyone Instagram shares one for (people who messaged you). Saved on your computer; the switch is in Settings → Preferences. Also new this week: top fans, Offers, weekly report, Hook library, Series planner, Threads, X and YouTube.",
- "notes_ar": "جديد: صور البروفايل في المتفاعلين وصفحة الشخص والمهتمين، لكل واحد انستقرام يعطي صورته (اللي راسلوك بالخاص). تنحفظ على جهازك، والزر في الإعدادات ← التفضيلات. والجديد هالأسبوع: أهم المتابعين، العروض، تقرير الأسبوع، مكتبة الهوكات، مخطط السلسلة، و Threads و X و YouTube.",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.1"
+ "version": "1.25.2",
+ "build": "2026-12-14T06:38Z",
+ "date": "2026-12-14",
+ "notes": "New in 1.25.2: notes finish by themselves (nothing stays \"working\" in Background jobs after the work is done; a note PIX answered with a question shows \"Waiting for your answer\"), and ✓ Mark as handled for a failed post you already dealt with.",
+ "notes_ar": "جديد في 1.25.2: الملاحظات تخلص بروحها (ما يبقى شي «قاعد يشتغل» في الشغل بالخلفية بعد ما خلص الشغل، والملاحظة اللي رد عليها PIX بسؤال تبيّن «ناطر ردّك»)، و✓ علّمه: خلّصته لبوست فشل وخلّصت موضوعه.",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.2"
 }

@@ -208,7 +208,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": True, **jobs.summary()})
         if u.path == "/api/zernio":
             z = summary.build(force="force" in q)
-            tag = f"z{z.get('_ts')}-{len(z.get('warnings') or [])}-{hash(json.dumps(z.get('networks'), sort_keys=True, default=str)) & 0xffffffff}"
+            import handled                      # failed posts the user marked as handled (a local mark)
+            hs = handled.signature()
+            if hs and z.get("zposts"):
+                z = {**z, "zposts": handled.annotate(z.get("zposts"))}
+            tag = (f"z{z.get('_ts')}-{len(z.get('warnings') or [])}-{hash(json.dumps(z.get('networks'), sort_keys=True, default=str)) & 0xffffffff}"
+                   f"-{hash(hs) & 0xffffffff if hs else 0}")
             if self._same(tag):
                 return
             return self._json(z, tag=tag)
@@ -596,6 +601,9 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 if data.get("op") == "copy":       # Paste a copied post on another day
                     import copypost
                     return self._json({"ok": True, **copypost.copy(data)})
+                if data.get("op") == "handled":    # a failed post the user already dealt with: a local mark, nothing changes in Zernio
+                    import handled
+                    return self._json({"ok": True, **handled.mark(str(data.get("postId", "")), data.get("on") is not False)})
                 if data.get("op") == "edit":
                     return self._json({"ok": True, **zedit.edit_caption(str(data.get("postId", "")), str(data.get("text", ""))[:5000], str(data.get("confirm", "")))})
                 raise ValueError("Unknown action.")

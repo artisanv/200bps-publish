@@ -224,6 +224,8 @@ def main() -> None:
     rc.add_argument("--unit", default="week", choices=["week", "month"]); rc.add_argument("--times", type=int, default=0); rc.add_argument("--confirm", action="store_true")
     rc.add_argument("--start", default="", help="first repost date (ISO); default today")
     cx = sub.add_parser("cancel"); cx.add_argument("--post"); cx.add_argument("--draft"); cx.add_argument("--confirm", action="store_true")
+    hd = sub.add_parser("handled", help="a failed post you already dealt with: stop showing it as needing attention (local mark)")
+    hd.add_argument("--post", default=""); hd.add_argument("--undo", action="store_true")
     im = sub.add_parser("image"); im.add_argument("action", choices=["gen", "models", "list", "set", "copy", "prompt", "claude", "project", "projects"])
     im.add_argument("--html", action="append", default=[], help="claude: one HTML design file per image (rendered at the shape's size)")
     im.add_argument("--refresh", action="store_true", help="models: ask OpenAI for the model list now")
@@ -575,6 +577,13 @@ def run(args) -> None:
             emit(recycle.enable(args.post, args.every, args.unit, args.times or None, vs, "go", via="chat", start=args.start))
         elif a == "off":
             emit(recycle.disable(args.post, via="chat"))
+    elif c == "handled":                       # a local mark: nothing changes in Zernio
+        import handled
+        from store import read_json, state_dir
+        if args.post:
+            emit({"ok": True, **handled.mark(args.post, not args.undo, via="chat")})
+        else:
+            emit({"ok": True, "handled": handled.listing((read_json(state_dir() / "cache.json", {}) or {}).get("zposts"))})
     elif c == "cancel":
         import cancel
         if args.draft:
