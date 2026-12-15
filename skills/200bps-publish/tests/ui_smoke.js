@@ -6,11 +6,24 @@
 // that a long list is drawn 40 at a time with "Show 40 more", and what "Ask PIX to draft replies" sends.
 const [url, out, pptr, chrome, mode] = process.argv.slice(2);
 const puppeteer = require(pptr);
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const fail = (e) => { console.log(JSON.stringify({ fatal: String(e && e.stack || e) })); process.exit(1); };
+// A browser that stops answering must not hold the run until the caller's time limit (seen on GitHub's Mac machines:
+// a different check each time, the same code green on the next run). Every pause notes where the check is; after
+// HANG ms without one the run says where it stopped ({hang, fatal}) and ends, and tests/helpers.py tries once more.
+const HANG = +process.env.BPS_SMOKE_HANG || 90000;
+const browsers = [];
+let last = { at: Date.now(), where: 'start' };
+const beat = (where) => { last = { at: Date.now(), where: where || ((new Error().stack || '').split('\n')[3] || '').trim().replace(/^at /, '').replace(/^.*[\\/]/, '').replace(/\)$/, '') }; };
+const kill = () => { for (const b of browsers) { try { b.process().kill('SIGKILL'); } catch (e) {} } };
+const say = (obj, code) => { setTimeout(() => process.exit(code), 4000); process.stdout.write(JSON.stringify(obj) + '\n', () => process.exit(code)); };
+const wait = (ms) => { beat(); return new Promise((r) => setTimeout(r, ms)); };
+const fail = (e) => { kill(); say({ fatal: String(e && e.stack || e) }, 1); };
+const launch = async () => { beat('starting the browser'); const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] }); browsers.push(b); beat('browser started'); return b; };
+// The report is printed even when the browser will not close: closing gets 8 seconds, then the browser is ended.
+const done = async (b, report) => { beat('closing the browser'); await Promise.race([b.close().catch(() => {}), new Promise((r) => setTimeout(r, 8000))]); kill(); say(report, 0); };
+setInterval(() => { const idle = Date.now() - last.at; if (idle > HANG) { kill(); say({ hang: true, fatal: `the browser stopped answering: ${Math.round(idle / 1000)} s with no step after ${last.where}` }, 3); } }, 1000).unref();
 
 async function replies() {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], views: [] };
   for (const [w, h, theme, lang] of [[1400, 900, 'dark', 'en'], [390, 820, 'light', 'ar'], [390, 820, 'dark', 'en'], [1400, 900, 'light', 'ar']]) {
     const p = await b.newPage(); await p.setViewport({ width: w, height: h });
@@ -100,14 +113,13 @@ async function replies() {
     report.views.push({ tag, lang, waiting, ...v });
     await p.close();
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 }
 
 // mode "sort": the Posts tab in English and Arabic: the order of the posts for 📅 Post date and 🆕 Date created,
 // newest and oldest first, the date each card shows, and that the choice is remembered after a reload.
 async function sortCheck() {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], views: [] };
   for (const [w, h, lang] of [[1400, 900, 'en'], [390, 820, 'ar']]) {
     const p = await b.newPage(); await p.setViewport({ width: w, height: h });
@@ -147,15 +159,14 @@ async function sortCheck() {
     report.views.push(v);
     await p.close();
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 }
 
 // mode "v124": Posts → Profile (the grid, one post's conversation, a reply, a comment of your own, a like),
 // Inbox → Interactions (messages, mentions and comments in one list, Check now, answering a mention) and the
 // Messages list (a number only where the other person wrote last; long names never run under the time).
 async function v124() {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], views: [] };
   const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(300); } return false; };
   for (const [w, h, lang] of [[1400, 900, 'en'], [390, 820, 'ar']]) {
@@ -242,14 +253,13 @@ async function v124() {
     await p.close();
     report.views.push(v);
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 }
 
 // mode "v125": Today (the first tab: what needs you, the next 7 days), Simple / Pro, Inbox → Leads (filters, CSV)
 // and point-and-fix (Point at something + click, and a drag from PIX), in English and Arabic, desktop and phone.
 async function v125() {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], views: [] };
   const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
   for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
@@ -363,8 +373,7 @@ async function v125() {
     report.views.push(v);
     await p.close();
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 }
 
 // mode "people": Inbox → People (who left a trace, their Instagram id, the posts they touched), English desktop
@@ -372,7 +381,7 @@ async function v125() {
 // "extras": the windows added on 2026-12-12 (top fans, a person's page, thank-you drafts, offers, why it worked,
 // hook library, series planner, weekly report, three more networks). English desktop dark + Arabic phone light.
 async function extras() {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], views: [] };
   const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(200); } return false; };
   for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
@@ -478,12 +487,11 @@ async function extras() {
     report.views.push(v);
     await p.close();
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 }
 
 async function people() {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], views: [] };
   const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
   for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
@@ -555,13 +563,12 @@ async function people() {
     report.views.push(v);
     await p.close();
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 }
 
 // mode "avatars": profile pictures in People, a person's page and Leads (saved pictures; the letter when there is none)
 async function avatars() {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], views: [] };
   const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
   for (const [w, h, lang, theme] of [[1400, 900, 'en', 'dark'], [390, 820, 'ar', 'light']]) {
@@ -616,8 +623,7 @@ async function avatars() {
     report.views.push(v);
     await p.close();
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 }
 
 if (mode === 'replies') replies().catch(fail);
@@ -628,7 +634,7 @@ else if (mode === 'people') people().catch(fail);
 else if (mode === 'avatars') avatars().catch(fail);
 else if (mode === 'extras') extras().catch(fail);
 else (async () => {
-  const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] });
+  const b = await launch();
   const report = { errors: [], tabs: [], overflow: [], chat: null };
   for (const [w, h, theme] of [[1400, 900, 'dark'], [390, 820, 'light']]) {
     const p = await b.newPage(); await p.setViewport({ width: w, height: h });
@@ -657,6 +663,5 @@ else (async () => {
     if (w === 1400) report.chat = chat;
     await p.close();
   }
-  await b.close();
-  console.log(JSON.stringify(report));
+  await done(b, report);
 })().catch(fail);

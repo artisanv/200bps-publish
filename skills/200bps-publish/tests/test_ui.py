@@ -2,15 +2,18 @@
 Set BPS_PUPPETEER to the puppeteer-core folder if it isn't found automatically."""
 from __future__ import annotations
 
+import io
 import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
 
+import helpers
 from helpers import CAPTION, HERE, IG, LI
 from test_server import DashboardBase
 
@@ -54,8 +57,7 @@ class Browser(DashboardBase):
         for i in range(25):
             self.bps("say", "--text", f"message {i} " + "طويلة " * 20)
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
-        r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome()],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        r = helpers.smoke(self.url, out, _pptr(), _chrome(), timeout=300)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertGreaterEqual(len(rep["tabs"]), 4, rep)
@@ -118,8 +120,7 @@ class Browser(DashboardBase):
         self.fz.dms = {"dm-1": [msg("dm-1", "outgoing", "هلا!", 3), msg("dm-1", "incoming", "<img src=x onerror=window.__bpsInjected=1> وين الرابط؟", 1)],
                        "dm-2": [msg("dm-2", "incoming", "thanks", 30)]}
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
-        r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "replies"],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        r = helpers.smoke(self.url, out, _pptr(), _chrome(), "replies", timeout=300)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))
@@ -212,8 +213,8 @@ class Browser(DashboardBase):
         self.assertTrue(local and all(isinstance(p.get("created"), int) for p in local), "plans carry the date they were made")
         lids = ["local:" + p["id"] for p in sorted(local, key=lambda p: p["created"])]
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
-        r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "sort"],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        r = helpers.smoke(self.url, out, _pptr(), _chrome(), "sort", timeout=300,       # a second try starts from "failed" again
+                          before_retry=lambda: self.post("/api/zpost", {"op": "handled", "postId": "zF", "on": False}))
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))
@@ -280,8 +281,7 @@ class Browser(DashboardBase):
                              "permalink": "https://www.linkedin.com/feed/update/x", "publishedAt": ago(26)}]
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
         try:
-            r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "v124"],
-                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=420)
+            r = helpers.smoke(self.url, out, _pptr(), _chrome(), "v124", timeout=420)
         finally:
             self.fz.rate = None
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
@@ -320,6 +320,93 @@ class Browser(DashboardBase):
         self.assertEqual([c["body"] for c in self.fz.sent("POST", "/inbox/mentions/reply")],
                          [{"accountId": IG, "mediaId": "vmed1", "commentId": "vcm1", "message": "Thanks for the mention"}])
         self.assertEqual(self.fz.sent("POST", "/inbox/conversations/v-9/read"), [], "looking at the list sent a Seen receipt")
+
+
+class ASilentBrowserIsTriedOnceMore(unittest.TestCase):
+    """GitHub's Mac machines sometimes give a browser that stops answering: the run then sat until its time limit
+    and failed a check that was fine. helpers.smoke tries such a run once more, and only such a run."""
+
+    def _runs(self, answers):
+        calls, real = [], helpers.subprocess.run
+
+        def fake(cmd, **kw):
+            calls.append(cmd)
+            a = answers[len(calls) - 1]
+            if a == "timeout":
+                raise subprocess.TimeoutExpired(cmd, kw.get("timeout"))
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(a) + "\n", stderr="")
+        helpers.subprocess.run = fake
+        self.addCleanup(setattr, helpers.subprocess, "run", real)
+        quiet, err = io.StringIO(), sys.stderr          # the "trying once more" line belongs to real runs only
+        sys.stderr = quiet
+        self.addCleanup(setattr, sys, "stderr", err)
+        return calls
+
+    def test_a_hang_is_tried_again_and_the_second_answer_counts(self):
+        calls, reset = self._runs([{"hang": True, "fatal": "the browser stopped answering"}, {"errors": [], "views": [1]}]), []
+        r = helpers.smoke("http://x/", "out", "pptr", "chrome", "sort", before_retry=lambda: reset.append(1))
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(reset, [1], "what the first try changed is put back before the second")
+        self.assertEqual(json.loads(r.stdout)["views"], [1])
+        self.assertEqual(calls[0][-1], "sort")
+
+    def test_passing_the_time_limit_is_tried_again_once(self):
+        calls = self._runs(["timeout", {"errors": []}])
+        self.assertEqual(json.loads(helpers.smoke("http://x/", "out", "pptr", "chrome").stdout), {"errors": []})
+        self.assertEqual(len(calls), 2)
+        calls = self._runs(["timeout", "timeout", {"errors": []}])
+        with self.assertRaises(subprocess.TimeoutExpired):
+            helpers.smoke("http://x/", "out", "pptr", "chrome")
+        self.assertEqual(len(calls), 2, "two tries, never a third")
+
+    def test_a_real_problem_is_never_tried_again(self):
+        for answer in ({"errors": ["1400px en: x is not defined"]}, {"fatal": "TypeError: null"}):
+            calls = self._runs([answer, {"errors": []}])
+            self.assertEqual(json.loads(helpers.smoke("http://x/", "out", "pptr", "chrome", "people").stdout), answer)
+            self.assertEqual(len(calls), 1, answer)
+        calls = self._runs([{"hang": True, "fatal": "a"}, {"hang": True, "fatal": "b"}, {"errors": []}])
+        self.assertEqual(json.loads(helpers.smoke("http://x/", "out", "pptr", "chrome").stdout)["fatal"], "b", "a second hang is the answer")
+        self.assertEqual(len(calls), 2)
+
+
+@unittest.skipIf(os.environ.get("BPS_SKIP_UI"), "browser check skipped (--quick)")
+@unittest.skipUnless(shutil.which("node") and _pptr() and _chrome(), "browser check needs Node + puppeteer-core + Chrome")
+class ASilentPage(unittest.TestCase):
+    def test_the_check_says_where_it_stopped_instead_of_waiting_for_the_limit(self):
+        import socket
+        import threading
+        srv = socket.socket()
+        srv.bind(("127.0.0.1", 0))
+        srv.listen(8)
+        held, stop = [], threading.Event()
+
+        def hold():                                 # takes every connection and never answers
+            srv.settimeout(0.3)
+            while not stop.is_set():
+                try:
+                    held.append(srv.accept()[0])
+                except OSError:
+                    pass
+        t = threading.Thread(target=hold, daemon=True)
+        t.start()
+        try:
+            t0 = time.time()
+            r = subprocess.run(["node", str(HERE / "ui_smoke.js"), f"http://127.0.0.1:{srv.getsockname()[1]}/", tempfile.mkdtemp(prefix="bps-ui-"),
+                                _pptr(), _chrome(), "sort"], env={**os.environ, "BPS_SMOKE_HANG": "4000"},
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+            took = time.time() - t0
+        finally:
+            stop.set()
+            t.join(2)
+            for c in held:
+                c.close()
+            srv.close()
+        rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
+        self.assertTrue(rep.get("hang"), rep)
+        self.assertIn("stopped answering", rep["fatal"])
+        self.assertIn("after browser started", rep["fatal"], "it names the step it stopped after")
+        self.assertEqual(r.returncode, 3)
+        self.assertLess(took, 60, "it ended by itself, long before the caller's limit")
 
 
 if __name__ == "__main__":

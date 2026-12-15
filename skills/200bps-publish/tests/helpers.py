@@ -35,6 +35,36 @@ def have(cmd: str) -> bool:
     return shutil.which(cmd) is not None
 
 
+def smoke(url: str, out, pptr: str, chrome: str, mode: str | None = None, timeout: int = 300, before_retry=None):
+    """Run tests/ui_smoke.js (the browser checks) and return the finished process.
+
+    Now and then a test machine gives a browser that stops answering (GitHub's Mac machines: a different check each
+    time, the same code green on the next run). ui_smoke.js reports that as {"hang": true, "fatal": where}; such a
+    run, or one that passes the time limit, is tried once more, after `before_retry()` has put back what the first
+    try may have changed. A report with errors is never tried again: only a browser that went silent is.
+    """
+    cmd = ["node", str(HERE / "ui_smoke.js"), url, str(out), pptr, chrome] + ([mode] if mode else [])
+    for attempt in (1, 2):
+        why = ""
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        except subprocess.TimeoutExpired:
+            if attempt == 2:
+                raise
+            why = f"no answer in {timeout} s"
+        else:
+            try:
+                rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1])
+            except ValueError:
+                rep = {}
+            if not (attempt == 1 and isinstance(rep, dict) and rep.get("hang")):
+                return r
+            why = str(rep.get("fatal"))
+        print(f"\nui_smoke {mode or 'tabs'}: {why}; trying once more", file=sys.stderr, flush=True)
+        if before_retry:
+            before_retry()
+
+
 class Workspace(unittest.TestCase):
     """A fresh workspace + fake Zernio per test class."""
 

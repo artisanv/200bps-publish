@@ -12,6 +12,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import helpers
 from helpers import CAPTION, HERE, IG
 from test_server import DashboardBase
 from test_v123 import Here, fresh, iso
@@ -276,8 +277,7 @@ class Browser(DashboardBase):
         self.bps("analyze", str(d), "--platforms", "instagram")
         self.bps("schedule", (datetime.now(timezone.utc) + timedelta(days=3)).strftime("%Y-%m-%dT10:00:00Z"))
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
-        r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "v125"],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=420)
+        r = helpers.smoke(self.url, out, _pptr(), _chrome(), "v125", timeout=420)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1] or "{}")
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))

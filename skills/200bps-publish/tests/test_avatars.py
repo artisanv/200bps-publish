@@ -14,6 +14,7 @@ import time
 import unittest
 from pathlib import Path
 
+import helpers
 from helpers import HERE, IG, JPEG
 from test_people import _chrome, _pptr, keep_threads, seed
 from test_server import DashboardBase
@@ -210,8 +211,7 @@ class Browser(DashboardBase):
         put_picture(self.ws, "900111")
         put_picture(self.ws, "900222", b"\xff\xd8\xff broken")          # omar: a file the browser cannot draw
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
-        r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "avatars"],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        r = helpers.smoke(self.url, out, _pptr(), _chrome(), "avatars", timeout=300)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1] or "{}")
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))

@@ -13,6 +13,7 @@ import time
 import unittest
 from pathlib import Path
 
+import helpers
 from helpers import HERE, IG
 from test_people import PIX, cm, keep_threads, seed
 from test_server import DashboardBase
@@ -496,8 +497,7 @@ class Browser(DashboardBase):
                                                                          {"title": "Tools first", "hook": "Tools before prompts"}]}), encoding="utf-8")
         self.bps("series", "save", "--file", str(f))
         out = Path(os.environ.get("BPS_UI_SHOTS") or tempfile.mkdtemp(prefix="bps-ui-"))
-        r = subprocess.run(["node", str(HERE / "ui_smoke.js"), self.url, str(out), _pptr(), _chrome(), "extras"],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=420)
+        r = helpers.smoke(self.url, out, _pptr(), _chrome(), "extras", timeout=420)
         rep = json.loads((r.stdout.strip().splitlines() or ["{}"])[-1] or "{}")
         self.assertNotIn("fatal", rep, rep.get("fatal"))
         self.assertEqual(rep["errors"], [], "\n".join(rep["errors"]))
