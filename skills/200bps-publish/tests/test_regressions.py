@@ -1188,6 +1188,47 @@ class CoverAndSlotFixes(Workspace):
         self.assertEqual(js.count("onclick: () => assignFolder(folder, err, act, p)"), 2)        # heatmap slot + calendar day
         self.assertNotIn('act({ action: "assign", folder: folder.value }', js)
 
+    def test_56_pix_opens_paste_as_a_normal_reel_with_the_gift(self):
+        """2026-12-15: PIX's ready Paste window could not say "normal Reel" or tick the gift, so a copy the user asked
+        for as a regular Reel with its gift could only be made as a Trial Reel without one."""
+        os.environ["BPS_WORKSPACE"] = str(self.ws)
+        hitl = fresh("hitl")
+        m = hitl.say("Ready", None, [], False, None, {"kind": "paste", "post": "p1", "day": "2026-12-24", "time": "18:00",
+                                                    "nets": ["instagram"], "noTrial": True, "gift": True, "x": 1})
+        self.assertEqual(m["open"], {"kind": "paste", "post": "p1", "day": "2026-12-24", "time": "18:00",
+                                     "nets": ["instagram"], "noTrial": True, "gift": True})
+        plain = hitl.say("Ready", None, [], False, None, {"kind": "paste", "post": "p1"})
+        self.assertNotIn("gift", plain["open"]); self.assertNotIn("noTrial", plain["open"])
+        js = (Path(hitl.__file__).parent.parent / "ui" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("noTrial: !!o.noTrial, gift: !!o.gift", js)
+        self.assertIn("giftCb.checked = !!(gift && opts.gift)", js, "the gift box is ticked only when asked, never by default")
+
+    def test_57_an_upload_tries_again_when_the_storage_answers_502(self):
+        """2026-12-15: publishing a Reel failed with "502 upload_failed": Zernio's file storage was out for a few seconds
+        and the upload was tried once. It is now tried 3 times (a new upload address each time); a refusal (403) is not."""
+        os.environ["BPS_WORKSPACE"] = str(self.ws)
+        zernio = fresh("zernio")
+        zernio.UPLOAD_WAIT = 0
+        f = self.ws / "reel-retry.mp4"
+        f.write_bytes(b"\x00" * 64)
+        z = zernio.Zernio()
+        puts = lambda: len([c for c in self.fz.calls if c["method"] == "PUT" and c["path"].startswith("/_upload/")])
+        n = puts()
+        self.fz.upload_fails = [502, 503]
+        self.assertTrue(z.upload(f).endswith("/reel-retry.mp4"))
+        self.assertEqual(puts() - n, 3, "two outages, then it went through")
+        n = puts()
+        self.fz.upload_fails = [502, 502, 502, 502]
+        with self.assertRaises(zernio.ZernioError) as e:
+            z.upload(f)
+        self.assertEqual((e.exception.status, puts() - n), (502, 3), "3 tries, then the real error")
+        n = puts()
+        self.fz.upload_fails = [403]
+        with self.assertRaises(zernio.ZernioError):
+            z.upload(f)
+        self.assertEqual(puts() - n, 1, "a refusal is not tried again")
+        self.fz.upload_fails = []
+
 
 class ImageViewerInApp(unittest.TestCase):
     def test_18_images_open_inside_publish(self):

@@ -2883,7 +2883,7 @@
       if (!r) { toast(t("pxOpenGone")); return; }
       state.clip = { row: r, at: r.scheduledFor || (r.platforms || []).map((p) => p.publishedAt).filter(Boolean)[0] || null };
       renderClipBar(); go("plan");
-      openPaste(o.day || localDay(), o.time || null, { nets: o.nets });
+      openPaste(o.day || localDay(), o.time || null, { nets: o.nets, noTrial: !!o.noTrial, gift: !!o.gift });
     }
     if (o.kind === "inbox") {          // the Inbox, filtered to what PIX picked (e.g. the label "🎁 Send gift")
       state.ibx.filter = ["all", "waiting", "done"].includes(o.filter) ? o.filter : "all";
@@ -4421,7 +4421,7 @@
       let draft = false;
       // the source post's DM gift (opt-in: unticked until the user ticks it)
       const gift = local ? null : ((state.z || {}).automations || []).find((a) => a.active !== false && (a.zPostId === r.id || a.postId === r.id));
-      const giftCb = el("input", { type: "checkbox" });
+      const giftCb = el("input", { type: "checkbox" }); giftCb.checked = !!(gift && opts.gift);   // ticked only when the user asked PIX for the gift too; they still see it and type go
       const giftRow = gift ? el("label", { class: "tg-acc cp-gift" }, giftCb,
         el("span", {}, "🎁 " + t("cpGift").replace("{k}", (gift.keywords || [])[0] || ""))) : null;
       const word = el("input", { type: "text", class: "typed", placeholder: "go", autocomplete: "off", spellcheck: "false" });

@@ -45,6 +45,7 @@ class FakeZernio:
         self.mentions: list[dict] = []                       # GET /inbox/mentions
         self.no_likes: bool = False                          # True: an Instagram Login connection (likes answer 400)
         self.uploads: dict[str, int] = {}
+        self.upload_fails: list[int] = []                    # the next uploads (PUT) answer these codes, one each (a storage outage)
         self.lock = threading.Lock()
         self.fail_next: dict[str, tuple[int, dict]] = {}     # "POST /posts" -> (status, body)
         fz = self
@@ -136,6 +137,8 @@ class FakeZernio:
             mid = _oid()
             return 200, {"uploadUrl": f"{self.base}/_upload/{mid}", "publicUrl": f"https://media.example/{mid}/{body.get('filename')}"}
         if parts[:1] == ["_upload"] and m == "PUT":
+            if self.upload_fails:
+                return self.upload_fails.pop(0), {"error": "error code: 502"}
             self.uploads[parts[1]] = (body or {}).get("_bytes", 0)
             return 200, {}
         if path == "/tools/validate/post":

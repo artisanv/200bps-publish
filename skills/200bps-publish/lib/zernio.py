@@ -21,6 +21,11 @@ from store import load_env
 DEFAULT_BASE = "https://zernio.com/api/v1"
 
 
+UPLOAD_TRIES = 3                      # a media upload is tried this many times when the file storage has a short outage
+UPLOAD_RETRY = (500, 502, 503, 504)
+UPLOAD_WAIT = 2.0                     # seconds before the 2nd try; twice that before the 3rd
+
+
 class ZernioError(Exception):
     def __init__(self, status: int, body: dict | str):
         self.status = status
@@ -203,16 +208,29 @@ class Zernio:
         ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
         if path.suffix.lower() == ".mov":
             ctype = "video/quicktime"
-        size = path.stat().st_size
-        pre = self._req("POST", "/media/presign", body={"filename": path.name, "contentType": ctype, "size": size})
-        with open(path, "rb") as f:
-            req = urllib.request.Request(pre["uploadUrl"], data=f.read(), method="PUT",
-                                         headers={"Content-Type": ctype})
-        try:
-            urllib.request.urlopen(req, timeout=600).read()
-        except urllib.error.HTTPError as e:
-            raise ZernioError(e.code, {"code": "upload_failed", "error": e.read().decode(errors="replace")[:300]}) from None
-        return pre["publicUrl"]
+        data = path.read_bytes()
+        for attempt in range(UPLOAD_TRIES):
+            last = attempt == UPLOAD_TRIES - 1
+            # a new upload address for every try: the file storage answers 502/503/504 for a few seconds now and then
+            pre = self._req("POST", "/media/presign", body={"filename": path.name, "contentType": ctype, "size": len(data)})
+            req = urllib.request.Request(pre["uploadUrl"], data=data, method="PUT", headers={"Content-Type": ctype})
+            try:
+                urllib.request.urlopen(req, timeout=600).read()
+                return pre["publicUrl"]
+            except urllib.error.HTTPError as e:
+                why = e.read().decode(errors="replace")[:300]
+                e.close()
+                if e.code in UPLOAD_RETRY and not last:
+                    STATS["retries"] += 1
+                    time.sleep(UPLOAD_WAIT * (attempt + 1))
+                    continue
+                raise ZernioError(e.code, {"code": "upload_failed", "error": why}) from None
+            except urllib.error.URLError as e:                    # the connection dropped (a timeout is not tried again)
+                if not isinstance(e.reason, TimeoutError) and not last:
+                    STATS["retries"] += 1
+                    time.sleep(UPLOAD_WAIT * (attempt + 1))
+                    continue
+                raise ZernioError(0, {"code": "upload_failed", "error": str(e.reason)[:300]}) from None
 
     # ---------------- posts ----------------
     def validate_post(self, body: dict):

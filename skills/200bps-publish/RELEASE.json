@@ -1,8 +1,8 @@
 {
  "version": "2.0.0",
- "build": "2026-12-15T18:41Z",
+ "build": "2026-12-15T20:45Z",
  "date": "2026-12-15",
- "notes": "New in 2.0.0: a completely new look (side menu, Today as a sentence, the week as cards), six colour sets easy on the eye, a new splash, the PIX line that acts on the post, comment or person you point at, IDs on everything, likes and Story numbers in People, the weekly report inside the dashboard, and 5 new hooks on a topic.",
- "notes_ar": "جديد في 2.0.0: شكل جديد بالكامل (قائمة جانبية، «اليوم» كجملة، الأسبوع ككروت)، ست مجموعات ألوان مريحة للعين، شاشة بداية يديدة، خط PIX يشتغل على البوست أو التعليق أو الشخص اللي تأشّر عليه، الـ ID على كل شي، اللايكات وأرقام الستوري بالمتفاعلين، تقرير الأسبوع داخل الداشبورد، و5 هوكات يديدة عن أي موضوع.",
+ "notes": "Fixes: uploads try again on a short Zernio storage outage (502); PIX's ready Paste window can say normal Reel and carry the gift.",
+ "notes_ar": "إصلاحات: رفع الملفات يعيد المحاولة عند انقطاع قصير في تخزين Zernio (502)؛ ونافذة اللصق الجاهزة من PIX تقدر تكون Reel عادي ومعها الهدية.",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.0"
 }

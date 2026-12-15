@@ -152,7 +152,7 @@ def main() -> None:
     sy = sub.add_parser("say", help="message the user in the dashboard (pop-up they can answer)")
     sy.add_argument("--text", required=True); sy.add_argument("--to", default="", help="the note id this answers")
     sy.add_argument("--option", action="append", default=[]); sy.add_argument("--expect", action="store_true", help="needs an answer")
-    sy.add_argument("--open", default="", help='JSON: a dashboard window to open ready, e.g. {"kind":"paste","post":ID,"day":"2026-11-27","time":"11:00","nets":["instagram"]}')
+    sy.add_argument("--open", default="", help='JSON: a dashboard window to open ready, e.g. {"kind":"paste","post":ID,"day":"2026-11-27","time":"11:00","nets":["instagram"]}; add "noTrial":true (a Trial Reel copied as a normal Reel) or "gift":true (the gift box ticked)')
     sy.add_argument("--status", default="", choices=["", "working", "done", "failed"],
                     help="with --to: working = show this step under the note (no pop-up); done/failed = close it with this text")
     sub.add_parser("thread")
