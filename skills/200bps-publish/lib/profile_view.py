@@ -137,7 +137,7 @@ def _node(c: dict, by_id: dict) -> dict:
     row = by_id.get(c.get("id")) or {}
     f = {**(c.get("from") or {}), **{k: v for k, v in (row.get("from") or {}).items() if v not in (None, "")}}
     pick = lambda k: row.get(k) if row.get(k) is not None else c.get(k)
-    return {"id": c.get("id"), "author": f.get("username") or f.get("name"), "picture": f.get("picture") or f.get("profilePicture"),
+    return {"id": c.get("id"), "author": f.get("username") or f.get("name"), "authorId": f.get("id"), "picture": f.get("picture") or f.get("profilePicture"),
             "mine": bool(f.get("isOwner") or (c.get("from") or {}).get("isOwner")), "text": pick("message") or "", "at": pick("createdTime"),
             "likes": pick("likeCount") or 0, "liked": bool(pick("isLiked")), "hidden": bool(pick("isHidden")),
             "can": {k: bool(pick("can" + k.capitalize()) if pick("can" + k.capitalize()) is not None else True) for k in ("reply", "delete", "hide")}}

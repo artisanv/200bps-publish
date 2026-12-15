@@ -11,6 +11,7 @@
       if (v == null || v === false) continue;
       if (k === "class") n.className = v;
       else if (k === "html") n.innerHTML = v;
+      else if (k === "thing") { n._thing = v; n.setAttribute("data-thing", v.kind); }      // what this element IS, for the PIX line
       else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
       else n.setAttribute(k, v === true ? "" : v);
     }
@@ -156,6 +157,10 @@
       confHint: "Confidence: High = 5+ posts, Medium = 3-4, Low = fewer than 3", audClocks: "Your audience's clocks", bestLocal: "Best slot in their time:",
       audOk: "{p}% of your audience shares your clock.", evPosts: "Based on {n} of your posts", vsAvg: "vs your average", localFor: "Their local time:",
       tabPlan: "Plan", planHint: "Click a day or an hour to schedule, move or plan a post.", settings: "Settings", close: "Close", prefs: "Preferences",
+      sideTools: "Tools", tdyNextLbl: "Next post", tdyInD: "in {d} days", tdyInH: "{h} h {m} min", tdyInM: "{m} min",
+      themeSet: "Colours", palDark: "dark", palLight: "light", pal_graphite: "Graphite", pal_ink: "Ink", pal_olive: "Olive night", pal_paper: "Paper", pal_mist: "Mist", pal_sand: "Sand",
+      pal_graphite_tip: "Neutral warm grey: the calmest dark", pal_ink_tip: "Dark with a hint of deep blue", pal_olive_tip: "Dark with a hint of green from the brand lime",
+      pal_paper_tip: "Warm off-white with white cards", pal_mist_tip: "Cool soft grey", pal_sand_tip: "Warmer cream: the softest in a bright room",
       language: "Language", timeFormat: "Time format", theme: "Theme", version: "Version", cmdShort: "Search", navigate: "navigate", run: "run",
       jTitle: "Your post's path", jCheck: "Check", jCover: "Cover", jTime: "Time", jGift: "Gift", jGo: "Go", jToFix: "to fix", jAllGood: "all good",
       jSet: "set", jNeeded: "needed", jPick: "pick a time", jOptional: "optional", jScheduled: "scheduled", jTypeGo: "type go", jLast: "last step",
@@ -324,14 +329,17 @@
       wf_gift: "A DM gift on the post: {a}% of the best, {b}% of the weakest", wf_hookLen: "First line length: {a} characters in the best, {b} in the weakest", wf_capLen: "Caption length: {a} characters in the best, {b} in the weakest",
       wf_hashtags: "Hashtags: {a} in the best, {b} in the weakest", wf_kind: "Type: the best are mostly {a}, the weakest mostly {b}", wf_weekday: "Day: the best went out mostly on {a}, the weakest on {b}", wf_hour: "Hour: the best went out mostly at {a}, the weakest at {b}",
       hkHint: "Your own first lines, best first. “+80%” means views against your middle post on that network. One post is one result, not a rule.", hkCopy: "Copy", hkCopied: "Copied", hkKeep: "Keep", hkKeptOk: "Kept",
-      hkUse: "New post with it", hkLike: "✨ 5 like this", hkAsked: "PIX is writing 5 hooks. They land under Kept hooks.", hkMine: "Kept hooks", hkAddPh: "Add a hook of your own", hkAddBtn: "Add", hkNone: "No published posts with views yet.",
+      hkUse: "New post with it", hkLike: "✨ 5 like this", hkAsked: "PIX is writing 5 hooks. They land under Kept hooks.", hkMine: "Kept hooks", hkGen: "Write new hooks", hkGenPh: "A topic (optional), e.g. Claude Code skills", hkGenBtn: "✨ Write 5 new hooks",
+      hkHow: "The list below is not generated: each line is the first line of one of your published posts, ranked by its views. New hooks are written by PIX in the style of your best ones and land under Kept hooks.",
+      hkIdea: "To idea bank", hkIdeaIn: "In idea bank", hkIdeaOk: "Added to the idea bank (Growth → Idea bank)", hkIdeaHave: "Already in the idea bank", hkAddPh: "Add a hook of your own", hkAddBtn: "Add", hkNone: "No published posts with views yet.",
       hkSrc_pix: "from PIX", hkSrc_me: "yours", hkSrc_post: "from a post", hkUses: "used {n}×", hkViews: "{n} views", hkDrop: "Remove", hkVs: "vs your usual", hkNoKept: "Nothing kept yet. Press Keep on a line, or add your own.",
       srBest: "one of your best hours", srHint: "One idea, several posts, each with a suggested day and hour (★ = one of your own best hours; without enough results it is a plain 8 PM). It is a plan: nothing is scheduled until you make each post and type go.", srIdea: "The idea", srIdeaPh: "e.g. 5 mistakes beginners make with AI agents",
       srCount: "Posts", srEvery: "Rhythm", srEvery1: "Every day", srEvery2: "Every 2 days", srEvery3: "Every 3 days", srEvery7: "Once a week", srStart: "From", srAsk: "✨ Ask PIX to plan it",
       srAsked: "PIX is planning {n} posts. The series appears here when it is ready.", srNone: "No series yet. Write an idea above.", srPart: "Part {n}", srStartPost: "＋ Start this post",
       srSt_todo: "To do", srSt_drafted: "Drafted", srSt_posted: "Posted", srSt_skipped: "Skipped", srDrop: "Delete this series", srSure: "Click again to delete", srYours: "Your series",
-      wkHint: "The last 7 days on one page: followers, posts, views, people, next week, and what your best posts share. Made on this computer from what the dashboard already has.",
+      wkHint: "The last 7 days on one page: followers, posts, views, people, next week, and what your best posts share. Made on this computer from what the dashboard already has. It opens right here, and earlier weeks stay in the list.",
       wkMake: "Make this week's report", wkMaking: "Making it…", wkPdf: "Open the PDF ↗", wkHtml: "Open the page ↗", wkNoPdf: "No PDF this time: {why}", wkSaved: "Saved on this computer: {f}", wkLang: "Language",
+      wkAgain: "Make it again", wkEarlier: "Earlier reports", wkWeekTo: "Week to {d}", wkDl: "Download the PDF", wkTab: "Open in a new tab ↗", wkFull: "Full screen", wkZoom: "Real size", wkNone: "No report in this language yet. Press the button to make this week's: it opens right here.",
       tdyFans1: "A top fan is waiting for your reply", tdyFansN: "{n} top fans are waiting for your reply", tdyFansOpen: "See who",
       nsThTopic: "Topic (one tag)", nsThTopicPh: "e.g. AI", nsThHint: "Threads shows one topic per post. Up to 500 characters; text-only posts are fine.",
       nsX: "X (Twitter)", nsXReply: "Who can reply", nsXR_all: "Everyone", nsXR_following: "People you follow", nsXR_mentioned: "Only people you mention", nsXR_verified: "Verified accounts", nsXR_subscribers: "Subscribers",
@@ -349,16 +357,21 @@
       ppNote: "Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. This is everyone who did something you can see: a comment, a reply, a gift request, a DM thread or a mention, with the posts they did it on. It stays on this computer.",
       ppFunnel: "{a} people · {b} comments · {c} on 2+ posts · {d} follow you",
       ppAll: "All", ppRepeat: "On 2+ posts", ppNew: "New this week", ppFollows: "Follow you", ppDm: "In your DMs", ppGift: "Asked for a gift",
-      ppWatch: "What people watch", ppWatchHint: "Views of each post, and how many of those viewers you know by name. Click a post to see them.",
+      ppWatch: "What people watch", ppWatchHint: "Views 👁 and likes ♥ of each post (counts: no network says who), and how many people 👥 you know by name. Click a post for all its numbers and IDs.",
       ppSeen: "{n} views", ppKnown: "{n} known", ppAllPosts: "All posts", ppSortActive: "Most active", ppSortNew: "Latest first",
       ppSearch: "Search a name, ID or word", ppPostNote: "This post has {v} views. Instagram names only the people who interacted: {n} below.",
       ppPostNoteNoViews: "{n} people interacted with this post.", ppPostClear: "Show everyone",
-      ppCopy: "Copy the ID", ppCopied: "ID copied", ppChipC: "{n} comments", ppChipC1: "1 comment", ppChipR: "{n} replies", ppChipR1: "1 reply", ppChipM1: "1 mention", ppChipG: "Asked for a gift", ppChipGot: "Got the gift",
+      idStory: "Story ID", idZernio: "Zernio ID", ppNumC: "comments", ppStories: "Stories", ppStoriesHint: "Instagram's own numbers for each Story, the ended ones too. Click one for all of them.",
+      ppStTotals: "In all: {v} views · {r} replies · {s} shares · {f} follows.", ppStNote: "Who viewed a Story is shown only in the Instagram app (for 48 hours): an app gets the count. Replies arrive in Messages.",
+      ppStLive: "live", ppStReplies: "replies", ppStFollows: "follows", ppStVisits: "profile visits", ppStClicks: "link clicks", ppStOpen: "Open the Story", ppStMsgs: "Open Messages",
+      ppCopy: "Copy the ID", ppCopied: "ID copied", idPerson: "ID", idPost: "Post ID", idCopyPost: "Copy the post ID", idPostCopied: "Post ID copied", ppChipC: "{n} comments", ppChipC1: "1 comment", ppChipR: "{n} replies", ppChipR1: "1 reply", ppChipM1: "1 mention", ppChipG: "Asked for a gift", ppChipGot: "Got the gift",
       ppChipDm: "DM thread", ppChipM: "{n} mentions", ppChipNew: "New", ppOnPosts: "on {n} posts", ppOnPost1: "on 1 post",
       ppDetails: "What they did", ppOlder: "+{n} older", ppNone: "No one has interacted yet. Comments, gift requests and DM threads show here after a refresh.",
       ppEv_comment: "Commented", ppEv_reply: "Replied in a thread", ppEv_gift: "Asked for a gift", ppEv_mention: "Mentioned you", ppEvDm: "DM thread · last active {t}",
-      pkTitle: "Point and fix", pkHint: "Drag a line from PIX to anything on the page (or click it now) and say what should change.",
-      pkPick: "Click the thing you mean. Esc cancels.", pkAsk: "What should change here?", pkPh: "e.g. this number looks wrong · make this button clearer",
+      pkTitle: "The PIX line", pkHint: "Drag a line from PIX to anything on the page (or click it now): a post, a comment, a person, a button. PIX shows what you can do with it, explains it, or does it for you.",
+      pkPick: "Click the thing you mean. Esc cancels.", pkAsk: "Ask PIX about it, or say what to do with it", pkPh_thing: "e.g. why did this do well? · draft a reply · move it to Friday", pkPh_app: "e.g. what does this do? · do it for me",
+      pkRule: "PIX explains and does things for you. It never changes the app itself.", pkPress: "Press “{x}”", pkOpenChat: "Open the conversation", pkDo: "What you can do with it",
+      pkK_post: "Post", pkK_comment: "Comment", pkK_message: "Conversation", pkK_person: "Person", pkK_idea: "Idea", pkK_hook: "Hook", pkK_story: "Story", pkK_live: "Post on the network", pkK_app: "Part of the app",
       pkSend: "Send to PIX", pkSent: "Sent to PIX with what you pointed at", pkAt: "You pointed at", pkDrag: "Drag from PIX to point at anything",
     },
     ar: {
@@ -496,6 +509,10 @@
       confHint: "الثقة: عالية = 5+ بوستات، متوسطة = 3-4، قليلة = أقل من 3", audClocks: "ساعات جمهورك", bestLocal: "أفضل وقت بتوقيتهم:",
       audOk: "{p}% من جمهورك على نفس توقيتك.", evPosts: "مبني على {n} من بوستاتك", vsAvg: "مقارنة بمعدلك", localFor: "بتوقيتهم:",
       tabPlan: "الخطة", planHint: "اضغط على يوم أو ساعة عشان تجدول أو تنقل أو تخطط بوست.", settings: "الإعدادات", close: "إغلاق", prefs: "التفضيلات",
+      sideTools: "أدوات", tdyNextLbl: "البوست الجاي", tdyInD: "بعد {d} أيام", tdyInH: "{h} س {m} د", tdyInM: "{m} د",
+      themeSet: "الألوان", palDark: "داكن", palLight: "فاتح", pal_graphite: "جرافيت", pal_ink: "حبر", pal_olive: "ليل زيتوني", pal_paper: "ورق", pal_mist: "ضباب", pal_sand: "رمل",
+      pal_graphite_tip: "رمادي دافي محايد: أهدى داكن", pal_ink_tip: "داكن بلمسة أزرق غامج", pal_olive_tip: "داكن بلمسة خضرا من لايم الهوية",
+      pal_paper_tip: "أبيض دافي وكروت بيضا", pal_mist_tip: "رمادي بارد ناعم", pal_sand_tip: "كريمي أدفى: أريح شي بغرفة منوّرة",
       language: "اللغة", timeFormat: "صيغة الوقت", theme: "المظهر", version: "الإصدار", cmdShort: "بحث", navigate: "تنقّل", run: "تنفيذ",
       jTitle: "مسار البوست", jCheck: "فحص", jCover: "غلاف", jTime: "وقت", jGift: "هدية", jGo: "نشر", jToFix: "للتصحيح", jAllGood: "كله تمام",
       jSet: "جاهز", jNeeded: "مطلوب", jPick: "اختار وقت", jOptional: "اختياري", jScheduled: "مجدول", jTypeGo: "اكتب go", jLast: "آخر خطوة",
@@ -662,14 +679,17 @@
       wf_gift: "هدية بالخاص على البوست: {a}% من الأحسن، {b}% من الأضعف", wf_hookLen: "طول أول سطر: {a} حرف بالأحسن، {b} بالأضعف", wf_capLen: "طول الكابشن: {a} حرف بالأحسن، {b} بالأضعف",
       wf_hashtags: "الهاشتاقات: {a} بالأحسن، {b} بالأضعف", wf_kind: "النوع: الأحسن أغلبها {a}، والأضعف أغلبها {b}", wf_weekday: "اليوم: الأحسن أغلبها انتشرت {a}، والأضعف {b}", wf_hour: "الساعة: الأحسن أغلبها الساعة {a}، والأضعف {b}",
       hkHint: "أول سطر من بوستاتك، الأحسن أول. «+80%» يعني المشاهدات مقابل بوستك الوسطي على نفس الشبكة. بوست واحد نتيجة وحدة، مو قاعدة.", hkCopy: "انسخ", hkCopied: "انتسخ", hkKeep: "احفظه", hkKeptOk: "محفوظ",
-      hkUse: "بوست يديد فيه", hkLike: "✨ 5 مثله", hkAsked: "PIX يكتب 5 هوكات. تلقاها تحت الهوكات المحفوظة.", hkMine: "الهوكات المحفوظة", hkAddPh: "ضيف هوك من عندك", hkAddBtn: "ضيف", hkNone: "ما في بوستات منشورة لها مشاهدات للحين.",
+      hkUse: "بوست يديد فيه", hkLike: "✨ 5 مثله", hkAsked: "PIX يكتب 5 هوكات. تلقاها تحت الهوكات المحفوظة.", hkMine: "الهوكات المحفوظة", hkGen: "اكتب هوكات يديدة", hkGenPh: "موضوع (اختياري)، مثلاً Claude Code skills", hkGenBtn: "✨ اكتب 5 هوكات يديدة",
+      hkHow: "القائمة اللي تحت مو مولّدة: كل سطر هو أول سطر من بوست نشرته، ومرتبة على المشاهدات. الهوكات اليديدة يكتبها PIX على ستايل أحسن هوكاتك وتنزل تحت الهوكات المحفوظة.",
+      hkIdea: "لبنك الأفكار", hkIdeaIn: "في بنك الأفكار", hkIdeaOk: "انضاف لبنك الأفكار (النمو ← بنك الأفكار)", hkIdeaHave: "موجود في بنك الأفكار", hkAddPh: "ضيف هوك من عندك", hkAddBtn: "ضيف", hkNone: "ما في بوستات منشورة لها مشاهدات للحين.",
       hkSrc_pix: "من PIX", hkSrc_me: "من عندك", hkSrc_post: "من بوست", hkUses: "انستخدم {n}×", hkViews: "{n} مشاهدة", hkDrop: "شيله", hkVs: "عن المعتاد", hkNoKept: "ما في شي محفوظ. اضغط احفظه على أي سطر، أو ضيف من عندك.",
       srBest: "من أحسن ساعاتك", srHint: "فكرة وحدة، كم بوست، كل واحد بيوم وساعة مقترحة (★ = من أحسن ساعاتك؛ وإذا النتايج ما تكفي تكون 8 المسا عادي). هذي خطة: ما ينجدول شي لين تسوي كل بوست وتكتب go.", srIdea: "الفكرة", srIdeaPh: "مثلاً: 5 أخطاء يسويها المبتدئ مع الـ AI agents",
       srCount: "كم بوست", srEvery: "الإيقاع", srEvery1: "كل يوم", srEvery2: "كل يومين", srEvery3: "كل 3 أيام", srEvery7: "مرة بالأسبوع", srStart: "من", srAsk: "✨ خل PIX يخططها",
       srAsked: "PIX يخطط {n} بوستات. السلسلة تطلع هني أول ما تجهز.", srNone: "ما في سلسلة للحين. اكتب فكرة فوق.", srPart: "الجزء {n}", srStartPost: "＋ ابدأ هالبوست",
       srSt_todo: "باقي", srSt_drafted: "انكتب", srSt_posted: "انتشر", srSt_skipped: "تخطيته", srDrop: "امسح هالسلسلة", srSure: "اضغط مرة ثانية للمسح", srYours: "سلاسلك",
-      wkHint: "آخر 7 أيام بصفحة وحدة: المتابعين، البوستات، المشاهدات، الناس، الأسبوع الجاي، وشنو يجمع أحسن بوستاتك. ينسوى على هالجهاز من اللي عند الداشبورد.",
+      wkHint: "آخر 7 أيام بصفحة وحدة: المتابعين، البوستات، المشاهدات، الناس، الأسبوع الجاي، وشنو يجمع أحسن بوستاتك. ينسوى على هالجهاز من اللي عند الداشبورد. ينفتح هني على طول، والأسابيع اللي قبل تبقى بالقائمة.",
       wkMake: "سوّ تقرير هالأسبوع", wkMaking: "قاعد أسويه…", wkPdf: "افتح الـPDF ↗", wkHtml: "افتح الصفحة ↗", wkNoPdf: "ما طلع PDF هالمرة: {why}", wkSaved: "انحفظ على هالجهاز: {f}", wkLang: "اللغة",
+      wkAgain: "سوّه مرة ثانية", wkEarlier: "تقارير سابقة", wkWeekTo: "أسبوع لين {d}", wkDl: "نزّل الـPDF", wkTab: "افتحه بتاب يديد ↗", wkFull: "شاشة كاملة", wkZoom: "الحجم الحقيقي", wkNone: "ما في تقرير بهاللغة للحين. اضغط الزر وسوّ تقرير هالأسبوع: ينفتح هني على طول.",
       tdyFans1: "واحد من أهم متابعينك ينطر ردّك", tdyFansN: "{n} من أهم متابعينك ينطرون ردّك", tdyFansOpen: "شوف منو",
       nsThTopic: "الموضوع (وسم واحد)", nsThTopicPh: "مثلاً: AI", nsThHint: "Threads يعرض موضوع واحد لكل بوست. لين 500 حرف، وبوست نص بس عادي.",
       nsX: "X (تويتر)", nsXReply: "منو يقدر يرد", nsXR_all: "الكل", nsXR_following: "اللي تتابعهم", nsXR_mentioned: "بس اللي تسوي لهم منشن", nsXR_verified: "الحسابات الموثقة", nsXR_subscribers: "المشتركين",
@@ -687,16 +707,21 @@
       ppNote: "انستقرام ما يعطي أي تطبيق أسماء اللي بس يشوفون حسابك أو بوستاتك: لا أسماء ولا ID، بس عدد المشاهدات. هني كل واحد سوّى شي تقدر تشوفه: تعليق، رد، طلب هدية، محادثة بالخاص أو منشن، ومع البوستات اللي تفاعل وياها. كل شي يبقى على جهازك.",
       ppFunnel: "{a} شخص · {b} تعليق · {c} على بوستين أو أكثر · {d} يتابعونك",
       ppAll: "الكل", ppRepeat: "على بوستين أو أكثر", ppNew: "جداد هالأسبوع", ppFollows: "يتابعونك", ppDm: "بالخاص", ppGift: "طلبوا هدية",
-      ppWatch: "شنو يشوفون الناس", ppWatchHint: "مشاهدات كل بوست، وكم واحد منهم تعرفه بالاسم. اضغط بوست وتشوفهم.",
+      ppWatch: "شنو يشوفون الناس", ppWatchHint: "مشاهدات 👁 ولايكات ♥ كل بوست (أعداد: ولا شبكة تقول منو)، وكم واحد 👥 تعرفه بالاسم. اضغط بوست وتشوف كل أرقامه والـ ID.",
       ppSeen: "{n} مشاهدة", ppKnown: "{n} معروفين", ppAllPosts: "كل البوستات", ppSortActive: "الأكثر تفاعل", ppSortNew: "الأحدث أول",
       ppSearch: "دوّر اسم أو رقم أو كلمة", ppPostNote: "هالبوست عليه {v} مشاهدة. انستقرام يعطي أسماء اللي تفاعلوا بس: {n} تحت.",
       ppPostNoteNoViews: "{n} تفاعلوا ويا هالبوست.", ppPostClear: "اعرض الكل",
-      ppCopy: "انسخ الـ ID", ppCopied: "انتسخ الـ ID", ppChipC: "{n} تعليقات", ppChipC1: "تعليق واحد", ppChipR: "{n} ردود", ppChipR1: "رد واحد", ppChipM1: "منشن واحد", ppChipG: "طلب هدية", ppChipGot: "وصلته الهدية",
+      idStory: "ID الستوري", idZernio: "ID زيرنيو", ppNumC: "تعليق", ppStories: "الستوريات", ppStoriesHint: "أرقام انستقرام لكل ستوري، حتى اللي خلصت. اضغط وحدة وتشوف كل أرقامها.",
+      ppStTotals: "المجموع: {v} مشاهدة · {r} رد · {s} مشاركة · {f} متابعة.", ppStNote: "منو شاف الستوري يبين بس داخل تطبيق انستقرام (48 ساعة): التطبيقات توصلها الأعداد بس. الردود توصل في الرسايل.",
+      ppStLive: "شغّالة", ppStReplies: "رد", ppStFollows: "متابعة", ppStVisits: "زيارة للبروفايل", ppStClicks: "ضغطة على الرابط", ppStOpen: "افتح الستوري", ppStMsgs: "افتح الرسايل",
+      ppCopy: "انسخ الـ ID", ppCopied: "انتسخ الـ ID", idPerson: "ID", idPost: "ID البوست", idCopyPost: "انسخ ID البوست", idPostCopied: "انتسخ ID البوست", ppChipC: "{n} تعليقات", ppChipC1: "تعليق واحد", ppChipR: "{n} ردود", ppChipR1: "رد واحد", ppChipM1: "منشن واحد", ppChipG: "طلب هدية", ppChipGot: "وصلته الهدية",
       ppChipDm: "محادثة بالخاص", ppChipM: "{n} منشن", ppChipNew: "جديد", ppOnPosts: "على {n} بوستات", ppOnPost1: "على بوست واحد",
       ppDetails: "شنو سوّى", ppOlder: "+{n} أقدم", ppNone: "محد تفاعل للحين. التعليقات وطلبات الهدايا ومحادثات الخاص تطلع هني بعد التحديث.",
       ppEv_comment: "علّق", ppEv_reply: "رد داخل نقاش", ppEv_gift: "طلب هدية", ppEv_mention: "سوّى لك منشن", ppEvDm: "محادثة بالخاص · آخر نشاط {t}",
-      pkTitle: "أشّر وصلّح", pkHint: "اسحب خط من PIX لأي شي بالصفحة (أو اضغط عليه الحين) وقول شنو لازم يتغيّر.",
-      pkPick: "اضغط على الشي اللي تقصده. Esc يلغي.", pkAsk: "شنو تبي يتغيّر هني؟", pkPh: "مثلاً: هالرقم شكله غلط · خل هالزر أوضح",
+      pkTitle: "خط PIX", pkHint: "اسحب خط من PIX لأي شي بالصفحة (أو اضغط عليه الحين): بوست، تعليق، شخص، زر. PIX يبيّن لك شنو تقدر تسوي فيه، يشرحه، أو يسويه عنك.",
+      pkPick: "اضغط على الشي اللي تقصده. Esc يلغي.", pkAsk: "اسأل PIX عنه، أو قول شنو يسوي فيه", pkPh_thing: "مثلاً: ليش هذا نجح؟ · اكتب رد · انقله ليوم الجمعة", pkPh_app: "مثلاً: شنو يسوي هذا؟ · سوّه عني",
+      pkRule: "PIX يشرح ويسوي الأشياء عنك. وما يغيّر التطبيق نفسه أبد.", pkPress: "اضغط «{x}»", pkOpenChat: "افتح المحادثة", pkDo: "شنو تقدر تسوي فيه",
+      pkK_post: "بوست", pkK_comment: "تعليق", pkK_message: "محادثة", pkK_person: "شخص", pkK_idea: "فكرة", pkK_hook: "هوك", pkK_story: "ستوري", pkK_live: "بوست على الشبكة", pkK_app: "جزء من التطبيق",
       pkSend: "أرسل لـPIX", pkSent: "انرسل لـPIX مع الشي اللي أشّرت عليه", pkAt: "أشّرت على", pkDrag: "اسحب من PIX عشان تأشّر على أي شي",
     },
   };
@@ -2189,7 +2214,7 @@
     const done = ib.handled[x.id] || (am && am.how !== "auto-failed" ? am : null);
     const isAuto = !!(done && am && done === am);
     const labels = ib.labels[x.id] || [];
-    const card = el("div", { class: "ibx-card" + (done ? " done" : "") + (x.hidden ? " hid" : "") });
+    const card = el("div", { class: "ibx-card" + (done ? " done" : "") + (x.hidden ? " hid" : ""), thing: { kind: "comment", x } });
     // the post it's on
     card.append(el("a", { class: "ibx-post", href: po.permalink || "#", target: "_blank", rel: "noopener", title: t("ibxOpenPost") },
       po.thumb ? el("img", { src: po.thumb, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }) : el("span", { class: "ibx-noimg" }, "▢"),
@@ -2205,6 +2230,7 @@
       x.liked && !done ? el("span", { class: "chip" }, t("ibxLiked")) : null,
       am && am.how === "auto-failed" ? el("span", { class: "chip bad", title: t("ibxAutoFailTip") + (am.error ? " · " + am.error : "") }, t("ibxSt_auto-failed")) : null),
       ibxReplyLine(x) || "",          // a node's append() would print a null as text
+      idLines(x.authorId, x.postId) || "",
       el("p", { class: "ibx-text", style: "unicode-bidi:plaintext" }, x.text || ""));
     // the post's gift
     card.append(el("div", { class: "ibx-gift" + (au ? "" : " none") }, au
@@ -2358,7 +2384,7 @@
       const pick = el("input", { type: "checkbox", class: "ib-pick", "aria-label": t("ibSelectHint"), title: t("ibSelectHint"), checked: on ? "" : null });
       pick.addEventListener("click", (e) => e.stopPropagation());
       pick.addEventListener("change", () => { pick.checked ? state.ideaSel.add(i.id) : state.ideaSel.delete(i.id); renderIdeas(); });
-      const card = el("div", { class: "idea click" + (state.ideasShown ? " seen" : "") + (st !== "new" ? " used" : "") + (on ? " picked" : ""), role: "button", tabindex: "0", title: t("ideaOpen"), style: `animation-delay:${n * 60}ms` },
+      const card = el("div", { class: "idea click" + (state.ideasShown ? " seen" : "") + (st !== "new" ? " used" : "") + (on ? " picked" : ""), role: "button", tabindex: "0", title: t("ideaOpen"), thing: { kind: "idea", i }, style: `animation-delay:${n * 60}ms` },
         pick,
         el("div", { class: "label" }, (i.format || "") + (i.basedOn ? " · " + i.basedOn : "")),
         el("h3", { style: "unicode-bidi:plaintext" }, i.title),
@@ -2483,6 +2509,7 @@
     lp.classList.toggle("busy", pres === "working");
     lp.querySelector("span").textContent = pres === "listening" ? t("listening") : pres === "working" ? t("working") : t("away");
     lp.title = pres === "listening" ? t("listeningHint") : pres === "working" ? t("workingHint") : t("awayHint");
+    const sps = $("#sidePixState"); if (sps) { sps.textContent = lp.querySelector("span").textContent; sps.className = pres; $("#sidePix").title = lp.title; }
     const bd = $("#brandDot"); if (bd) { bd.classList.toggle("on", pres === "listening"); bd.classList.toggle("busy", pres === "working"); }
     const thr = (state.data && state.data.thread) || [];
     const sig = thr.map((m) => m.id + (m.read ? 1 : 0) + (m.status || "") + (m.step || "")).join();
@@ -2690,7 +2717,7 @@
   }
   function showModal(key, build) {
     const wrap = $("#modal"), body = $("#modalBody");
-    wrap.querySelector(".modal").classList.toggle("wide", ["batch", "zpost", "gift", "trials", "person", "offers", "why", "hooks", "series"].includes(key));
+    wrap.querySelector(".modal").classList.toggle("wide", ["batch", "zpost", "gift", "trials", "person", "offers", "why", "hooks", "series", "weekly"].includes(key));
     body.innerHTML = "";
     build(body);
     modal.open = key;
@@ -2839,8 +2866,8 @@
     const opts = (m.options || []).length ? el("div", { class: "opts" }, ...(m.options || []).map((o) =>
       el("button", { class: "btn opt", type: "button", onclick: () => reply(o) }, o))) : null;
     body.append(pixHere("msg-av", "point", { shadow: false, zoom: 1.25 }), el("div", { class: "label kicker claude-kicker" }, el("i", { class: "cdot" }), t("claudeSays")),
-      el("div", { class: "claude-say", id: "mTitle", style: "unicode-bidi:plaintext" }, m.text), opts,
-      openBtn(m, (fn) => { (async () => { try { await post("/api/chat", { op: "seen", id: m.id }); } catch (e) {} })(); done(); closeModal(fn); }),
+      el("div", { class: "claude-say", id: "mTitle", style: "unicode-bidi:plaintext" }, m.text),
+      ...[opts, openBtn(m, (fn) => { (async () => { try { await post("/api/chat", { op: "seen", id: m.id }); } catch (e) {} })(); done(); closeModal(fn); })].filter(Boolean),   // append(null) would print the word "null"
       el("div", { class: "field" }, el("label", { class: "label" }, t(m.expect ? "chatAnswer" : "chatReplyOpt")), ta, el("small", { class: "hint enter-hint" }, t("enterHint"))), err,
       el("div", { class: "actions" },
         el("button", { class: "btn", type: "button", onclick: async () => { try { await post("/api/chat", { op: "seen", id: m.id }); } catch (e) {} done(); closeModal(renderQuestion); } }, t("gotIt")),
@@ -5346,7 +5373,7 @@
       shown.forEach((r) => {
         const when = shownWhen(r);
         const vid = viewerItems(r).some((m) => m.type === "video");
-        const card = el("button", { class: "ztile" + (vid ? " has-vid" : ""), type: "button", title: (r.caption || "").split("\n")[0], "data-rid": r.id },
+        const card = el("button", { class: "ztile" + (vid ? " has-vid" : ""), type: "button", title: (r.caption || "").split("\n")[0], "data-rid": r.id, thing: { kind: "post", r } },
           thumbEl(r),
           vid ? el("span", { class: "ztile-play", "aria-hidden": "true" }, el("i")) : null,
           el("span", { class: "ztile-badge" }, badge(shownSt(r)), isTrial(r) ? el("span", { class: "zbadge trial-chip" }, "🧪 " + t("trialShort")) : null),
@@ -5376,7 +5403,7 @@
       if (!r.local && !r.handled && (r.status === "failed" || r.status === "partial")) actions.append(el("button", { class: "btn", type: "button",
         onclick: () => sendNote(`Post ${r.id} ${r.status} in Zernio. Explain the error and help me fix and retry it.`) }, t("zAskFix")));
       { const hb = handledBtn(r); if (hb) actions.append(hb); }
-      list.append(el("div", { class: "zrow card", "data-rid": r.id },
+      list.append(el("div", { class: "zrow card", "data-rid": r.id, thing: { kind: "post", r } },
         el("div", { class: "zrow-head" }, el("div", { class: "zrow-thumb" }, thumbEl(r)), badge(shownSt(r)), kindChip(r), isTrial(r) ? el("span", { class: "zbadge trial-chip" }, "🧪 " + t("trialShort")) : null,
           el("span", { class: "label" }, r.local ? t("zLocalHint") : r.outside ? t("zOutside") : (r.fromSkill ? t("zFromSkill") : t("zFromZernio"))),
           netStack(r), when ? el("span", { class: "zwhen", title: when.full }, when.text) : null),
@@ -7176,6 +7203,11 @@
         "<b>🎯 Leads</b> (the fourth switch at the top of the Inbox, or Ctrl+K → leads): everyone who asked for one of your DM gifts, newest first: the gift reached them or not, whether they follow you (yes only when Instagram or Zernio said so) and whether they opened the link (Zernio's tracked link button). Filter All · Got the gift · Opened the link · Follow you · Not yet, pick one gift, or search a name or word. <b>⬇ Download CSV</b> saves exactly what you see as a spreadsheet (Arabic names show correctly in Excel). <b>↻ Read again</b> asks Zernio now. It all stays on this computer.",
         "<b>👥 People: who is watching you</b> (the fifth switch at the top of the Inbox, or Ctrl+K → people). Instagram never tells any app who only looked at your profile or posts: no names, no IDs, only view counts. So this lists everyone who did something you can see: commented, replied in a thread, asked for a gift, has a DM thread with you or mentioned you. Each row: @username, name, <b>Instagram ID</b> (⧉ copies it; it stays the same when they change their username), what they did, whether they follow you (only when known) and small pictures of the posts they touched (×n = how many times). Click a row for every comment and gift request with its post and time. <b>👁 What people watch</b> on top shows each post's views next to how many of those viewers you know by name; click a post to list them. Filter All · On 2+ posts · New this week · Follow you · In your DMs · Asked for a gift, sort by most active or latest, search a name, ID or word, and <b>⬇ Download CSV</b>. Opening it asks Zernio nothing new (profile pictures are read once a day, in the background); <b>↻ Read again</b> refreshes first. It all stays on this computer.",
         "<b>🖼 Profile pictures</b> in People, a person's page and Leads. Instagram gives an app a person's picture <b>only when that person has messaged you</b> (Meta's rule): someone who only commented or asked for a gift comes without one, so they keep the round letter. LinkedIn and Facebook do send a commenter's picture. The pictures are read once a day in the background (one request per 50 DM threads; a line under the note says how many you have), and each one is <b>saved on this computer</b> (.bps/avatars), because Instagram's own picture links stop working after a few days. Nothing about these people goes to any other service. A new picture shows up by itself while the list is open; <b>↻ Read again</b> also looks for new ones. Settings → Preferences → <b>Show profile pictures</b> switches it off (letters only, nothing is read). In chat: <code>bps.py people --pictures now|on|off|clear</code>.",
+        "<b>🆔 IDs on everything</b>: every comment, reply, message, mention, lead and person shows the person's <b>ID</b> and the <b>Post ID</b> next to it, each with ⧉ to copy (Inbox → Comments, Messages, Interactions, Leads, People, a person's page, and a post's conversation in Profile). The People and Leads CSV files carry them too. <b>Likes:</b> Instagram tells an app only how many, never who liked; LinkedIn names who reacted only for company pages.",
+        "<b>🎨 New look (2.0): a side menu and six themes</b>: on a wide screen the tabs sit in a menu on the left (on the right in Arabic), with your tools under them (New post, Create an image, Batch schedule, Trial Reels, Settings) and <b>PIX</b> at the foot saying your day in one line; click PIX to write to it. Phones keep the bar at the bottom. <b>Today</b> reads like a sentence (\"Good afternoon. 3 things need you.\"): each thing is a card with one button, the week is seven cards with the posts' pictures (a free day shows its ★ best hour), and beside it sit the next post with a countdown, this week's numbers and every start. <b>Colours:</b> Settings → Preferences → Colours has six sets made easy on the eye: <b>Graphite</b>, <b>Ink</b> and <b>Olive night</b> (dark), <b>Paper</b>, <b>Mist</b> and <b>Sand</b> (light). Click one to use it; the ☾ / ☀ button switches light and dark and comes back to the set you last used in each. Also in Ctrl+K: type the name. The dashboard opens with a new <b>splash</b> (about 4 seconds; a click skips it): 200 sparks race up the curve while a counter climbs to 200, the number becomes the name, then the greeting, PIX, and your day in one line. It wears your colour set.",
+        "<b>📊 Numbers on every post, and your Stories</b> (Inbox → People): each post shows its views, ♥ likes and how many people are known by name; click a post for all its counts (views, reach, likes, comments, saves, shares), its Post ID and its Zernio ID. Under them, <b>Stories</b>: every Story with Instagram's own numbers (views, reach, replies, shares, follows, profile visits, link clicks) and its Story ID; a Story with replies has <b>✉ Open Messages</b>. <b>Who</b> viewed a Story is shown only in the Instagram app, for 48 hours: no app gets the names.",
+        "<b>📄 The weekly report opens inside the dashboard</b>: Growth → 📄 Weekly report shows the page right there, fitted to the window (Real size, Full screen, Download the PDF, Open in a new tab), with the earlier weeks in a list.",
+        "<b>🪝 New hooks, and hooks into the idea bank</b>: the Hook library is not generated. It is the first line of your own published posts, best first. <b>✨ Write 5 new hooks</b> (type a topic, or leave it empty) asks PIX for five new first lines in your voice; <b>💡 To idea bank</b> on any line saves it as an idea (Growth → Idea bank), never twice.",
         "<b>⭐ Top fans, the fan score and went quiet</b> (Inbox → 👥 People): every person gets a <b>fan score</b> from 0 to 100, a plain sum of what they did: comments, replies, more than one post, a gift, opening the gift link, following you, a DM thread, mentions; it goes down when they have been away (14, 30, 90 days). Click a person's 👤 to see exactly where the points came from. It is not Instagram's number and not a prediction. <b>⭐ Top fans</b> = your 10 highest (score 30+) and everyone you starred with ☆. <b>😴 Went quiet</b> = people who mattered and did nothing for 30 days. <b>🔔 Waiting</b> = a top fan whose comment still waits for your reply: it also shows on <b>Today</b> and as a quiet notice once, so you can answer them first. Sort by fan score; the CSV has the same columns.",
         "<b>👤 A person's page</b> (People → 👤 on a row): their whole history with you in one window: every comment, reply, gift request, DM thread and mention with its post and time, first and last seen (kept even after old comments leave the dashboard), the post that brought them, and their score with its reasons. Add your own <b>tags</b> and a <b>note</b>, star them, or tick <b>💰 became a customer</b> with the amount. Notes, tags and marks stay on this computer and are never sent anywhere. ↩ Reply opens their waiting comment; ✉ opens the chat.",
         "<b>💌 Thank your top fans</b> (People → 💌): pick the fans, add what PIX should mention, and PIX writes a short personal thank-you for each one: in the DM chat when Instagram still allows a message (they wrote in the last 7 days), else as a reply under their last comment. <b>Nothing is sent</b>: every draft waits in its place for your own Send. A fan nobody can reach (no open chat, no comment) is shown and skipped.",
@@ -7199,7 +7231,7 @@
         "<b>⚡ Interactions</b> (the third switch at the top of the Inbox): everything people did in one list, newest first: comments, replies inside threads, messages waiting for you, and mentions. It is read <b>on demand</b>: when you open it, and when you press <b>↻ Check now</b>. Nothing there checks in the background. <b>New</b> marks what came since your last look. Click a row to act: a comment opens its post's conversation, a message opens the chat, a mention opens a small window where you can answer it (Instagram) or open it on the network. Mentions cover the last 7 days: LinkedIn company pages, Facebook Pages, and Instagram accounts connected through Facebook Login.",
         "Below: your keyword → DM automations and ice breakers."]],
       ["Working with PIX", [
-        "<b>🎯 Point and fix</b>: drag from PIX (bottom corner) to anything on the page. A line follows your mouse like connecting two nodes; let go on the thing you mean, write what should change, and PIX gets your note together with exactly what you pointed at (its label, card, tab and place on the page). No drag? Press <b>Point at something</b> (Today, or Ctrl+K) and click it. Esc cancels.",
+        "<b>🎯 The PIX line</b> (2.0: it acts on what you point at): drag from PIX (bottom corner) to anything on the page. A line follows your mouse like connecting two nodes; let go on the thing you mean. On a <b>post, comment, conversation, person, idea or hook</b> the box offers what you can do with exactly that one (open it, ask PIX about it, move, copy, reply, their page…). On a <b>part of the app</b> it says what it is, and PIX can press it for you. Under it, ask PIX anything about it: your note goes with exactly what you pointed at. PIX explains and does things; it never changes the app itself, and anything public still needs your own yes. No drag? Press <b>Point at something</b> (Today, or Ctrl+K) and click it. Esc cancels.",
         "<b>Enter</b> sends your note; <b>Shift+Enter</b> or <b>Ctrl+Enter</b> adds a new line.",
         "The <b>PIX is listening</b> light: green means your clicks reach Claude Code right away.",
         "<b>Note to PIX</b>: tell PIX anything (\"use frame 4\", \"shorter hook\"). Each note shows where PIX is: waiting → PIX got it → working (with the current step) → <b>done</b> or <b>couldn't do it</b>. PIX's answer appears right under your note.",
@@ -7364,6 +7396,11 @@
         "<b>🎯 المهتمين</b> (رابع زر فوق بالرسائل، أو Ctrl+K ← leads): كل اللي طلبوا وحدة من هداياك بالخاص، الأحدث أول: وصلتهم الهدية أو لا، إذا يتابعونك (نعم بس إذا انستقرام أو Zernio قالوا) وإذا فتحوا الرابط (زر الرابط اللي يتتبعه Zernio). فلتر الكل · وصلتهم الهدية · فتحوا الرابط · يتابعونك · للحين لا، اختار هدية وحدة، أو دوّر اسم أو كلمة. <b>⬇ نزّل CSV</b> يحفظ اللي تشوفه بالضبط كجدول (الأسماء العربية تطلع صح بالإكسل). <b>↻ اقرا من جديد</b> يسأل Zernio الحين. كل شي يبقى على جهازك.",
         "<b>👥 المتفاعلين: منو يراقبك</b> (خامس زر فوق بالوارد، أو Ctrl+K ← people). انستقرام ما يعطي أي تطبيق أسماء اللي بس يشوفون حسابك أو بوستاتك: لا أسماء ولا ID، بس عدد المشاهدات. فهني كل واحد سوّى شي تقدر تشوفه: علّق، رد داخل نقاش، طلب هدية، عنده محادثة بالخاص وياك أو سوّى لك منشن. كل صف: اليوزر، الاسم، <b>ID انستقرام</b> (⧉ ينسخه؛ يبقى نفسه لو غيّر اليوزر)، شنو سوّى، إذا يتابعك (بس لما ينعرف)، وصور صغيرة للبوستات اللي تفاعل وياها (×n = كم مرة). اضغط الصف وتشوف كل تعليق وطلب هدية مع بوسته ووقته. <b>👁 شنو يشوفون الناس</b> فوق يعرض مشاهدات كل بوست وجنبها كم واحد منهم تعرفه بالاسم؛ اضغط بوست وتطلع أسماءهم. فلتر الكل · على بوستين أو أكثر · جداد هالأسبوع · يتابعونك · بالخاص · طلبوا هدية، رتّب بالأكثر تفاعل أو الأحدث، دوّر اسم أو ID أو كلمة، و<b>⬇ نزّل CSV</b>. فتحها ما يسأل Zernio شي يديد؛ <b>↻ اقرا من جديد</b> يحدّث أول. كل شي يبقى على جهازك.",
         "<b>🖼 صور البروفايل</b> في المتفاعلين وصفحة الشخص والمهتمين. انستقرام يعطي التطبيق صورة الشخص <b>بس إذا راسلك بالخاص</b> (قاعدة Meta): اللي بس علّق أو طلب هدية يوصل بدون صورة، فيبقى له الحرف الدائري. لينكدإن وفيسبوك يرسلون صورة المعلّق. الصور تنقرا مرة باليوم بالخلفية (طلب واحد لكل 50 محادثة؛ وسطر تحت الملاحظة يقولك كم صورة عندك)، وكل صورة <b>تنحفظ على جهازك</b> (.bps/avatars)، لأن روابط صور انستقرام توقف بعد كم يوم. ولا شي عن هالناس يروح لأي خدمة ثانية. الصورة الجديدة تطلع بروحها والقائمة مفتوحة؛ و<b>↻ اقرا من جديد</b> يدوّر على الجديد بعد. الإعدادات ← التفضيلات ← <b>ورّني صور البروفايل</b> يطفيها (حروف بس، وما ينقرا شي). من الشات: <code>bps.py people --pictures now|on|off|clear</code>.",
+        "<b>🆔 الـ ID على كل شي</b>: كل تعليق، رد، رسالة، منشن، مهتم وشخص يبين وياه <b>ID الشخص</b> و<b>ID البوست</b>، وكل واحد له ⧉ للنسخ (الوارد ← التعليقات، الرسائل، التفاعلات، المهتمين، المتفاعلين، صفحة الشخص، ومحادثة البوست في البروفايل). وملفات CSV مال المتفاعلين والمهتمين فيها الـ ID بعد. <b>اللايكات:</b> انستقرام يعطي التطبيق العدد بس، ومستحيل يقول منو سوّى لايك؛ ولينكدإن يسمّي اللي تفاعلوا بس لصفحات الشركات.",
+        "<b>🎨 شكل جديد (2.0): قائمة جانبية وست ثيمات</b>: على الشاشة العريضة التبويبات صارت بقائمة على اليمين (وعلى اليسار بالإنجليزي)، وتحتها أدواتك (بوست جديد، سوّ صورة، جدولة دفعة، Trial Reels، الإعدادات) و<b>PIX</b> تحت يقول لك يومك بسطر واحد؛ اضغط عليه وتكتب له. الجوال يبقى على الشريط اللي تحت. <b>اليوم</b> ينقرا مثل جملة («مساء الخير. ٣ أشياء تحتاجك.»): كل شي بكرت له زر واحد، والأسبوع سبعة كروت بصور البوستات (واليوم الفاضي يبين ★ أحسن ساعة له)، ويمّه: البوست الجاي بعدّ تنازلي، أرقام هالأسبوع، وكل البدايات. <b>الألوان:</b> الإعدادات ← التفضيلات ← الألوان فيها ست مجموعات مريحة للعين: <b>جرافيت</b> و<b>حبر</b> و<b>ليل زيتوني</b> (داكنة)، و<b>ورق</b> و<b>ضباب</b> و<b>رمل</b> (فاتحة). اضغط وحدة وتتطبق؛ وزر ☾ / ☀ يبدّل بين الفاتح والداكن ويرجع للمجموعة اللي استخدمتها آخر مرة بكل واحد. وبعد من Ctrl+K: اكتب اسمها. والداشبورد يفتح بـ<b>شاشة بداية</b> جديدة (حوالي ٤ ثواني، وضغطة تتخطاها): ٢٠٠ شرارة تطلع على المنحنى والعداد يوصل ٢٠٠، الرقم يصير الاسم، وبعدها التحية وPIX ويومك بسطر واحد. وتلبس ألوان المجموعة اللي اخترتها.",
+        "<b>📊 أرقام كل بوست، وستورياتك</b> (الوارد ← المتفاعلين): كل بوست يبين مشاهداته، ♥ اللايكات، وكم واحد معروف بالاسم؛ اضغط على بوست وتشوف كل أرقامه (مشاهدات، وصول، لايكات، تعليقات، حفظ، مشاركات) و ID البوست و ID Zernio. وتحتهم <b>الستوريات</b>: كل ستوري بأرقام انستقرام نفسه (مشاهدات، وصول، ردود، مشاركات، متابعات، زيارات البروفايل، ضغطات الرابط) و ID الستوري؛ والستوري اللي عليه ردود فيه <b>✉ افتح الرسائل</b>. <b>منو</b> شاف الستوري يبين بس داخل تطبيق انستقرام ولمدة ٤٨ ساعة: ولا تطبيق يحصل الأسماء.",
+        "<b>📄 تقرير الأسبوع يفتح داخل الداشبورد</b>: النمو ← 📄 تقرير الأسبوع يعرض الصفحة مكانها على قد النافذة (الحجم الحقيقي، ملء الشاشة، نزّل الـPDF، افتحه بتبويب جديد)، والأسابيع اللي قبل بقائمة.",
+        "<b>🪝 هوكات جديدة، وهوكات لبنك الأفكار</b>: مكتبة الهوكات مو مولّدة. هي أول سطر من بوستاتك المنشورة، الأحسن أول. <b>✨ اكتب ٥ هوكات جديدة</b> (اكتب موضوع أو خله فاضي) يطلب من PIX خمس سطور أولى جديدة بصوتك؛ و<b>💡 لبنك الأفكار</b> على أي سطر يحفظه كفكرة (النمو ← بنك الأفكار)، وما ينحفظ مرتين.",
         "<b>⭐ أهم المتابعين، درجة التفاعل، واللي غابوا</b> (الوارد ← 👥 المتفاعلين): كل شخص له <b>درجة تفاعل</b> من 0 إلى 100، مجموع بسيط للي سوّاه: تعليقات، ردود، أكثر من بوست، هدية، فتح رابط الهدية، يتابعك، محادثة بالخاص، منشن؛ وتنزل إذا غاب (14، 30، 90 يوم). اضغط 👤 على الشخص وتشوف النقاط من وين بالضبط. مو رقم من انستقرام ومو توقع. <b>⭐ أهم المتابعين</b> = أعلى 10 (درجة 30 وفوق) وكل من حطيت له نجمة ☆. <b>😴 غابوا</b> = ناس كانوا مهمين وما سوّوا شي من 30 يوم. <b>🔔 ينطرون</b> = واحد من أهم متابعينك وتعليقه لسا ينطر ردّك: يطلع بعد في <b>اليوم</b> وكتنبيه هادي مرة وحدة، عشان ترد عليه أول. رتّب بدرجة التفاعل؛ والـCSV فيه نفس الأعمدة.",
         "<b>👤 صفحة الشخص</b> (المتفاعلين ← 👤 على الصف): كل تاريخه وياك بنافذة وحدة: كل تعليق ورد وطلب هدية ومحادثة ومنشن مع بوسته ووقته، أول وآخر مرة شفته (تبقى حتى لو التعليقات القديمة طلعت من الداشبورد)، البوست اللي يابه، ودرجته مع أسبابها. ضيف <b>وسوم</b> و<b>ملاحظة</b> من عندك، حط له نجمة، أو علّم <b>💰 صار عميل</b> مع المبلغ. الملاحظات والوسوم والعلامات تبقى على جهازك وما تنرسل لأي مكان. ↩ رد يفتح تعليقه اللي ينطر؛ ✉ يفتح المحادثة.",
         "<b>💌 اشكر أهم متابعينك</b> (المتفاعلين ← 💌): اختار المتابعين، اكتب شنو تبي PIX يذكر، و PIX يكتب شكر قصير وشخصي لكل واحد: بمحادثة الخاص إذا انستقرام لسا يسمح برسالة (كتب لك بآخر 7 أيام)، وإلا كرد تحت آخر تعليق له. <b>ما ينرسل شي</b>: كل مسودة تنطر بمكانها لين أنت تضغط إرسال. المتابع اللي محد يقدر يوصله (لا محادثة مفتوحة ولا تعليق) يبين وينتخطى.",
@@ -7387,7 +7424,7 @@
         "<b>⚡ التفاعلات</b> (المفتاح الثالث فوق بالرسائل): كل اللي سووه الناس بقائمة وحدة، الأحدث أول: تعليقات، ردود داخل المحادثات، رسايل تنتظرك، ومنشن. تنقرا <b>عند الطلب</b>: لما تفتحها، ولما تضغط <b>↻ شيّك الحين</b>. وما في شي هناك يشيّك بالخلفية. <b>جديد</b> يعلّم اللي وصل من آخر مرة شفتها. اضغط سطر عشان تتصرف: التعليق يفتح محادثة بوسته، الرسالة تفتح الشات، والمنشن يفتح نافذة صغيرة ترد منها (انستقرام) أو تفتحه بالمنصة. المنشن يغطي آخر 7 أيام: صفحات شركات لينكدإن، صفحات فيسبوك، وحسابات انستقرام المربوطة عن طريق Facebook Login.",
         "تحت: الرسائل التلقائية بالكلمات وأسئلة البداية."]],
       ["الشغل مع PIX", [
-        "<b>🎯 أشّر وصلّح</b>: اسحب من PIX (الزاوية تحت) لأي شي بالصفحة. خط يلحق الماوس مثل توصيل عقدتين؛ فكّه على الشي اللي تقصده، اكتب شنو لازم يتغيّر، ويوصل PIX رسالتك مع الشي اللي أشّرت عليه بالضبط (اسمه، الكارت، التبويب ومكانه بالصفحة). ما تبي تسحب؟ اضغط <b>أشّر على شي</b> (من اليوم أو Ctrl+K) واضغط عليه. Esc يلغي.",
+        "<b>🎯 خط PIX</b> (2.0: يشتغل على الشي اللي تأشّر عليه): اسحب من PIX (الزاوية تحت) لأي شي بالصفحة. خط يلحق الماوس مثل توصيل عقدتين؛ فكّه على الشي اللي تقصده. على <b>بوست أو تعليق أو محادثة أو شخص أو فكرة أو هوك</b> يطلع لك شنو تقدر تسوي بهذا بالذات (افتحه، اسأل PIX عنه، انقله، انسخه، رد، صفحة الشخص…). وعلى <b>جزء من التطبيق</b> يقول لك شنو هو، وPIX يقدر يضغطه عنك. وتحته اسأل PIX أي شي عنه: رسالتك توصل مع الشي اللي أشّرت عليه بالضبط. PIX يشرح ويسوي؛ ما يغيّر التطبيق نفسه أبد، وأي شي ينشر للناس يحتاج موافقتك أنت. ما تبي تسحب؟ اضغط <b>أشّر على شي</b> (من اليوم أو Ctrl+K) واضغط عليه. Esc يلغي.",
         "<b>Enter</b> يرسل رسالتك؛ و<b>Shift+Enter</b> أو <b>Ctrl+Enter</b> لسطر جديد.",
         "ضوء <b>PIX يسمعك</b>: الأخضر يعني ضغطاتك توصل Claude Code فوراً.",
         "<b>رسالة لـPIX</b>: قول له أي شي («استخدم اللقطة 4»، «قصّر الافتتاحية»). كل ملاحظة توريك وين وصل PIX: ينتظر ← وصلت PIX ← قاعد يشتغل (مع الخطوة) ← <b>خلصت</b> أو <b>ما قدر</b>. وجواب PIX يطلع تحت ملاحظتك على طول.",
@@ -7478,6 +7515,7 @@
       { k: "simple pro mode dashboard advanced", label: t("modeLabel") + ": " + t(isPro() ? "modeSimple" : "modePro"), hint: t("tdyModeHint"), run: () => setMode(isPro() ? "simple" : "pro") },
       { k: "back", label: t("back"), hint: "Esc", run: () => goBack(), show: !!state.navStack.length },
       { k: "theme", label: t("cTheme"), hint: "light / dark", run: () => $("#themeBtn").click() },
+      ...PALS.map(([name, mode]) => ({ k: "pal-" + name, label: t("themeSet") + ": " + t("pal_" + name), hint: mode + " theme colours " + name, run: () => setPal(name) })),
       { k: "color blind colorblind cb", label: t("cCb"), hint: "colors", run: () => $("#cbBtn").click() },
       { k: "time12", label: t("cClock"), hint: "12h / 24h", run: () => setH12(!state.h12) },
       { k: "lang", label: t("cLang"), hint: "EN / ع", run: () => $("#langBtn").click() },
@@ -7616,7 +7654,7 @@
           const r = e.row || e, st = ZST[shownSt(e)] || ZST.draft;
           const m = e.metrics || {};
           const btn = (label, fn, cls) => el("button", { class: "btn sm" + (cls ? " " + cls : ""), type: "button", onclick: fn }, label);
-          sec.append(el("div", { class: "daycard " + st.cls + (isTrial(r) ? " is-trial" : "") },
+          sec.append(el("div", { class: "daycard " + st.cls + (isTrial(r) ? " is-trial" : ""), thing: { kind: "post", r, at: e.at } },
             thumbEl(r),
             el("div", { class: "daycard-main" },
               el("div", { class: "daycard-top" }, el("b", { class: "evtime" }, shortTime(e.at)), fmtChips(r), badge(shownSt(e)), netStack(r)),
@@ -7689,7 +7727,27 @@
   /* ---------- toggles: 12h / 24h, light / dark ---------- */
   const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="8" height="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
   const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
+  // 2.0: six colour sets. data-theme stays dark | light; data-pal is the set inside that mode, remembered per mode.
+  const PALS = [["graphite", "dark", "#141617", "#1C1F21", "#E7E9E4", "#C9EE3F"], ["ink", "dark", "#10151B", "#171E26", "#E2E8EF", "#CDF24A"], ["olive", "dark", "#13160F", "#1B1F16", "#E9EBDF", "#C6EA3A"],
+    ["paper", "light", "#F1F0EA", "#FFFFFF", "#171B1D", "#CDF545"], ["mist", "light", "#EDF0F1", "#FBFCFC", "#172026", "#CDF545"], ["sand", "light", "#F3EEE4", "#FFFDF8", "#1D1A15", "#D2F24E"]];
+  const palOf = (mode) => { let p = ""; try { p = localStorage.getItem(mode === "light" ? "bps.palLight" : "bps.palDark") || ""; } catch (e) {}
+    return PALS.some((x) => x[0] === p && x[1] === mode) ? p : (mode === "light" ? "paper" : "graphite"); };
+  function setPal(name) {
+    const row = PALS.find((x) => x[0] === name); if (!row) return;
+    document.documentElement.setAttribute("data-theme", row[1]); document.documentElement.setAttribute("data-pal", name);
+    try { localStorage.setItem("bps.theme", row[1]); localStorage.setItem(row[1] === "light" ? "bps.palLight" : "bps.palDark", name); } catch (e) {}
+    applyToggles();
+  }
+  function drawPals() {
+    const host = $("#palRow"); if (!host) return;
+    const cur = document.documentElement.getAttribute("data-pal") || palOf(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+    host.innerHTML = "";
+    PALS.forEach(([name, mode, bg, card, text, lime]) => host.append(el("button", { class: "pal-sw", type: "button", "data-pal": name, "aria-pressed": String(name === cur), title: t("pal_" + name + "_tip"), onclick: () => setPal(name) },
+      el("span", { class: "pal-pic", style: "background:" + bg }, el("i", { style: "background:" + card }), el("span", {}, el("b", { style: "background:" + text + ";opacity:.85" }), el("b", { style: "background:" + lime }))),
+      el("span", { class: "pal-name" }, t("pal_" + name), el("small", {}, t(mode === "light" ? "palLight" : "palDark"))))));
+  }
   function applyToggles() {
+    drawPals();
     $("#h12Btn").classList.toggle("on", state.h12);
     $("#h24Btn").classList.toggle("on", !state.h12);
     const light = document.documentElement.getAttribute("data-theme") === "light";
@@ -7847,9 +7905,14 @@
   const setH12 = (v) => { state.h12 = v; try { localStorage.setItem("bps.h12", v ? "1" : "0"); } catch (e) {} renderAll(); };
   $("#h12Btn").addEventListener("click", () => setH12(true));
   $("#h24Btn").addEventListener("click", () => setH12(false));
+  // 2.0: the tools in the side menu, and PIX at its foot (a click writes to PIX)
+  const SIDE = { new: () => openNewPost(), image: () => openImage(), batch: () => openBatch(), trials: () => openTrials(), settings: () => $("#drawerBtn").click() };
+  document.querySelectorAll("#sideX .side-btn").forEach((b) => b.addEventListener("click", () => SIDE[b.dataset.side]()));
+  $("#sidePix").addEventListener("click", () => openChat());
   $("#themeBtn").addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.setAttribute("data-pal", palOf(next));             // the set you last used in that mode
     try { localStorage.setItem("bps.theme", next); } catch (e) {}
     applyToggles();
   });
@@ -8008,10 +8071,10 @@
       const on = DM.cur && DM.cur.id === th.id;
       const av = dmSafe(th.picture) ? el("img", { class: "dm-av", src: th.picture, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.replaceWith(el("span", { class: "dm-av none" }, (th.name || "?").slice(0, 1).toUpperCase())) })
         : el("span", { class: "dm-av none" }, (th.name || "?").slice(0, 1).toUpperCase());
-      ul.append(el("button", { class: "dm-th" + (on ? " on" : "") + (th.unread && !th.unsure ? " unread" : ""), type: "button", role: "listitem", onclick: () => dmOpen(th) },
+      ul.append(el("button", { class: "dm-th" + (on ? " on" : "") + (th.unread && !th.unsure ? " unread" : ""), type: "button", role: "listitem", thing: { kind: "message", th }, onclick: () => dmOpen(th) },
         av, el("span", { class: "dm-th-main" },
           el("span", { class: "dm-th-top" }, el("b", { dir: "auto" }, th.name || "—"), el("small", {}, dmWhen(th.at))),
-          el("span", { class: "dm-th-last", dir: "auto" }, th.last || "…")),
+          el("span", { class: "dm-th-last", dir: "auto" }, th.last || "…"), idLine("person", th.userId, true)),
         th.unsure ? el("span", { class: "dm-dot", title: t("dmUnsure"), "aria-label": t("dmUnsure") }) : th.unread ? el("span", { class: "dm-badge" }, th.unread > 99 ? "99+" : String(th.unread))
           : th.draft ? el("small", { class: "conf medium" }, t("dmHasDraft")) : null));
     });
@@ -8049,7 +8112,8 @@
     host.append(el("header", { class: "dm-head" },
       el("button", { class: "btn sm dm-back", type: "button", "aria-label": t("back") || "Back", onclick: () => { DM.cur = null; DM.data = null; renderDmList(); renderDmChat(); } }, "←"),
       el("div", { class: "dm-who" }, el("b", { dir: "auto" }, th.name || "—"),
-        el("small", { dir: "ltr" }, [th.username ? "@" + th.username : "", NET_NAME[th.platform] || th.platform, th.follows ? t("dmFollows") : ""].filter(Boolean).join(" · "))),
+        el("small", { dir: "ltr" }, [th.username ? "@" + th.username : "", NET_NAME[th.platform] || th.platform, th.follows ? t("dmFollows") : ""].filter(Boolean).join(" · ")),
+        idLine("person", th.userId)),
       seenBtn, dmSafe(th.url) ? el("a", { class: "btn sm", href: th.url, target: "_blank", rel: "noopener" }, t("dmOpenIG")) : null));
     if (!d) { host.append(el("p", { class: "empty pulse" }, t("dmLoading"))); return; }
     const log = el("div", { class: "dm-log" });
@@ -8126,7 +8190,7 @@
     if (!PF.busy && !PF.err && (!PF.data || Date.now() - PF.at > 5 * 60000) && state.view === "posts") pfLoad(false);
   }
   function pfTile(p) {
-    return el("button", { class: "pf-tile", type: "button", title: (p.caption || "").split("\n")[0].slice(0, 120), "data-pid": p.id, onclick: () => openProfilePost(p) },
+    return el("button", { class: "pf-tile", type: "button", title: (p.caption || "").split("\n")[0].slice(0, 120), "data-pid": p.id, thing: { kind: "live", p }, onclick: () => openProfilePost(p) },
       pfImg(p.thumb), p.kind === "reel" ? el("span", { class: "pf-kind", "aria-hidden": "true" }, "▶") : null,
       el("span", { class: "pf-over" }, p.likes != null ? el("span", {}, "♥ " + fmt(p.likes)) : null, el("span", {}, "💬 " + fmt(p.comments || 0)),
         p.views != null ? el("span", {}, "👁 " + fmt(p.views)) : null));
@@ -8201,7 +8265,7 @@
           onclick: () => act(() => quietApi("/api/inbox", { op: c.hidden ? "show" : "hide", ...ids(c) }), t(c.hidden ? "pfShown" : "pfHidden")) }, t(c.hidden ? "pfShow" : "pfHide")));
         if (c.can.delete) acts.append(el("button", { class: "btn sm danger-ghost pp-del-btn", type: "button", onclick: () => { S.del = S.del === c.id ? null : c.id; draw(); } }, t("pfDelete") + "…"));
         row.append(el("div", { class: "pp-top" }, el("b", { dir: "auto" }, c.mine ? t("dmYou") : ibxName(c.author)), c.hidden ? el("small", { class: "conf low" }, t("pfHiddenTag")) : null,
-            el("small", {}, c.at ? ibxTime(c.at) : "")),
+            el("small", {}, c.at ? ibxTime(c.at) : ""), c.mine ? null : idLine("person", c.authorId)),
           el("div", { class: "pp-text", dir: "auto" }, c.text || "…"), acts);
         if (S.del === c.id) {
           const inp = el("input", { type: "text", class: "go-input", placeholder: "delete", autocomplete: "off", spellcheck: "false", "aria-label": t("ibxDelType") });
@@ -8228,6 +8292,7 @@
         [["♥", p.likes, "pfLikes"], ["💬", S.data ? S.data.count : p.comments, "pfComments"], ["👁", p.views, "pfViews"], ["◎", p.reach, "pfReach"], ["🔖", p.saves, "pfSaves"], ["↗", p.shares, "pfShares"]]
           .filter(([, v]) => v != null).forEach(([i, v, k]) => nums.append(el("span", { class: "chip" }, i + " " + fmt(v) + " " + t(k))));
         if (canLike()) nums.append(el("button", { class: "btn sm pp-like-post" + (S.liked ? " on" : ""), type: "button", "aria-pressed": String(S.liked), onclick: () => like(null) }, "♥ " + t(S.liked ? "pfLiked" : "pfLike")));
+        { const pid = idLine("post", p.id); if (pid) nums.append(pid); }
       };
       const drawBox = () => {
         const old = box.querySelector("textarea"), val = old ? old.value : "";
@@ -8358,7 +8423,8 @@
           el("span", { class: "ix-top" }, el("b", { dir: "auto" }, i.who), el("span", { class: "net n-" + i.platform }, NET[i.platform] || i.platform),
             i.fresh ? el("span", { class: "ix-new" }, t("ixNew")) : null, el("small", {}, i.at ? ibxTime(when.toISOString()) : "")),
           el("span", { class: "ix-text", dir: "auto" }, i.text || "…"),
-          el("span", { class: "ix-sub", dir: "auto" }, what)),
+          el("span", { class: "ix-sub", dir: "auto" }, what),
+          i.c ? idLines(i.c.authorId, i.c.postId, true) : i.m ? idLines(i.m.userId, null, true) : i.x ? idLines(i.x.authorId, i.x.mediaId, true) : null),
         dmSafe(i.thumb) ? el("img", { class: "ix-thumb" + (i.kind === "comment" || i.kind === "reply" ? "" : " round"), src: i.thumb, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: (e) => e.target.remove() }) : null));
     });
     host.append(list);
@@ -8492,8 +8558,12 @@
       TDY.dmAt = r.checking ? Date.now() - 105000 : Date.now();      // still checking threads: look again in 15 s
     }).catch(() => { TDY.dmAt = Date.now(); }).finally(() => { TDY.dmBusy = false; renderToday(); });
   }
+  // "4 h 12 min": how long until a post goes out
+  const tdyIn = (iso) => { const mins = Math.max(0, Math.round((Date.parse(iso) - Date.now()) / 60000)), h = Math.floor(mins / 60);
+    return h >= 48 ? t("tdyInD").replace("{d}", fmt(Math.round(h / 24))) : h ? t("tdyInH").replace("{h}", h).replace("{m}", mins % 60) : t("tdyInM").replace("{m}", mins); };
   function tdyPostRow(r) {
-    return el("button", { class: "tdy-post", type: "button", onclick: () => openPostDetail(r) },
+    return el("button", { class: "tdy-post", type: "button", thing: { kind: "post", r }, onclick: () => openPostDetail(r) },
+      el("span", { class: "tdy-th", "aria-hidden": "true" }, thumbEl(r)),
       el("span", { class: "mono tdy-t" }, r.scheduledFor ? tdyTime(r.scheduledFor) : "–"),
       kindChip(r, "tdy-k"),
       el("span", { class: "tdy-line", dir: "auto" }, firstLine(r.caption) || "—"),
@@ -8508,8 +8578,12 @@
     const sig = [state.lang, state.h12, n, next && next.id, next && next.scheduledFor].join("|");
     if (b.dataset.sig === sig) return;
     b.dataset.sig = sig;
-    b.replaceChildren(el("b", { class: n ? "warn" : "ok" }, n ? (n === 1 ? t("tdyNeed1") : t("tdyNeedN").replace("{n}", fmt(n))) : "✓ " + t("hfClear")),
-      el("span", { class: "hn-sep", "aria-hidden": "true" }, "·"), el("span", { class: "hn-next" }, next ? t("hfNext").replace("{t}", dt(next.scheduledFor)) : t("hfNoNext")));
+    const say = n ? (n === 1 ? t("tdyNeed1") : t("tdyNeedN").replace("{n}", fmt(n))) : "✓ " + t("hfClear");
+    const sp = $("#sidePixSay"); if (sp) { sp.textContent = say; $("#sidePixImg").src = "assets/pix/" + (n ? "point" : "happy") + ".png"; }       // 2.0: PIX in the side menu says the day in one line
+    const nextSay = next ? t("hfNext").replace("{t}", dt(next.scheduledFor)) : t("hfNoNext");
+    const sps = $("#splash .spx-sub"); if (sps && state.data) sps.textContent = say + " · " + nextSay;                    // 2.0: the splash ends on your day in one line
+    b.replaceChildren(el("b", { class: n ? "warn" : "ok" }, say),
+      el("span", { class: "hn-sep", "aria-hidden": "true" }, "·"), el("span", { class: "hn-next" }, nextSay));
   }
   function renderToday(force) {
     const host = $("#today"); if (!host) return;
@@ -8527,12 +8601,24 @@
     const modeSeg = el("span", { class: "seg tdy-mode", role: "group", "aria-label": t("modeLabel") },
       el("button", { class: "btn sm" + (!isPro() ? " on" : ""), type: "button", "aria-pressed": String(!isPro()), onclick: () => !isPro() || setMode("simple") }, t("modeSimple")),
       el("button", { class: "btn sm" + (isPro() ? " on" : ""), type: "button", "aria-pressed": String(isPro()), onclick: () => isPro() || setMode("pro") }, t("modePro")));
+    // 2.0: a greeting you read like a sentence. The marker is on what matters: "3 things" or "All clear."
+    const line = n ? (n === 1 ? t("tdyNeed1") : t("tdyNeedN").replace("{n}", n)) : t("tdyClear");
+    const cut = n ? line.split(" ").slice(0, 2).join(" ").length : line.indexOf(".") + 1 || line.length;
+    const now = Date.now(), next = m.days.flatMap((d) => d.posts).filter((r) => Date.parse(r.scheduledFor) > now).sort((a, c) => Date.parse(a.scheduledFor) - Date.parse(c.scheduledFor))[0];
     host.append(el("header", { class: "tdy-head" },
-      el("div", {}, el("div", { class: "label kicker" }, hello + " · " + new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })),
-        el("h2", { class: "tdy-sum" + (n ? "" : " clear") }, n ? el("b", {}, String(n)) : el("b", {}, "✓"), " ", n ? (n === 1 ? t("tdyNeed1") : t("tdyNeedN").replace("{n}", n)).replace(/^\d+\s*/, "") : t("tdyClear"))),
+      el("div", {}, el("div", { class: "label kicker" }, new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })),
+        el("h2", { class: "tdy-sum" + (n ? "" : " clear") }, el("span", { class: "tdy-hello" }, hello + "."), " ", el("mark", {}, line.slice(0, cut)), n ? line.slice(cut) + "." : ""),
+        el("p", { class: "tdy-sub" }, (n ? "" : line.slice(cut).trim() + " ") + (next ? t("hfNext").replace("{t}", dt(next.scheduledFor)) : t("hfNoNext")) + ".")),
       el("div", { class: "tdy-modebox" }, modeSeg, el("small", { class: "hint" }, t("tdyModeHint")))));
     const pro = isPro();
-    if (pro) { const nums = tdyNumbers(); if (nums) host.append(nums); }
+    // 2.0: the rail beside the list: the next post with a countdown, this week's numbers (Pro), and the starts
+    const rail = el("aside", { class: "tdy-rail" });
+    rail.append(el("div", { class: "card tdy-next" }, el("header", {}, el("span", { class: "label" }, t("tdyNextLbl")), next ? el("span", { class: "label" }, dt(next.scheduledFor)) : null),
+      next ? el("button", { class: "tdy-next-b", type: "button", onclick: () => openPostDetail(next) }, thumbEl(next),
+        el("span", {}, el("b", { id: "tdyNextIn", "data-at": next.scheduledFor }, tdyIn(next.scheduledFor)), el("small", { dir: "auto" }, firstLine(next.caption) || "—")))
+        : el("p", { class: "hint" }, t("hfNoNext"))));
+    if (pro) { const nums = tdyNumbers(); if (nums) rail.append(nums); }
+    host.append(rail);
     if (n) {
       const box = el("div", { class: "card tdy-needs" }, el("header", {}, el("h2", {}, t("tdyNeeds"))));
       m.needs.forEach((x) => {
@@ -8552,7 +8638,7 @@
     if (pro) {                     // Pro: every day; a free day shows its best hour from your own results
       m.days.forEach((d, i) => {
         const bp = d.posts.length ? null : tdyBest(d.day);
-        up.append(el("div", { class: "tdy-day" + (d.posts.length ? "" : " gap"), "data-day": d.key },
+        up.append(el("div", { class: "tdy-day" + (d.posts.length ? "" : " gap") + (i ? "" : " now"), "data-day": d.key },
           el("div", { class: "tdy-dl" }, el("b", {}, dayName(d, i)), el("small", { class: "mono" }, d.day.toLocaleDateString(loc(), { day: "numeric", month: "short" }))),
           d.posts.length ? el("div", { class: "tdy-dposts" }, d.posts.map(tdyPostRow))
             : el("div", { class: "tdy-dposts" }, el("span", { class: "tdy-empty" }, t("tdyNothing")),
@@ -8561,7 +8647,7 @@
               el("button", { class: "btn sm tdy-plan", type: "button", onclick: () => openDay(d.key, []) }, "＋ " + t("tdyPlanIt")))));
       });
     } else {                       // Simple: the days that have posts, then the free days together in one row
-      m.days.forEach((d, i) => { if (d.posts.length) up.append(el("div", { class: "tdy-day", "data-day": d.key },
+      m.days.forEach((d, i) => { if (d.posts.length) up.append(el("div", { class: "tdy-day" + (i ? "" : " now"), "data-day": d.key },
         el("div", { class: "tdy-dl" }, el("b", {}, dayName(d, i)), el("small", { class: "mono" }, d.day.toLocaleDateString(loc(), { day: "numeric", month: "short" }))),
         el("div", { class: "tdy-dposts" }, d.posts.map(tdyPostRow)))); });
       const freeDays = m.days.map((d, i) => [d, i]).filter(([d]) => !d.posts.length);
@@ -8577,11 +8663,11 @@
          q("📄 " + t("gtWeekly"), () => openWeekly()), q("🔍 " + t("gtWhy"), () => openWhy()), q("🪝 " + t("gtHooks"), () => openHooks()), q("🧩 " + t("gtSeries"), () => openSeries()),
          q("💬 " + t("tdyNote"), () => openChat()), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point")]
       : [q("＋ " + t("tdyNew"), () => openNewPost(), "on big"), q("💬 " + t("tdyNote"), () => openChat(), "big"), q("🎯 " + t("tdyPoint"), () => pkPick(), "tdy-point big")];
-    host.append(el("div", { class: "card tdy-quick" + (pro ? "" : " simple") }, el("header", {}, el("h2", {}, t("tdyQuick"))), el("div", { class: "tdy-qrow" }, qs)));
+    rail.append(el("div", { class: "card tdy-quick" + (pro ? "" : " simple") }, el("header", {}, el("h2", {}, t("tdyQuick"))), el("div", { class: "tdy-qrow" }, qs)));
     if (!pro) host.append(el("p", { class: "tdy-prohint" }, t("tdyProHint") + " ",
       el("button", { class: "btn sm", type: "button", onclick: () => setMode("pro") }, t("tdyToPro"))));
   }
-  setInterval(() => { if (state.view === "today" && !document.hidden) { tdyDm(); renderToday(); } }, 30000);     // the clock moves on (greeting, "time passed")
+  setInterval(() => { if (state.view === "today" && !document.hidden) { tdyDm(); renderToday(); const c = $("#tdyNextIn"); if (c) c.textContent = tdyIn(c.dataset.at); } }, 30000);     // the clock moves on (greeting, "time passed")
 
   /* ---------- v1.25: Inbox → Leads: everyone who asked for a gift ---------- */
   const LD = { data: null, busy: false, err: "", show: "all", gift: "", q: "", shown: 80, at: 0 };
@@ -8645,11 +8731,12 @@
         const words = [...new Set(p.gifts.map((g) => (g.word || "").trim()).filter(Boolean))].slice(0, 3);
         const names = [...new Set(p.gifts.map((g) => g.name || t("ldInbox")))];
         const user = p.username || p.name || "?";
-        list.append(el("div", { class: "ld-row", role: "listitem" },
+        list.append(el("div", { class: "ld-row", role: "listitem", thing: { kind: "person", p } },
           ppAvatar(p),
           el("span", { class: "ld-main" },
             el("span", { class: "ld-top" }, el("b", { dir: "auto" }, "@" + user), p.count > 1 ? el("span", { class: "ld-times mono" }, t("ldTimes").replace("{n}", p.count)) : null,
               el("small", {}, p.last ? ibxTime(p.last) : "")),
+            idLine("person", p.id),
             el("span", { class: "ld-chips" },
               el("span", { class: "ld-chip st-" + p.status }, t("ldSt_" + p.status)),
               el("span", { class: "ld-chip fol-" + (p.follows === true ? "yes" : p.follows === false ? "no" : "unk") }, t(p.follows === true ? "ldFolYes" : p.follows === false ? "ldFolNo" : "ldFolUnknown")),
@@ -8726,11 +8813,22 @@
       toast("⬇ " + t("ldCsvDone").replace("{n}", r.rows).replace("{f}", r.name));
     } catch (e) { toast(e.message); }
   }
-  function ppCopyId(id, btn) {
-    const done = () => { toast("⧉ " + t("ppCopied")); if (btn) { btn.classList.add("ok"); setTimeout(() => btn.classList.remove("ok"), 1200); } };
+  function ppCopyId(id, btn, kind) {
+    const done = () => { toast("⧉ " + t(kind === "post" ? "idPostCopied" : "ppCopied")); if (btn) { btn.classList.add("ok"); setTimeout(() => btn.classList.remove("ok"), 1200); } };
     try { navigator.clipboard.writeText(String(id)).then(done, () => {}); }
     catch (e) { const ta = el("textarea", { style: "position:fixed;opacity:0" }, String(id)); document.body.append(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e2) {} ta.remove(); }
   }
+  // The network's own id of a person or of a post, with ⧉ copy: shown wherever a person or an interaction is listed.
+  // inBtn: the row is itself a button, so the copy control is a span (a button cannot hold a button).
+  function idLine(kind, id, inBtn) {
+    if (id === null || id === undefined || id === "") return null;
+    const copy = (e) => { e.stopPropagation(); e.preventDefault(); ppCopyId(id, e.currentTarget, kind); };
+    const tip = t(kind === "post" ? "idCopyPost" : "ppCopy");
+    return el("span", { class: "pp-idline id-" + kind }, el("span", { class: "pp-idk" }, t({ post: "idPost", story: "idStory", zernio: "idZernio" }[kind] || "idPerson")), el("code", { class: "pp-id", dir: "ltr", title: String(id) }, String(id)),
+      inBtn ? el("span", { class: "pp-copy", role: "button", title: tip, "aria-label": tip, onclick: copy }, "⧉")
+        : el("button", { class: "pp-copy", type: "button", title: tip, "aria-label": tip, onclick: copy }, "⧉"));
+  }
+  function idLines(person, post, inBtn) { const a = idLine("person", person, inBtn), b = idLine("post", post, inBtn); return a || b ? el("span", { class: "id-lines" }, a, b) : null; }
   const ppImg = (src, cls) => { const im = el("img", { class: cls, src, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }); im.addEventListener("error", () => im.classList.add("gone")); return im; };
   function renderPeople() {
     const host = $("#ppView"); if (!host || DM.mode !== "people") return;
@@ -8753,20 +8851,44 @@
       "🖼 " + t("ppPicNote").replace("{n}", fmt(pc.shown || 0)).replace("{m}", fmt(d.people.length)) + (pc.reading ? " " + t("ppPicReading") : "")));
     if (PP.err) host.append(el("p", { class: "err" }, PP.err));
     // what people watch: each post's own views next to the viewers known by name
-    const seen = posts.filter((x) => x.views || x.people).slice(0, 10);
+    const seen = posts.filter((x) => x.views || x.people || x.likes).slice(0, 24);
+    const nums = (x, keys) => keys.filter(([k]) => x[k] != null).map(([k, ic, key]) => el("span", { class: "chip pp-num", "data-k": k }, ic + " ", el("bdi", {}, fmt(x[k])), " " + t(key)));
     if (seen.length) host.append(el("section", { class: "pp-watch" },
       el("div", { class: "pp-watch-h" }, el("b", {}, "👁 " + t("ppWatch")), el("span", { class: "hint" }, t("ppWatchHint"))),
       el("div", { class: "pp-posts", role: "group" }, seen.map((x) =>
-        el("button", { class: "pp-post" + (PP.post === x.id ? " on" : ""), type: "button", "data-post": x.id, "aria-pressed": String(PP.post === x.id), title: x.line || "",
+        el("button", { class: "pp-post" + (PP.post === x.id ? " on" : ""), type: "button", "data-post": x.id, thing: { kind: "post", id: x.id, line: x.line }, "aria-pressed": String(PP.post === x.id), title: x.line || "",
           onclick: () => { PP.post = PP.post === x.id ? "" : x.id; PP.shown = 60; renderPeople(); } },
           x.thumb ? ppImg(x.thumb, "pp-post-im") : el("span", { class: "pp-post-im none" }, "▢"),
           el("span", { class: "pp-post-t", dir: "auto" }, x.line || "—"),
-          el("span", { class: "pp-post-n" }, x.views ? el("span", { class: "pp-v" }, "👁 ", el("bdi", {}, fmt(x.views))) : null, el("span", { class: "pp-k" }, "👥 ", el("bdi", {}, fmt(x.people)))))))));
+          el("span", { class: "pp-post-n" }, x.views ? el("span", { class: "pp-v" }, "👁 ", el("bdi", {}, fmt(x.views))) : null,
+            x.likes != null ? el("span", { class: "pp-l" }, "♥ ", el("bdi", {}, fmt(x.likes))) : null, el("span", { class: "pp-k" }, "👥 ", el("bdi", {}, fmt(x.people)))))))));
     if (PP.post) { const x = byId[PP.post];
       host.append(el("p", { class: "pp-postnote", dir: "auto" }, el("bdi", { class: "pp-postline" }, "«" + (x.line || "—").slice(0, 70) + "»"), " ",
         (x.views ? t("ppPostNote").replace("{v}", fmt(x.views)) : t("ppPostNoteNoViews")).replace("{n}", fmt(x.people)),
-        x.url ? el("a", { class: "btn sm", href: x.url, target: "_blank", rel: "noopener" }, t("ibxOpenPost") + " ↗") : null,
+        el("span", { class: "pp-nums" }, nums(x, [["views", "👁", "pfViews"], ["reach", "◎", "pfReach"], ["likes", "♥", "pfLikes"], ["comments", "💬", "ppNumC"], ["saves", "🔖", "pfSaves"], ["shares", "↗", "pfShares"]])),
+        el("span", { class: "id-lines" }, idLine("post", x.nid), idLine("zernio", x.zid)), x.url ? el("a", { class: "btn sm", href: x.url, target: "_blank", rel: "noopener" }, t("ibxOpenPost") + " ↗") : null,
         el("button", { class: "btn sm pp-clear", type: "button", onclick: () => { PP.post = ""; renderPeople(); } }, "✕ " + t("ppPostClear")))); }
+    // Stories: Instagram's own numbers for each one (who viewed is never given to an app)
+    const sts = d.stories || [];
+    if (sts.length) {
+      const sum = (k) => sts.reduce((a, x) => a + (x[k] || 0), 0);
+      const when = (x) => (x.at ? dt(x.at) : "");
+      host.append(el("section", { class: "pp-watch pp-stories" },
+        el("div", { class: "pp-watch-h" }, el("b", {}, "⭕ " + t("ppStories") + " · " + fmt(sts.length)), el("span", { class: "hint" }, t("ppStoriesHint"))),
+        el("p", { class: "hint pp-st-tot", dir: "auto" }, t("ppStTotals").replace("{v}", fmt(sum("views"))).replace("{r}", fmt(sum("replies"))).replace("{s}", fmt(sum("shares"))).replace("{f}", fmt(sum("follows"))) + " " + t("ppStNote")),
+        el("div", { class: "pp-posts", role: "group" }, sts.map((x) =>
+          el("button", { class: "pp-post pp-story" + (PP.story === x.id ? " on" : ""), type: "button", "data-story": x.id, thing: { kind: "story", s: x }, "aria-pressed": String(PP.story === x.id), title: when(x),
+            onclick: () => { PP.story = PP.story === x.id ? "" : x.id; renderPeople(); } },
+            el("span", { class: "pp-st-im" }, el("span", { class: "pp-post-im none" }, x.video ? "▶" : "⭕"), x.thumb ? ppImg(x.thumb, "pp-post-im") : null, x.expired ? null : el("span", { class: "pp-st-live" }, "● " + t("ppStLive"))),
+            el("span", { class: "pp-post-t", dir: "auto" }, when(x)),
+            el("span", { class: "pp-post-n" }, el("span", { class: "pp-v" }, "👁 ", el("bdi", {}, x.views != null ? fmt(x.views) : "—")), el("span", { class: "pp-k" }, "↩ ", el("bdi", {}, x.replies != null ? fmt(x.replies) : "—"))))))));
+      const sx = PP.story && sts.find((x) => x.id === PP.story);
+      if (sx) host.append(el("p", { class: "pp-postnote pp-storynote", dir: "auto" }, el("bdi", { class: "pp-postline" }, "⭕ " + when(sx) + (sx.expired ? "" : " · " + t("ppStLive"))),
+        el("span", { class: "pp-nums" }, nums(sx, [["views", "👁", "pfViews"], ["reach", "◎", "pfReach"], ["replies", "↩", "ppStReplies"], ["shares", "↗", "pfShares"], ["follows", "＋", "ppStFollows"], ["profileVisits", "👤", "ppStVisits"], ["linkClicks", "🔗", "ppStClicks"]])),
+        idLine("story", sx.id), sx.url ? el("a", { class: "btn sm", href: sx.url, target: "_blank", rel: "noopener" }, t("ppStOpen") + " ↗") : null,
+        sx.replies ? el("button", { class: "btn sm pp-st-msgs", type: "button", onclick: () => { const b = document.querySelector("#ibxMode .dm-tab"); if (b) b.click(); } }, "✉ " + t("ppStMsgs")) : null,
+        el("button", { class: "btn sm pp-clear", type: "button", onclick: () => { PP.story = ""; renderPeople(); } }, "✕")));
+    }
     const psel = el("select", { class: "ld-gift pp-postsel", "aria-label": t("ppAllPosts") }, el("option", { value: "" }, t("ppAllPosts")),
       posts.filter((x) => x.people).map((x) => { const o = el("option", { value: x.id }, (x.line || x.id).slice(0, 60) + " · " + x.people); if (x.id === PP.post) o.selected = true; return o; }));
     psel.addEventListener("change", () => { PP.post = psel.value; PP.shown = 60; renderPeople(); });
@@ -8788,7 +8910,7 @@
       const ths = p.posts.slice(0, 4).map((x) => { const po = byId[x.id] || {};
         return el("a", { class: "pp-th", href: po.url || "#", target: "_blank", rel: "noopener", title: (po.line || "") + (x.n > 1 ? " ×" + x.n : ""), onclick: (e) => e.stopPropagation() },
           po.thumb ? ppImg(po.thumb, "") : el("span", { class: "none" }, "▢"), x.n > 1 ? el("i", {}, "×" + x.n) : null); });
-      const r = el("div", { class: "pp-row" + (open ? " open" : ""), role: "listitem", "data-key": p.key },
+      const r = el("div", { class: "pp-row" + (open ? " open" : ""), role: "listitem", "data-key": p.key, thing: { kind: "person", p } },
         ppAvatar(p),
         el("span", { class: "ld-main pp-main" },
           el("span", { class: "ld-top" }, el("b", { dir: "auto" }, (p.star ? "★ " : "") + "@" + user), p.name ? el("span", { class: "pp-name", dir: "auto" }, p.name) : null,
@@ -8823,7 +8945,8 @@
           return el("div", { class: "pp-ev" }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, evIcon[e.kind] || "·"),
             el("span", { class: "pp-ev-m" },
               el("span", { class: "pp-ev-t" }, e.text ? ["“", el("bdi", {}, e.text), "”"] : t("ppEv_" + e.kind)),
-              el("small", {}, t("ppEv_" + e.kind), po.line ? [" · ", el("bdi", {}, po.line.slice(0, 60))] : null, e.at ? " · " + ibxTime(e.at) : "")),
+              el("small", {}, t("ppEv_" + e.kind), po.line ? [" · ", el("bdi", {}, po.line.slice(0, 60))] : null, e.at ? " · " + ibxTime(e.at) : ""),
+              idLine("post", e.post)),
             e.url || po.url ? el("a", { class: "btn sm", href: e.url || po.url, target: "_blank", rel: "noopener" }, "↗") : null); }),
         p.dm ? el("div", { class: "pp-ev" }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, "✉"),
           el("span", { class: "pp-ev-m" }, el("span", { class: "pp-ev-t" }, t("ppEvDm").replace("{t}", p.dm.at ? ibxTime(p.dm.at) : "—")))) : null,
@@ -8954,7 +9077,8 @@
             return el("div", { class: "pp-ev" + (waits ? " waits" : "") }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, evIcon[e.kind] || "·"),
               el("span", { class: "pp-ev-m" },
                 el("span", { class: "pp-ev-t" }, e.text ? ["“", el("bdi", {}, e.text), "”"] : t("ppEv_" + e.kind)),
-                el("small", {}, t("ppEv_" + e.kind), po.line ? [" · ", el("bdi", {}, po.line.slice(0, 60))] : null, e.at ? " · " + ibxTime(e.at) : "")),
+                el("small", {}, t("ppEv_" + e.kind), po.line ? [" · ", el("bdi", {}, po.line.slice(0, 60))] : null, e.at ? " · " + ibxTime(e.at) : ""),
+              idLine("post", e.post)),
               waits ? el("button", { class: "btn sm on pn-reply", type: "button", onclick: () => ppOpenComment(e.id) }, "↩ " + t("pnReply"))
                 : e.url || po.url ? el("a", { class: "btn sm", href: e.url || po.url, target: "_blank", rel: "noopener" }, "↗") : null); }),
           p.dm ? el("div", { class: "pp-ev" }, el("span", { class: "pp-ev-i", "aria-hidden": "true" }, "✉"),
@@ -9068,15 +9192,25 @@
       const d = HK.d, err = el("div", { class: "err", role: "alert" });
       const act = async (b) => { err.textContent = ""; try { await load(b); redraw(); } catch (e) { err.textContent = e.message; } };
       const use = (text) => closeModal(() => openNewPost({ caption: text + "\n\n" }));
-      const like = async (text, btn) => { btn.disabled = true; try { await quietApi("/api/hooks", { op: "ask", text }); toast("🪝 " + t("hkAsked")); } catch (e) { btn.disabled = false; err.textContent = e.message; } };
+      const like = async (text, btn, topic) => { btn.disabled = true; try { await quietApi("/api/hooks", { op: "ask", text, topic: topic || "", platform: HK.plat }); toast("🪝 " + t("hkAsked")); } catch (e) { btn.disabled = false; err.textContent = e.message; } };
+      const idea = (h) => el("button", { class: "btn sm hk-idea" + (h.idea ? " on" : ""), type: "button", disabled: h.idea ? "" : null, onclick: async (e) => {
+        e.currentTarget.disabled = true; err.textContent = "";
+        try { HK.d = await quietApi("/api/hooks", { op: "idea", text: h.text, platform: HK.plat }); toast("💡 " + t(HK.d.added ? "hkIdeaOk" : "hkIdeaHave")); redraw(); } catch (ex) { err.textContent = ex.message; e.currentTarget.disabled = false; }
+      } }, "💡 " + t(h.idea ? "hkIdeaIn" : "hkIdea"));
+      const topic = el("input", { type: "text", class: "hk-topic", value: HK.topic || "", placeholder: t("hkGenPh"), dir: "auto", maxlength: "300" });
+      topic.addEventListener("input", () => { HK.topic = topic.value; });
+      const genBtn = el("button", { class: "btn sm on hk-gen-btn", type: "button", onclick: (e) => like("", e.currentTarget, (HK.topic || "").trim()) }, t("hkGenBtn"));
+      topic.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); genBtn.click(); } });
       const add = el("input", { type: "text", class: "hk-add", value: HK.add, placeholder: t("hkAddPh"), dir: "auto", maxlength: "200" });
       add.addEventListener("input", () => { HK.add = add.value; });
       const addGo = () => { const v = HK.add.trim(); if (!v) return; HK.add = ""; act({ op: "keep", text: v, src: "me" }); };
       add.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addGo(); } });
-      const row = (text, meta, btns, attrs) => el("div", Object.assign({ class: "hk-row", role: "listitem" }, attrs || {}), el("div", { class: "hk-main" }, el("b", { class: "hk-text", dir: "auto" }, text), meta), el("div", { class: "hk-btns" }, btns));
+      const row = (text, meta, btns, attrs) => el("div", Object.assign({ class: "hk-row", role: "listitem", thing: { kind: "hook", text } }, attrs || {}), el("div", { class: "hk-main" }, el("b", { class: "hk-text", dir: "auto" }, text), meta), el("div", { class: "hk-btns" }, btns));
       put(body, xHead(t("gtTitle"), "🪝 " + t("gtHooks"), t("hkHint")),
         (d.platforms || []).length > 1 ? el("div", { class: "seg hk-nets", role: "group" }, d.platforms.map((p) =>
           el("button", { class: "btn sm" + (p === HK.plat ? " on" : ""), type: "button", "aria-pressed": String(p === HK.plat), onclick: () => { HK.plat = p; act({ op: "list" }); } }, xNet(p)))) : null,
+        el("section", { class: "pn-box hk-gen" }, el("div", { class: "label" }, "✨ " + t("hkGen")),
+          el("div", { class: "hk-addrow" }, topic, genBtn), el("p", { class: "hint hk-how" }, t("hkHow"))),
         !d.hooks.length ? el("p", { class: "empty" }, t("hkNone")) : el("div", { class: "hk-list", role: "list" }, d.hooks.map((h) =>
           row(h.text, el("small", { class: "hk-meta" },
               h.lift != null ? el("span", { class: "ld-chip " + (h.lift > 0 ? "st-sent" : "") }, el("bdi", {}, (h.lift > 0 ? "+" : "") + h.lift + "%"), " " + t("hkVs")) : null,
@@ -9084,13 +9218,13 @@
             [el("button", { class: "btn sm hk-copy", type: "button", onclick: (e) => xCopyText(h.text, e.currentTarget) }, "⧉ " + t("hkCopy")),
              el("button", { class: "btn sm hk-keep" + (h.kept ? " on" : ""), type: "button", disabled: h.kept ? "" : null, onclick: () => act({ op: "keep", text: h.text, src: "post", from: h.url || "" }) }, h.kept ? "★ " + t("hkKeptOk") : "☆ " + t("hkKeep")),
              el("button", { class: "btn sm hk-use", type: "button", onclick: () => use(h.text) }, "＋ " + t("hkUse")),
-             el("button", { class: "btn sm hk-like", type: "button", onclick: (e) => like(h.text, e.currentTarget) }, t("hkLike"))]))),
+             el("button", { class: "btn sm hk-like", type: "button", onclick: (e) => like(h.text, e.currentTarget) }, t("hkLike")), idea(h)]))),
         el("section", { class: "pn-box hk-kept" }, el("div", { class: "label" }, t("hkMine") + (d.kept.length ? " · " + d.kept.length : "")),
           el("div", { class: "hk-addrow" }, add, el("button", { class: "btn sm on hk-addbtn", type: "button", onclick: addGo }, t("hkAddBtn"))),
           !d.kept.length ? el("p", { class: "hint" }, t("hkNoKept")) : el("div", { class: "hk-list", role: "list" }, d.kept.map((k) =>
             row(k.text, el("small", { class: "hk-meta" }, t("hkSrc_" + (k.src || "me")), k.note ? " · " + k.note : ""),
               [el("button", { class: "btn sm", type: "button", onclick: (e) => xCopyText(k.text, e.currentTarget) }, "⧉ " + t("hkCopy")),
-               el("button", { class: "btn sm", type: "button", onclick: () => use(k.text) }, "＋ " + t("hkUse")),
+               el("button", { class: "btn sm", type: "button", onclick: () => use(k.text) }, "＋ " + t("hkUse")), idea(k),
                el("button", { class: "btn sm hk-drop", type: "button", title: t("hkDrop"), "aria-label": t("hkDrop"), onclick: () => act({ op: "drop", id: k.id }) }, "✕")], { "data-kept": k.id })))),
         err, el("div", { class: "actions" }, xClose()));
     });
@@ -9143,36 +9277,58 @@
   }
 
   /* ----- weekly report: the week on one page (HTML, and a PDF when a browser is installed) ----- */
-  function openWeekly() {
-    const WK = { lang: state.lang === "ar" ? "ar" : "en", busy: false, r: null, err: "" };
+  async function openWeekly() {
+    const WK = { lang: state.lang === "ar" ? "ar" : "en", busy: false, list: [], cur: null, err: "", note: "", v: 0 };
+    const newest = () => { WK.cur = WK.list.find((r) => r.lang === WK.lang) || null; WK.note = ""; };
+    try { WK.list = (await quietApi("/api/weekly", { op: "list" })).reports || []; } catch (e) {}
+    newest();
     xWin("weekly", (body, redraw) => {
       const make = el("button", { class: "btn on wk-make", type: "button", disabled: WK.busy ? "" : null, onclick: async () => {
-        WK.busy = true; WK.err = ""; WK.r = null; redraw();
-        try { WK.r = await quietApi("/api/weekly", { lang: WK.lang }); } catch (e) { WK.err = e.message; }
+        WK.busy = true; WK.err = ""; redraw();
+        try { const r = await quietApi("/api/weekly", { lang: WK.lang }); WK.list = r.reports || WK.list; WK.v = Date.now();
+          WK.cur = WK.list.find((x) => x.name === r.name) || { name: r.name, html: r.html, pdf: r.pdf, lang: WK.lang, to: "" }; WK.note = r.note || ""; } catch (e) { WK.err = e.message; }
         WK.busy = false; redraw();
-      } }, WK.busy ? t("wkMaking") : "📄 " + t("wkMake"));
-      const r = WK.r;
+      } }, WK.busy ? t("wkMaking") : "📄 " + t(WK.cur ? "wkAgain" : "wkMake"));
+      const r = WK.cur, label = (x) => t("wkWeekTo").replace("{d}", xDay(x.to + "T12:00:00")) + " · " + (x.lang === "ar" ? "العربية" : "English");
+      let view = null;
+      if (r) {
+        // the page itself, inside the window: an A4 sheet scaled to the window's width (no scripts run in it)
+        const frame = el("iframe", { class: "wk-frame", src: r.html + (WK.v ? "&v=" + WK.v : "&v=" + (r.at || "")), title: label(r), sandbox: "allow-same-origin" });
+        const stage = el("div", { class: "wk-stage", dir: "ltr" }, frame);
+        const fit = () => { const w = stage.clientWidth; if (!w) return; const full = document.fullscreenElement === stage, k = WK.zoom ? Math.max(1, w / 794) : Math.min(full ? 1.6 : 1.35, w / 794);
+          stage.classList.toggle("zoom", !!WK.zoom);
+          let h = 1123; try { h = Math.max(h, frame.contentDocument.documentElement.scrollHeight); } catch (e) {}
+          frame.style.transform = "scale(" + k + ")"; frame.style.height = h + "px"; frame.style.marginInlineStart = Math.max(0, (w - 794 * k) / 2) + "px"; stage.style.height = full ? "" : Math.ceil(h * k) + "px"; };
+        frame.addEventListener("load", fit);
+        if (typeof ResizeObserver !== "undefined") new ResizeObserver(fit).observe(stage);
+        const older = WK.list.length > 1 ? el("select", { class: "wk-older", "aria-label": t("wkEarlier") }, WK.list.map((x) => { const o = el("option", { value: x.name }, label(x)); if (x.name === r.name) o.selected = true; return o; })) : null;
+        if (older) older.addEventListener("change", () => { const x = WK.list.find((y) => y.name === older.value); if (x) { WK.cur = x; WK.lang = x.lang; WK.note = ""; redraw(); } });
+        view = el("section", { class: "wk-done" },
+          el("div", { class: "wk-bar" }, older ? el("span", { class: "wk-name" }, older) : el("b", { class: "wk-name", dir: "auto" }, label(r)),
+            el("button", { class: "btn sm wk-zoom" + (WK.zoom ? " on" : ""), type: "button", "aria-pressed": String(!!WK.zoom), onclick: (e) => { WK.zoom = !WK.zoom; e.currentTarget.classList.toggle("on", WK.zoom); e.currentTarget.setAttribute("aria-pressed", String(WK.zoom)); fit(); } }, "🔍 " + t("wkZoom")),
+            el("button", { class: "btn sm wk-full", type: "button", onclick: () => { try { stage.requestFullscreen(); } catch (e) {} } }, "⛶ " + t("wkFull")),
+            r.pdf ? el("a", { class: "btn sm wk-pdf", href: r.pdf, download: r.name + ".pdf" }, "⬇ " + t("wkDl")) : null,
+            el("a", { class: "btn sm wk-html", href: r.html, target: "_blank", rel: "noopener" }, t("wkTab"))),
+          WK.note ? el("p", { class: "hint" }, t("wkNoPdf").replace("{why}", WK.note)) : null, stage);
+      }
       put(body, xHead(t("gtTitle"), "📄 " + t("gtWeekly"), t("wkHint")),
-        el("div", { class: "field" }, el("label", { class: "label" }, t("wkLang")),
-          el("div", { class: "seg wk-lang", role: "group" }, [["en", "English"], ["ar", "العربية"]].map(([k, label]) =>
-            el("button", { class: "btn sm" + (WK.lang === k ? " on" : ""), type: "button", "aria-pressed": String(WK.lang === k), onclick: () => { WK.lang = k; redraw(); } }, label)))),
+        el("div", { class: "wk-top" }, el("div", { class: "seg wk-lang", role: "group", "aria-label": t("wkLang") }, [["en", "English"], ["ar", "العربية"]].map(([k, lb]) =>
+            el("button", { class: "btn sm" + (WK.lang === k ? " on" : ""), type: "button", "aria-pressed": String(WK.lang === k), onclick: () => { WK.lang = k; newest(); redraw(); } }, lb))), make),
         WK.err ? el("p", { class: "err" }, WK.err) : null,
-        r ? el("section", { class: "pn-box wk-done" },
-          el("div", { class: "actions" }, r.pdf ? el("a", { class: "btn on wk-pdf", href: r.pdf, target: "_blank", rel: "noopener" }, t("wkPdf")) : null,
-            el("a", { class: "btn wk-html" + (r.pdf ? "" : " on"), href: r.html, target: "_blank", rel: "noopener" }, t("wkHtml"))),
-          r.note ? el("p", { class: "hint" }, t("wkNoPdf").replace("{why}", r.note)) : null,
-          el("p", { class: "hint wk-file" }, t("wkSaved").replace("{f}", ""), el("bdi", { dir: "ltr" }, r.file || ""))) : null,
-        el("div", { class: "actions" }, xClose(), make));
+        view || el("p", { class: "empty wk-none" }, t("wkNone")),
+        el("div", { class: "actions" }, xClose()));
     });
   }
   function wireGrowthTools() {
     [["#gtWhy", () => openWhy()], ["#gtWeekly", openWeekly], ["#gtHooks", () => openHooks()], ["#gtSeries", openSeries]].forEach(([s, fn]) => { const b = $(s); if (b && !b._w) { b._w = 1; b.addEventListener("click", fn); } });
   }
 
-  /* ---------- v1.25: point and fix ----------
+  /* ---------- the PIX line (1.25: point and fix; 2.0: point and act) ----------
      Drag a line from PIX (bottom corner) onto anything on the page, like connecting two nodes, or press
-     "Point at something" and click it. A small box opens by that thing: say what should change, and the note
-     goes to PIX together with what you pointed at (its label, card, tab, hover-tip name and a CSS path). */
+     "Point at something" and click it. The line knows WHAT it landed on: a post, a comment, a conversation, a person,
+     an idea, a hook, a Story (elements made with el(…, { thing })), or a part of the app. A small box opens by it with
+     what can be done with that thing (its own actions), what it is (its hover tip), and a line to ask PIX about it.
+     PIX explains and does things; it never changes the app itself from here. */
   const PK = { mode: "", svg: null, path: null, dot: null, hl: null, chip: null, target: null, box: null, noclick: false, onMove: null, onClick: null, onKey: null };
   const pkTxt = (s) => String(s || "").replace(/\s+/g, " ").trim();
   function pkHelpKey(n) {
@@ -9199,6 +9355,54 @@
     }
     return parts.join(" > ");
   }
+  const PK_ACT = "button, a, input, select, textarea, label, [role=button], [role=tab]";
+  function pkThing(n) {              // the thing an element belongs to: { el, kind, … } or null (a part of the app)
+    for (let x = n; x && x.nodeType === 1 && x !== document.body; x = x.parentElement) {
+      if (x._thing) return { el: x, ...x._thing };
+      if (x._ev) return { el: x, kind: "post", r: x._ev.row || x._ev, at: x._ev.at };
+    }
+    return null;
+  }
+  function pkFacts(th) {             // what PIX gets about it: its id, one name, one line
+    const k = th.kind, cut = (v, n) => pkTxt(v).slice(0, n);
+    if (k === "post") {
+      const r = th.r || postRows().find((x) => String(x.id) === String(th.id)) || { id: th.id, caption: th.line };
+      th.r = r;
+      th.at = th.at || r.scheduledFor || ((r.platforms || []).map((x) => x.publishedAt).filter(Boolean)[0]) || "";
+      return { id: r.local ? "local:" + r.planId : String(r.id || ""), label: firstLine(r.caption) || "—", post: r.local ? "" : String(r.id || ""), plan: r.planId || "",
+        about: [r.status, th.at ? dt(th.at) : "", (r.platforms || []).map((x) => x.platform).join(", ")].filter(Boolean).join(" · ") };
+    }
+    if (k === "comment") { const x = th.x; return { id: String(x.id || ""), comment: String(x.id || ""), post: String(x.postId || ""), person: String(x.authorId || ""), label: ibxName(x.author) + ": " + cut(x.text, 90), about: cut(x.text, 300) }; }
+    if (k === "message") { const d = th.th; return { id: String(d.id || ""), thread: String(d.id || ""), person: String(d.userId || ""), label: d.name || "—", about: cut(d.last, 200) }; }
+    if (k === "person") { const q = th.p; return { id: String(q.key || q.id || ""), person: String(q.id || ""), label: "@" + (q.username || q.name || "?"), about: cut(q.name, 80) }; }
+    if (k === "idea") { const i = th.i; return { id: String(i.id || ""), label: cut(i.title, 110), about: cut(i.hook || i.why, 300) }; }
+    if (k === "hook") return { id: "", label: cut(th.text, 110), about: cut(th.text, 300) };
+    if (k === "story") return { id: String((th.s || {}).id || ""), label: cut(th.el.getAttribute("title") || th.el.innerText, 110) || t("pkK_story"), about: "" };
+    if (k === "live") { const q = th.p; return { id: String(q.id || ""), label: firstLine(q.caption) || "—", about: [q.kind, q.likes != null ? "♥ " + q.likes : ""].filter(Boolean).join(" · ") }; }
+    return { id: "", label: pkLabel(th.el), about: "" };
+  }
+  const pkWho = (th) => String(th.kind === "comment" ? (th.x.authorId || (th.x.author ? "@" + th.x.author : "")) : th.kind === "message" ? (th.th.userId || "")
+    : th.kind === "person" ? (th.p.key || th.p.id || (th.p.username ? "@" + th.p.username : "")) : "");
+  function pkActs(n, th, at) {       // what can be done with it, right here: [label, run, class]
+    const out = [], seen = new Set();
+    const add = (label, fn, cls) => { const k = pkTxt(label); if (!k || seen.has(k) || out.length >= 9) return; seen.add(k); out.push([k.slice(0, 46), fn, cls || ""]); };
+    const press = (b) => () => { if (b.isConnected) b.click(); };
+    const act = n.closest(PK_ACT);
+    if (act && !act.disabled && (!th || act !== th.el) && !act.matches("textarea, select, label, input:not([type=button]):not([type=submit])"))
+      add("▶ " + t("pkPress").replace("{x}", pkLabel(act).slice(0, 30)), press(act), "on");            // a button, a tab, a link: PIX presses it for you
+    if (!th) return out;
+    if (th.kind === "post" && th.r && th.r.status) postMenu(th.r, th.at, at.x, at.y).filter(Boolean).forEach(([l, fn, cls]) => add(l, fn, cls === "danger" ? "danger-ghost" : ""));
+    else if (th.kind === "message") add("💬 " + t("pkOpenChat"), () => dmOpen(th.th));
+    else if (["post", "idea", "live", "story"].includes(th.kind)) add("▶ " + t("vView"), press(th.el));
+    if (th.kind !== "post") th.el.querySelectorAll("button, a.btn, [role=button]").forEach((b) => {        // its own buttons, as they are
+      if (b === act || b === th.el || b.disabled || !b.getClientRects().length) return;
+      const l = pkTxt(b.innerText) || b.getAttribute("aria-label") || b.getAttribute("title") || "";
+      if (l && l.length <= 46) add(l, press(b), b.classList.contains("danger-ghost") ? "danger-ghost" : "");
+    });
+    const who = pkWho(th);
+    if (who && !th.el.querySelector(".pp-page")) add("👤 " + t("ppPage"), () => openPerson(who));
+    return out;
+  }
   function pkDescribe(n) {
     const wrap = n.closest(".modal, .card, .drawer-panel, .tdy-day, .pref, header, section.view");
     const head = wrap ? pkTxt((wrap.querySelector("h2, h3, .label.kicker") || {}).textContent).slice(0, 120) : "";
@@ -9209,6 +9413,13 @@
       selector: pkSelector(n), help: key, helpTitle: key ? ((HELP.en || {})[key] || [""])[0] : "",
       post: withId ? (withId.dataset.post || withId.dataset.id || withId.dataset.day || "") : "", plan: (withId && withId.dataset.plan) || ((state.data || {}).plan || {}).id || "",
       html: (n.outerHTML || "").replace(/\s+/g, " ").slice(0, 600), lang: state.lang, size: innerWidth + "x" + innerHeight };
+  }
+  function pkInfo(n) {               // pkDescribe + the thing it is
+    const info = pkDescribe(n), th = pkThing(n);
+    info.kind = th ? th.kind : "app";
+    if (th) { const f = pkFacts(th); Object.assign(info, { id: f.id, thing: f.label, about: f.about, comment: f.comment || "", thread: f.thread || "", person: f.person || "" });
+      if (f.post) info.post = f.post; if (f.plan) info.plan = f.plan; if (th.el === n) info.label = f.label; }
+    return { info, th };
   }
   function pkOverlay() {
     if (PK.svg) return;
@@ -9240,6 +9451,8 @@
     const n = document.elementFromPoint(x, y);
     if (pkOurs(n)) return null;
     const pick = n.closest("button, a, input, select, textarea, label, [role=button], [role=tab], [role=listitem], .kpi, .ztile, .zrow, .ev, .daycard, .c, .pill, .zbadge, .chip, .net, .tdy-need, .tdy-post, .ld-row, .ix-row, .dm-th, li, h2, h3, img, video, canvas, .ring, .pref, .card > header") || n;
+    const th = pkThing(n), ctl = n.closest(PK_ACT);
+    if (th && !(ctl && ctl !== th.el && th.el.contains(ctl))) return th.el;      // anywhere on a post, a comment, a person…: the whole thing (one of its own buttons stays that button)
     const r = pick.getBoundingClientRect();
     return r.width * r.height > innerWidth * innerHeight * 0.55 ? n : pick;      // never the whole page: the thing under the pointer instead
   }
@@ -9249,7 +9462,7 @@
     const r = n.getBoundingClientRect();
     Object.assign(PK.hl.style, { left: r.left - 4 + "px", top: r.top - 4 + "px", width: r.width + 8 + "px", height: r.height + 8 + "px" });
     PK.hl.hidden = false;
-    PK.chip.textContent = "🎯 " + pkLabel(n).slice(0, 60);
+    PK.chip.textContent = "🎯 " + (n._thing || n._ev ? t("pkK_" + pkThing(n).kind) + " · " + pkFacts(pkThing(n)).label : pkLabel(n)).slice(0, 60);
     PK.chip.hidden = !!PK.box;
     const cw = Math.min(280, PK.chip.offsetWidth || 200);
     PK.chip.style.left = Math.max(8, Math.min(innerWidth - cw - 8, r.left)) + "px";
@@ -9304,30 +9517,37 @@
   function pkAsk(n) {
     PK.target = n; document.body.classList.remove("pk-picking");
     if (PK.onMove) { removeEventListener("pointermove", PK.onMove, true); PK.onMove = null; }
-    const info = pkDescribe(n);
-    const ta = el("textarea", { rows: 3, dir: "auto", maxlength: "2000", placeholder: t("pkPh"), "aria-label": t("pkAsk") });
+    const { info, th } = pkInfo(n), nr = n.getBoundingClientRect();
+    const acts = pkActs(n, th, { x: nr.left + nr.width / 2, y: nr.top + nr.height / 2 });
+    const tip = info.help ? ((HELP[state.lang] || {})[info.help] || (HELP.en || {})[info.help]) : null;       // what it is, in the user's language: its hover tip
+    const ta = el("textarea", { rows: 2, dir: "auto", maxlength: "2000", placeholder: t("pkPh_" + (th ? "thing" : "app")), "aria-label": t("pkAsk") });
     const send = el("button", { class: "btn on sm pk-send", type: "button", disabled: "" }, t("pkSend"));
     ta.addEventListener("input", () => { send.disabled = !ta.value.trim(); });
     const doSend = async () => {
       if (!ta.value.trim()) return;
       send.disabled = true;
       try {
-        await post("/api/note", { text: "🎯 [" + info.label.slice(0, 80) + "] " + ta.value.trim(), target: info });
+        await post("/api/note", { text: "🎯 [" + (th ? t("pkK_" + th.kind) + ": " : "") + info.label.slice(0, 80) + "] " + ta.value.trim(), target: info });
         pkEnd(); toast("✓ " + t("pkSent")); if (typeof dockPose === "function") dockPose("point", 1800);
       } catch (e) { toast(e.message); send.disabled = false; }
     };
     send.addEventListener("click", doSend);
     enterSends(ta, doSend);
-    PK.box = el("div", { class: "pk-box", role: "dialog", "aria-label": t("pkTitle") },
+    PK.box = el("div", { class: "pk-box", role: "dialog", "aria-label": t("pkTitle"), "data-kind": info.kind },
       el("div", { class: "label kicker" }, "🎯 " + t("pkTitle")),
-      el("div", { class: "pk-at" }, el("small", { class: "hint" }, t("pkAt")), el("b", { dir: "auto" }, info.label.slice(0, 90)),
-        info.card && info.card !== info.label ? el("small", { class: "hint", dir: "auto" }, info.card) : null),
+      el("div", { class: "pk-at" }, el("small", { class: "hint" }, t("pkAt"), " ", el("span", { class: "pk-kind" }, t("pkK_" + info.kind))), el("b", { dir: "auto" }, info.label.slice(0, 90)),
+        th && th.el !== n ? el("small", { class: "hint pk-in", dir: "auto" }, t("pkK_" + th.kind) + ": " + (info.thing || "").slice(0, 70))
+          : info.card && info.card !== info.label ? el("small", { class: "hint", dir: "auto" }, info.card) : null),
+      tip && (!th || th.el !== n) ? el("p", { class: "pk-tip", dir: "auto" }, el("b", {}, tip[0]), " ", tip[1]) : null,
+      acts.length ? el("div", { class: "pk-acts", role: "group", "aria-label": t("pkDo") }, acts.map(([label, fn, cls]) =>
+        el("button", { class: "btn sm pk-act" + (cls ? " " + cls : ""), type: "button", onclick: () => { pkEnd(); fn(); } }, label))) : null,
       el("label", { class: "pk-q" }, t("pkAsk")), ta,
+      el("small", { class: "hint pk-rule" }, t("pkRule")),
       el("div", { class: "actions" }, el("button", { class: "btn sm", type: "button", onclick: pkEnd }, t("close")), send));
     document.body.append(PK.box);
     PK.chip.hidden = true;
     pkPlace();
-    setTimeout(() => ta.focus(), 30);
+    if (!acts.length) setTimeout(() => ta.focus(), 30);
   }
   (function pkDock() {               // drag from PIX: the line follows the pointer; let go on the thing you mean
     const fab = $("#noteFab"); if (!fab) return;
@@ -9556,7 +9776,8 @@
       imgModel: ["Image model", "Which OpenAI model draws the picture. The ★ one is your default (Settings → Keys → OpenAI)."],
       keys: ["API keys", "Stored only in this folder's .env file, readable by you. Never shown in full and never sent to the chat."],
       lang: ["Language", "Switch between English and Arabic."], clock: ["Time format", "12-hour or 24-hour times."],
-      theme: ["Theme", "Light or dark."], version: ["Version", "The installed version of this skill and its build time (updates by itself with every change)."],
+      theme: ["Theme", "Light or dark. Each keeps the colour set you last picked for it."],
+      themeSet: ["Colours", "Six colour sets, made easy on the eye: Graphite, Ink and Olive night are dark; Paper, Mist and Sand are light. Click one to use it. It is remembered in this browser. Also in Ctrl+K: type the name."], version: ["Version", "The installed version of this skill and its build time (updates by itself with every change)."],
       tipsPref: ["Hover tips", "Turn these explanations on or off."],
       miniChat: ["Ask PIX", "A small chat about this post, right here. PIX knows which post you mean and answers in the same box. Drag it by its title, resize it from the corner, Shift+Enter for a new line. Anything public still needs your yes."],
       reschedule: ["Reschedule", "Pick any day and minute, or a quick pick (+1 day, +1 week, your best hours for that weekday). From → To shows the full date. A post in Zernio moves after you type move, and is read back."],
@@ -9697,12 +9918,22 @@
       ppWatch: ["What people watch", "Each post's own views (a count from Instagram) next to how many of those viewers you know by name, because they interacted. Click a post to list them; click again for everyone."],
       ppSeg: ["Who to show", "All · On 2+ posts (they came back) · New this week (first seen in the last 7 days) · Follow you (only when Instagram or Zernio said so) · In your DMs (a DM thread exists) · Asked for a gift."],
       ppRow: ["One person", "Their @username, name and Instagram ID, what they did (comments, replies, gift, DM thread, mentions), whether they follow you when that is known, and the posts they touched (×n = how many times). Click the row for each thing they did."],
+      idPost: ["Post ID", "The ID the network gives this post (Instagram's media ID, a LinkedIn URN…). It never changes, so you can match a comment, a gift or a person to the exact post. ⧉ copies it."],
+      idStory: ["Story ID", "The ID Instagram gives this Story. ⧉ copies it."],
+      idZernio: ["Zernio ID", "The ID of this post in your Zernio account: the one PIX uses to open, move or copy it. ⧉ copies it."],
+      sideTools: ["Tools", "Your most-used tools, one click away: New post, Create an image, Batch schedule, Trial Reels (Pro) and Settings."],
+      sidePix: ["PIX", "PIX says your day in one line and shows whether it is listening. Click to write to PIX."],
+      tdyNext: ["Next post", "The next post that goes out, and how long until then. Click it to open the post."],
+      ppStories: ["Stories", "Every Story with Instagram's own numbers: views, reach, replies, shares, follows, profile visits and link clicks. Click one for all of them and its Story ID. Who viewed it is shown only in the Instagram app, for 48 hours."],
+      hkGen: ["Write 5 new hooks", "Asks PIX for five new first lines in your voice. Type a topic, or leave it empty to follow your best lines. They appear under Kept by you."],
+      hkIdea: ["To idea bank", "Saves this first line as an idea in Growth → Idea bank, so you can turn it into a post later. A line is never saved twice."],
+      wkStage: ["This week's report", "The report page, fitted to the window. Real size shows it at 100%, Full screen fills the screen, and the list opens earlier weeks."],
       ppId: ["Instagram ID", "The ID Instagram gives your account for this person. It stays the same when they change their username, so you can always recognise them. ⧉ copies it."],
       ppRead: ["Read again", "Does the light refresh (posts, new comments, gift lists), then rebuilds the list. Opening the list asks Zernio nothing new."],
       ppCsv: ["Download CSV", "Saves exactly the rows you see as a spreadsheet: username, profile link, name, Instagram ID, follows, counts, first and last seen, post links. It stays on this computer."],
-      pkDock: ["PIX", "Click (or press N) to write to PIX. Drag from PIX to anything on the page to point at it: a line follows your mouse, let go on the thing you mean and say what should change."],
-      pkPoint: ["Point at something", "Click it, then click anything on the page (Esc cancels). A small box opens by it: write what should change and PIX gets your note together with exactly what you pointed at."],
-      pkBox: ["Point and fix", "Your note goes to PIX with what you pointed at: its label, card, tab and where it is on the page, so you don't have to describe it."],
+      pkDock: ["PIX", "Click (or press N) to write to PIX. Drag from PIX to anything on the page to point at it: a line follows your mouse; let go on a post, a comment, a person or a button, and PIX shows what you can do with it."],
+      pkPoint: ["Point at something", "Click it, then click anything on the page (Esc cancels). A small box opens by it: what it is, what you can do with it, and a line to ask PIX about it."],
+      pkBox: ["The PIX line", "The line knows what it landed on. A post, a comment, a conversation, a person, an idea or a hook comes with its own actions; a part of the app is explained, and PIX can press it for you. Ask anything about it below. PIX never changes the app itself, and anything public still needs your own yes."],
       cancelBtn: ["Cancel", "Scheduled: removed from Zernio so it never goes out (the draft stays). Published: removed where the network allows; Instagram posts are deleted in the Instagram app. You type cancel to confirm."],
     },
     ar: {
@@ -9833,7 +10064,8 @@
       imgModel: ["موديل الصور", "أي موديل من OpenAI يرسم الصورة. اللي عليه ★ هو الافتراضي (الإعدادات ← المفاتيح ← OpenAI)."],
       keys: ["مفاتيح API", "محفوظة بس في ملف ‎.env‎ بهالمجلد، وأنت بس تقدر تقراه. ما تنعرض كاملة وما تروح للمحادثة."],
       lang: ["اللغة", "بدّل بين العربي والإنجليزي."], clock: ["صيغة الوقت", "12 ساعة أو 24 ساعة."],
-      theme: ["المظهر", "فاتح أو داكن."], version: ["الإصدار", "نسخة السكل المثبتة ووقت البِلد (يتحدّث بروحه مع كل تعديل)."],
+      theme: ["المظهر", "فاتح أو داكن. وكل واحد يتذكر مجموعة الألوان اللي اخترتها له."],
+      themeSet: ["الألوان", "ست مجموعات ألوان مريحة للعين: جرافيت وحبر وليل زيتوني داكنة؛ ورق وضباب ورمل فاتحة. اضغط وحدة وتتطبق. تنحفظ بهالمتصفح. وبعد من Ctrl+K: اكتب اسمها."], version: ["الإصدار", "نسخة السكل المثبتة ووقت البِلد (يتحدّث بروحه مع كل تعديل)."],
       tipsPref: ["الشروحات", "شغّل أو طفّي هالشروحات."],
       miniChat: ["اسأل PIX", "شات صغير عن هالبوست، بمكانه. PIX يعرف أي بوست تقصد ويرد بنفس المربع. اسحبه من عنوانه، وكبّره من الزاوية، وShift+Enter لسطر جديد. أي شي عام يحتاج موافقتك."],
       reschedule: ["أعد الجدولة", "اختار أي يوم وأي دقيقة، أو اختيار سريع (+يوم، +أسبوع، أفضل ساعاتك لهاليوم). من ← إلى يبين التاريخ كامل. بوست Zernio ينتقل بعد ما تكتب move، وينقرا مرة ثانية."],
@@ -9974,12 +10206,22 @@
       ppWatch: ["شنو يشوفون الناس", "مشاهدات كل بوست (عدد من انستقرام) وجنبه كم واحد من اللي شافوه تعرفه بالاسم لأنه تفاعل. اضغط بوست وتطلع أسماءهم؛ اضغطه مرة ثانية للكل."],
       ppSeg: ["منو تعرض", "الكل · على بوستين أو أكثر (رجعوا لك) · جداد هالأسبوع (أول مرة بآخر 7 أيام) · يتابعونك (بس إذا انستقرام أو Zernio قالوا) · بالخاص (فيه محادثة) · طلبوا هدية."],
       ppRow: ["شخص واحد", "اليوزر، الاسم والـ ID مال انستقرام، شنو سوّى (تعليقات، ردود، هدية، محادثة بالخاص، منشن)، إذا يتابعك لما ينعرف، والبوستات اللي تفاعل وياها (×n = كم مرة). اضغط الصف وتشوف كل شي سوّاه."],
+      idPost: ["ID البوست", "الرقم اللي تعطيه الشبكة لهالبوست (ID الميديا بانستقرام، أو URN بلينكدإن…). ما يتغير، فتقدر تربط أي تعليق أو هدية أو شخص بالبوست نفسه. ⧉ ينسخه."],
+      idStory: ["ID الستوري", "الرقم اللي يعطيه انستقرام لهالستوري. ⧉ ينسخه."],
+      idZernio: ["ID Zernio", "رقم هالبوست بحسابك في Zernio: اللي يستخدمه PIX عشان يفتحه أو ينقله أو ينسخه. ⧉ ينسخه."],
+      sideTools: ["أدوات", "أكثر الأدوات اللي تستخدمها، بضغطة وحدة: بوست جديد، سوّ صورة، جدولة دفعة، Trial Reels (الاحترافي) والإعدادات."],
+      sidePix: ["PIX", "PIX يقول لك يومك بسطر واحد ويبين إذا قاعد يسمعك. اضغط وتكتب له."],
+      tdyNext: ["البوست الجاي", "أول بوست بيطلع، وكم باقي عليه. اضغط عليه وينفتح البوست."],
+      ppStories: ["الستوريات", "كل ستوري بأرقام انستقرام نفسه: مشاهدات، وصول، ردود، مشاركات، متابعات، زيارات البروفايل وضغطات الرابط. اضغط على واحد وتشوفها كلها مع ID الستوري. منو شافه يبين بس داخل تطبيق انستقرام ولمدة ٤٨ ساعة."],
+      hkGen: ["اكتب ٥ هوكات جديدة", "يطلب من PIX خمس سطور أولى جديدة بصوتك. اكتب موضوع، أو خله فاضي وياخذ من أحسن سطورك. تطلع تحت «اللي حفظتها»."],
+      hkIdea: ["لبنك الأفكار", "يحفظ هالسطر كفكرة في النمو ← بنك الأفكار، وتحوله لبوست بعدين. السطر ما ينحفظ مرتين."],
+      wkStage: ["تقرير هالأسبوع", "صفحة التقرير على قد النافذة. الحجم الحقيقي يعرضها ١٠٠٪، وملء الشاشة يكبّرها، والقائمة تفتح الأسابيع اللي قبل."],
       ppId: ["ID انستقرام", "الرقم اللي يعطيه انستقرام لحسابك عن هالشخص. يبقى نفسه حتى لو غيّر اليوزر، فتعرفه دايم. ⧉ ينسخه."],
       ppRead: ["اقرا من جديد", "يسوي التحديث الخفيف (البوستات، التعليقات اليديدة، قوائم الهدايا) وبعدها يرتب القائمة. فتح القائمة ما يسأل Zernio شي يديد."],
       ppCsv: ["نزّل CSV", "يحفظ الصفوف اللي تشوفها بالضبط كجدول: اليوزر، رابط البروفايل، الاسم، ID انستقرام، المتابعة، الأعداد، أول وآخر ظهور، وروابط البوستات. يبقى على جهازك."],
-      pkDock: ["PIX", "اضغط (أو N) عشان تكتب لـPIX. واسحب من PIX لأي شي بالصفحة عشان تأشّر عليه: خط يلحق الماوس، فكّه على الشي اللي تقصده وقول شنو لازم يتغيّر."],
-      pkPoint: ["أشّر على شي", "اضغطه، وبعدين اضغط أي شي بالصفحة (Esc يلغي). يطلع مربع صغير جنبه: اكتب شنو لازم يتغيّر، ويوصل PIX رسالتك مع الشي اللي أشّرت عليه بالضبط."],
-      pkBox: ["أشّر وصلّح", "رسالتك توصل PIX مع الشي اللي أشّرت عليه: اسمه، الكارت، التبويب، ومكانه بالصفحة، فما تحتاج توصفه."],
+      pkDock: ["PIX", "اضغط (أو N) عشان تكتب لـPIX. واسحب من PIX لأي شي بالصفحة عشان تأشّر عليه: خط يلحق الماوس، فكّه على بوست أو تعليق أو شخص أو زر، وPIX يبيّن لك شنو تقدر تسوي فيه."],
+      pkPoint: ["أشّر على شي", "اضغطه، وبعدين اضغط أي شي بالصفحة (Esc يلغي). يطلع مربع صغير جنبه: شنو هو، شنو تقدر تسوي فيه، وسطر تسأل فيه PIX عنه."],
+      pkBox: ["خط PIX", "الخط يعرف على شنو وقف. البوست والتعليق والمحادثة والشخص والفكرة والهوك يطلعون مع أفعالهم؛ وأي جزء من التطبيق ينشرح لك وPIX يقدر يضغطه عنك. واسأل عنه أي شي تحت. PIX ما يغيّر التطبيق نفسه أبد، وأي شي ينشر للناس يحتاج موافقتك أنت."],
       cancelBtn: ["إلغاء", "المجدول: ينشال من Zernio وما ينزل (والمسودة تظل). المنشور: ينشال إذا المنصة تسمح؛ بوستات Instagram تنحذف من تطبيق Instagram. تكتب cancel للتأكيد."],
     },
   };
@@ -9989,7 +10231,8 @@
     [".pp-score, .pn-scorebox", "ppScore"], [".pp-star", "ppStar"], [".pp-f[data-f=fans]", "ppFans"], [".pp-f[data-f=quiet]", "ppQuiet"], [".pp-f[data-f=waiting]", "ppWaitF"], [".pp-f[data-f=customers]", "ppCustF"],
     [".pp-thank", "ppThank"], [".pp-offers", "ppOffers"], [".pp-page", "ppPage"], [".pn-cust", "pnCust"], ["#gtWhy", "gtWhy"], ["#gtWeekly", "gtWeekly"], ["#gtHooks", "gtHooks"], ["#gtSeries", "gtSeries"],
     [".tdy-need[data-k=fans]", "tdyFans"], [".ns-threads", "nsThreads"], [".ns-x", "nsX"], [".ns-yt", "nsYt"], [".acc-note", "accNote"],
-    [".pp-tab", "ppTab"], [".pp-watch", "ppWatch"], [".pp-seg", "ppSeg"], [".pp-idline", "ppId"], [".pp-csv", "ppCsv"], [".pp-read", "ppRead"], [".pp-row", "ppRow"], [".ld-pic, .pp-picnote", "ppPic"], [".pp-pic-pref", "ppPicPref"], [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
+    [".side-sec", "sideTools"], ["#sidePix", "sidePix"], [".tdy-next", "tdyNext"], [".pp-stories", "ppStories"], [".hk-gen", "hkGen"], [".hk-idea", "hkIdea"], [".wk-stage", "wkStage"], [".id-story", "idStory"], [".id-zernio", "idZernio"],
+    [".pp-tab", "ppTab"], [".pp-watch", "ppWatch"], [".pp-seg", "ppSeg"], [".id-post", "idPost"], [".pp-idline", "ppId"], [".pp-csv", "ppCsv"], [".pp-read", "ppRead"], [".pp-row", "ppRow"], [".ld-pic, .pp-picnote", "ppPic"], [".pp-pic-pref", "ppPicPref"], [".ld-tab", "ldTab"], [".ld-seg", "ldSeg"], [".ld-gift", "ldGift"], [".ld-csv", "ldCsv"], [".ld-read", "ldRead"], [".ld-row", "ldRow"], [".pk-box", "pkBox"], ["#noteFab", "pkDock"],
     [".tg-btn", "tgBtn"], [".tg-way", "tgWay"], [".tr-live", "trLive"], [".st-btn", "stBtn"], [".st-grid", "stGrid"], [".st-when", "stWhen"], [".ig-format", "igFormat"], [".job-low", "jobLow"],
     [".dm-seen", "dmSeen"], [".dm-send", "dmSend"], [".dm-ask", "dmAsk"], [".dm-win", "dmWin"], [".dm-only", "dmOnly"], [".dm-tab", "dmTab"], [".dm-dot", "dmDot"],
     [".zview-profile", "pfTab"], [".pf-refresh", "pfRefresh"], [".pf-tile", "pfTile"], [".pp-send", "ppSend"], [".pp-like, .pp-like-post", "ppLike"], [".ix-tab", "ixTab"], [".ix-check", "ixCheck"],
@@ -10016,7 +10259,7 @@
     ["#connectCard", "connect"], ["#newPostCard", "newPost"],
     ["#trialDue", "trialDue"], ["#trialRemBtn", "trialRemind"], [".ibx-gotgift", "gotGift"], [".ibx-followq", "followQ"], [".ibx-hidegift", "hideGifted"], [".ibx-hidereplied", "hideReplied"], [".kpi", "kpi"], [".fol-seg", "folSeg"], ["#folChart", "followers"], ["#topPosts", "topPosts"], ["#demo", "audience"], ["#ideas", "ideas"], ["#comments", "comments"], ["#automations", "automations"],
     [".mc-open", "miniChat"], [".rs-btn", "reschedule"], [".plan-filter", "planFilter"], [".daycard", "dayCard"], ["#zTrials, .tr-open", "trials"], [".tr-ask", "trAskTip"], [".plat-for", "platSwitch"], [".net-audience", "netAudience"], [".ig-trial", "trialCard"], [".trial-pref", "trialPref"],
-    [".keys-card", "keys"], ["#langBtn", "lang"], ["#h12Btn, #h24Btn", "clock"], ["#themeBtn", "theme"], ["#versionPill", "version"], ["#tipsBtn", "tipsPref"], ["#cbBtn", "cbPref"],
+    [".keys-card", "keys"], ["#langBtn", "lang"], ["#h12Btn, #h24Btn", "clock"], ["#themeBtn", "theme"], [".pal-pref", "themeSet"], ["#versionPill", "version"], ["#tipsBtn", "tipsPref"], ["#cbBtn", "cbPref"],
     ["#doctorList", "readiness"], ["#accounts", "accounts"],
   ];
   state.tips = (() => { try { return localStorage.getItem("bps.tips") !== "0"; } catch (e) { return true; } })();
@@ -10338,19 +10581,58 @@
   }
   addEventListener("scroll", () => { vcard.hidden = true; }, { passive: true });
 
-  // the splash (2.6 s): the curve draws, PIX waves hello, the name lands; click to skip
+  // the splash (2.0, about 4 s; a click skips it): 200 sparks race up the curve while the counter climbs to 200, the number becomes
+  // the name, then the name steps aside for the greeting: the marker sweeps, PIX pops up, and it all closes into the curve's knee.
   (function splash() {
     const sp = $("#splash"); if (!sp) return;
     if (document.documentElement.classList.contains("no-splash")) { sp.remove(); return; }
-    const ar = (localStorage.getItem("bps.lang") || "") === "ar";
-    if (ar) { sp.querySelector(".sp-kick").lastChild.textContent = " 200 اختراق في الثانية"; sp.querySelector(".sp-line").innerHTML = "انشر بذكاء. <b>وانمُ أسرع.</b>"; sp.setAttribute("dir", "rtl"); }
+    const ar = (localStorage.getItem("bps.lang") || "") === "ar", hr = new Date().getHours();
+    if (ar) sp.setAttribute("dir", "rtl");
+    sp.querySelector(".spx-kt").textContent = ar ? "اختراق في الثانية" : "breakthroughs per second";
+    const hello = ar ? (hr < 12 ? "صباح الخير." : "مساء الخير.") : (hr < 12 ? "Good morning." : hr < 17 ? "Good afternoon." : "Good evening.");
+    const hl = sp.querySelector(".spx-hello");
+    hello.split(" ").forEach((w, i) => hl.append(el("span", { style: "transition-delay:" + (0.1 + i * 0.14) + "s" }, w), " "));
+    hl.append(el("br"), el("span", { style: "transition-delay:.42s" }, el("mark", {}, ar ? "يلا ننشر." : "Let's publish.")));
+    sp.querySelector(".spx-sub").innerHTML = ar ? "انشر بذكاء. <b>وانمُ أسرع.</b>" : "Post smarter. <b>Grow faster.</b>";
     const spImg = sp.querySelector(".sp-pix");
-    const sp3 = () => { if (!window.PIX3D || !spImg || !spImg.isConnected) return; const h = el("span", { class: "sp-pix3" }); spImg.replaceWith(h);
-      const p3 = window.PIX3D.mount(h, { mood: "hover", shadow: false, zoom: 1.2 }); if (p3) { p3.hover(true); setTimeout(() => p3.play([["hover", 1300], ["happy", 0]]), 10); } };
+    const sp3 = () => { if (!window.PIX3D || !spImg || !spImg.isConnected) return; const h = el("span", { class: "sp-pix3" }); spImg.after(h);
+      const p3 = window.PIX3D.mount(h, { mood: "hover", shadow: false, zoom: 1.2 });
+      if (!p3) { h.remove(); return; }                                // no 3D on this computer: the flat PIX stays
+      spImg.remove(); p3.hover(true); setTimeout(() => p3.play([["hover", 2600], ["happy", 0]]), 10); };
     if (window.PIX3D) sp3(); else addEventListener("pix3d-ready", sp3, { once: true });
-    const end = () => { if (sp.classList.contains("out")) return; sp.classList.add("out"); setTimeout(() => sp.remove(), 520); };
+    let over = false; const timers = [], num = sp.querySelector(".spx-num");
+    const end = () => { if (over) return; over = true; timers.forEach(clearTimeout); sp.classList.add("out"); setTimeout(() => sp.remove(), 720); };
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
     sp.addEventListener("click", end);
-    setTimeout(end, 2600);
+    if (reduced) { sp.classList.add("still", "s1", "s2", "s3", "s4"); num.textContent = "200"; at(1800, end); return; }       // no motion asked: the last frame, shortly
+    const cv = sp.querySelector(".spx-fx"), cx = cv.getContext && cv.getContext("2d");
+    if (cx) {
+      const R = sp.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = cv.width = Math.max(1, R.width * dpr), H = cv.height = Math.max(1, R.height * dpr);
+      const root = getComputedStyle(document.documentElement), lime = root.getPropertyValue("--accent-ink").trim() || "#C9EE3F", red = root.getPropertyValue("--red-ink").trim() || "#FF3B2F";
+      const fade = (getComputedStyle(sp).backgroundColor || "rgb(20, 22, 23)").replace("rgb(", "rgba(").replace(")", ", .2)");
+      const P = [[0, .93], [.618, .93], [.854, .6], [1.02, -.04]], KNEE = .668;
+      const pt = (u) => { const m = 1 - u, a = m * m * m, b = 3 * m * m * u, c = 3 * m * u * u, d = u * u * u; return [(a * P[0][0] + b * P[1][0] + c * P[2][0] + d * P[3][0]) * W, (a * P[0][1] + b * P[1][1] + c * P[2][1] + d * P[3][1]) * H]; };
+      const parts = Array.from({ length: 200 }, () => ({ u: -Math.random() * .9, v: .0055 + Math.random() * .0075, off: (Math.random() - .5) * H * .9, s: 1 + Math.random() * 2.2 }));
+      const t0 = performance.now(); let lit = false;
+      const frame = (now) => { if (over) return; const t = (now - t0) / 1000;
+        cx.fillStyle = fade; cx.fillRect(0, 0, W, H);
+        const squeeze = Math.max(0, 1 - t / 1.25);                    // the swarm narrows onto the curve
+        if (t > 1.2) { cx.beginPath(); for (let u = 0; u <= Math.min(1, (t - 1.2) / .55); u += .01) { const [x, y] = pt(u); u ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+          const g = cx.createLinearGradient(0, 0, W, 0); g.addColorStop(.66, lime); g.addColorStop(.8, red); cx.strokeStyle = g; cx.lineWidth = 3 * dpr; cx.shadowColor = lime; cx.shadowBlur = 18 * dpr; cx.stroke(); cx.shadowBlur = 0; }
+        cx.globalAlpha = .9;
+        for (const p of parts) { p.u += p.v * (1 + t * .6); if (p.u > 1.05) p.u = -Math.random() * .2; if (p.u < 0) continue;
+          const [x, y] = pt(p.u); cx.fillStyle = p.u > KNEE ? red : lime; cx.beginPath(); cx.arc(x, y + p.off * squeeze * squeeze, p.s * dpr * (p.u > KNEE ? 1.3 : 1), 0, 6.3); cx.fill(); }
+        cx.globalAlpha = 1;
+        const k = Math.min(1, t / 1.3); num.textContent = Math.round(200 * (1 - Math.pow(1 - k, 3)));
+        if (k >= 1 && !lit) { lit = true; const [kx, ky] = pt(KNEE); cx.fillStyle = red; cx.shadowColor = red; cx.shadowBlur = 40 * dpr; cx.beginPath(); cx.arc(kx, ky, 9 * dpr, 0, 6.3); cx.fill(); cx.shadowBlur = 0; }
+        if (t < 5) requestAnimationFrame(frame); };
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(() => sp.classList.add("s1"));
+    at(1320, () => { num.textContent = "200"; sp.classList.add("s2"); });            // 200: the flash, and the number becomes the name
+    at(2250, () => sp.classList.add("s3"));                                          // the name steps aside for the greeting
+    at(2850, () => sp.classList.add("s4"));                                          // the marker, the line under it, PIX
+    at(4400, end);
   })();
   // a press lands: a ring from the point you pressed (primary actions and tabs)
   document.addEventListener("pointerdown", (e) => {

@@ -1,8 +1,8 @@
 {
- "version": "1.25.2",
- "build": "2026-12-14T06:38Z",
- "date": "2026-12-14",
- "notes": "New in 1.25.2: notes finish by themselves (nothing stays \"working\" in Background jobs after the work is done; a note PIX answered with a question shows \"Waiting for your answer\"), and ✓ Mark as handled for a failed post you already dealt with.",
- "notes_ar": "جديد في 1.25.2: الملاحظات تخلص بروحها (ما يبقى شي «قاعد يشتغل» في الشغل بالخلفية بعد ما خلص الشغل، والملاحظة اللي رد عليها PIX بسؤال تبيّن «ناطر ردّك»)، و✓ علّمه: خلّصته لبوست فشل وخلّصت موضوعه.",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v1.25.2"
+ "version": "2.0.0",
+ "build": "2026-12-15T13:34Z",
+ "date": "2026-12-15",
+ "notes": "New in 2.0.0: a completely new look (side menu, Today as a sentence, the week as cards), six colour sets easy on the eye, a new splash, the PIX line that acts on the post, comment or person you point at, IDs on everything, likes and Story numbers in People, the weekly report inside the dashboard, and 5 new hooks on a topic.",
+ "notes_ar": "جديد في 2.0.0: شكل جديد بالكامل (قائمة جانبية، «اليوم» كجملة، الأسبوع ككروت)، ست مجموعات ألوان مريحة للعين، شاشة بداية يديدة، خط PIX يشتغل على البوست أو التعليق أو الشخص اللي تأشّر عليه، الـ ID على كل شي، اللايكات وأرقام الستوري بالمتفاعلين، تقرير الأسبوع داخل الداشبورد، و5 هوكات يديدة عن أي موضوع.",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.0"
 }

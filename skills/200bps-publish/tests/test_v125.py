@@ -213,6 +213,12 @@ class Api(DashboardBase):
         tg = n["action"]["target"]
         self.assertNotIn("evil", tg)
         self.assertEqual((tg["label"], tg["selector"], tg["help"], len(tg["html"])), ("Posts", "#a > b", "tabPosts", 600))
+        # 2.0: the line says what it landed on (kind, id, one line about it); still only known keys, only short text
+        n3 = self.post("/api/note", {"text": "🎯 [Post: hello] why this hour?", "target": {"label": "hello", "kind": "post", "id": "zp9", "post": "zp9", "thing": "hello",
+                                                                                         "about": "scheduled · " + "y" * 900, "comment": "", "run": "rm -rf"}})[1]["note"]
+        t3 = n3["action"]["target"]
+        self.assertEqual((t3["kind"], t3["id"], t3["post"], len(t3["about"])), ("post", "zp9", "zp9", 400))
+        self.assertNotIn("run", t3); self.assertNotIn("comment", t3)
         n2 = self.post("/api/note", {"text": "plain", "target": {"view": "today"}})[1]["note"]
         self.assertNotIn("action", n2, "no label and no selector: a plain note")
         self.bps("notes", "--mark-read")
@@ -310,6 +316,7 @@ class Browser(DashboardBase):
         for v in rep["views"]:                                      # the header: big once a day, then a slim strip
             tag, hd = v["tag"], v["hero"]
             self.assertEqual((hd["first"]["folded"], hd["first"]["btn"]), (False, "true"), f"{tag}: big on the first visit today: {hd}")
+            self.assertEqual({k: st["cut"] for k, st in hd.items() if isinstance(st, dict) and st.get("cut")}, {}, f"{tag}: a pill in the header is cut in half")
             self.assertTrue(hd["afterTab"]["folded"] and hd["afterTab"]["mini"], f"{tag}: a tab change folds it: {hd}")
             self.assertLessEqual(hd["afterTab"]["h"], 56, f"{tag}: the strip is slim: {hd}")
             self.assertGreater(hd["first"]["h"], 2 * hd["afterTab"]["h"], tag)

@@ -187,7 +187,7 @@ def _row(c: dict, dr: dict, op: dict | None = None) -> dict:
     # yours: their messages since your last one that you haven't opened here; unsure until the thread was looked at
     unread = _yours(raw, tail, float((op or {}).get(str(c.get("id")), 0) or 0))
     return {"id": c.get("id"), "platform": c.get("platform"), "accountId": c.get("accountId"), "account": c.get("accountUsername"),
-            "name": name, "username": user, "picture": c.get("participantPicture"), "last": (c.get("lastMessage") or "")[:200],
+            "name": name, "username": user, "userId": c.get("participantId") or None, "picture": c.get("participantPicture"), "last": (c.get("lastMessage") or "")[:200],
             "at": c.get("updatedTime") or c.get("updatedAt"), "unread": unread, "unsure": bool(raw and tail is None), "url": c.get("url"),
             "unseen": bool(raw and tail and tail["n"]),      # they wrote last and Instagram hasn't shown them "Seen": Mark as read is offered
             "follows": prof.get("isFollower"), "draft": bool(dr.get(c.get("id")))}

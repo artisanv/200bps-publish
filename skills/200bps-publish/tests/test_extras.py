@@ -425,6 +425,21 @@ class Api(DashboardBase):
         f = self.ws / "h.json"; f.write_text(json.dumps(["Hook one from PIX", {"text": "Hook two"}]), encoding="utf-8")
         self.assertEqual(len(self.bps("hooks", "add", "--file", str(f), "--note", "like your best")["added"]), 2)
         self.assertEqual([k["src"] for k in post("/api/hooks", {"op": "list"})[1]["kept"]], ["pix", "pix"])
+        # a first line into the idea bank (2026-12-15: "what about adding them to the idea bank"); write new ones about a topic
+        (self.ws / ".bps" / "ideas.json").unlink(missing_ok=True)
+        code, r = post("/api/hooks", {"op": "idea", "text": "Why does your agent break 0?", "platform": "instagram"})
+        self.assertEqual((code, r["added"], r["idea"]["hook"], r["idea"]["basis"]), (200, True, "Why does your agent break 0?", "results"))
+        self.assertIn("views", r["idea"]["basedOn"], "an idea from a post carries that post's own result")
+        self.assertTrue(next(h for h in r["hooks"] if h["text"] == "Why does your agent break 0?")["idea"], "the line is marked as in the bank")
+        self.assertFalse(post("/api/hooks", {"op": "idea", "text": "why does your agent  break 0?"})[1]["added"], "the same line is never added twice")
+        code, r = post("/api/hooks", {"op": "idea", "text": "Hook one from PIX"})
+        self.assertEqual((r["added"], r["idea"]["basis"], r["idea"].get("basedOn")), (True, "mine", None), "a kept line has no result to quote")
+        self.assertEqual(post("/api/hooks", {"op": "idea", "text": "  "})[0], 400)
+        self.assertEqual(len(json.loads((self.ws / ".bps" / "ideas.json").read_text(encoding="utf-8"))), 2)
+        self.assertFalse(self.bps("hooks", "idea", "--text", "Hook one from PIX")["added"])
+        self.assertEqual(post("/api/hooks", {"op": "ask", "text": "", "topic": "agents  from zero", "platform": "instagram"})[0], 200)
+        act = [n["action"] for n in self.notes() if (n.get("action") or {}).get("type") == "hook_ideas"][-1]
+        self.assertEqual((act["like"], act["topic"], act["platform"]), ("", "agents from zero", "instagram"))
         # series
         self.assertEqual(post("/api/series", {"op": "ask", "idea": "x"})[0], 400)
         code, r = post("/api/series", {"op": "ask", "idea": "Teach agents from zero", "count": 3, "every": 2})
@@ -441,6 +456,11 @@ class Api(DashboardBase):
         code, r = post("/api/weekly", {"lang": "ar"})
         self.assertEqual(code, 200, r)
         self.assertEqual(self.get(r["html"])[0], 200)
+        # the reports made so far, for the viewer inside the dashboard
+        self.assertEqual([x["name"] for x in r["reports"]], [r["name"]])
+        code, ls = post("/api/weekly", {"op": "list"})
+        self.assertEqual((code, [(x["name"], x["lang"], x["html"]) for x in ls["reports"]]), (200, [(r["name"], "ar", r["html"])]))
+        self.assertEqual(self.bps("weekly", "--list")["reports"][0]["name"], r["name"])
         self.assertEqual(self.get("/report?f=../config.json")[0], 404)
         self.assertEqual(self.get("/report?f=week-nope.html")[0], 404)
         # the same from the chat
@@ -516,8 +536,13 @@ class Browser(DashboardBase):
             self.assertEqual((v["offers"]["rows"], v["offers"]["steps"]), (2, 12), f"{tag}: two gifts, six steps each")
             self.assertGreaterEqual(v["why"]["facts"], 1, tag); self.assertEqual(v["why"]["cols"], 2, tag)
             self.assertGreaterEqual(v["hooks"]["rows"], 5, tag); self.assertGreaterEqual(v["hooks"]["kept"], 1, f"{tag}: the kept hook shows (the first view keeps one more)")
+            self.assertTrue(v["hooks"]["gen"] and v["hooks"]["asked"], f"{tag}: Write 5 new hooks asks PIX with the topic: {v['hooks']}")
+            self.assertTrue(v["hooks"]["idea"], f"{tag}: a line goes to the idea bank and its button says so: {v['hooks']}")
             self.assertEqual((v["series"]["parts"], v["series"]["asked"]), (2, True), tag)
             self.assertTrue(v["weekly"]["link"], f"{tag}: the report opens from a link: {v['weekly']}")
+            self.assertTrue(v["weekly"]["shown"] and v["weekly"]["fits"] and v["weekly"]["tall"], f"{tag}: the report shows inside the window, fitted to it: {v['weekly']}")
+            self.assertEqual((v["weekly"]["sandbox"], v["weekly"]["scripts"]), ("allow-same-origin", 0), f"{tag}: nothing runs inside the report")
+            self.assertTrue(v["weekly"]["zoom"] and v["weekly"]["again"], f"{tag}: real size works, and the report is there when the window opens again: {v['weekly']}")
             self.assertEqual(v["nets"], ["threads", "twitter", "youtube"], f"{tag}: the three networks can be connected")
         v = rep["views"][0]
         self.assertTrue(v["xcost"], "X says what it costs before connecting")

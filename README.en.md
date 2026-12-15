@@ -55,6 +55,12 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 | | |
 |---|---|
+| ![The new look: Today](media/v2-today-en.png) | ![Six colour sets](media/v2-themes.png) |
+| **The new look** (2.0): a side menu, a greeting you read like a sentence, the week as cards, and a rail with your next post and numbers. | **Six colour sets, easy on the eye** (2.0): Graphite, Ink, Olive night, Paper, Mist, Sand. Settings → Preferences → Colours. |
+| ![The new splash](media/v2-splash-en.png) | ![The PIX line on a post](media/v2-line-en.png) |
+| **The new splash** (2.0): a counter climbs to 200 and becomes the name, then the greeting, PIX and your day in one line. | **The PIX line acts on what you point at** (2.0): on a post it offers what you can do with that post; on a part of the app it explains it. |
+| ![Choosing the colours](media/v2-colours-en.png) | ![Numbers and Stories](media/v2-people-en.png) |
+| **The chooser** (2.0): click a set; light / dark comes back to the one you last used in each. | **Numbers on every post, and your Stories** (2.0): views, likes, saves, shares, each with its ID; Stories with Instagram's own numbers. |
 | ![Waiting for your answer](media/notes-en.png) | ![Mark as handled](media/handled-en.png) |
 | **Notes finish by themselves** (new in 1.25.2): a note PIX answered with a question says "Waiting for your answer", and closes when your answer is done. | **✓ Mark as handled** (new in 1.25.2): a failed post you already dealt with leaves "Needs attention". Nothing changes in Zernio. |
 | ![Today in Simple](media/today-simple-en.png) | ![Today in Pro](media/today-pro-en.png) |
@@ -78,6 +84,19 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
 
+## New in v2.0.0 (15 Dec 2026): a completely new look
+
+- **🎨 "Deck, made calm".** Everything is where it was by name; the screen is new. On a wide screen the tabs are a **side menu** (left; right in Arabic) with your most-used tools under them (New post, Create an image, Batch schedule, Trial Reels, Settings) and **PIX** at the foot, saying your day in one line. Tablets keep the tabs on top, phones the bar at the bottom.
+- **Today reads like a sentence.** "Good afternoon. 3 things need you." Each thing is a soft card with one button. The next 7 days are **seven cards with the posts' pictures** (a free day shows its ★ best hour in Pro), and a rail beside them shows the **next post with a countdown**, this week's numbers and every start.
+- **Six colour sets, made easy on the eye.** Settings → Preferences → **Colours** (or Ctrl+K and the name): **Graphite**, **Ink**, **Olive night** (dark) and **Paper**, **Mist**, **Sand** (light). No pure black grounds, no pure white type, a softer lime on dark. The ☾ / ☀ button switches light and dark and comes back to the set you last used in each.
+- **✨ A new splash.** About four seconds when the dashboard opens (a click skips it): 200 sparks race up the curve while a counter climbs to 200, the number becomes the name, then the greeting, PIX, and your day in one line. It wears your colour set.
+- **🎯 The PIX line acts on what you point at.** Drag the line from PIX onto a **post, comment, conversation, person, idea or hook**: the box offers what you can do with exactly that one (view, ask PIX, move, copy, reply, their page…). On a **part of the app** it explains it and PIX can press it for you. Ask PIX anything about it underneath. PIX explains and does; it never changes the app itself.
+- **🆔 IDs on everything.** Every comment, reply, message, mention, lead and person shows the person's **ID** and the **Post ID**, each with ⧉ to copy; the People and Leads CSV files carry them too.
+- **♥ Likes, views and every count of a post, and your Stories** (Inbox → People). Each post shows views and likes; click it for reach, comments, saves and shares with its Post ID and Zernio ID. Every Story shows Instagram's own numbers (views, reach, replies, shares, follows, profile visits, link clicks). **Who** liked a post or viewed a Story is something Instagram gives no app: only the counts.
+- **📄 The weekly report opens inside the dashboard**, fitted to the window, with Real size, Full screen, the PDF and the earlier weeks.
+- **🪝 Hook library: ✨ Write 5 new hooks, and 💡 To idea bank.** The list is the first lines of your own published posts (never generated); now PIX can write five new ones on a topic, and any line can go to the idea bank.
+- **Fixed:** a pill cut in half in the slim header, and People / Leads cards a little wider than a phone screen.
+
 ## New in v1.25.2 (14 Dec 2026)
 
 - **✓ Notes finish by themselves.** When PIX answered your note with a question and you answered it, the first note could stay "working" in **Background jobs** long after everything was done, until someone closed it by hand. Now a note PIX answered with a question shows **Waiting for your answer** (it is your turn, so it is not a running job), and when PIX finishes your answer the first note is finished with it, all the way up a chain of questions. Notes left open by an older version clear by themselves after the update.
@@ -99,7 +118,7 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 
 - **🏠 Today.** The dashboard now opens on what needs you, most urgent first, each with one button: a failed post, a post that isn't in Zernio yet, comments and messages waiting, Trial Reels at 3 days. Under it, your next 7 days (an empty day offers **＋ Plan a post**). Keys 1-6 switch tabs.
 - **Simple or Pro.** Simple shows the everyday tools and hides the advanced ones; Pro shows everything. Nothing is switched off. New users start Simple.
-- **🎯 Point and fix.** Drag from PIX to anything on the page, let go, write what should change. PIX gets your note with exactly what you pointed at.
+- **🎯 Point and fix** (since 2.0: **the PIX line**, which acts on what you point at; see above). Drag from PIX to anything on the page, let go, write what should change. PIX gets your note with exactly what you pointed at.
 - **🎯 Leads.** Inbox → **Leads**: everyone who asked for a DM gift: got it, follows you, opened the link. Filter, search, and **⬇ Download CSV**. It stays on your computer.
 - **A calmer screen.** The big header shows on your first visit of the day, then folds into a slim strip: "2 things need you · next post …" (click it for Today) and your live numbers. On a phone the listening light is a dot on the logo.
 
@@ -322,14 +341,37 @@ Nothing is published, scheduled or automated until you approve it.
 
 ## Requirements
 
-- [Claude Code](https://claude.com/claude-code)
-- Windows, Mac or Linux, with Python 3.9 or newer (PIX checks it and offers to install it). No pip installs needed;
-  on Windows, `python -m pip install tzdata` adds time zones (Readiness offers it).
+**You need**
+
+- [Claude Code](https://claude.com/claude-code): the plugin runs inside it.
+- **Windows, Mac or Linux with Python 3.9 or newer.** No `pip install`, nothing else to set up. On the first run PIX looks for Python
+  and offers to install it (only after your yes): Windows `winget install -e --id Python.Python.3.12`, Mac `brew install python`,
+  Linux `sudo apt install python3`.
 - A [Zernio](https://zernio.com) account and API key, with your accounts connected
-  (Instagram needs a Business or Creator account).
-  - The Analytics add-on powers best time, insights and the dashboard numbers.
-  - The Inbox add-on powers comments and DM gifts.
-- Optional: ffmpeg/ffprobe, to verify video specs.
+  (Instagram: a Business or Creator account; Facebook: a Page; Snapchat: a Public Profile).
+  - The **Analytics** add-on powers best time, insights and the dashboard numbers.
+  - The **Inbox** add-on powers comments, messages and DM gifts.
+- **A browser** for the dashboard (Chrome, Edge, Firefox or Safari). It opens on your own computer (`127.0.0.1`).
+
+**Optional helpers.** Readiness in the dashboard lists what is missing with the exact command for your computer; nothing is installed without your yes.
+
+| Helper | What it adds | Install |
+|---|---|---|
+| `ffmpeg` + `ffprobe` | video checks, a Reel cover from a frame | Windows `winget install -e --id Gyan.FFmpeg` · Mac `brew install ffmpeg` · Linux `sudo apt install ffmpeg` |
+| Chrome or Chromium | designed covers, "PIX designs it" images, the weekly report as a PDF | Windows `winget install -e --id Google.Chrome` · Mac `brew install --cask google-chrome` · Linux `sudo apt install chromium` |
+| `tzdata` (Windows only) | time zones | `python -m pip install tzdata` |
+| An OpenAI API key | Create an image with gpt-image (PIX's own designs need no key) | Settings → Keys → OpenAI |
+| Node.js + `puppeteer-core` | only the self-test's browser checks; not needed to use the plugin | `npm i puppeteer-core` |
+
+**What it talks to:** Zernio (your posts and numbers), Google Fonts (the dashboard's typefaces; offline it uses your system fonts),
+GitHub once a day for the new-version notice (Settings → Preferences turns it off), and OpenAI only when you create an image with it.
+
+**2.0.0 adds no new dependency.** The new look, the six colour sets, the splash and the PIX line are all inside the plugin.
+
+**Coming from 1.x?** Nothing to move and nothing to set up again: your posts, keys, settings and notes stay in your folder.
+As a plugin: `/plugin marketplace update 200bps`, then `/reload-plugins` (with auto-update on it arrives by itself). From a zip: unzip the new
+one over the old folder. A running dashboard restarts itself on the same address and opens in the new look; choose a colour set in
+Settings → Preferences → **Colours**.
 
 ## API keys: what you need and how to set them up
 
@@ -366,7 +408,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v1.25.2.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v2.0.0.zip -d .claude/skills/
 claude
 ```
 
@@ -429,7 +471,7 @@ Other things you can ask for:
 ## Self-test
 
 ```bash
-python3 <skill>/bin/bps.py selftest           # 172 checks, about 8 minutes
+python3 <skill>/bin/bps.py selftest           # 196 checks
 python3 <skill>/bin/bps.py selftest --quick   # skip the browser checks
 python3 <skill>/bin/bps.py selftest --strict  # fail if any check was skipped (Chrome, Node or ffmpeg missing)
 ```

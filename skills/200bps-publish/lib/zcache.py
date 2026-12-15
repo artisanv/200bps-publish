@@ -40,6 +40,7 @@ TTL = {
     "profile": 5 * MIN,             # one page of your posts on a network, as the Profile view shows them
     "profile_head": 15 * MIN,       # your name, picture and bio
     "stories": 5 * MIN,             # your Stories that are live now
+    "stories_all": 15 * MIN,        # every Story with its numbers, the ended ones too (Inbox → People)
     "mentions": 5 * MIN,            # who mentioned you (Interactions)
     "lead_log": 24 * HOUR,          # with proof: the automation's counters (every page of its log, for Leads)
 }

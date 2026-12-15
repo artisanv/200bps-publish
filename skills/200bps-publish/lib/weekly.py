@@ -258,6 +258,18 @@ def reports_dir() -> Path:
     return d
 
 
+def listing() -> list[dict]:
+    """The reports made so far, newest week first: [{name, to, lang, pdf, at}] (name = week-YYYY-MM-DD-<lang>)."""
+    out = []
+    for f in reports_dir().glob("week-*.html"):
+        parts = f.stem.split("-")
+        if len(parts) != 5 or parts[4] not in T:
+            continue
+        out.append({"name": f.stem, "to": "-".join(parts[1:4]), "lang": parts[4], "pdf": f.with_suffix(".pdf").is_file(), "at": int(f.stat().st_mtime)})
+    out.sort(key=lambda r: (r["to"], r["at"]), reverse=True)
+    return out[:60]
+
+
 def make(lang: str = "en", pdf: bool = True, cache: dict | None = None, now: float | None = None) -> dict:
     """Write this week's report: {html, pdf (or None), data, note}. The PDF needs Chrome / Chromium / Edge."""
     lang = lang if lang in T else "en"

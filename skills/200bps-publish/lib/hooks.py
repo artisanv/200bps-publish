@@ -58,6 +58,33 @@ def drop(hook_id: str) -> bool:
     return True
 
 
+def _in_bank() -> set:
+    import ideas
+    return {str(i.get(k) or "").strip().lower() for i in ideas.load() for k in ("hook", "title")} - {""}
+
+
+def to_idea(text: str, platform: str | None = None, cache: dict | None = None) -> dict:
+    """Put a first line into the idea bank as a new idea: {idea, added}. A line from one of your posts carries that
+    post's own result (basis "results"); one you kept or wrote is yours (basis "mine"). The same line is never added twice."""
+    import ideas
+    text = " ".join(str(text or "").split())[:300]
+    if not text:
+        raise ValueError("Pick a line first.")
+    for i in ideas.load():
+        if text.lower() in (str(i.get("hook") or "").strip().lower(), str(i.get("title") or "").strip().lower()):
+            return {"idea": i, "added": False}
+    rows = library(cache=cache, limit=200)["hooks"]
+    row = next((h for h in rows if h["text"].lower() == text.lower() and (not platform or h["platform"] == platform)), None) \
+        or next((h for h in rows if h["text"].lower() == text.lower()), None)
+    fields = {"title": text, "hook": text}
+    if row:
+        lift = row.get("lift")
+        fields.update(basis="results", basedOn=" · ".join(x for x in (
+            f"{row['views']:,} views", (f"{'+' if lift > 0 else ''}{lift}% vs your usual" if lift is not None else ""),
+            str(row.get("platform") or ""), str(row.get("at") or "")[:10]) if x))
+    return {"idea": ideas.add(fields), "added": True}
+
+
 def library(cache: dict | None = None, platform: str | None = None, limit: int = 40) -> dict:
     """{hooks: your published first lines (best first), kept, base: the middle post's views per network}."""
     cache = cache if cache is not None else (read_json(state_dir() / "cache.json", {}) or {})
@@ -85,7 +112,10 @@ def library(cache: dict | None = None, platform: str | None = None, limit: int =
     hooks = sorted(seen.values(), key=lambda r: (r["lift"] if r["lift"] is not None else -1e9, r["views"]), reverse=True)
     kp = kept()
     kset = {(r.get("text") or "").lower() for r in kp}
+    iset = _in_bank()
     for r in hooks:
         r["kept"] = r["text"].lower() in kset
+        r["idea"] = r["text"].lower() in iset
+    kp = [{**r, "idea": (r.get("text") or "").lower() in iset} for r in kp]
     return {"hooks": hooks[:max(1, min(int(limit or 40), 200))], "kept": kp, "base": {k: int(v) for k, v in base.items()},
             "n": len(hooks), "platforms": sorted({p.get("platform") for p in posts if p.get("platform")})}

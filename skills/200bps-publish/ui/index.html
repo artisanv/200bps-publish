@@ -8,13 +8,18 @@
 <link rel="icon" href="assets/200bps-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="calm.css">
 <script>
   // set theme before first paint (saved choice, else the OS setting)
   try { var t = localStorage.getItem("bps.theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-        document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+        document.documentElement.setAttribute("data-theme", t);
+        // the colour set inside that mode (Settings → Preferences → Colours): Graphite / Ink / Olive night, or Paper / Mist / Sand
+        var pl = localStorage.getItem(t === "light" ? "bps.palLight" : "bps.palDark");
+        document.documentElement.setAttribute("data-pal", (t === "light" ? ["paper", "mist", "sand"] : ["graphite", "ink", "olive"]).indexOf(pl) >= 0 ? pl : (t === "light" ? "paper" : "graphite"));
+  } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); document.documentElement.setAttribute("data-pal", "graphite"); }
   try { if (localStorage.getItem("bps.cb") === "1") document.documentElement.setAttribute("data-cb", "on"); } catch (e) {}
   try { var md = localStorage.getItem("bps.mode"); if (md === "simple" || md === "pro") document.documentElement.setAttribute("data-mode", md); } catch (e) {}
   // the big header: open on the first visit of the day (or when the user keeps it open), else a slim strip
@@ -25,21 +30,19 @@
 </script>
 </head>
 <body>
-<div class="splash" id="splash" aria-hidden="true">
-  <svg class="sp-curve" viewBox="0 0 1000 360" preserveAspectRatio="none">
-    <defs><linearGradient id="spSpec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
-      <stop offset=".668" stop-color="#CCFF33"/><stop offset=".79" stop-color="#FF3B2F"/></linearGradient></defs>
-    <path pathLength="100" d="M0 330 C 618 330, 854 200, 1000 -10"/>
-  </svg>
-  <div class="sp-in">
-    <img class="sp-pix" src="assets/pix/wave.png" alt="" onerror="this.style.display='none'">
-    <div class="sp-txt">
-      <div class="sp-kick"><span>./</span> 200 breakthroughs per second</div>
-      <div class="sp-name" dir="ltr">200BPS<b>.ai</b><span class="sp-pipe">|</span><em>Publish</em></div>
-      <div class="sp-line">Post smarter. <b>Grow faster.</b></div>
-      <div class="sp-ver" id="spVer"></div>
-    </div>
+<div class="splash spx" id="splash" aria-hidden="true">
+  <canvas class="spx-fx"></canvas>
+  <div class="spx-a">
+    <div class="spx-kick"><b>./</b> <span class="spx-kt">breakthroughs per second</span></div>
+    <div class="spx-word" dir="ltr"><span class="spx-num">0</span><span class="spx-bps">BPS<b>.ai</b></span><em class="spx-pub">Publish</em></div>
   </div>
+  <div class="spx-b">
+    <div class="spx-hello"></div>
+    <div class="spx-sub"></div>
+    <div class="sp-ver" id="spVer"></div>
+  </div>
+  <span class="spx-pix"><img class="sp-pix" src="assets/pix/wave.png" alt="" onerror="this.style.display='none'"></span>
+  <i class="spx-flash"></i>
 </div>
 <canvas id="bgfx" aria-hidden="true"></canvas>
 
@@ -95,6 +98,15 @@
 <div class="update-banner" id="updateBanner" hidden role="region" aria-live="polite"></div>
 <div class="trial-due" id="trialDue" hidden role="region" aria-live="polite"></div>
 
+<aside class="side-x" id="sideX">
+  <div class="side-sec label" data-i18n="sideTools">Tools</div>
+  <button class="side-btn" type="button" data-side="new"><i aria-hidden="true">＋</i><span data-i18n="tdyNew">New post</span></button>
+  <button class="side-btn" type="button" data-side="image"><i aria-hidden="true">◇</i><span data-i18n="tdyImage">Create an image</span></button>
+  <button class="side-btn" type="button" data-side="batch"><i aria-hidden="true">⧉</i><span data-i18n="tdyBatch">Batch schedule</span></button>
+  <button class="side-btn side-pro" type="button" data-side="trials"><i aria-hidden="true">◌</i><span data-i18n="trTitle">Trial Reels</span></button>
+  <button class="side-btn" type="button" data-side="settings"><i aria-hidden="true">⚙&#xFE0E;</i><span data-i18n="settings">Settings</span></button>
+  <button class="side-pix" type="button" id="sidePix"><img id="sidePixImg" src="assets/pix/idle.png" alt=""><span><b id="sidePixSay"></b><small id="sidePixState"></small></span></button>
+</aside>
 <main>
   <nav class="tabs" role="tablist">
     <button class="tab" role="tab" data-view="today" aria-selected="true" data-i18n="tabToday">Today</button>
@@ -235,6 +247,7 @@
       <div class="pref"><span data-i18n="language">Language</span><button class="btn" id="langBtn" type="button" aria-label="Switch language">العربية</button></div>
       <div class="pref"><span data-i18n="timeFormat">Time format</span><span class="seg" role="group"><button class="btn" id="h12Btn" type="button">12h</button><button class="btn" id="h24Btn" type="button">24h</button></span></div>
       <div class="pref"><span data-i18n="theme">Theme</span><button class="btn icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode"></button></div>
+      <div class="pref pal-pref"><span data-i18n="themeSet">Colours</span><div class="pal-row" id="palRow" role="group"></div></div>
       <div class="pref"><span data-i18n="cbLabel">Color-blind mode</span><button class="btn" id="cbBtn" type="button">Off</button></div>
       <div class="pref trial-pref"><span data-i18n="trialDefault">New Reels as Trial</span><button class="btn" id="trialDefBtn" type="button">Off</button></div>
       <div class="pref trial-pref"><span data-i18n="trialRemindPref">Remind me 3 days after a Trial Reel goes live</span><button class="btn" id="trialRemBtn" type="button">On</button></div>

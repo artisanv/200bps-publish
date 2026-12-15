@@ -2614,7 +2614,7 @@ main > .view, .view > *, #netDash > *, #growthAll > * { min-width: 0; }
 }
 
 /* ---------- v1.25: Inbox → Leads ---------- */
-.ld-card { display: grid; gap: 10px; }
+.ld-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }      /* minmax(0, …): a wide filter row must wrap, not widen the card past a phone screen */
 .ld-card[hidden] { display: none; }
 .ld-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
 .ld-bar h2 { margin: 0; }
@@ -2732,6 +2732,12 @@ body.pk-picking, body.pk-picking * { cursor: crosshair !important; }
 .hero-note .hn-next { font-weight: 500; color: var(--bps-mute); }
 :root.hero-folded .hero .hero-mini { order: 0; } :root.hero-folded .hero .hero-inner { order: 2; } :root.hero-folded .hero .ticker { order: 3; }
 :root.hero-folded .hero .hero-fold { order: 4; margin-inline-start: auto; }
+/* 2026-12-15: "+0 follo…" was cut in half: the pills' box shrank under the numbers ticker. The pills keep their own
+   width (whole or not at all), and the ticker takes only what is left. */
+:root.hero-folded .hero .hero-inner, .hero.folded .hero-inner { flex: 0 0 auto; max-width: 46%; }
+:root.hero-folded .hero .since, .hero.folded .since { flex-wrap: wrap; align-content: flex-start; max-height: 32px; }
+:root.hero-folded .hero .since .pill, .hero.folded .since .pill { flex: none; white-space: nowrap; max-width: 100%; }
+:root.hero-folded .hero .ticker, .hero.folded .ticker { flex: 1 1 0; }
 @media (max-width: 1100px) { :root.hero-folded .hero .since { display: none; } }
 @media (max-width: 700px) {
   :root.hero-folded .hero .ticker { display: none; }
@@ -2779,6 +2785,20 @@ body.pk-picking, body.pk-picking * { cursor: crosshair !important; }
 .pp-postline { font-weight: 600; }
 .pp-sort { flex: 0 1 150px; }
 .pp-postsel { flex: 0 1 240px; }
+/* a post's and a Story's own numbers (counts from the network), and the Stories strip */
+.pp-post-n { flex-wrap: wrap; gap: 2px 6px; }
+.pp-post-n .pp-l { color: var(--bps-text); }
+.pp-nums { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.pp-num { font-size: 12px; white-space: nowrap; }
+.pp-postnote > .id-lines { flex: 0 1 auto; }
+.pp-st-tot { margin: 0; font-size: 12px; }
+.pp-st-im { position: relative; display: grid; }
+.pp-st-im > * { grid-area: 1 / 1; }
+.pp-story .pp-post-im { aspect-ratio: 9 / 16; }
+.pp-stories .pp-posts { grid-auto-columns: 104px; }
+.pp-st-live { align-self: start; justify-self: start; margin: 4px; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: #0b0f12; font: 600 10px var(--bps-font-mono); }
+.pp-story .pp-post-t { min-height: 0; -webkit-line-clamp: 1; }
+
 .pp-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 8px; border-radius: 10px; cursor: pointer; border-bottom: 1px solid var(--bps-line); }
 .pp-row:last-child { border-bottom: 0; }
 .pp-row:hover, .pp-row.open { background: var(--bps-slate); }
@@ -2791,6 +2811,14 @@ body.pk-picking, body.pk-picking * { cursor: crosshair !important; }
 .pp-copy { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--bps-line); border-radius: 6px; background: var(--bps-panel); color: var(--bps-mute); font-size: 13px; cursor: pointer; }
 .pp-copy:hover { color: var(--bps-text); border-color: var(--bps-line-strong); }
 .pp-copy.ok { color: var(--accent-ink); border-color: var(--accent-ink); }
+/* a person's ID and a post's ID next to each other, wherever an interaction is listed */
+.id-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-width: 0; max-width: 100%; }
+.id-lines .pp-idline, .pp-ev-m > .pp-idline, .ld-main > .pp-idline, .dm-th-main > .pp-idline, .dm-who > .pp-idline { max-width: 100%; }
+.pp-idline .pp-id { max-width: 30ch; white-space: nowrap; }
+.pp-idline.id-post .pp-idk { white-space: nowrap; }
+span.pp-copy { flex: none; }
+.ibx-card > .id-lines { margin: 2px 0 6px; }
+.pp-ev-m > .pp-idline { margin-top: 2px; }
 .ld-chip.pp-new { background: color-mix(in srgb, var(--bps-info) 16%, transparent); color: var(--bps-info); }
 .pp-ths { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .pp-th { position: relative; flex: none; width: 30px; height: 38px; border-radius: 5px; overflow: hidden; background: var(--bps-panel); display: grid; place-items: center; color: var(--bps-mute); font-size: 11px; text-decoration: none; }
@@ -2915,6 +2943,23 @@ body.pk-picking, body.pk-picking * { cursor: crosshair !important; }
 .modal .pn-box .actions { margin-top: 2px; position: static; box-shadow: none; background: none; padding: 0; }
 .modal .pn-box.wk-done .actions { justify-content: flex-start; }
 .wk-file bdi { overflow-wrap: anywhere; }
+/* the weekly report inside its window: an A4 sheet scaled to the window's width */
+.wk-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.wk-top .wk-lang { margin: 0; }
+.wk-done { display: grid; gap: 8px; min-width: 0; }
+.wk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.wk-name { margin-inline-end: auto; font-size: 14px; }
+.wk-older { min-height: 32px; padding: 4px 10px; border: 1px solid var(--bps-line-strong); border-radius: 8px; background: var(--bps-panel); color: var(--bps-text); font: inherit; font-size: 13px; max-width: 100%; }
+.wk-stage { position: relative; overflow: hidden; border: 1px solid var(--bps-line); border-radius: 10px; background: #fff; min-height: 240px; }
+.wk-stage:fullscreen, .wk-stage.zoom { overflow: auto; }
+.wk-stage:fullscreen { border: 0; border-radius: 0; }
+.wk-stage.zoom { max-height: 72vh; }
+.wk-frame { display: block; width: 794px; height: 1123px; border: 0; transform-origin: 0 0; background: #fff; }
+/* hook library: write new ones */
+.hk-gen { display: grid; gap: 6px; }
+.hk-how { margin: 0; font-size: 12px; }
+.hk-idea.on { opacity: .8; }
+
 /* number and date boxes in the new windows look like the other boxes */
 .modal .pn-value, .modal .sr-start { background: var(--bps-void); color: var(--bps-text); border: 1px solid var(--bps-line-strong); border-radius: var(--r-btn);
   font: 14px var(--bps-font-body); padding: 8px 10px; min-height: 36px; color-scheme: dark; }

@@ -94,7 +94,9 @@ def _public_config(cfg: dict) -> dict:
 
 
 POINT_KEYS = {"label": 160, "role": 40, "card": 120, "view": 40, "mode": 40, "modal": 60, "selector": 300, "help": 60,
-              "helpTitle": 120, "post": 80, "plan": 80, "html": 600, "lang": 4, "size": 40}
+              "helpTitle": 120, "post": 80, "plan": 80, "html": 600, "lang": 4, "size": 40,
+              # 2.0: what the line landed on: post | comment | message | person | idea | hook | story | live | app, its id, its name, one line about it
+              "kind": 20, "id": 120, "thing": 160, "about": 400, "comment": 120, "thread": 120, "person": 120}
 
 
 def _point_target(t) -> dict | None:
@@ -448,10 +450,15 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 elif op == "ask":                 # PIX writes new hooks in the style of one that worked
                     base = " ".join(str(data.get("text") or "").split())[:200]
                     lib = hooks.library(limit=8)
-                    n = hitl.add_note(("Write 5 new first lines like this one: " + base) if base else "Write 5 new first lines in the style of my best ones.",
+                    topic = " ".join(str(data.get("topic") or "").split())[:300]
+                    n = hitl.add_note((("Write 5 new first lines like this one: " + base) if base else "Write 5 new first lines in the style of my best ones.")
+                                      + ((" Topic: " + topic) if topic else ""),
                                       {"type": "hook_ideas", "like": base, "best": [{k: h.get(k) for k in ("text", "platform", "views", "lift")} for h in lib["hooks"]],
-                                       "topic": str(data.get("topic") or "")[:300]})
+                                       "topic": topic, "platform": str(data.get("platform") or "")[:20]})
                     return self._json({"ok": True, "note": n.get("id")})
+                elif op == "idea":                # a first line becomes an idea in the idea bank (local; nothing is posted)
+                    r = hooks.to_idea(str(data.get("text") or ""), str(data.get("platform") or "") or None)
+                    return self._json({"ok": True, "added": r["added"], "idea": r["idea"], **hooks.library(platform=str(data.get("platform") or "") or None)})
                 elif op != "list":
                     raise ValueError("Unknown hooks action.")
                 return self._json({"ok": True, **hooks.library(platform=str(data.get("platform") or "") or None)})
@@ -479,12 +486,16 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 return self._json({"ok": True, "series": series.list_series()})
             if path == "/api/weekly":           # the week on one page (HTML, and a PDF when a browser is installed)
                 import weekly
+                made = lambda: [{**x, "html": "/report?f=" + x["name"] + ".html", "pdf": ("/report?f=" + x["name"] + ".pdf") if x["pdf"] else None}
+                                for x in weekly.listing()]       # shown inside the dashboard; the files stay in .bps/reports
+                if data.get("op") == "list":
+                    return self._json({"ok": True, "reports": made()})
                 lang = "ar" if data.get("lang") == "ar" else "en"
                 with jobs.job("people", "Making your weekly report", estimate=8, step="Numbers"):
                     r = weekly.make(lang)
                 return self._json({"ok": True, "name": r["name"], "html": "/report?f=" + r["name"] + ".html",
                                    "pdf": ("/report?f=" + r["name"] + ".pdf") if r["pdf"] else None, "note": r["note"],
-                                   "file": r["pdf"] or r["html"], "data": r["data"]})
+                                   "file": r["pdf"] or r["html"], "data": r["data"], "reports": made()})
             if path == "/api/chat":
                 op = str(data.get("op", ""))
                 if op == "seen":

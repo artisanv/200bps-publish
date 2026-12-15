@@ -202,7 +202,7 @@ def main() -> None:
     sub.add_parser("offers", help="what each DM gift brought: views, asked, got, follows, opened the link, customers")
     whp = sub.add_parser("why", help="what your best posts share that your weakest don't (your own results)"); whp.add_argument("--platform", default="")
     hkp = sub.add_parser("hooks", help="hook library: your first lines, best first; keep, add (PIX), drop")
-    hkp.add_argument("action", nargs="?", default="list", choices=["list", "add", "keep", "drop"]); hkp.add_argument("--text", default="")
+    hkp.add_argument("action", nargs="?", default="list", choices=["list", "add", "keep", "drop", "idea"]); hkp.add_argument("--text", default="")
     hkp.add_argument("--file", default="", help="add: a JSON list of hooks"); hkp.add_argument("--id", default=""); hkp.add_argument("--note", default="")
     hkp.add_argument("--platform", default=""); hkp.add_argument("--limit", type=int, default=20)
     srp = sub.add_parser("series", help="series planner: list, slots (days and hours), save (PIX's plan), part (mark one), drop")
@@ -212,6 +212,7 @@ def main() -> None:
     srp.add_argument("--hour", type=int, default=20); srp.add_argument("--idea", default="")
     wkp = sub.add_parser("weekly", help="the last 7 days on one page (HTML + PDF in .bps/reports)")
     wkp.add_argument("--lang", default="", choices=["", "en", "ar"]); wkp.add_argument("--no-pdf", dest="no_pdf", action="store_true")
+    wkp.add_argument("--list", dest="list_", action="store_true", help="the reports made so far, newest first")
     mdp = sub.add_parser("mode", help="dashboard mode: simple (everyday tools) or pro (everything)")
     mdp.add_argument("mode", nargs="?", default="", choices=["", "simple", "pro"])
     stp = sub.add_parser("story"); stp.add_argument("action", choices=["options", "post", "list"]); stp.add_argument("--post", default="")
@@ -444,7 +445,9 @@ def run(args) -> None:
         else:
             emit({"ok": True, "totals": data["totals"], "partial": data["partial"], "shown": len(rows),
                   "note": "Instagram names no one who only looked; these are the people who did something you can see.",
-                  "posts": [{k: x.get(k) for k in ("id", "line", "url", "views", "people", "actions")} for x in data["posts"][:20]],
+                  "posts": [{k: x.get(k) for k in ("id", "nid", "zid", "platform", "line", "url", "views", "reach", "likes", "comments", "saves", "shares", "people", "actions")}
+                            for x in data["posts"][:20]],          # counts only: no network names who liked, saved or viewed
+                  "stories": [{k: v for k, v in s.items() if k != "thumb"} for s in data.get("stories", [])[:20]],
                   "people": [{k: v for k, v in p.items() if k not in ("events", "key")} | {"lastWords": [e["text"] for e in p["events"][:3] if e.get("text")]}
                              for p in rows[:max(0, args.limit)]]})
     elif c == "person":                        # one person's page; marks are the user's own and stay local
@@ -495,6 +498,8 @@ def run(args) -> None:
             emit({"ok": True, "kept": hooks.keep(args.text, "me", note=args.note)})
         elif args.action == "drop":
             emit({"ok": hooks.drop(args.id)})
+        elif args.action == "idea":            # a first line into the idea bank (local; nothing is posted)
+            emit({"ok": True, **hooks.to_idea(args.text, args.platform or None)})
         else:
             emit({"ok": True, **hooks.library(platform=args.platform or None, limit=args.limit)})
     elif c == "series":
@@ -515,8 +520,12 @@ def run(args) -> None:
             emit({"ok": True, "series": series.list_series()})
     elif c == "weekly":
         import weekly
-        r = weekly.make(args.lang or ("ar" if store.config().get("language") == "ar" else "en"), pdf=not args.no_pdf)
-        emit({"ok": True, "html": r["html"], "pdf": r["pdf"], "note": r["note"], "data": r["data"]})
+        if args.list_:
+            emit({"ok": True, "reports": [{**x, "html": str(weekly.reports_dir() / (x["name"] + ".html")),
+                                           "pdf": str(weekly.reports_dir() / (x["name"] + ".pdf")) if x["pdf"] else None} for x in weekly.listing()]})
+        else:
+            r = weekly.make(args.lang or ("ar" if store.config().get("language") == "ar" else "en"), pdf=not args.no_pdf)
+            emit({"ok": True, "html": r["html"], "pdf": r["pdf"], "note": r["note"], "data": r["data"]})
     elif c == "mode":                          # Simple or Pro dashboard
         import uimode
         emit({"ok": True, "mode": uimode.set_mode(args.mode) if args.mode else uimode.get()})

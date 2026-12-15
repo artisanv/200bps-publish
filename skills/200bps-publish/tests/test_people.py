@@ -127,6 +127,7 @@ class People(Here):
 
     def test_opening_it_reads_nothing_new(self):
         self.people.build(fresh=True, cache=self.cache)          # gift lists are read once
+        self.people.stories(self.cache, fresh=True)               # and the Stories' numbers: one request, kept 15 minutes
         self.fz.calls.clear()
         (self.ws / ".bps" / "cache.json").write_text(json.dumps(self.cache), encoding="utf-8")
         self.people.build()

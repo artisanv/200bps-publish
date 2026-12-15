@@ -230,7 +230,7 @@ def csv_text(rows: list[dict]) -> str:
         def writerow(r):
             out.writerow([_cell(x) for x in r])
     w = _W
-    w.writerow(["username", "profile", "name", "status", "follows", "opened_link", "gifts", "words", "first_seen", "last_seen", "times"])
+    w.writerow(["username", "profile", "name", "status", "follows", "opened_link", "gifts", "words", "first_seen", "last_seen", "times", "instagram_id"])
     yn = {True: "yes", False: "no", None: "unknown"}
     for p in rows:
         user = p.get("username") or ""
@@ -240,5 +240,6 @@ def csv_text(rows: list[dict]) -> str:
                     yn.get(p.get("follows"), "unknown"), "yes" if p.get("clicked") else "no",
                     " | ".join(sorted({x.get("name") or "Inbox" for x in p["gifts"]})),
                     " | ".join(sorted({(x.get("word") or "").strip() for x in p["gifts"] if x.get("word")}))[:300],
-                    (p.get("first") or "")[:10], (p.get("last") or "")[:10], p.get("count")])
+                    (p.get("first") or "")[:10], (p.get("last") or "")[:10], p.get("count"),
+                    "id:" + str(p["id"]) if p.get("id") else ""])       # "id:" keeps a spreadsheet from rounding a long number
     return "﻿" + buf.getvalue()

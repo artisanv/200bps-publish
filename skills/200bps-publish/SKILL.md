@@ -1,7 +1,7 @@
 ---
 name: 200bps-publish
 description: Publish a ready post (caption + image, carousel, video/Reel or PDF) from a folder to Instagram, LinkedIn, Facebook, TikTok, Snapchat, Threads, X and YouTube through Zernio, with readiness checks, caption and hashtag checks plus approve/edit fix suggestions, a 0-100 post score, Reel cover generation, data-backed best posting time, optional follow-gated DM gifts, and a branded interactive dashboard (pop-up decisions, clickable heatmap and calendar) that mirrors the Zernio account. Use when the user says "publish/post/schedule this folder", "/200bps-publish", asks for their social growth dashboard, post results, ice breakers, or best time to post.
-version: 1.25.2
+version: 2.0.0
 ---
 
 # 200BPS Publish
@@ -484,6 +484,25 @@ Run it in the background. The URL is also saved in `.bps/server.json`. If a
 server is already running, reuse it.
 
 The dashboard binds to 127.0.0.1, is read-only, and never receives the API key.
+
+**The look (2.0, "Deck, made calm").** On a wide screen (1100 px and up) the tabs are a side menu (left; right in Arabic) with the
+most-used tools under them (New post, Create an image, Batch schedule, Trial Reels in Pro, Settings) and PIX at the foot, which says
+the day in one line (click it to write to PIX). Tablets keep the tab row on top, phones the bar at the bottom. Today is a greeting
+sentence ("Good afternoon. 3 things need you."), one soft card per thing that needs the user, the next 7 days as seven cards with
+the posts' pictures, and a rail with the next post and a countdown, the week's numbers (Pro) and every start.
+**Colours:** six sets in Settings → Preferences → Colours (also Ctrl+K + the name): Graphite, Ink, Olive night (dark) and Paper, Mist,
+Sand (light). The ☾ / ☀ button switches light and dark and returns to the set last used in each. Kept in the browser only
+(`localStorage bps.theme`, `bps.palDark`, `bps.palLight`); there is no command for it. When the user asks to "change the colours / theme /
+make it easier on the eye", point them to Settings → Preferences → Colours. The styles live in `ui/calm.css` (loaded after `app.css` and
+`v2.css`); `<html data-theme="dark|light" data-pal="graphite|ink|olive|paper|mist|sand">`.
+**The splash** (about 4 s on every open, a click skips it; "reduce motion" shows its last frame briefly): 200 sparks run up the curve while a counter
+climbs to 200, the number becomes "200BPS.ai Publish", then the greeting with the lime marker, PIX, and the day in one line (what needs the user · the
+next post). It follows the colour set. A page the dashboard reloads by itself (after an update) skips it.
+**The PIX line** (drag from PIX onto anything, or Point at something): it acts on what it lands on. A post, comment, conversation, person, idea, hook or
+Story is recognised with its id, and the box offers that thing's own actions (a post: view, ask PIX, networks, move, edit, Trial, Story, copy, cancel; a
+comment: reply, gift, hide, ignore, the person's page; …); a part of the app shows its hover tip and "Press it". Under it the user can ask PIX about the
+thing: a `point` request (see the listening loop). The line never changes the app itself.
+
 It shows (bilingual, with 12h/24h and light/dark toggles):
 - **Posts tab:** every post in the user's Zernio account (draft, scheduled,
   publishing, published, partial, failed), plus local drafts not uploaded yet.
@@ -598,7 +617,7 @@ returns the unread requests. For each one:
 | (any note) stopped | The user can press ■ Stop on a note or a job. `watch` never returns a stopped note; if one you're already working on shows `status: stopped` (in `bps.py notes`), drop it and don't `say` done. `image claude` refuses a stopped design request |
 | note with `Attached: <paths>` | The user dropped or attached files (photos, video, PDF, zip) in the dashboard; they're in `.bps/uploads/`. Look at them before answering |
 | `claude_image` | The user picked **Claude designs it** in the image window. Design `n` images for `prompt` at `width`×`height` (`shape`). `kind: "carousel"` = `n` slides of ONE carousel: one story in order (cover with the hook → one point per slide → closing takeaway/CTA), same layout system, colours and type on every slide, numbered `k / N`, passed to `image claude` in slide order (they become one set). `kind: "single"` = `n` different takes on the same idea. `auto: true` (n = 0) = **you decide how many** (≤ `maxN`): the count the prompt states, else what the story needs (a carousel usually 5-8 slides, single 2-4 takes); say the count and why in `--note`. Otherwise: copy `templates/claude-image.html` (brand v2 tokens, φ-curve), write one self-contained HTML file per image (Google Fonts OK, no network-waiting scripts, phone-readable text, Arabic RTL in Cairo/IBM Plex Sans Arabic, technical terms in Latin). Look at any `refs` first. With `editOf`, change the existing design: edit its `html` (a workspace path) and keep everything not asked for. Then `bps.py image claude --html f1.html [--html f2.html] --shape SHAPE --note "<one line what you made>"`, check the PNG it prints by viewing it, and `say --to <id> --status done`. Never publish it yourself |
-| `point` | The user dragged a line from PIX onto something on the page (or used Point at something) and wrote what should change. The text starts with `🎯 [label]`; `action.target` says exactly what they pointed at: `label`, `role`, `card` (the heading of its card), `view` (tab), `mode` (Inbox/Posts sub-view), `modal`, `selector`, `help`/`helpTitle` (its hover-tip key), `post`/`plan`, `html` (its markup, ≤600 chars), `lang`, `size` (window). Locate it with `selector`/`help`/`label`, then answer or fix exactly that (a question about it: answer from `reference/features.md`; a change to the dashboard when the user is developing it: edit that element). Reply with `say --to <id> --status done`. Public actions still need their own yes |
+| `point` | The user dragged the PIX line onto something on the page (or used Point at something) and asked about it or said what to do with it. The text starts with `🎯 [Kind: label]`; `action.target` says exactly what the line landed on: `kind` (`post`, `comment`, `message` = a DM conversation, `person`, `idea`, `hook`, `story`, `live` = a post on the network's profile grid, or `app` = a part of the dashboard), `id` and the matching `post` (Zernio id) / `plan` (local draft id) / `comment` / `thread` / `person` ids, `thing` (its name: the post's first line, "@author: comment", the person) and `about` (one line: status · time · networks, or the comment's text); plus `label`, `role`, `card`, `view` (tab), `mode`, `modal`, `selector`, `help`/`helpTitle` (its hover-tip key), `html` (≤600 chars), `lang`, `size`. **Do what was asked with that exact thing**, using this skill's commands and that id (a post: `--plan ID` or the Zernio id, never "the open post"; a comment: a draft with `inbox draft --comment ID`; a conversation: `dms draft --thread ID`; a person: `person --key ID`); a question about it: answer from the data; `kind: app`: explain it from `reference/features.md` (or its `help` tip), or do the thing it does when asked. **Never change the dashboard itself from a point note** (no edits to the plugin's code, look or texts): the line is for using the app, not for modifying it; if the user asks for a change to the app there, say in one line that the line doesn't change the app and that they can ask for it in the chat. Reply with `say --to <id> --status done`. Public actions still need their own yes |
 | `image_prompt` | The user pressed "Ask Claude to improve it" in the image window. Turn `action.text` (and any guide pictures in `action.refs`) into one clear, specific image prompt in their language, then `bps.py image prompt --prompt "…" --note "…"`. It appears in the window with a "Use this prompt" button. Don't generate the image yourself |
 | `fan_thanks` | The user pressed 💌 Thank top fans → Ask PIX to draft. `action.fans` lists each fan: `username`, `name`, `score`, `why`, `via`, `thread` + `window` open|typed (via `dm`), `comment` (via `comment`), `lastWords` (their latest comment), `post`, and the user's own `note` and `tags`; `action.tone` is what the user wants mentioned. Write one short, personal thank-you per fan in the user's voice and the fan's language (name what they did: their comment, the post; no invented facts, no links, no selling). Save each as a **draft only**: via `dm` → `bps.py dms draft --thread ID --text "…"`; via `comment` → `bps.py inbox draft --comment ID --text "…"`. Never send any. Finish with `say --to <id> --status done` saying how many drafts wait and where (Messages / Comments) |
 | `why_worked` | The user pressed Ask PIX to explain in 🔍 Why it worked. `action.facts` (each: `key`, `type`, top vs bottom, `n`), `top`, `bottom`, `median`, `k`, `platform`. Explain in 3-5 short bullets what the best posts share and what to repeat next, quoting the numbers as given ("2 of your 3 best…"); say it is a pattern in `k` posts per side, not proof; never add a number that is not in the action. `say --to <id> --status done` |
@@ -725,9 +744,17 @@ mention. Each person: `id` (the Instagram id for this account; the same after a 
 `follows` (true/false only when Instagram or Zernio said so, else null: never guess), `comments`, `replies`, `gifts`, `got`,
 `clicked`, `mentions`, `dm {thread, at}`, `actions`, `posts [{id, n, last}]`, `first`, `last`, `new` (first seen in the last
 7 days), `repeat` (2+ posts). `posts` lists each post with its own `views` and `people` (viewers known by name): "what people
-watch"; a post without a number stays without one. Opening the list asks Zernio nothing new (pictures: once a day, in the background); `--fresh` (↻ Read again) does the
+watch"; a post without a number stays without one. Each post also carries its own counts (`likes`, `comments`, `saves`, `shares`, `reach`),
+`nid` (the network's id of the post; null when nobody commented there, since only comments reveal it) and `zid` (Zernio's id). `stories` lists
+the account's Instagram Stories, the ended ones too, with Instagram's numbers (`views`, `reach`, `replies`, `shares`, `follows`, `profileVisits`,
+`linkClicks`, `expired`) and the Story id. **All of these are counts: no network tells an app who liked, saved, shared or viewed** (a Story's
+viewers show only in the Instagram app, for 48 hours; a reply to a Story arrives in Messages). When the user asks "who liked it / who viewed
+my Story", say that in one line and give the count; never fetch names from anywhere else. Opening the list asks Zernio nothing new except
+the Stories' numbers (one request, kept 15 minutes; pictures: once a day, in the background); `--fresh` (↻ Read again) does the
 light refresh first. From chat: `bps.py people [--fresh] [--show all|repeat|new|follows|dm|gift] [--post ID] [--q TEXT]
-[--sort active|new] [--csv FILE] [--limit 50]`. The CSV writes ids as `id:…` (a spreadsheet would round a 16-digit number).
+[--sort active|new] [--csv FILE] [--limit 50]`. The CSV writes ids as `id:…` (a spreadsheet would round a 16-digit number); its last column `post_ids` lists the posts each person touched (the Leads CSV ends with `instagram_id`).
+**IDs are shown everywhere** a person or an interaction is listed (Comments, Messages, Interactions, Leads, People, a person's page, a post's
+conversation in Profile): the person's ID and the Post ID, each with ⧉ copy. A DM thread carries `userId`, a comment `authorId` and `postId`.
 Like Leads, the list is the user's private data: never send it to another service; save a CSV only where the user asks.
 
 **Profile pictures** (People, a person's page, Leads; `lib/avatars.py`). Instagram gives an app a person's picture **only when
@@ -781,9 +808,15 @@ The row at the top of Growth (also Today in Pro, and Ctrl+K). Each reads what th
   written to `.bps/reports/week-YYYY-MM-DD-<lang>.html` and `.pdf` (the PDF needs Chrome; without it the HTML is returned with
   a note). Made on this computer; a number the dashboard doesn't have shows as "—". Give the user the file path. Send it
   anywhere only if they ask.
+  In the dashboard the report **opens inside the window** (the page itself, fitted to it; 🔍 Real size, ⛶ Full screen, ⬇ Download the PDF,
+  Open in a new tab) and earlier weeks stay in a list; `bps.py weekly --list` prints them.
 - **🪝 Hook library** (`bps.py hooks [list] [--platform P]`, `lib/hooks.py`): the first line of every published post, best
   first, with `lift` against that network's middle post (only with 5+ posts there; else null: no comparison). The user keeps
   lines (`hooks keep --text "…"`, `.bps/hooks.json`), copies one, starts a new post with it, or asks for 5 like it (`hook_ideas`).
+  **The list is not generated**: each line is a published post's own first line. New ones come only from PIX: **✨ Write 5 new hooks**
+  (a box on top, with an optional topic; `hook_ideas` with `like: ""`, `topic`, `platform`) or ✨ 5 like this on a line. **💡 To idea bank**
+  (`bps.py hooks idea --text "…" [--platform P]`, `hooks.to_idea`) adds a line to `.bps/ideas.json` as a new idea: from a post it has
+  `basis: "results"` and that post's result in `basedOn`; a kept or PIX line has `basis: "mine"`. The same line is never added twice.
 - **🧩 Series planner** (`bps.py series [list|slots|save|part|drop]`, `lib/series.py`, `.bps/series.json`): one idea → 3-7 posts
   with a hook, points, a call to action and a suggested day and hour (`series slots --count N --every 2`, via `batch.suggest`:
   `basis: "data"` = one of the user's own best hours, shown with ★; `"fixed"` = a plain 8 PM when the results are too few). The plan is local: **nothing is created in Zernio**. "＋ Start this post" opens New post with

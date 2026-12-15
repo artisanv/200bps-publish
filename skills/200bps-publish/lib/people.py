@@ -73,9 +73,12 @@ def _posts(cache: dict) -> dict:
         m = by_url.get(url) or {}
         mt = m.get("metrics") or {}
         views = mt.get("views") or mt.get("impressions") or mt.get("reach")
-        out[pid] = {"id": pid, "url": url, "line": _line(caption or m.get("caption") or ""), "thumb": thumb or m.get("thumb"),
+        out[pid] = {"id": pid, "nid": None if str(pid).startswith("z:") else pid, "zid": m.get("zid") or None,
+                    "url": url, "line": _line(caption or m.get("caption") or ""), "thumb": thumb or m.get("thumb"),
                     "platform": m.get("platform") or platform, "at": at or m.get("publishedAt"),
                     "views": int(views) if views else None, "reach": int(mt["reach"]) if mt.get("reach") else None,
+                    # counts only: no network tells an app WHO liked, saved or shared
+                    **{k: (int(mt[k]) if isinstance(mt.get(k), (int, float)) else None) for k in ("likes", "comments", "saves", "shares")},
                     "people": 0, "actions": 0}
 
     for pid, po in (cache.get("commentPosts") or {}).items():
@@ -85,7 +88,48 @@ def _posts(cache: dict) -> dict:
         z = zposts.get(a.get("zPostId")) or {}
         ig = next((t for t in z.get("platforms") or [] if t.get("platform") == "instagram"), {})
         add(a.get("postId"), ig.get("url"), z.get("caption"), (z.get("thumbs") or [None])[0], at=ig.get("publishedAt"))
+    # every other published post, for its numbers (likes, views…). Nobody commented there, so the network's own id of
+    # the post is not known here: the row is keyed "z:<id>" and shows Zernio's id only. Stories have their own list.
+    have = {r["url"] for r in out.values() if r.get("url")}
+    for m in cache.get("posts") or []:
+        url = m.get("url")
+        if url and url not in have and "/stories/" not in url and m.get("id"):
+            have.add(url)
+            add("z:" + str(m["id"]), url, m.get("caption"), m.get("thumb"), platform=m.get("platform") or "instagram", at=m.get("publishedAt"))
     return out
+
+
+STORY_NUMS = ("views", "reach", "replies", "shares", "follows", "profileVisits", "linkClicks")
+
+
+def stories(cache: dict, fresh: bool = False, live: bool = True) -> list:
+    """Your Instagram Stories, newest first, the ended ones too, each with Instagram's own numbers:
+    {id, url, thumb, video, at, expired, account, views, reach, replies, shares, follows, profileVisits, linkClicks}.
+    Counts only: who viewed a Story is shown in the Instagram app alone (for 48 hours), never to an app. A reply to
+    a Story arrives as a message (Inbox → Messages). One request per account, kept 15 minutes; `live` False (a cache
+    handed in by a test or a demo) reads only what is kept."""
+    out = []
+    for a in cache.get("accounts") or []:
+        aid = str(a.get("id") or "")
+        if a.get("platform") != "instagram" or not aid:
+            continue
+
+        def fetch(aid=aid):
+            from zernio import Zernio, ZernioError
+            try:
+                return (Zernio().get(f"/accounts/{aid}/instagram/stories", includeExpired="true") or {}).get("data") or []
+            except ZernioError:
+                return None
+        rows = zcache.keep("stories_all", aid, fetch, forced=fresh) if live else ((zcache.look("stories_all", aid) or {}).get("v"))
+        for s in rows or []:
+            if not isinstance(s, dict) or not s.get("id"):
+                continue
+            mt, video = s.get("metrics") or {}, str(s.get("mediaType") or "").upper() == "VIDEO"
+            out.append({"id": str(s["id"]), "url": s.get("permalink"), "video": video, "at": s.get("timestamp"), "expired": bool(s.get("expired")),
+                        "thumb": s.get("thumbnailUrl") or (None if video else s.get("mediaUrl")), "account": a.get("username"),
+                        **{k: (int(mt[k]) if isinstance(mt.get(k), (int, float)) else None) for k in STORY_NUMS}})
+    out.sort(key=lambda x: _ts(x.get("at")), reverse=True)
+    return out[:60]
 
 
 def _person(people: dict, alias: dict, uid: str, username: str, name: str = "", platform: str = "instagram") -> dict | None:
@@ -374,7 +418,12 @@ def build(fresh: bool = False, cache: dict | None = None, now: float | None = No
               "fans": sum(p["fan"] for p in out), "quiet": sum(p["quiet"] for p in out), "starred": sum(p["star"] for p in out),
               "customers": sum(bool(p["customer"]) for p in out), "alerts": sum(p["alert"] for p in out)}
     jobs.here(done=4)
-    return {"people": out, "posts": plist, "totals": totals, "partial": bool(ld.get("partial")), "at": int(now), "notes": notes[:3],
+    try:
+        st = stories(cache, fresh=fresh, live=cache_is_live)
+    except Exception as e:                         # the people list never fails because of the Stories
+        st = []
+        notes.append(str(e)[:200])
+    return {"people": out, "posts": plist, "stories": st, "totals": totals, "partial": bool(ld.get("partial")), "at": int(now), "notes": notes[:3],
             "pictures": pictures}
 
 
@@ -476,7 +525,7 @@ def csv_text(rows: list[dict], posts: list[dict] | None = None) -> str:
     row = lambda r: out.writerow([_cell(x) for x in r])
     row(["username", "profile", "name", "instagram_id", "follows", "actions", "comments", "replies", "gifts_asked", "got_gift",
          "opened_link", "mentions", "dm_thread", "posts", "first_seen", "last_seen", "post_links",
-         "fan_score", "top_fan", "starred", "went_quiet", "customer", "paid", "tags", "note"])
+         "fan_score", "top_fan", "starred", "went_quiet", "customer", "paid", "tags", "note", "post_ids"])
     yn = {True: "yes", False: "no", None: "unknown"}
     for p in rows:
         user = p.get("username") or ""
@@ -487,5 +536,6 @@ def csv_text(rows: list[dict], posts: list[dict] | None = None) -> str:
              " | ".join(link.get(x["id"]) or x["id"] for x in p["posts"][:10]),
              p.get("score") or 0, "yes" if p.get("fan") else "no", "yes" if p.get("star") else "no", "yes" if p.get("quiet") else "no",
              "yes" if p.get("customer") else "no", (p.get("customer") or {}).get("value") if (p.get("customer") or {}).get("value") is not None else "",
-             ", ".join(p.get("tags") or []), p.get("note") or ""])
+             ", ".join(p.get("tags") or []), p.get("note") or "",
+             " | ".join("id:" + str(x["id"]) for x in p["posts"][:10])])       # "id:" keeps a spreadsheet from rounding a long number
     return "﻿" + buf.getvalue()

@@ -135,7 +135,7 @@ class Dashboard(DashboardBase):
         self.assertIn("boot", st)
 
     def test_ui_files_load(self):
-        for f in ("app.js", "app.css", "v2.css", "pix3d.js"):
+        for f in ("app.js", "app.css", "v2.css", "calm.css", "pix3d.js"):
             code, _ = self.get("/" + f)
             self.assertEqual(code, 200, f)
 

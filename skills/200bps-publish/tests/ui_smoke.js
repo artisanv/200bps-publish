@@ -17,7 +17,11 @@ const kill = () => { for (const b of browsers) { try { b.process().kill('SIGKILL
 const say = (obj, code) => { setTimeout(() => process.exit(code), 4000); process.stdout.write(JSON.stringify(obj) + '\n', () => process.exit(code)); };
 const wait = (ms) => { beat(); return new Promise((r) => setTimeout(r, ms)); };
 const fail = (e) => { kill(); say({ fatal: String(e && e.stack || e) }, 1); };
-const launch = async () => { beat('starting the browser'); const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] }); browsers.push(b); beat('browser started'); return b; };
+const launch = async () => { beat('starting the browser'); const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] }); browsers.push(b); beat('browser started');
+  // the checks skip the splash (about 4 s, and it would take the first click); only the splash check itself asks for it with b.withSplash
+  const np = b.newPage.bind(b);
+  b.newPage = async (...a) => { const p = await np(...a); if (!b.withSplash) await p.evaluateOnNewDocument(() => { try { sessionStorage.setItem('bps.quiet', '1'); } catch (e) {} }); return p; };
+  return b; };
 // The report is printed even when the browser will not close: closing gets 8 seconds, then the browser is ended.
 const done = async (b, report) => { beat('closing the browser'); await Promise.race([b.close().catch(() => {}), new Promise((r) => setTimeout(r, 8000))]); kill(); say(report, 0); };
 setInterval(() => { const idle = Date.now() - last.at; if (idle > HANG) { kill(); say({ hang: true, fatal: `the browser stopped answering: ${Math.round(idle / 1000)} s with no step after ${last.where}` }, 3); } }, 1000).unref();
@@ -288,6 +292,9 @@ async function v125() {
       btn: document.querySelector('#heroFold').getAttribute('aria-expanded'), mini: getComputedStyle(document.querySelector('.hero-mini')).display !== 'none',
       top: Math.round(document.querySelector('.topbar').getBoundingClientRect().height), listen: getComputedStyle(document.querySelector('#listenPill')).display !== 'none',
       dot: getComputedStyle(document.querySelector('#brandDot')).display !== 'none',
+      // a "since your last visit" pill is shown whole or not at all, never cut in half (2026-12-15)
+      cut: (() => { const s = document.querySelector('#since').getBoundingClientRect(); return [...document.querySelectorAll('#since .pill')].filter((e) => { const r = e.getBoundingClientRect();
+        return r.width && r.top < s.bottom - 1 && (r.right > s.right + 1 || r.left < s.left - 1); }).length; })(),
       note: getComputedStyle(document.querySelector('#heroNote')).display !== 'none' ? document.querySelector('#heroNote').textContent : '' }));
     v.hero = { first: await hero() };
     // the key 3 still goes to Posts (tabs are 1-6 now)
@@ -457,6 +464,12 @@ async function extras() {
     await click('#gtHooks');
     await until(p, () => !!document.querySelector('#modal .hk-kept'), 8000); await wait(300);
     v.hooks = await p.evaluate(() => ({ rows: document.querySelectorAll('#modal .hk-row:not([data-kept])').length, kept: document.querySelectorAll('#modal .hk-row[data-kept]').length }));
+    v.hooks.gen = await p.evaluate(() => !!document.querySelector('#modal .hk-gen-btn') && !!document.querySelector('#modal .hk-topic') && !!document.querySelector('#modal .hk-how'));
+    await p.evaluate(() => { const n = document.querySelector('#modal .hk-topic'); n.value = 'agents'; n.dispatchEvent(new Event('input', { bubbles: true })); });
+    await click('#modal .hk-gen-btn'); await wait(500);
+    v.hooks.asked = sent.some((x) => x.path === 'hooks' && x.body.op === 'ask' && x.body.topic === 'agents' && x.body.text === '');
+    await p.evaluate(() => { const k = [...document.querySelectorAll('#modal .hk-row:not([data-kept]) .hk-idea')].find((x) => !x.disabled); if (k) k.click(); });
+    v.hooks.idea = await until(p, () => !!document.querySelector('#modal .hk-row:not([data-kept]) .hk-idea.on'), 5000) && sent.some((x) => x.path === 'hooks' && x.body.op === 'idea');
     await look('hooks');
     if (first) { await p.evaluate(() => { const k = [...document.querySelectorAll('#modal .hk-keep')].find((x) => !x.disabled); if (k) k.click(); }); await until(p, () => document.querySelectorAll('#modal .hk-row[data-kept]').length > 1, 5000); }
     await shut();
@@ -473,7 +486,18 @@ async function extras() {
     await click('#modal .wk-make');
     v.weekly = { link: await until(p, () => { const a = document.querySelector('#modal .wk-html'); return !!a && /\/report\?f=week-/.test(a.getAttribute('href') || ''); }, 30000),
       pdf: await p.evaluate(() => !!document.querySelector('#modal .wk-pdf')), err: await p.evaluate(() => (document.querySelector('#modal .err') || {}).textContent || '') };
-    await look('weekly'); await shut();
+    // the report shows inside the window: the page itself, scaled to fit, nothing running in it
+    v.weekly.shown = await until(p, () => { const f = document.querySelector('#modal .wk-frame'); try { return !!f && f.contentDocument.body.innerText.trim().length > 40; } catch (e) { return false; } }, 15000);
+    Object.assign(v.weekly, await p.evaluate(() => { const f = document.querySelector('#modal .wk-frame'), s = document.querySelector('#modal .wk-stage'); if (!f || !s) return {};
+      const fr = f.getBoundingClientRect(), sr = s.getBoundingClientRect();
+      return { sandbox: f.getAttribute('sandbox'), fits: fr.width <= sr.width + 2 && fr.left >= sr.left - 2, tall: sr.height > 200, scripts: (() => { try { return f.contentDocument.scripts.length; } catch (e) { return -1; } })() }; }));
+    await look('weekly');
+    await click('#modal .wk-zoom'); await wait(300);
+    v.weekly.zoom = await p.evaluate(() => { const f = document.querySelector('#modal .wk-frame'), s = document.querySelector('#modal .wk-stage'); return s.classList.contains('zoom') && f.getBoundingClientRect().width >= 793; });
+    await shut();
+    await click('#gtWeekly');
+    v.weekly.again = await until(p, () => !!document.querySelector('#modal .wk-frame'), 8000);     // opened again: the report is there without making it
+    await shut();
     // three more networks; X says what it costs before connecting
     await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(500);
     await p.keyboard.type('connect'); await wait(400); await p.keyboard.press('Enter');
@@ -626,7 +650,226 @@ async function avatars() {
   await done(b, report);
 }
 
-if (mode === 'replies') replies().catch(fail);
+// IDs: every person and every interaction shows the person's ID and the post's ID, with ⧉ copy (tests/test_ids.py
+// seeds the same people as the People check). English desktop, Arabic phone, English phone.
+async function ids() {
+  const b = await launch();
+  const report = { errors: [], views: [] };
+  const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(250); } return false; };
+  for (const [w, h, lang] of [[1400, 900, 'en'], [390, 820, 'ar'], [390, 820, 'en']]) {
+    const tag = `${w}px ${lang}`, v = { tag, lang, w };
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+    await p.evaluateOnNewDocument((l) => { try { localStorage.setItem('bps.lang', l); localStorage.setItem('bps.ibxMode', 'comments'); sessionStorage.setItem('bps.view', 'inbox');
+      window.__copied = ''; const c = navigator.clipboard || {}; try { Object.defineProperty(navigator, 'clipboard', { value: { ...c, writeText: (x) => { window.__copied = String(x); return Promise.resolve(); } }, configurable: true }); } catch (e) {} } catch (e) {} }, lang);
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+    await p.addStyleTag({ content: '#tipBox{display:none!important}' });
+    await p.evaluate(() => document.querySelector('.tab[data-view=inbox]').click()); await wait(700);
+    const pair = (root) => ({ person: ((root.querySelector('.id-person .pp-id') || root.querySelector('.pp-idline:not(.id-post) .pp-id')) || {}).textContent || null,
+      post: (root.querySelector('.id-post .pp-id') || {}).textContent || null, label: (root.querySelector('.id-post .pp-idk') || {}).textContent || null });
+    const wide = () => p.evaluate(() => { const vw = document.documentElement.clientWidth;
+      return { page: document.documentElement.scrollWidth - vw, lines: [...document.querySelectorAll('.pp-idline')].filter((e) => e.offsetParent && e.getBoundingClientRect().right > vw + 2).length }; });
+    // Comments: each card names who wrote it and the post it is on
+    await until(p, () => document.querySelectorAll('#comments .ibx-card').length > 0, 10000);
+    v.comments = await p.evaluate((pairSrc) => { const pair = eval(pairSrc);
+      return [...document.querySelectorAll('#comments .ibx-card')].map((c) => ({ text: (c.querySelector('.ibx-text') || {}).textContent, ...pair(c) })); }, '(' + pair.toString() + ')');
+    v.commentsWide = await wide();
+    // Interactions: the copy button inside a row copies, and does not open the row
+    await p.evaluate(() => document.querySelector('#ibxMode .ix-tab').click());
+    await until(p, () => document.querySelectorAll('.ix-row').length > 0, 15000); await wait(300);
+    v.ix = await p.evaluate((pairSrc) => { const pair = eval(pairSrc);
+      return [...document.querySelectorAll('.ix-row')].map((r) => ({ who: (r.querySelector('.ix-top b') || {}).textContent, text: (r.querySelector('.ix-text') || {}).textContent, ...pair(r) })); }, '(' + pair.toString() + ')');
+    await p.evaluate(() => { const r = [...document.querySelectorAll('.ix-row')].find((x) => x.querySelector('.id-post .pp-copy')); if (r) r.querySelector('.id-post .pp-copy').click(); }); await wait(500);
+    v.ixCopy = await p.evaluate(() => ({ copied: window.__copied, opened: !document.querySelector('#modal').hidden }));
+    v.ixWide = await wide();
+    await p.screenshot({ path: `${out}/ids_ix_${lang}_${w}.png` });
+    // Leads: the person's ID on every row
+    await p.evaluate(() => document.querySelector('#ibxMode .ld-tab').click());
+    await until(p, () => document.querySelectorAll('.ld-row').length > 0, 15000); await wait(300);
+    v.leads = await p.evaluate(() => [...document.querySelectorAll('.ld-row')].map((r) => ({ who: (r.querySelector('.ld-top b') || {}).textContent, id: (r.querySelector('.pp-idline .pp-id') || {}).textContent || null })));
+    v.leadsWide = await wide();
+    // People: a row opened lists what they did, each with its post's ID
+    await p.evaluate(() => document.querySelector('#ibxMode .pp-tab').click());
+    await until(p, () => document.querySelectorAll('.pp-row').length > 0, 15000); await wait(300);
+    await p.evaluate(() => { const r = [...document.querySelectorAll('.pp-row')].find((x) => /sara\.codes/.test(x.textContent)); if (r) r.querySelector('.pp-open').click(); }); await wait(500);
+    v.people = await p.evaluate(() => { const r = document.querySelector('.pp-row.open'); if (!r) return null;
+      return { id: (r.querySelector('.pp-main > .pp-idline .pp-id') || {}).textContent || null, posts: [...r.querySelectorAll('.pp-detail .id-post .pp-id')].map((e) => e.textContent) }; });
+    await p.evaluate(() => { const c = document.querySelector('.pp-row.open .pp-detail .id-post .pp-copy'); if (c) c.click(); }); await wait(400);
+    v.peopleCopy = await p.evaluate(() => ({ copied: window.__copied, stillOpen: !!document.querySelector('.pp-row.open') }));
+    v.peopleWide = await wide();
+    v.card = await p.evaluate(() => { const c = document.querySelector('#ppView'); return c ? Math.round(c.getBoundingClientRect().right) - document.documentElement.clientWidth : null; });
+    await p.screenshot({ path: `${out}/ids_people_${lang}_${w}.png` });
+    // the numbers: likes on a post's tile, every count of the picked post with both ids, a Story with Instagram's numbers
+    v.tileLikes = await p.evaluate(() => ((document.querySelector('.pp-post[data-post="postA"] .pp-l') || {}).textContent || ''));
+    await p.evaluate(() => document.querySelector('.pp-post[data-post="postA"]').click()); await wait(400);
+    v.postNums = await p.evaluate(() => [...document.querySelectorAll('.pp-postnote:not(.pp-storynote) .pp-num')].map((e) => e.dataset.k));
+    v.postIds = await p.evaluate(() => ({ post: (document.querySelector('.pp-postnote .id-post .pp-id') || {}).textContent || null, zernio: (document.querySelector('.pp-postnote .id-zernio .pp-id') || {}).textContent || null }));
+    v.stories = await p.evaluate(() => document.querySelectorAll('.pp-story').length);
+    await p.evaluate(() => { const s = document.querySelector('.pp-story'); if (s) s.click(); }); await wait(400);
+    v.storyNums = await p.evaluate(() => [...document.querySelectorAll('.pp-storynote .pp-num')].map((e) => e.dataset.k));
+    v.storyId = await p.evaluate(() => (document.querySelector('.pp-storynote .id-story .pp-id') || {}).textContent || null);
+    v.storyMsgs = await p.evaluate(() => !!document.querySelector('.pp-storynote .pp-st-msgs'));
+    v.numsWide = await wide();
+    await p.evaluate(() => { const s = document.querySelector('.pp-stories'); if (s) s.scrollIntoView(); }); await wait(200);
+    await p.screenshot({ path: `${out}/ids_numbers_${lang}_${w}.png` });
+    report.views.push(v);
+    await p.close();
+  }
+  await done(b, report);
+}
+
+// 2.0 "Deck, made calm": the six colour sets, the side menu on wide screens, the greeting and the rail on Today.
+async function calm() {
+  const b = await launch();
+  const report = { errors: [], views: [] };
+  for (const [w, h, lang] of [[1440, 900, 'en'], [1440, 900, 'ar'], [390, 820, 'ar'], [900, 800, 'en']]) {
+    const tag = `${w}px ${lang}`, v = { tag, lang, w };
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    p.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) report.errors.push(`${tag} console: ${m.text()}`); });
+    await p.evaluateOnNewDocument((l) => { try { localStorage.setItem('bps.lang', l); if (!sessionStorage.getItem('calm.t0')) { sessionStorage.setItem('calm.t0', '1'); localStorage.setItem('bps.theme', 'dark'); localStorage.removeItem('bps.palDark'); localStorage.removeItem('bps.palLight'); } localStorage.setItem('bps.mode', 'pro'); sessionStorage.setItem('bps.view', 'today'); } catch (e) {} }, lang);
+    await p.goto(url, { waitUntil: 'domcontentloaded' }); await wait(2500);
+    await p.addStyleTag({ content: '#tipBox{display:none!important}' });
+    await p.evaluate(() => document.querySelector('.tab[data-view=today]').click()); await wait(900);
+    v.first = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
+    // the shell
+    v.shell = await p.evaluate(() => { const vw = document.documentElement.clientWidth, r = (q) => { const n = document.querySelector(q); if (!n) return null; const b = n.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(b.right), t: Math.round(b.top), b: Math.round(b.bottom), w: Math.round(b.width), shown: !!(b.width && b.height) && getComputedStyle(n).display !== 'none' }; };
+      const tabs = document.querySelector('.tabs'), tb = [...document.querySelectorAll('.tabs .tab[data-view]')].map((x) => x.getBoundingClientRect());
+      return { vw, tabs: r('.tabs'), tabsPos: getComputedStyle(tabs).position, column: tb.length > 1 && tb[1].top > tb[0].bottom - 2, side: r('.side-x'), sec: r('.side-sec'), pix: r('#sidePix'), brand: r('.topbar .brand'), main: r('main'),
+        lastTab: Math.round(Math.max(...tb.map((x) => x.bottom))), pixSay: (document.querySelector('#sidePixSay') || {}).textContent || '', pixState: (document.querySelector('#sidePixState') || {}).textContent || '',
+        tools: [...document.querySelectorAll('.side-btn')].filter((x) => x.getBoundingClientRect().width).map((x) => x.dataset.side),
+        spill: document.documentElement.scrollWidth - vw }; });
+    // Today: the sentence, the rail, the week
+    v.today = await p.evaluate(() => { const q = (s) => document.querySelector(s), box = (n) => n && n.getBoundingClientRect();
+      const head = box(q('.tdy-head')), rail = q('.tdy-rail'), next = box(q('.tdy-next')), up = box(q('.tdy-up'));
+      const wide = [...document.querySelectorAll('.tdy-day')].map((d) => { const dr = d.getBoundingClientRect(); return [...d.querySelectorAll('.tdy-post')].filter((x) => x.getBoundingClientRect().right > dr.right + 1 || x.getBoundingClientRect().left < dr.left - 1).length; }).reduce((a, x) => a + x, 0);
+      return { hello: (q('.tdy-hello') || {}).textContent || '', mark: (q('.tdy-sum mark') || {}).textContent || '', sum: (q('.tdy-sum') || {}).textContent || '', sub: (q('.tdy-sub') || {}).textContent || '',
+        serif: /Instrument Serif/.test(getComputedStyle(q('.tdy-sum')).fontFamily), rail: rail ? getComputedStyle(rail).display : null, next: !!next, nextIn: (q('#tdyNextIn') || {}).textContent || '',
+        railBeside: !!(rail && head && getComputedStyle(rail).display !== 'contents' && Math.abs(rail.getBoundingClientRect().top - head.top) < 4), nextAboveWeek: !!(next && up && next.top < up.top),
+        nums: document.querySelectorAll('.tdy-num').length, quick: document.querySelectorAll('.tdy-q').length, days: document.querySelectorAll('.tdy-day').length, posts: document.querySelectorAll('.tdy-post').length,
+        thumbs: [...document.querySelectorAll('.tdy-post .tdy-th')].filter((x) => x.getBoundingClientRect().width).length, wide,
+        cols: new Set([...document.querySelectorAll('.tdy-day')].map((d) => Math.round(d.getBoundingClientRect().left))).size, now: document.querySelectorAll('.tdy-day.now').length }; });
+    await p.screenshot({ path: `${out}/calm_${w}_${lang}.png` });
+    // the PIX line acts on what it lands on: a post and a comment come with their own actions, a part of the app is explained and can be pressed
+    if (w >= 1100) {
+      const line = async (sel, opt = {}) => {
+        const to = await p.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + Math.min(r.width / 2, 50), r.top + Math.min(r.height / 2, 24)]; }, sel);
+        if (!to) return { missing: sel };
+        await wait(250);
+        const fab = await p.evaluate(() => { const r = document.querySelector('#noteFab').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+        await p.mouse.move(fab[0], fab[1]); await p.mouse.down(); await p.mouse.move(fab[0] - 30, fab[1] - 30, { steps: 4 }); await p.mouse.move(to[0], to[1], { steps: 10 }); await wait(250);
+        const chip = await p.evaluate(() => (document.querySelector('.pk-chip:not([hidden])') || {}).textContent || '');
+        await p.mouse.up(); await wait(450);
+        const box = await p.evaluate(() => { const x = document.querySelector('.pk-box'); if (!x) return null; const r = x.getBoundingClientRect();
+          return { kind: x.dataset.kind, chipKind: (x.querySelector('.pk-kind') || {}).textContent || '', label: (x.querySelector('.pk-at b') || {}).textContent || '', tip: (x.querySelector('.pk-tip') || {}).textContent || '',
+            acts: [...x.querySelectorAll('.pk-act')].map((a) => a.textContent), rule: (x.querySelector('.pk-rule') || {}).textContent || '', ask: !!x.querySelector('textarea'),
+            spill: r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight }; });
+        const res = { chip, box };
+        if (box && opt.say) { await p.type('.pk-box textarea', opt.say); await p.evaluate(() => document.querySelector('.pk-send').click()); await wait(900); res.sent = await p.evaluate(() => !document.querySelector('.pk-box')); }
+        else if (box && opt.press) { await p.evaluate((i) => document.querySelectorAll('.pk-box .pk-act')[i].click(), opt.press - 1); await wait(900);
+          res.after = await p.evaluate(() => ({ view: (document.querySelector('.tab[aria-selected=true]') || {}).dataset.view, box: !!document.querySelector('.pk-box'), line: !!document.querySelector('.pk-svg'), modal: !!document.querySelector('.modal.open, .modal[open], dialog[open], .modal-back.open') })); }
+        else { await p.keyboard.press('Escape'); await wait(250); }
+        return res; };
+      v.line = { post: await line('.tdy-post', { say: 'Why this hour?' }) };
+      v.line.tab = await line('.tab[data-view=growth]', { press: 1 });
+      await p.evaluate(() => document.querySelector('.tab[data-view=inbox]').click()); await wait(1500);
+      v.line.comment = await line('.ibx-card .ibx-text');
+      v.line.commentBtn = await line('.ibx-card .ibx-acts .btn');
+      await p.evaluate(() => document.querySelector('.tab[data-view=today]').click()); await wait(900);
+    }
+    // the tools in the side menu, and PIX
+    if (v.shell.side && v.shell.side.shown) {
+      await p.click('.side-btn[data-side="settings"]'); await wait(600);
+      v.settings = await p.evaluate(() => { const d = document.querySelector('#drawer'); return !!d && !d.hidden; });
+    } else { await p.evaluate(() => document.querySelector('#drawerBtn').click()); await wait(600); v.settings = null; }
+    // the six colour sets (Settings → Preferences → Colours)
+    v.pals = [];
+    const names = await p.evaluate(() => [...document.querySelectorAll('.pal-sw')].map((x) => x.dataset.pal));
+    for (const name of names) {
+      await p.evaluate((n) => document.querySelector('.pal-sw[data-pal="' + n + '"]').click(), name); await wait(350);
+      v.pals.push(await p.evaluate((n) => { const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
+        const cs = getComputedStyle(document.body), bg = cs.backgroundColor, tx = cs.color, card = getComputedStyle(document.querySelector('.card')).backgroundColor, mu = getComputedStyle(document.querySelector('.label')).color;
+        const ratio = (a, c) => { const x = lum(a), y = lum(c); return Math.round(((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)) * 10) / 10; };
+        const sw = document.querySelector('.pal-sw[data-pal="' + n + '"]');
+        return { name: n, theme: document.documentElement.dataset.theme, pal: document.documentElement.dataset.pal, bg, tx, card, text: ratio(tx, card), mute: ratio(mu, card), pressed: sw.getAttribute('aria-pressed'), label: sw.querySelector('.pal-name').textContent,
+          on: document.querySelectorAll('.pal-sw[aria-pressed="true"]').length, saved: [localStorage.getItem('bps.theme'), localStorage.getItem('bps.palDark'), localStorage.getItem('bps.palLight')].join(' '),
+          wide: sw.getBoundingClientRect().right > document.documentElement.clientWidth + 1 }; }, name));
+    }
+    // light / dark keeps the set last used in each; a reload starts in the chosen set before anything is drawn
+    await p.evaluate(() => document.querySelector('.pal-sw[data-pal="ink"]').click()); await wait(250);
+    await p.evaluate(() => document.querySelector('.pal-sw[data-pal="mist"]').click()); await wait(250);
+    await p.evaluate(() => document.querySelector('#themeBtn').click()); await wait(250);
+    v.toDark = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
+    await p.evaluate(() => document.querySelector('#themeBtn').click()); await wait(250);
+    v.toLight = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
+    v.tip = await p.evaluate(() => (document.querySelector('.pal-sw') || {}).title || '');
+    await p.reload({ waitUntil: 'domcontentloaded' });
+    v.reload = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
+    await wait(1500);
+    // Ctrl+K knows the colour sets by name
+    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(500);
+    await p.keyboard.type(lang === 'ar' ? 'رمل' : 'Sand'); await wait(400); await p.keyboard.press('Enter'); await wait(400);
+    v.cmd = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
+    // the calendar's own "today" cell keeps its full width (the Today tab's two-column layout once caught it: same class name)
+    await p.evaluate(() => document.querySelector('.tab[data-view=plan]').click()); await wait(1200);
+    v.calToday = await p.evaluate(() => { const d = document.querySelector('.cal .d.today'); if (!d) return null; const w = d.getBoundingClientRect().width;
+      return { cell: Math.round(w), cols: getComputedStyle(d).gridTemplateColumns, kids: [...d.children].filter((c) => c.getBoundingClientRect().width).map((c) => Math.round(c.getBoundingClientRect().width)) }; });
+    v.spillEnd = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    report.views.push(v);
+    await p.close();
+  }
+  // the splash: sparks and the counter to 200, the name, then the greeting with the marker and PIX; a click skips it
+  b.withSplash = true; report.splash = [];
+  for (const [w, h, lang, how] of [[1440, 900, 'en', 'play'], [1440, 900, 'ar', 'play'], [390, 820, 'ar', 'play'], [1440, 900, 'en', 'click'], [1440, 900, 'en', 'still']]) {
+    const tag = `splash ${w}px ${lang} ${how}`, v = { tag, lang, w, how };
+    const p = await b.newPage(); await p.setViewport({ width: w, height: h });
+    p.on('pageerror', (e) => report.errors.push(`${tag}: ${e.message}`));
+    if (how === 'still') await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await p.evaluateOnNewDocument((l) => { try { localStorage.setItem('bps.lang', l); localStorage.setItem('bps.theme', 'dark'); } catch (e) {} }, lang);
+    await p.goto(url, { waitUntil: 'domcontentloaded' });
+    v.there = await p.waitForFunction(() => { const x = document.querySelector('#splash'); return x && x.classList.contains('s1'); }, { timeout: 15000 }).then(() => true, () => false);
+    const t0 = Date.now();
+    const gone = (ms) => p.waitForFunction(() => !document.querySelector('#splash'), { timeout: ms }).then(() => Date.now() - t0, () => -1);
+    if (how === 'click') { await wait(400); await p.mouse.click(w / 2, h / 2); v.gone = await gone(3000); }
+    else {
+      await p.waitForFunction(() => { const x = document.querySelector('#splash'); return !x || x.classList.contains('s4'); }, { timeout: 15000 }).catch(() => {}); await wait(how === 'still' ? 100 : 1000);
+      v.end = await p.evaluate(() => { const s = document.querySelector('#splash'); if (!s) return null; const vw = innerWidth, vh = innerHeight;
+        const r = (q) => { const e = s.querySelector(q); if (!e) return null; const c = e.getBoundingClientRect(); return { l: Math.round(c.left), r: Math.round(c.right), t: Math.round(c.top), b: Math.round(c.bottom), w: Math.round(c.width), op: +getComputedStyle(e).opacity }; };
+        const mk = s.querySelector('.spx-hello mark');
+        return { vw, vh, cls: s.className, dir: s.getAttribute('dir') || 'ltr', num: s.querySelector('.spx-num').textContent, name: r('.spx-bps'), hello: s.querySelector('.spx-hello').textContent.trim(), helloBox: r('.spx-hello'),
+          mark: mk.textContent, markBg: getComputedStyle(mk).backgroundSize, markBox: r('.spx-hello mark'), sub: s.querySelector('.spx-sub').textContent.trim(), subBox: r('.spx-sub'), ver: s.querySelector('#spVer').textContent,
+          pix: r('.spx-pix'), pixIn: !!s.querySelector('.spx-pix img, .spx-pix canvas'), bg: getComputedStyle(s).backgroundColor, page: getComputedStyle(document.body).backgroundColor, spill: document.documentElement.scrollWidth - vw }; });
+      v.gone = await gone(9000);
+    }
+    v.usable = await p.evaluate(() => { const tb = document.querySelector('.tab[data-view=today]'); const c = tb && tb.getBoundingClientRect(); const top = c && document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2); return !!(top && tb.contains(top)); });
+    report.splash.push(v); await p.close();
+  }
+  b.withSplash = false;
+  await done(b, report);
+}
+
+// PIX's question pop-up: what it shows (a missing button once printed the word "null")
+async function ask() {
+  const b = await launch(); const report = { errors: [], asks: [] };
+  const p = await b.newPage(); await p.setViewport({ width: 1280, height: 800 });
+  p.on('pageerror', (e) => report.errors.push(String(e.message || e)));
+  await p.goto(url, { waitUntil: 'domcontentloaded' });
+  for (let i = 0; i < 1; i++) {
+    const ok = await p.waitForFunction((n) => { const x = document.querySelector('#modalBody .claude-say'); return x && x.textContent && x.textContent !== n; }, { timeout: 15000 }, (report.asks[i - 1] || {}).say || '').then(() => true, () => false);
+    if (!ok) break;
+    await wait(400);
+    report.asks.push(await p.evaluate(() => { const m = document.querySelector('#modalBody'); return { say: m.querySelector('.claude-say').textContent, text: m.innerText,
+      opts: [...m.querySelectorAll('.opts .opt')].map((x) => x.textContent), open: !!m.querySelector('.px-open'), buttons: m.querySelectorAll('.actions .btn').length }; }));
+    await p.evaluate(() => { const x = document.querySelector('#modalBody .actions .btn'); if (x) x.click(); }); await wait(900);
+  }
+  await done(b, report);
+}
+
+if (mode === 'calm') calm().catch(fail);
+else if (mode === 'ask') ask().catch(fail);
+else if (mode === 'ids') ids().catch(fail);
+else if (mode === 'replies') replies().catch(fail);
 else if (mode === 'v124') v124().catch(fail);
 else if (mode === 'v125') v125().catch(fail);
 else if (mode === 'sort') sortCheck().catch(fail);
