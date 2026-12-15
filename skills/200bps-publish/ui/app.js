@@ -9436,8 +9436,9 @@
     document.body.classList.add("pk-on");
   }
   function pkFrom() {
-    const f = $("#noteFab"); if (!f || f.offsetParent === null) return { x: innerWidth - 40, y: innerHeight - 40 };
-    const r = f.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + Math.min(r.height / 2, 30) };
+    const f = $("#noteFab"), r = f && f.getBoundingClientRect();      // PIX is position: fixed, so it has no offsetParent: its own box says whether it shows
+    if (!r || !r.width) return { x: innerWidth - 40, y: innerHeight - 40 };
+    return { x: r.left + r.width / 2, y: r.top + Math.min(r.height / 2, 30) };
   }
   function pkDraw(x, y) {
     if (!PK.path) return;

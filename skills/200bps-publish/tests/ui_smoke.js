@@ -371,6 +371,7 @@ async function v125() {
       const to = await p.evaluate(() => { const r = document.querySelector('.tab[data-view=growth]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
       await p.mouse.move(fab[0], fab[1]); await p.mouse.down(); await p.mouse.move(to[0], to[1], { steps: 14 }); await wait(150);
       v.pk.line = await p.evaluate(() => !!document.querySelector('.pk-svg .pk-line') && (document.querySelector('.pk-line').getAttribute('d') || '').startsWith('M'));
+      v.pk.from = await p.evaluate((fx, fy) => { const m = /^M\s*([\d.-]+)[ ,]+([\d.-]+)/.exec((document.querySelector('.pk-line') || { getAttribute: () => '' }).getAttribute('d') || ''); return m ? [Math.round(Math.abs(+m[1] - fx)), Math.round(Math.abs(+m[2] - fy))] : null; }, fab[0], fab[1]);   // the line leaves PIX itself, in Arabic too (PIX sits on the other side there)
       await p.mouse.up(); await wait(500);
       v.pk.drag = await p.evaluate(() => ({ open: !!document.querySelector('.pk-box'), label: (document.querySelector('.pk-box .pk-at b') || {}).textContent || '',
         chat: !document.querySelector('#modal').hidden }));

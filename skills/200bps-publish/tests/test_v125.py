@@ -341,6 +341,7 @@ class Browser(DashboardBase):
         self.assertEqual((v["simpleAfterReload"]["mode"], v["simpleAfterReload"]["trials"]), ("simple", False), "Simple stays after a reload")
         self.assertTrue(v["proAgain"]["trials"] and v["proAgain"]["ixTab"], v["proAgain"])
         self.assertTrue(v["pk"]["closed"] and v["pk"]["line"] and v["pk"]["esc"], v["pk"])
+        self.assertTrue(v["pk"]["from"] and max(v["pk"]["from"]) <= 3, f"the PIX line leaves PIX itself, not a corner of the window: off by {v['pk'].get('from')} px")
         self.assertTrue(v["pk"]["drag"]["open"] and "Growth" in v["pk"]["drag"]["label"] and not v["pk"]["drag"]["chat"], v["pk"]["drag"])
         notes = [x for x in v["sent"] if x["path"] == "note"]
         self.assertEqual(len(notes), 1, v["sent"])
