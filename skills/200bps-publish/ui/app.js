@@ -2725,7 +2725,7 @@
     overlay();
     // focus the window's own field (a button inside a chat message would scroll the chat away from the newest one)
     const f = body.querySelector("[autofocus]") || [...body.querySelectorAll("textarea, input, .btn.on")].find((x) => !x.closest(".chat-list"));
-    if (f) setTimeout(() => f.focus({ preventScroll: true }), 360);
+    if (f) setTimeout(() => { if ($("#palette").hidden) f.focus({ preventScroll: true }); }, 360);   // the command bar is on top: it keeps the keyboard
   }
   $("#modalDim").addEventListener("click", () => laterQuestion());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.open) laterQuestion(); });

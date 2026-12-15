@@ -496,10 +496,11 @@ async function extras() {
     v.weekly.zoom = await p.evaluate(() => { const f = document.querySelector('#modal .wk-frame'), s = document.querySelector('#modal .wk-stage'); return s.classList.contains('zoom') && f.getBoundingClientRect().width >= 793; });
     await shut();
     await click('#gtWeekly');
-    v.weekly.again = await until(p, () => !!document.querySelector('#modal .wk-frame'), 8000);     // opened again: the report is there without making it
+    v.weekly.again = await until(p, () => !document.querySelector('#modal').hidden && !!document.querySelector('#modal .wk-frame'), 8000);     // opened again: the report is there without making it
     await shut();
     // three more networks; X says what it costs before connecting
-    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(500);
+    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control');
+    await until(p, () => document.activeElement === document.querySelector('#paletteInput'), 4000); await wait(200);
     await p.keyboard.type('connect'); await wait(400); await p.keyboard.press('Enter');
     await until(p, () => !!document.querySelector('#modal .acc-row'), 6000); await wait(300);
     v.nets = await p.evaluate(() => [...document.querySelectorAll('#modal .acc-row')].map((x) => x.dataset.net).filter((x) => ['threads', 'twitter', 'youtube'].includes(x)));
@@ -722,6 +723,7 @@ async function ids() {
 // 2.0 "Deck, made calm": the six colour sets, the side menu on wide screens, the greeting and the rail on Today.
 async function calm() {
   const b = await launch();
+  const until = async (p, fn, ms, arg) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await p.evaluate(fn, arg)) return true; await wait(200); } return false; };
   const report = { errors: [], views: [] };
   for (const [w, h, lang] of [[1440, 900, 'en'], [1440, 900, 'ar'], [390, 820, 'ar'], [900, 800, 'en']]) {
     const tag = `${w}px ${lang}`, v = { tag, lang, w };
@@ -808,9 +810,18 @@ async function calm() {
     v.reload = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
     await wait(1500);
     // Ctrl+K knows the colour sets by name
-    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(500);
-    await p.keyboard.type(lang === 'ar' ? 'رمل' : 'Sand'); await wait(400); await p.keyboard.press('Enter'); await wait(400);
+    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control');
+    await until(p, () => document.activeElement === document.querySelector('#paletteInput'), 4000); await wait(200);
+    await p.keyboard.type(lang === 'ar' ? 'رمل' : 'Sand'); await wait(400);
+    v.cmdSaw = await p.evaluate(() => { const a = document.activeElement; return { typed: document.querySelector('#paletteInput').value, at: a ? (a.id || a.className || a.tagName) : '', window: document.querySelector('#modal').hidden ? '' : ((document.querySelector('#mTitle') || {}).textContent || 'open') }; });
+    await p.keyboard.press('Enter'); await wait(400);
     v.cmd = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
+    // a window that opens while the command bar is open leaves the keyboard with the bar (it used to take it 360 ms later)
+    await p.evaluate(() => document.querySelector('#noteFab').click());
+    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(800);
+    await p.keyboard.type('zq'); await wait(200);
+    v.barKeeps = await p.evaluate(() => ({ typed: document.querySelector('#paletteInput').value, window: !document.querySelector('#modal').hidden, bar: !document.querySelector('#palette').hidden }));
+    for (let k = 0; k < 3 && await p.evaluate(() => !document.querySelector('#palette').hidden || !document.querySelector('#modal').hidden); k++) { await p.keyboard.press('Escape'); await wait(500); }
     // the calendar's own "today" cell keeps its full width (the Today tab's two-column layout once caught it: same class name)
     await p.evaluate(() => document.querySelector('.tab[data-view=plan]').click()); await wait(1200);
     v.calToday = await p.evaluate(() => { const d = document.querySelector('.cal .d.today'); if (!d) return null; const w = d.getBoundingClientRect().width;

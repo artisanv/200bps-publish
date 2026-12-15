@@ -151,7 +151,8 @@ class Browser(DashboardBase):
             self.assertEqual(v["pals"][-1]["saved"], "light olive sand", f"{tag}: remembered, one per mode")
             self.assertEqual((v["toDark"], v["toLight"]), ("dark ink", "light mist"), f"{tag}: light / dark comes back to the set used last")
             self.assertEqual(v["reload"], "light mist", f"{tag}: a reload opens in the chosen set")
-            self.assertEqual(v["cmd"], "light sand", f"{tag}: Ctrl+K finds a set by its name")
+            self.assertEqual(v["cmd"], "light sand", f"{tag}: Ctrl+K finds a set by its name: {v.get('cmdSaw')}")
+            self.assertEqual(v["barKeeps"], {"typed": "zq", "window": True, "bar": True}, f"{tag}: a window that opens under the command bar leaves the keyboard with the bar")
             ct = v["calToday"]                                # the calendar's today cell is not squeezed by the Today tab's layout
             self.assertTrue(ct, f"{tag}: the calendar marks today")
             self.assertNotIn("320px", ct["cols"], f"{tag}: {ct}")
