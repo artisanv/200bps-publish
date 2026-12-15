@@ -210,7 +210,8 @@ async function v124() {
       await p.type('.pp-box textarea', 'Thank you all'); await p.evaluate(() => document.querySelector('.pp-send').click());
       await until(p, () => /Thank you all/.test(document.querySelector('.pp-thread').textContent), 8000);
       v.pp.own = await p.evaluate(() => { const c = document.querySelector('.pp-thread > .pp-c'); return [c.classList.contains('mine'), c.querySelector('.pp-text').textContent]; });
-      await p.evaluate(() => document.querySelector('.pp-like-post').click()); await wait(1200);
+      await p.evaluate(() => document.querySelector('.pp-like-post').click());
+      await until(p, () => document.querySelector('.pp-like-post').classList.contains('on'), 8000);
       v.pp.liked = await p.evaluate(() => document.querySelector('.pp-like-post').classList.contains('on'));
     }
     await p.close();
@@ -812,14 +813,15 @@ async function calm() {
     // Ctrl+K knows the colour sets by name
     await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control');
     await until(p, () => document.activeElement === document.querySelector('#paletteInput'), 4000); await wait(200);
-    await p.keyboard.type(lang === 'ar' ? 'رمل' : 'Sand'); await wait(400);
-    v.cmdSaw = await p.evaluate(() => { const a = document.activeElement; return { typed: document.querySelector('#paletteInput').value, at: a ? (a.id || a.className || a.tagName) : '', window: document.querySelector('#modal').hidden ? '' : ((document.querySelector('#mTitle') || {}).textContent || 'open') }; });
-    await p.keyboard.press('Enter'); await wait(400);
+    await p.keyboard.type(lang === 'ar' ? 'رمل' : 'Sand'); await until(p, (x) => document.querySelector('#paletteInput').value === x, 4000, lang === 'ar' ? 'رمل' : 'Sand'); await wait(300);
+    v.cmdSaw = await p.evaluate(() => { const a = document.activeElement; return { typed: document.querySelector('#paletteInput').value, list: [...document.querySelectorAll('#paletteList li')].map((x) => x.textContent).slice(0, 3), at: a ? (a.id || a.className || a.tagName) : '', window: document.querySelector('#modal').hidden ? '' : ((document.querySelector('#mTitle') || {}).textContent || 'open') }; });
+    await p.keyboard.press('Enter'); await until(p, () => document.documentElement.dataset.pal === 'sand', 8000);
     v.cmd = await p.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.dataset.pal].join(' '));
     // a window that opens while the command bar is open leaves the keyboard with the bar (it used to take it 360 ms later)
     await p.evaluate(() => document.querySelector('#noteFab').click());
-    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control'); await wait(800);
-    await p.keyboard.type('zq'); await wait(200);
+    await p.keyboard.down('Control'); await p.keyboard.press('k'); await p.keyboard.up('Control');
+    await until(p, () => document.activeElement === document.querySelector('#paletteInput'), 4000); await wait(900);   // past the window's own 360 ms
+    await p.keyboard.type('zq'); await until(p, () => document.querySelector('#paletteInput').value === 'zq', 2500);
     v.barKeeps = await p.evaluate(() => ({ typed: document.querySelector('#paletteInput').value, window: !document.querySelector('#modal').hidden, bar: !document.querySelector('#palette').hidden }));
     for (let k = 0; k < 3 && await p.evaluate(() => !document.querySelector('#palette').hidden || !document.querySelector('#modal').hidden); k++) { await p.keyboard.press('Escape'); await wait(500); }
     // the calendar's own "today" cell keeps its full width (the Today tab's two-column layout once caught it: same class name)
