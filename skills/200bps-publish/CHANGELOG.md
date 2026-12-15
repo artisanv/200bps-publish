@@ -25,6 +25,7 @@
 - Fixed: PIX's question pop-up printed the word "null" under the question when the message had no **Open it** button (and twice when it had no answer buttons either).
 - Fixed: a window that opened just as you pressed Ctrl+K took the keyboard away from the command bar a moment later, so what you typed was lost. The bar keeps the keyboard now (found by the Windows and Linux test machines).
 - Fixed: the PIX line started from a corner of the window, not from PIX. It showed most in Arabic and on a phone, where PIX sits on the other side. The line leaves PIX itself now, wherever PIX is.
+- Fixed: on Today, a free day's ★ best hour was written on one long line and ran over the next day's card. It wraps inside its own box now.
 - Requirements: nothing new. The READMEs and both PDFs now list every optional helper (ffmpeg, Chrome, tzdata on Windows, an OpenAI key, Node for the self-test) with what it adds and the install command for Windows, Mac and Linux, what the plugin talks to, and how to come from 1.x.
 - Self-test: 196 checks (17 new: the new look in a real browser in English and Arabic on a wide screen, a tablet and a phone; all six colour sets chosen, remembered, readable and never harsh; the new splash played, skipped by a click and shown still for reduced motion; the PIX line on a post, a comment and a tab, with its actions and the note it sends; the calendar's today cell at full width; the IDs in the files and in the data; every post's counts with both IDs; Stories with Instagram's numbers; PIX's question pop-up shows only the parts it has).
 

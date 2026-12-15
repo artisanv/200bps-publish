@@ -131,6 +131,8 @@ class Browser(DashboardBase):
             self.assertGreaterEqual(td["posts"], 3, f"{tag}: the posts of the week: {td}")
             self.assertTrue(td["nextIn"], f"{tag}: how long until the next post: {td}")
             self.assertEqual(td["wide"], 0, f"{tag}: no post card wider than its day")
+            if td["gaps"]:
+                self.assertLessEqual(td["bestOut"], 1, f"{tag}: a free day's best hour stays inside its own column: out by {td['bestOut']} px")
             self.assertEqual(td["now"], 1, f"{tag}: today is marked")
             if w >= 900:
                 self.assertEqual((td["days"], td["cols"]), (7, 7), f"{tag}: the week is seven columns: {td}")

@@ -188,7 +188,8 @@
   .tdy-post .tdy-nets { float: inline-end; margin: 0 3px; font-size: 10.5px; }
   .tdy-post .zbadge { display: inline-block; margin: 4px 3px 0; }
   .tdy-day.gap .tdy-dposts { flex-direction: column; justify-content: center; gap: 6px; min-height: 150px; padding: 10px 6px; border: 1.5px dashed var(--bps-line-strong); border-radius: 16px; text-align: center; }
-  .tdy-day.gap .tdy-empty { font-size: 12px; } .tdy-day.gap .tdy-best { font-size: 11px; }
+  .tdy-day.gap .tdy-empty { font-size: 12px; } .tdy-day.gap .tdy-best { font-size: 11px; white-space: normal; overflow-wrap: anywhere; }   /* a day column is narrow: the best hour wraps inside its own box */
+  .tdy-day.gap .tdy-dposts { min-width: 0; } .tdy-day.gap .tdy-dposts > * { max-width: 100%; }
   .tdy-day.gap .tdy-plan { min-height: 0; padding: 4px 6px; border: 0; background: none; color: var(--accent-ink); font-size: 12px; font-weight: 600; white-space: normal; }
   .tdy-day.gap .tdy-plan:hover { text-decoration: underline; }
   .tdy-day.gap .tdy-dposts:hover { border-color: var(--accent-ink); }

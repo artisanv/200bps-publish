@@ -747,11 +747,15 @@ async function calm() {
     // Today: the sentence, the rail, the week
     v.today = await p.evaluate(() => { const q = (s) => document.querySelector(s), box = (n) => n && n.getBoundingClientRect();
       const head = box(q('.tdy-head')), rail = q('.tdy-rail'), next = box(q('.tdy-next')), up = box(q('.tdy-up'));
+      const gapBox = q('.tdy-day.gap .tdy-dposts'); let bestAdded = null;
+      if (gapBox && !gapBox.querySelector('.tdy-best')) { bestAdded = document.createElement('span'); bestAdded.className = 'tdy-best'; bestAdded.textContent = '\u2605 Best time 11:00 AM \u00b7 +38% \u00b7 n=3'; gapBox.append(bestAdded); }
+      const bestOut = [...document.querySelectorAll('.tdy-day.gap')].map((d) => { const dr = d.getBoundingClientRect(); return [...d.querySelectorAll('.tdy-dposts, .tdy-dposts *')].reduce((m, x) => { const r = x.getBoundingClientRect(); return r.width ? Math.max(m, dr.left - r.left, r.right - dr.right) : m; }, 0); }).reduce((a, x) => Math.max(a, x), 0);
+      if (bestAdded) bestAdded.remove();
       const wide = [...document.querySelectorAll('.tdy-day')].map((d) => { const dr = d.getBoundingClientRect(); return [...d.querySelectorAll('.tdy-post')].filter((x) => x.getBoundingClientRect().right > dr.right + 1 || x.getBoundingClientRect().left < dr.left - 1).length; }).reduce((a, x) => a + x, 0);
       return { hello: (q('.tdy-hello') || {}).textContent || '', mark: (q('.tdy-sum mark') || {}).textContent || '', sum: (q('.tdy-sum') || {}).textContent || '', sub: (q('.tdy-sub') || {}).textContent || '',
         serif: /Instrument Serif/.test(getComputedStyle(q('.tdy-sum')).fontFamily), rail: rail ? getComputedStyle(rail).display : null, next: !!next, nextIn: (q('#tdyNextIn') || {}).textContent || '',
         railBeside: !!(rail && head && getComputedStyle(rail).display !== 'contents' && Math.abs(rail.getBoundingClientRect().top - head.top) < 4), nextAboveWeek: !!(next && up && next.top < up.top),
-        nums: document.querySelectorAll('.tdy-num').length, quick: document.querySelectorAll('.tdy-q').length, days: document.querySelectorAll('.tdy-day').length, posts: document.querySelectorAll('.tdy-post').length,
+        nums: document.querySelectorAll('.tdy-num').length, quick: document.querySelectorAll('.tdy-q').length, days: document.querySelectorAll('.tdy-day').length, posts: document.querySelectorAll('.tdy-post').length, bestOut: Math.round(bestOut), gaps: document.querySelectorAll('.tdy-day.gap').length,
         thumbs: [...document.querySelectorAll('.tdy-post .tdy-th')].filter((x) => x.getBoundingClientRect().width).length, wide,
         cols: new Set([...document.querySelectorAll('.tdy-day')].map((d) => Math.round(d.getBoundingClientRect().left))).size, now: document.querySelectorAll('.tdy-day.now').length }; });
     await p.screenshot({ path: `${out}/calm_${w}_${lang}.png` });
