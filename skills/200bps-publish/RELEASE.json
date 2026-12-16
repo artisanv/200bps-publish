@@ -1,8 +1,8 @@
 {
  "version": "2.0.0",
- "build": "2026-12-16T17:01Z",
+ "build": "2026-12-16T17:55Z",
  "date": "2026-12-16",
- "notes": "Fix: the self-test no longer leaves leads-….csv and people-….csv files in your Downloads folder (they held only made-up test people; safe to delete).",
- "notes_ar": "تصليح: الفحص الذاتي ما عاد يخلّي ملفات leads-….csv و people-….csv بمجلد التنزيلات (كانت فيها أسماء تجريبية وهمية بس؛ تقدر تمسحها).",
+ "notes": "Fix: a new comment on an older post now reaches the Inbox (before, only the 10 newest posts with comments and the 5 busiest older ones were read). Also: the self-test no longer leaves leads-….csv / people-….csv files in Downloads.",
+ "notes_ar": "تصليح: التعليق اليديد على بوست قديم صار يوصل الـ Inbox (قبل كانت تنقرا بس أحدث 10 بوستات فيها تعليقات وأكثر 5 بوستات قديمة تعليقات). وبعد: الفحص الذاتي ما عاد يخلّي ملفات leads-….csv و people-….csv بالتنزيلات.",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.0"
 }

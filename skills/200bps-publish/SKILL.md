@@ -850,7 +850,7 @@ them on these three.
 
 ## Inbox (dashboard)
 
-The Inbox lists comments waiting (posts published in the last 30 days: the 10 newest with comments plus the 5 busiest older ones),
+The Inbox lists comments waiting (every post with comments published in the last 30 days: the 10 newest and the 5 busiest older ones are read on every refresh, any other one when its comment count changed, so a new comment on an older post shows too),
 each with its post and that post's gift. From the dashboard the user can
 **reply** (public), **send the gift** as a private reply (`lib/inbox.py`;
 Instagram/Facebook, one per comment within 7 days; the link goes in the text,

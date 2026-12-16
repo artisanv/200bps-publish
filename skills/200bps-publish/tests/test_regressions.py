@@ -742,7 +742,8 @@ class InboxThreads(Workspace):
         self.fz.comment_posts = [{"id": pid, "accountId": IG, "platform": "instagram", "commentCount": len(rows), "createdTime": made(pid),
                                   "content": "Caption of " + pid} for pid, rows in posts.items()]
         self.fz.calls.clear()
-        out = summary.build(force=True)
+        zernio._road["sent"].clear()        # each refresh here starts with the minute's background share free (48 requests): these
+        out = summary.build(force=True)     # tests read many posts, and four of them waited a full minute for the share to come back
         self.assertEqual(out.get("warnings"), [])
         return read_json(state_dir() / "cache.json") or {}, summary, inbox
 
@@ -895,10 +896,38 @@ class InboxThreads(Workspace):
         one = lambda cid: [ig_comment(cid, "sara.k", "Nice", 10)]
         posts = {f"P{n:02d}": one(f"c{n:02d}") for n in range(1, 18)}                  # P01 newest … P17 oldest
         posts["P17"] = [ig_comment(f"b{i}", "omar.dev", f"Question {i}", 10 + i) for i in range(6)]
-        cache, _, inbox = self._sync(posts, {f"P{n:02d}": n for n in range(1, 18)})
-        read = sorted(cache["commentPosts"])
-        self.assertEqual(read, [f"P{n:02d}" for n in range(1, 15)] + ["P17"])       # 10 newest + P17 (busiest) + the 4 next newest
+        cache, summary, inbox = self._sync(posts, {f"P{n:02d}": n for n in range(1, 18)})
+        first = [cp["id"] for cp in summary._comment_posts_to_read(self.fz.comment_posts)]
+        self.assertEqual(sorted(first), [f"P{n:02d}" for n in range(1, 15)] + ["P17"])   # 10 newest + P17 (busiest) + the 4 next newest
+        self.assertEqual(sorted(cache["commentPosts"]), [f"P{n:02d}" for n in range(1, 18)])   # since 2026-12-16 the others are read too (test_60)
         self.assertEqual(sum(1 for x in inbox.waiting() if x["postId"] == "P17"), 6)
+
+    def test_60_a_new_comment_on_an_older_quiet_post_reaches_the_inbox(self):
+        """2026-12-16: the Inbox read the 10 newest posts with comments and the 5 busiest older ones. A comment written
+        today on a post outside those 15 (an 11-day-old LinkedIn post with one comment) never showed. Every post with
+        comments is read now: an older one when its comment count changed, and at no cost while it is the same."""
+        one = lambda cid, who="sara.k": [ig_comment(cid, who, "Nice", 10)]
+        posts = {f"Q{n:02d}": one(f"z60-{n:02d}") for n in range(1, 21)}                # Q01 newest … Q20 oldest
+        for n in range(11, 16):                                                         # the 5 busiest older ones
+            posts[f"Q{n:02d}"] = one(f"z60-{n:02d}") + [ig_comment(f"z60-{n:02d}b", "omar.dev", "And this?", 12)]
+        days = {f"Q{n:02d}": n for n in range(1, 21)}
+        cache, _, inbox = self._sync(posts, days)
+        self.assertEqual(sorted(cache["commentPosts"]), sorted(posts))                  # Q16 … Q20 too
+        self.assertIn("z60-20", [x["id"] for x in inbox.waiting()])
+        # nothing new on them: the next refresh asks Zernio for none of the older posts
+        self._sync(posts, days)
+        older = lambda: sorted({c["path"][-3:] for c in self.fz.sent("GET", "/inbox/comments/Q")} & {"Q16", "Q17", "Q18", "Q19", "Q20"})
+        self.assertEqual(older(), [])
+        # someone writes on the oldest one: only that post is read again, and the comment waits in the Inbox
+        posts["Q20"] = posts["Q20"] + [ig_comment("z60-20new", "lina.m", "Is this still valid?", 30)]
+        cache, _, inbox = self._sync(posts, days)
+        self.assertEqual(older(), ["Q20"])
+        self.assertIn("z60-20new", [x["id"] for x in inbox.waiting()])
+        # a refresh has a limit on such reads: past it a post shows what was kept, and one never read waits for the next refresh
+        cache, summary, _ = self._sync(posts, days)
+        self.assertIsNone(summary._older_post_comments(None, None, {"commentCount": 1}, "Q-never-read", IG, [0]))
+        rows, _, _ = summary._older_post_comments(None, None, {"commentCount": 9}, "Q20", IG, [0])
+        self.assertEqual([c["id"] for c in rows], ["z60-20", "z60-20new"])
 
     def test_44_reply_line_names_the_message_it_answers(self):
         """2026-11-18: every reply said "Reply to" the comment on top, so a person answering the user's reply in

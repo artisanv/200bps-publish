@@ -393,6 +393,33 @@ def _post_comments(z, section, cp: dict, pid: str, aid: str, forced: bool = Fals
     return rows, po, more
 
 
+OLDER_KEEP = 24 * 3600     # an older post whose comment count is the same is read again once a day
+OLDER_READS = 20            # older posts read in one refresh; the others keep what they had until the next one
+
+
+def _older_post_comments(z, section, cp: dict, pid: str, aid: str, left: list) -> tuple[list, dict, bool] | None:
+    """The comments of a post outside the newest and the busiest ones. Zernio's count includes replies, so the
+    count says when someone wrote: the post is read when its count changed or it was never read, and costs nothing
+    otherwise (the kept copy, read again once a day). `left` is how many such reads this refresh still has; past
+    that a post shows what was kept, or waits for the next refresh (None) when nothing was."""
+    tag = str(cp.get("commentCount"))
+    key = f"{pid}|{aid}"
+    hit = zcache.look("comments", key)
+    kept = lambda: (hit["v"]["rows"], hit["v"]["post"], hit["v"]["more"])
+    if hit and hit.get("tag") == tag and time.time() - hit["ts"] < OLDER_KEEP:
+        zcache.STATS["hit"] += 1
+        return kept()
+    if left[0] <= 0:
+        return kept() if hit else None
+    left[0] -= 1
+    rows, po, more = _read_comments(z, section, pid, aid)
+    if more and len(rows) < COMMENT_ROWS_MAX:      # a page failed: show what came, keep nothing (the next refresh reads again)
+        return rows, po, more
+    zcache.STATS["miss"] += 1
+    zcache.put("comments", key, {"rows": rows, "post": po, "more": more}, tag)
+    return rows, po, more
+
+
 AUTHOR_ASKS = 40            # authorless replies asked about in one refresh (under a second each); the rest wait for the next
 AUTHOR_TRIES = 3            # answers without an author before the reply is shown as "Someone" rather than held back
 
@@ -1046,20 +1073,32 @@ def _build(forced: bool = False) -> dict:
     # comments waiting
     # list: {data: [{id (post id), accountId, platform, commentCount, createdTime}]}
     # per post: {comments: [{id, message, createdTime, from{username, isOwner}, replies[{parentId, from{isOwner}}]}]}
-    # The 10 newest posts with comments plus the 5 busiest older ones (a post that
-    # keeps getting comments must not leave the Inbox because newer posts came),
-    # every page of their comments, and the replies inside each thread. Zernio lists
+    # Every post with comments from the last 30 days. The 10 newest plus the 5 busiest
+    # older ones are read as before; every other one is read when its comment count
+    # changed (someone commented or replied) and costs nothing otherwise, so a new
+    # comment on an older, quiet post reaches the Inbox too (before 2026-12-16 only
+    # those 15 posts were read and such a comment never showed). Every page of their
+    # comments, and the replies inside each thread. Zernio lists
     # posts without comments too, so filter before cutting, or busy posts get skipped.
     # since= is the post's publish date, not the comment's: 30 days back, or a post
     # people still comment on leaves the Inbox the day it turns a week old.
     cps = section("comments", lambda: z.comment_posts(since=d30.isoformat(), limit=50)) or {}
     comments, cposts, done_on = [], {}, {}
     with_comments = [cp for cp in (cps.get("data") or []) if cp.get("commentCount")]
-    for cp in _comment_posts_to_read(with_comments):
+    first = _comment_posts_to_read(with_comments)
+    older = [cp for cp in sorted(with_comments, key=lambda cp: cp.get("createdTime") or "", reverse=True) if not any(cp is f for f in first)]
+    left = [OLDER_READS]
+    for n, cp in enumerate(first + older):
         pid, aid = cp.get("id"), cp.get("accountId") or ig
         if not (pid and aid):
             continue
-        rows, po, more = _post_comments(z, section, cp, pid, aid, forced)
+        if n < len(first):
+            rows, po, more = _post_comments(z, section, cp, pid, aid, forced)
+        else:
+            got = _older_post_comments(z, section, cp, pid, aid, left)
+            if got is None:
+                continue
+            rows, po, more = got
         jobs.here(step="Reading who wrote the replies")
         _name_replies(z, pid, aid, rows)
         cposts[pid] = {"permalink": po.get("permalink") or cp.get("permalink"), "caption": (po.get("text") or cp.get("content") or "")[:600],
