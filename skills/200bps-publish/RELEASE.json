@@ -1,8 +1,8 @@
 {
  "version": "2.0.0",
- "build": "2026-12-16T12:34Z",
+ "build": "2026-12-16T17:01Z",
  "date": "2026-12-16",
- "notes": "Fix: conversations you already opened in Messages no longer come back as waiting after you reply to, ignore, gift or label a comment (PIX's message drafts are kept too).",
- "notes_ar": "تصليح: المحادثات اللي فتحتها بالرسائل ما ترجع «تنتظرك» بعد ما ترد على تعليق أو تتجاهله أو ترسل هدية أو تحط ملصق (ومسودات PIX للرسائل تبقى).",
+ "notes": "Fix: the self-test no longer leaves leads-….csv and people-….csv files in your Downloads folder (they held only made-up test people; safe to delete).",
+ "notes_ar": "تصليح: الفحص الذاتي ما عاد يخلّي ملفات leads-….csv و people-….csv بمجلد التنزيلات (كانت فيها أسماء تجريبية وهمية بس؛ تقدر تمسحها).",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.0"
 }

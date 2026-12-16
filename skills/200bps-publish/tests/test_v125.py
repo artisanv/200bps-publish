@@ -349,6 +349,8 @@ class Browser(DashboardBase):
         self.assertIn("Plan", tg["label"]); self.assertTrue(tg["selector"]); self.assertEqual(tg["view"], "today")
         self.assertIn("Make the Plan tab clearer", notes[0]["body"]["text"])
         self.assertTrue(any(x["path"] == "leads" and x["body"].get("op") == "csv" for x in v["sent"]), "Download CSV asks for the rows")
+        self.assertTrue(list((out / "downloads").glob("leads-*.csv")),
+                        "the CSV the test browser downloads lands in the run's own folder, never in the computer's Downloads")
         rows = [json.loads(x) for x in (self.ws / ".bps" / "notes.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
         self.assertEqual(rows[-1]["action"]["type"], "point")
         self.assertEqual(json.loads(self.get("/api/state?visit=1")[1])["config"]["uiMode"], "pro")

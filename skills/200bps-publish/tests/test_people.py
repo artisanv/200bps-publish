@@ -217,5 +217,7 @@ class Browser(DashboardBase):
         v = rep["views"][0]
         self.assertEqual(v["copied"], "900111", "⧉ copies the id")
         self.assertTrue(any(x["body"].get("op") == "csv" and x["body"].get("show") == "repeat" for x in v["sent"]), f"Download CSV asks for the rows on screen: {v['sent']}")
+        got = sorted(f.name for f in (out / "downloads").glob("people-*.csv"))
+        self.assertTrue(got, "the CSV the test browser downloads lands in the run's own folder, never in the computer's Downloads")
         self.assertTrue(v["simpleTab"], "Simple keeps People")
         self.assertEqual(v["palette"], "people", f"Ctrl+K → people opens it ({v.get('paletteWhy', '')})")

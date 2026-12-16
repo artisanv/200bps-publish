@@ -18,6 +18,10 @@ const say = (obj, code) => { setTimeout(() => process.exit(code), 4000); process
 const wait = (ms) => { beat(); return new Promise((r) => setTimeout(r, ms)); };
 const fail = (e) => { kill(); say({ fatal: String(e && e.stack || e) }, 1); };
 const launch = async () => { beat('starting the browser'); const b = await puppeteer.launch({ executablePath: chrome, headless: 'new', args: ['--no-sandbox'] }); browsers.push(b); beat('browser started');
+  // a file the page downloads (Leads and People → Download CSV) goes to this run's own folder: a test browser left alone
+  // saves it in the computer's real Downloads folder (seen: dozens of leads-….csv and people-….csv of test rows there)
+  const dl = require('path').resolve(out, 'downloads'); require('fs').mkdirSync(dl, { recursive: true });
+  const cdp = await b.target().createCDPSession(); await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dl });
   // the checks skip the splash (about 4 s, and it would take the first click); only the splash check itself asks for it with b.withSplash
   const np = b.newPage.bind(b);
   b.newPage = async (...a) => { const p = await np(...a); if (!b.withSplash) await p.evaluateOnNewDocument(() => { try { sessionStorage.setItem('bps.quiet', '1'); } catch (e) {} }); return p; };
