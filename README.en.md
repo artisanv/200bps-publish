@@ -84,6 +84,16 @@ The skill still works on its own: you can copy `skills/200bps-publish/` into you
 | ![Post window](media/post-window.png) | ![Images](media/image-window.png) |
 | **Posts**: play a Reel with sound inside the dashboard, with its results per network. | **Images**: OpenAI paints, or **PIX designs it** in code at the exact post size, free. |
 
+## New in v2.0.1 (16 Dec 2026): fixes
+
+A bug-fix release; nothing new to install:
+- **Publishing no longer stands still for 10 minutes on "Uploading…".** If Zernio's file storage goes silent after the file arrived, the upload is tried again after 60 seconds at a new address (up to 3 times), and a big video on a slow line is never cut.
+- **A new comment on an older post reaches the Inbox.** Every post with comments from the last 30 days is read; an older one costs nothing while its comment count is the same.
+- **Conversations you opened stay opened**: they no longer come back as waiting after you reply to, ignore or label a comment.
+- **A Story is not asked for a cover**, and its score is not marked down for having no caption.
+- **The self-test no longer leaves CSV files in your Downloads folder.**
+- "This page is out of date. Reload it" always arrives, instead of a network error.
+
 ## New in v2.0.0 (15 Dec 2026): a completely new look
 
 - **🎨 "Deck, made calm".** Everything is where it was by name; the screen is new. On a wide screen the tabs are a **side menu** (left; right in Arabic) with your most-used tools under them (New post, Create an image, Batch schedule, Trial Reels, Settings) and **PIX** at the foot, saying your day in one line. Tablets keep the tabs on top, phones the bar at the bottom.
@@ -408,7 +418,7 @@ In the dashboard press **Test** next to the key; you'll see **✓ Connected** an
 ```bash
 mkdir my-posts && cd my-posts
 mkdir -p .claude/skills
-unzip ~/Downloads/200bps-publish-v2.0.0.zip -d .claude/skills/
+unzip ~/Downloads/200bps-publish-v2.0.1.zip -d .claude/skills/
 claude
 ```
 

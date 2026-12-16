@@ -1,8 +1,8 @@
 {
- "version": "2.0.0",
- "build": "2026-12-16T17:55Z",
+ "version": "2.0.1",
+ "build": "2026-12-16T20:24Z",
  "date": "2026-12-16",
- "notes": "Fix: a new comment on an older post now reaches the Inbox (before, only the 10 newest posts with comments and the 5 busiest older ones were read). Also: the self-test no longer leaves leads-….csv / people-….csv files in Downloads.",
- "notes_ar": "تصليح: التعليق اليديد على بوست قديم صار يوصل الـ Inbox (قبل كانت تنقرا بس أحدث 10 بوستات فيها تعليقات وأكثر 5 بوستات قديمة تعليقات). وبعد: الفحص الذاتي ما عاد يخلّي ملفات leads-….csv و people-….csv بالتنزيلات.",
- "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.0"
+ "notes": "2.0.1: bug fixes. Publishing no longer stands still on \"Uploading…\" (a silent file storage is tried again after 60 s), a new comment on an older post reaches the Inbox, opened conversations stay opened.",
+ "notes_ar": "2.0.1: تصليحات. النشر ما يعلق على «جاري الرفع…» (المخزن إذا سكت يعيد المحاولة بعد ٦٠ ثانية)، التعليق اليديد على بوست قديم يوصل الإنبوكس، والمحادثات المفتوحة تبقى مفتوحة.",
+ "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.1"
 }

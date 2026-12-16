@@ -6,8 +6,10 @@ variable. It is never logged, printed, or sent anywhere except zernio.com.
 """
 from __future__ import annotations
 
+import io
 import json
 import mimetypes
+import socket
 import threading
 import time
 import urllib.error
@@ -24,6 +26,7 @@ DEFAULT_BASE = "https://zernio.com/api/v1"
 UPLOAD_TRIES = 3                      # a media upload is tried this many times when the file storage has a short outage
 UPLOAD_RETRY = (500, 502, 503, 504)
 UPLOAD_WAIT = 2.0                     # seconds before the 2nd try; twice that before the 3rd
+UPLOAD_ANSWER = 60.0                  # seconds the file storage may stay silent (nothing sent or answered) before the upload is tried again
 
 
 class ZernioError(Exception):
@@ -213,9 +216,13 @@ class Zernio:
             last = attempt == UPLOAD_TRIES - 1
             # a new upload address for every try: the file storage answers 502/503/504 for a few seconds now and then
             pre = self._req("POST", "/media/presign", body={"filename": path.name, "contentType": ctype, "size": len(data)})
-            req = urllib.request.Request(pre["uploadUrl"], data=data, method="PUT", headers={"Content-Type": ctype})
+            # the file goes out in 8 KB blocks (a file object), so the wait below is per block and for the answer, never
+            # for the whole file: a big video on a slow line is not cut, and a storage that goes silent is noticed in
+            # UPLOAD_ANSWER s (seen 2026-12-16: a 6 MB slide sent in full, then no answer for 10 minutes; tried again, 5 s)
+            req = urllib.request.Request(pre["uploadUrl"], data=io.BytesIO(data), method="PUT",
+                                         headers={"Content-Type": ctype, "Content-Length": str(len(data))})
             try:
-                urllib.request.urlopen(req, timeout=600).read()
+                urllib.request.urlopen(req, timeout=UPLOAD_ANSWER).read()
                 return pre["publicUrl"]
             except urllib.error.HTTPError as e:
                 why = e.read().decode(errors="replace")[:300]
@@ -225,12 +232,14 @@ class Zernio:
                     time.sleep(UPLOAD_WAIT * (attempt + 1))
                     continue
                 raise ZernioError(e.code, {"code": "upload_failed", "error": why}) from None
-            except urllib.error.URLError as e:                    # the connection dropped (a timeout is not tried again)
-                if not isinstance(e.reason, TimeoutError) and not last:
+            except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError) as e:
+                # the connection dropped, or the storage stayed silent for UPLOAD_ANSWER s: a new address, a new try
+                if not last:
                     STATS["retries"] += 1
                     time.sleep(UPLOAD_WAIT * (attempt + 1))
                     continue
-                raise ZernioError(0, {"code": "upload_failed", "error": str(e.reason)[:300]}) from None
+                why = str(getattr(e, "reason", e))[:300] or "the file storage did not answer"
+                raise ZernioError(0, {"code": "upload_failed", "error": why}) from None
 
     # ---------------- posts ----------------
     def validate_post(self, body: dict):

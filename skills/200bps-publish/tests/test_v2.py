@@ -207,7 +207,7 @@ class Browser(DashboardBase):
             e = x["end"]
             self.assertTrue(e, f"{tag}: it was still there at its last scene")
             self.assertTrue(0 <= x["gone"] <= (3500 if how == "still" else 6000), f"{tag}: it leaves by itself: {x['gone']} ms")
-            self.assertEqual((e["num"], e["ver"], e["spill"]), ("200", "v2.0.0", 0), f"{tag}: {e}")
+            self.assertEqual((e["num"], e["ver"], e["spill"]), ("200", "v" + (UI.parent / "VERSION").read_text().strip(), 0), f"{tag}: {e}")
             self.assertEqual(e["dir"], "rtl" if lang == "ar" else "ltr", tag)
             self.assertRegex(e["hello"], r"(صباح|مساء) الخير\." if lang == "ar" else r"Good (morning|afternoon|evening)\.", tag)
             self.assertEqual(e["mark"], "يلا ننشر." if lang == "ar" else "Let's publish.", tag)

@@ -1258,6 +1258,32 @@ class CoverAndSlotFixes(Workspace):
         self.assertEqual(puts() - n, 1, "a refusal is not tried again")
         self.fz.upload_fails = []
 
+    def test_61_an_upload_the_storage_never_answers_is_tried_again(self):
+        """2026-12-16: publishing a comic stood still for 10 minutes on "Uploading board-cover.png": the 6 MB slide was
+        sent in full, then Zernio's file storage never answered, and the upload waited 600 s for that answer before
+        failing (the same file went through in 5 s when tried again). Now silence of UPLOAD_ANSWER s means a new try at
+        a new address, and the file goes out in blocks, so that wait never cuts a big file on a slow line."""
+        import time
+        os.environ["BPS_WORKSPACE"] = str(self.ws)
+        zernio = fresh("zernio")
+        zernio.UPLOAD_WAIT, zernio.UPLOAD_ANSWER = 0, 1.0
+        f = self.ws / "slide-silent.png"
+        f.write_bytes(b"\x89PNG" + b"\x00" * 200_000)
+        z = zernio.Zernio()
+        puts = lambda: len([c for c in self.fz.calls if c["method"] == "PUT" and c["path"].startswith("/_upload/")])
+        n, t = puts(), time.time()
+        self.fz.upload_hang = [6.0]
+        self.assertTrue(z.upload(f).endswith("/slide-silent.png"))
+        self.assertEqual(puts() - n, 2, "silent once, then it went through")
+        self.assertLess(time.time() - t, 4.5, "it did not sit waiting for the silent answer")
+        self.assertEqual(list(self.fz.uploads.values())[-1], 200_004, "the new try carried the whole file")
+        n = puts()
+        self.fz.upload_hang = [4.0, 4.0, 4.0]
+        with self.assertRaises(zernio.ZernioError) as e:
+            z.upload(f)
+        self.assertEqual((e.exception.status, e.exception.code, puts() - n), (0, "upload_failed", 3), "3 tries, then a plain error")
+        self.fz.upload_hang = []
+
     def test_58_a_story_is_not_asked_for_a_cover(self):
         """2026-12-16: a video set to go out as an Instagram Story showed "No cover.jpg. Reels show a random frame in your
         grid" and lost the cover points. A Story is never in the grid: no cover check, no points lost."""

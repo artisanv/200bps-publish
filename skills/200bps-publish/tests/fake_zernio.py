@@ -46,6 +46,7 @@ class FakeZernio:
         self.no_likes: bool = False                          # True: an Instagram Login connection (likes answer 400)
         self.uploads: dict[str, int] = {}
         self.upload_fails: list[int] = []                    # the next uploads (PUT) answer these codes, one each (a storage outage)
+        self.upload_hang: list[float] = []                   # the next uploads take the whole file, then stay silent this many seconds each
         self.lock = threading.Lock()
         self.fail_next: dict[str, tuple[int, dict]] = {}     # "POST /posts" -> (status, body)
         fz = self
@@ -80,6 +81,15 @@ class FakeZernio:
                 body = self._body() if method in ("POST", "PUT", "PATCH") else None
                 if fz.slow:
                     time.sleep(fz.slow)
+                if method == "PUT" and path.startswith("/_upload/") and fz.upload_hang:
+                    with fz.lock:
+                        wait = fz.upload_hang.pop(0) if fz.upload_hang else 0.0
+                        fz.calls.append({"method": method, "path": path, "query": {}, "body": body, "auth": "", "idem": None, "t": time.time()})
+                    time.sleep(wait)                       # the file arrived in full; the answer does not come (seen live 2026-12-16)
+                    try:
+                        return self._send(200, {})
+                    except OSError:                        # the plugin stopped waiting and closed the line
+                        return None
                 with fz.lock:
                     fz.calls.append({"method": method, "path": path, "query": parse_qs(u.query), "body": body,
                                      "auth": self.headers.get("Authorization", ""), "idem": self.headers.get("Idempotency-Key"),
