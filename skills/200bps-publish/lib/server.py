@@ -318,15 +318,31 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
             body = body.replace(b"</head>", f'<meta name="bps-token" content="{TOKEN}">\n</head>'.encode(), 1)
         return self._send(200, body, ctype)
 
+    def _drain(self, cap: int = 32 * 1024 * 1024) -> None:
+        """Read the body of a write we are about to refuse. Closing a connection with the body still unread resets it,
+        and the page then gets a network error in place of our answer (seen on a Mac: "Connection reset by peer")."""
+        try:
+            left = min(int(self.headers.get("Content-Length") or 0), cap)
+            while left > 0:
+                chunk = self.rfile.read(min(left, 65536))
+                if not chunk:
+                    break
+                left -= len(chunk)
+        except (OSError, ValueError):
+            pass
+
     def do_POST(self):
         if not self._host_ok():
+            self._drain()
             return self._send(403, b"forbidden", "text/plain")
         origin = self.headers.get("Origin") or ""
         host = self.headers.get("Host") or ""
         if origin and origin not in (f"http://{host}",):
+            self._drain()
             return self._json({"ok": False, "error": "bad origin"}, 403)
         if self.headers.get("X-BPS-Token") != TOKEN:
             print(f"[{time.strftime('%H:%M:%S')}] refused {self.path}: page is out of date (old session)", flush=True)
+            self._drain()
             return self._json({"ok": False, "error": "This page is out of date. Reload it (Ctrl+Shift+R) and try again."}, 403)
         if urlparse(self.path).path == "/api/upload":        # raw file body, streamed to .bps/uploads
             import newpost
@@ -337,10 +353,12 @@ a{{color:#CCFF33}}</style><div class="c"><div class="t">✓</div><h1>{plat.title
                 return self._json({"ok": False, "error": str(e)}, 400)
             return self._json({"ok": True, **out})
         if "application/json" not in (self.headers.get("Content-Type") or ""):
+            self._drain()
             return self._json({"ok": False, "error": "json only"}, 415)
         n = int(self.headers.get("Content-Length") or 0)
         limit = {"/api/images": MAX_UPLOAD, "/api/ideas": MAX_IDEAS_BODY, "/api/zpost": 64 * 1024, "/api/inbox": 64 * 1024}.get(urlparse(self.path).path, MAX_BODY)
         if n > limit:
+            self._drain()
             return self._json({"ok": False, "error": "too large"}, 413)
         try:
             data = json.loads(self.rfile.read(n) or b"{}")

@@ -149,6 +149,28 @@ class Dashboard(DashboardBase):
         code, _ = self.post("/api/note", {"text": "hi"}, origin="http://evil.example")
         self.assertEqual(code, 403)
 
+    def test_a_refusal_arrives_whole(self):
+        """2026-12-16: a refused write was answered before its body was read, so closing the connection could reset it
+        and the page got a network error in place of "This page is out of date" (seen on a Mac test machine). The body
+        is read first now: the answer always arrives, also for a body far bigger than the network buffers."""
+        import socket
+        from urllib.parse import urlparse
+        u = urlparse(self.url)
+        body = b'{"mode": "pro", "pad": "' + b"x" * 600_000 + b'"}'
+        for extra in ("", "Origin: http://evil.example\r\n"):          # no token; then a foreign page
+            with socket.create_connection((u.hostname, u.port), timeout=30) as so:
+                so.sendall((f"POST /api/uimode HTTP/1.1\r\nHost: {u.netloc}\r\nContent-Type: application/json\r\n{extra}"
+                            f"Content-Length: {len(body)}\r\nConnection: close\r\n\r\n").encode() + body)
+                got = b""
+                while True:
+                    chunk = so.recv(65536)
+                    if not chunk:
+                        break
+                    got += chunk
+            head, _, text = got.partition(b"\r\n\r\n")
+            self.assertIn(b" 403 ", head.split(b"\r\n")[0])
+            self.assertFalse(json.loads(text)["ok"])
+
     def test_no_path_tricks(self):
         secret = self.env["ZERNIO_API_KEY"].encode()
         for p in ("/../.env", "/%2e%2e/.env", "/..%2f..%2f.env", "/upl?p=../.env", "/upl?p=" + str(self.ws / ".env"),
