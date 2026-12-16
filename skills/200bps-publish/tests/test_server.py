@@ -48,7 +48,7 @@ class DashboardBase(Workspace):
         except urllib.error.HTTPError as e:
             return e.code, e.read()
 
-    def post(self, path, data, token=True, origin=None):
+    def post(self, path, data, token=True, origin=None, timeout=60):
         h = {"Content-Type": "application/json"}
         if token:
             h["X-BPS-Token"] = self.token
@@ -56,7 +56,7 @@ class DashboardBase(Workspace):
             h["Origin"] = origin
         req = urllib.request.Request(self.url + path.lstrip("/"), data=json.dumps(data).encode(), headers=h, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.status, json.loads(r.read() or b"{}")
         except urllib.error.HTTPError as e:
             return e.code, json.loads(e.read() or b"{}")

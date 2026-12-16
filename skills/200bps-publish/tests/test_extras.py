@@ -453,7 +453,9 @@ class Api(DashboardBase):
         self.assertEqual(post("/api/series", {"op": "drop", "id": sid})[1]["series"], [])
         self.assertEqual([c for c in self.fz.calls if c["method"] == "POST"], [], "none of these windows posts anything to Zernio")
         # weekly report
-        code, r = post("/api/weekly", {"lang": "ar"})
+        # the PDF is printed by Chrome, which gets up to 120 s (lib/weekly.py): wait longer than that, so a slow first start of
+        # Chrome (seen on a Windows test machine) ends in the report without a PDF, not in a request that gave up at 60 s
+        code, r = self.post("/api/weekly", {"lang": "ar"}, timeout=180)
         self.assertEqual(code, 200, r)
         self.assertEqual(self.get(r["html"])[0], 200)
         # the reports made so far, for the viewer inside the dashboard
