@@ -259,6 +259,7 @@ class Stories(Here):
         ids = {c["id"]: c["status"] for c in out.get("checks") or self.plan()["checks"]}
         self.assertEqual(ids.get("instagram.story"), "info")
         self.assertNotIn("engage.first_comment", ids)                      # caption advice means nothing on a Story
+        self.assertNotIn("media.cover", ids)                               # 2026-12-16: a Story is never in the grid, so no "No cover.jpg" on it
         self.assertFalse(any(k.startswith(("hook.", "hashtags.", "caption.")) for k in ids), ids)
         self.assertEqual(self.plan()["blocking"], [])
         self.bps("set", "instagram.format", "reel", ok=False)

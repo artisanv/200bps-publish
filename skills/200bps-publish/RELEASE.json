@@ -1,8 +1,8 @@
 {
  "version": "2.0.0",
- "build": "2026-12-15T20:45Z",
- "date": "2026-12-15",
- "notes": "Fixes: uploads try again on a short Zernio storage outage (502); PIX's ready Paste window can say normal Reel and carry the gift.",
- "notes_ar": "إصلاحات: رفع الملفات يعيد المحاولة عند انقطاع قصير في تخزين Zernio (502)؛ ونافذة اللصق الجاهزة من PIX تقدر تكون Reel عادي ومعها الهدية.",
+ "build": "2026-12-16T06:12Z",
+ "date": "2026-12-16",
+ "notes": "Fix: a video going out as an Instagram Story is no longer asked for a cover, and its score no longer loses points for having no caption.",
+ "notes_ar": "إصلاح: الفيديو اللي ينزل Story على Instagram ما عاد يُطلب له غلاف، وسكوره ما عاد ينقص لأنه بدون كابشن.",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.0"
 }

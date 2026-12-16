@@ -471,7 +471,7 @@ Other things you can ask for:
 ## Self-test
 
 ```bash
-python3 <skill>/bin/bps.py selftest           # 196 checks
+python3 <skill>/bin/bps.py selftest           # 199 checks
 python3 <skill>/bin/bps.py selftest --quick   # skip the browser checks
 python3 <skill>/bin/bps.py selftest --strict  # fail if any check was skipped (Chrome, Node or ffmpeg missing)
 ```

@@ -631,13 +631,14 @@ def recheck(plan: dict) -> dict:
         if p == "snapchat" and ((plan.get("settings") or {}).get("snapchat") or {}).get("contentType", "story") == "story":
             cc = [c for c in cc if c.get("id") not in ("caption.length", "caption.missing")]   # Stories show no caption
         if ig_story(plan) and p == "instagram":
-            cc = [c for c in cc if str(c.get("id", "")).startswith("media.")]                    # a Story shows no caption: only the media matters
+            cc = [c for c in cc if str(c.get("id", "")).startswith("media.") and c.get("id") != "media.cover"]   # a Story shows no caption and is never in the grid: only the media matters, and no cover
         cc += _extra_checks(plan, p)
         kind = (plan["settings"].get("linkedin") or {}).get("kind") or "post"
         if p == "linkedin" and kind != "post":     # no media is exactly right for a poll or repost
             cc = [{**c, "status": "pass", "msg": f"No media: right for a LinkedIn {kind}."} if c["id"] == "media.none" else c for c in cc]
         all_checks += cc
-        plan["score"][p] = checks.score(cc, plan["types"][p], timing_ok, bool(cfg.get("keywords")))
+        story = ig_story(plan) and p == "instagram"           # no cover on a Story, so no points lost for it
+        plan["score"][p] = checks.score(cc, "story" if story else plan["types"][p], timing_ok, bool(cfg.get("keywords")))
     at = (plan.get("schedule") or {}).get("at")
     if at and plan.get("status") in (None, "draft", "awaiting_approval", "failed", "cancelled"):
         try:

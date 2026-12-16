@@ -1229,6 +1229,25 @@ class CoverAndSlotFixes(Workspace):
         self.assertEqual(puts() - n, 1, "a refusal is not tried again")
         self.fz.upload_fails = []
 
+    def test_58_a_story_is_not_asked_for_a_cover(self):
+        """2026-12-16: a video set to go out as an Instagram Story showed "No cover.jpg. Reels show a random frame in your
+        grid" and lost the cover points. A Story is never in the grid: no cover check, no points lost."""
+        d = self.post_folder("story-video", "x", video=True)
+        (d / "cover.jpg").unlink()
+        r = self.bps("analyze", str(d), "--platforms", "instagram")
+        self.assertIn(("media.cover", "warn"), [(c["id"], c["status"]) for c in r["checks"]], "as a Reel the cover is still asked for")
+        self.assertIs(self.plan()["score"]["instagram"]["parts"]["cover"], False)
+        self.bps("set", "instagram.format", "story")
+        p = self.plan()
+        self.assertNotIn("media.cover", [c["id"] for c in p["checks"]])
+        self.assertIsNone(p["score"]["instagram"]["parts"]["cover"])
+        sc = p["score"]["instagram"]
+        self.assertEqual([t["part"] for t in sc["tips"]], [], "nothing about the caption or a cover is asked of a Story")
+        self.assertEqual({k: sc["parts"][k] for k in ("hook", "ending", "hashtags", "length")}, dict.fromkeys(("hook", "ending", "hashtags", "length")))
+        self.assertEqual((sc["parts"]["media"], sc["value"]), (True, 100), "a Story with good media is not marked down for having no caption")
+        self.bps("set", "instagram.format", "post")
+        self.assertIn("media.cover", [c["id"] for c in self.plan()["checks"]], "back to a Reel: asked for again")
+
 
 class ImageViewerInApp(unittest.TestCase):
     def test_18_images_open_inside_publish(self):

@@ -398,7 +398,7 @@ comment, location, collaborators or DM gift, and **no stickers, GIFs, links, mus
 (those exist only in the Instagram app). Say that plainly when the user asks for them; never promise a sticker. Two ways:
 - **A new post as a Story:** Post tab → Network settings → Instagram → **Post / Reel | Story**, or
   `bps.py set instagram.format story|post`. Caption checks are dropped for it; `instagram.story_one` blocks more than one
-  file, `instagram.story_gift` warns that a DM gift can't work (no comments on a Story), `instagram.story_long` warns over 60 s.
+  file, `instagram.story_gift` warns that a DM gift can't work (no comments on a Story), `instagram.story_long` warns over 60 s. A Story is never asked for a cover, and neither the cover nor the caption counts in its score.
   Publishing is the normal flow (typed go / `publish --confirm`).
 - **A post that already exists in Zernio** (scheduled, draft, published): **⭕ Story…** in the post's window, the Posts and
   calendar right-click menus and the day card. The window shows the post's slides (cover ticked; the user ticks more),

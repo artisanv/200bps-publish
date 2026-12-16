@@ -285,6 +285,9 @@ def score(checks: list[dict], ptype: str, timing_ok: bool | None, has_keywords: 
         "cover": ok("media.cover") if ptype == "reel" else None,
         "timing": timing_ok,
     }
+    if ptype == "story":                    # a Story shows no caption: its words cannot win or lose points
+        for k in ("hook", "seo", "ending", "hashtags", "length"):
+            parts[k] = None
     earned = possible = 0
     tips = []
     tip_text = {
