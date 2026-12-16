@@ -1248,6 +1248,38 @@ class CoverAndSlotFixes(Workspace):
         self.bps("set", "instagram.format", "post")
         self.assertIn("media.cover", [c["id"] for c in self.plan()["checks"]], "back to a Reel: asked for again")
 
+    def test_59_opened_conversations_stay_opened_after_a_comment_is_handled(self):
+        """2026-12-16: "messages I already opened are there again". Replying to, ignoring or labelling a comment saved
+        .bps/inbox.json with only the Inbox's own five keys, which wiped what Messages and Interactions keep in the same
+        file: the conversations opened here (so their numbers came back on Today), PIX's DM drafts, the last look."""
+        import threading
+        os.environ["BPS_WORKSPACE"] = str(self.ws)
+        fresh("store"); inbox = fresh("inbox"); dms = fresh("dms"); activity = fresh("activity")
+        f = self.ws / ".bps" / "inbox.json"
+        f.unlink(missing_ok=True)
+        at = "2026-12-15T10:00:00.000Z"
+        dms._mark_opened("t-1", [{"at": at}])
+        dms.save_draft("t-1", "PIX's draft")
+        seen = activity.seen()["seen"]
+        kept = lambda: {k: v for k, v in json.loads(f.read_text(encoding="utf-8")).items() if k in ("dmOpened", "dmDrafts", "activitySeen")}
+        want = kept()
+        self.assertEqual((want["dmOpened"], want["dmDrafts"]["t-1"]["text"], want["activitySeen"]), ({"t-1": dms._ts(at)}, "PIX's draft", seen))
+        for step, run in (("ignore", lambda: inbox.ignore(["c-1"])), ("label", lambda: inbox.label("c-1", "Lead", True)),
+                          ("label off", lambda: inbox.label("c-1", "Lead", False)), ("draft", lambda: inbox.save_draft("c-2", "hello")),
+                          ("drop draft", lambda: inbox.drop_draft("c-2")), ("hide gifted", lambda: inbox.set_hide_gifted(True)),
+                          ("unhandle", lambda: inbox.unhandle("c-1")), ("handled", lambda: inbox._handled("c-3", "replied"))):
+            run()
+            self.assertEqual(kept(), want, f"{step} wiped what Messages keeps in the same file")
+        st = inbox.state()
+        self.assertEqual((sorted(st["handled"]), st["labels"]["c-1"], st["prefs"], "Lead" in st["catalog"]), (["c-3"], [], {"hideGifted": True}, True))
+        tail = {"n": 2, "mine": False, "all": False, "ins": [dms._ts(at), dms._ts(at) - 60]}
+        self.assertEqual(dms._yours(5, tail, float(dms.opened()["t-1"])), 0, "a conversation opened here shows no number")
+        # two parts of the dashboard writing at the same moment: neither loses the other's change
+        jobs = [threading.Thread(target=inbox._handled, args=(f"k-{i}", "ignored")) for i in range(25)]
+        jobs += [threading.Thread(target=dms._mark_opened, args=(f"th-{i}", [{"at": at}])) for i in range(25)]
+        [j.start() for j in jobs]; [j.join() for j in jobs]
+        self.assertEqual((len(dms.opened()), len(inbox.state()["handled"])), (26, 26))
+
 
 class ImageViewerInApp(unittest.TestCase):
     def test_18_images_open_inside_publish(self):

@@ -10,7 +10,7 @@ from __future__ import annotations
 import time
 
 import hitl
-from store import append_log, drop_cache, read_json, state_dir, write_json
+from store import append_log, change_json, drop_cache, read_json, state_dir
 from zernio import Zernio, ZernioError
 
 LABELS = ["Question", "Lead", "Thanks", "Follow up", "Spam"]
@@ -39,14 +39,15 @@ def set_hide_replied(on: bool) -> dict:
 
 
 def _set_pref(key: str, on: bool) -> dict:
-    s = read_json(_path(), {}) or {}
-    s.setdefault("prefs", {})[key] = bool(on)
-    _save(s)
+    _change(lambda s: s.setdefault("prefs", {}).__setitem__(key, bool(on)))
     return state()
 
 
-def _save(s: dict) -> None:
-    write_json(_path(), s)
+def _change(change) -> None:
+    """Change .bps/inbox.json: always the whole file. state() is only the Inbox's own five keys; saving that view
+    used to wipe what Messages and Interactions keep in the same file (the conversations you opened, PIX's DM
+    drafts, your last look), so opened conversations came back as waiting after any reply, ignore or label."""
+    change_json(_path(), change)
 
 
 def ignore(comment_ids: list[str]) -> dict:
@@ -58,9 +59,7 @@ def ignore(comment_ids: list[str]) -> dict:
 
 
 def _handled(comment_id: str, how: str) -> None:
-    s = state()
-    s["handled"][comment_id] = {"how": how, "ts": int(time.time())}
-    _save(s)
+    _change(lambda s: s.setdefault("handled", {}).__setitem__(comment_id, {"how": how, "ts": int(time.time())}))
 
 
 def _drop_cache(post_id: str = "", account_id: str = "") -> None:
@@ -138,14 +137,17 @@ def label(comment_id: str, name: str, on: bool) -> dict:
     name = (name or "").strip()[:24]
     if not name:
         raise ValueError("Empty label.")
-    s = state()
-    cur = set(s["labels"].get(comment_id, []))
-    (cur.add if on else cur.discard)(name)
-    s["labels"][comment_id] = sorted(cur)
-    if on and name not in s["catalog"]:
-        s["catalog"] = s["catalog"] + [name]
-    _save(s)
-    return s
+    def change(s: dict) -> None:
+        labels = s.setdefault("labels", {})
+        cur = set(labels.get(comment_id, []))
+        (cur.add if on else cur.discard)(name)
+        labels[comment_id] = sorted(cur)
+        catalog = s.get("catalog") or LABELS
+        if on and name not in catalog:
+            s["catalog"] = list(catalog) + [name]
+
+    _change(change)
+    return state()
 
 
 def ask_drafts(items: list) -> dict:
@@ -173,16 +175,12 @@ def save_draft(comment_id: str, text: str) -> dict:
     text = (text or "").strip()
     if not comment_id or not text:
         raise ValueError("Pass the comment id and the draft text.")
-    s = read_json(_path(), {}) or {}
-    s.setdefault("drafts", {})[comment_id] = {"text": text[:2200], "ts": int(time.time())}
-    _save(s)
+    _change(lambda s: s.setdefault("drafts", {}).__setitem__(comment_id, {"text": text[:2200], "ts": int(time.time())}))
     return {"saved": comment_id}
 
 
 def drop_draft(comment_id: str) -> dict:
-    s = read_json(_path(), {}) or {}
-    (s.get("drafts") or {}).pop(comment_id, None)
-    _save(s)
+    _change(lambda s: (s.get("drafts") or {}).pop(comment_id, None))
     return state()
 
 
@@ -203,7 +201,5 @@ def waiting() -> list:
 
 
 def unhandle(comment_id: str) -> dict:
-    s = state()
-    s["handled"].pop(comment_id, None)
-    _save(s)
-    return s
+    _change(lambda s: (s.get("handled") or {}).pop(comment_id, None))
+    return state()

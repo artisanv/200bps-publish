@@ -895,6 +895,9 @@ read live from Zernio, nothing stored but PIX's drafts in `.bps/inbox.json → d
 - **Opening a conversation in the dashboard clears its number, here only** (`.bps/inbox.json → dmOpened`: the newest
   message the user saw). Nothing is marked read at Zernio, so no "Seen" goes out; **✓ Mark as read** stays offered
   (`unseen`). A later message brings a number back for the new messages only. `bps.py dms read` from chat never clears it.
+  It stays cleared until that person writes again (the memory survives every Inbox action). **Reading a message in the Instagram app tells no app
+  anything**: such a thread keeps its number until the user opens it here or answers it (here or in the app). Say that plainly when asked
+  "why is it still there, I already read it on my phone".
 - **Reading is quiet.** Listing and opening threads never marks anything read. **✓ Mark as read** (`bps.py dms seen
   --thread ID`) makes the person see "Seen" in Instagram, so do it only when the user asks.
 - **A reply is a private message to a real person.** In the dashboard the user types it (or edits a draft) and presses

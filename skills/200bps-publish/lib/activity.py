@@ -17,7 +17,7 @@ import hashlib
 import time
 
 import zcache
-from store import append_log, drop_cache, read_json, state_dir, write_json
+from store import append_log, change_json, drop_cache, read_json, state_dir
 from zernio import Zernio, ZernioError
 
 
@@ -70,10 +70,9 @@ def check(fresh: bool = False) -> dict:
 
 def seen() -> dict:
     """The user looked at the list: what comes after this moment is new next time."""
-    s = read_json(_path(), {}) or {}
-    s["activitySeen"] = int(time.time())
-    write_json(_path(), s)
-    return {"seen": s["activitySeen"]}
+    now = int(time.time())
+    change_json(_path(), lambda s: s.__setitem__("activitySeen", now))
+    return {"seen": now}
 
 
 def reply_mention(account_id: str, media_id: str, comment_id: str, text: str) -> dict:

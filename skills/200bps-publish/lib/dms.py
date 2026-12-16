@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 
 import hitl
 import zcache
-from store import append_log, config, read_json, state_dir, write_json
+from store import append_log, change_json, config, read_json, state_dir
 from zernio import Zernio
 
 NETS = ("instagram", "facebook")
@@ -62,15 +62,17 @@ def _mark_opened(thread_id: str, msgs: list[dict]) -> None:
     newest = max((_ts(m.get("at")) for m in msgs), default=0.0)
     if not newest:
         return
-    s = read_json(_path(), {}) or {}
-    o = s.get("dmOpened") or {}
-    if o.get(thread_id, 0) >= newest:
+    if opened().get(thread_id, 0) >= newest:
         return
-    o[thread_id] = newest
-    if len(o) > OPENED_MAX:
-        o = dict(sorted(o.items(), key=lambda kv: kv[1])[-OPENED_MAX:])
-    s["dmOpened"] = o
-    write_json(_path(), s)
+
+    def change(s: dict) -> None:
+        o = s.get("dmOpened") or {}
+        o[thread_id] = max(newest, float(o.get(thread_id, 0) or 0))
+        if len(o) > OPENED_MAX:
+            o = dict(sorted(o.items(), key=lambda kv: kv[1])[-OPENED_MAX:])
+        s["dmOpened"] = o
+
+    change_json(_path(), change)
     with _MEMO_LOCK:
         _MEMO.clear()
 
@@ -289,9 +291,8 @@ def send(thread_id: str, account_id: str, text: str, via: str = "dashboard") -> 
         body["messageTag"] = "HUMAN_AGENT"          # a person wrote this: Meta's 7-day window for human replies
     key = "bps-dm-" + hashlib.sha1(f"{thread_id}|{text}|{int(time.time() // 60)}".encode()).hexdigest()[:16]    # a double click sends once
     res = z._req("POST", f"/inbox/conversations/{thread_id}/messages", body=body, headers={"Idempotency-Key": key}, retries=0)
-    s = read_json(_path(), {}) or {}
-    if (s.get("dmDrafts") or {}).pop(thread_id, None) is not None:
-        write_json(_path(), s)
+    if thread_id in drafts():
+        change_json(_path(), lambda s: (s.get("dmDrafts") or {}).pop(thread_id, None))
     with _MEMO_LOCK:
         _MEMO.clear()
     append_log({"ts": int(time.time()), "event": "dm_reply", "thread": thread_id, "via": via, "tag": body.get("messageTag")})
@@ -315,18 +316,14 @@ def save_draft(thread_id: str, text: str) -> dict:
     text = (text or "").strip()
     if not thread_id or not text:
         raise ValueError("Pass the thread id and the draft text.")
-    s = read_json(_path(), {}) or {}
-    s.setdefault("dmDrafts", {})[thread_id] = {"text": text[:MAX_TEXT], "ts": int(time.time())}
-    write_json(_path(), s)
+    change_json(_path(), lambda s: s.setdefault("dmDrafts", {}).__setitem__(thread_id, {"text": text[:MAX_TEXT], "ts": int(time.time())}))
     with _MEMO_LOCK:
         _MEMO.clear()
     return {"saved": thread_id}
 
 
 def drop_draft(thread_id: str) -> dict:
-    s = read_json(_path(), {}) or {}
-    (s.get("dmDrafts") or {}).pop(thread_id, None)
-    write_json(_path(), s)
+    change_json(_path(), lambda s: (s.get("dmDrafts") or {}).pop(thread_id, None))
     return {"dropped": thread_id}
 
 

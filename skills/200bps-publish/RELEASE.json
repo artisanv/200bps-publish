@@ -1,8 +1,8 @@
 {
  "version": "2.0.0",
- "build": "2026-12-16T06:38Z",
+ "build": "2026-12-16T12:34Z",
  "date": "2026-12-16",
- "notes": "Fixes: a video going out as an Instagram Story is no longer asked for a cover or marked down for having no caption; a refused write always gets its answer (\"This page is out of date\") instead of a network error.",
- "notes_ar": "إصلاحات: الفيديو اللي ينزل Story على Instagram ما عاد يُطلب له غلاف ولا ينقص سكوره لأنه بدون كابشن؛ والطلب المرفوض يوصله الرد دايماً (\"الصفحة قديمة\") بدل خطأ شبكة.",
+ "notes": "Fix: conversations you already opened in Messages no longer come back as waiting after you reply to, ignore, gift or label a comment (PIX's message drafts are kept too).",
+ "notes_ar": "تصليح: المحادثات اللي فتحتها بالرسائل ما ترجع «تنتظرك» بعد ما ترد على تعليق أو تتجاهله أو ترسل هدية أو تحط ملصق (ومسودات PIX للرسائل تبقى).",
  "release": "https://github.com/artisanv/200bps-publish/releases/tag/v2.0.0"
 }

@@ -144,6 +144,22 @@ def write_json(path: Path, data) -> None:
             time.sleep(0.025)
 
 
+_CHANGE_LOCK = threading.RLock()
+
+
+def change_json(path: Path, change) -> dict:
+    """Read a state file whole, change it, write it back, one writer at a time in this program.
+    Several modules keep their own keys in one file (.bps/inbox.json: comment marks, DM drafts, the conversations
+    you opened, your last look at Interactions): a writer that saved only the keys it knows wiped the others."""
+    with _CHANGE_LOCK:
+        data = read_json(path, None)
+        if not isinstance(data, dict):
+            data = {}
+        change(data)
+        write_json(path, data)
+        return data
+
+
 def drop_cache() -> None:
     """Something changed in Zernio (a post made, moved, edited, cancelled…): forget the cached
     numbers. The stamp also tells a refresh that is already running that what it read may be
